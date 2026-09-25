@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Struktur Organisasi | Admin</title><meta name="robots" content="noindex,nofollow">
+<link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/global.css"><link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="admin-body" data-require-auth>
+<aside class="sidebar" id="sidebar">
+<div class="sidebar-brand"><img class="brand-logo" src="../Logosekolah/logosekolah.png" alt="Logo"><div><strong>Admin SMKN 1 Bantul</strong><br><small id="adminUser">admin</small></div></div>
+<nav aria-label="Admin">
+<a href="dashboard.html">📊 Dashboard</a>
+<div style="padding:8px 12px 2px;font-size:11px;letter-spacing:.1em;color:#7C8DA6;font-weight:800">PROFIL SEKOLAH</div>
+<a href="sejarah.html">📜 Sejarah</a>
+<a href="visi-misi.html">🎯 Visi & Misi</a>
+<a href="struktur.html" class="active">🏛 Struktur Organisasi</a>
+<a href="sarana.html">🏫 Sarana Prasarana</a>
+<a href="teaching-factory.html">🏭 Teaching Factory</a>
+<div style="padding:8px 12px 2px;font-size:11px;letter-spacing:.1em;color:#7C8DA6;font-weight:800">INFORMASI</div>
+<a href="news.html">📰 Berita</a>
+<a href="achievements.html">🏆 Prestasi</a>
+<a href="downloads.html">⬇ Download</a>
+<a href="spmb.html">📝 SPMB</a>
+<div style="padding:8px 12px 2px;font-size:11px;letter-spacing:.1em;color:#7C8DA6;font-weight:800">PROGRAM & LAINNYA</div>
+<a href="programs.html">🎓 Program Keahlian</a>
+<a href="extracurriculars.html">⚽ Ekstrakurikuler</a>
+<a href="organizations.html">👥 Organisasi Siswa</a>
+<div style="padding:8px 12px 2px;font-size:11px;letter-spacing:.1em;color:#7C8DA6;font-weight:800">JOIN US & MEDIA</div>
+<a href="teachers.html">👨‍🏫 Guru & Normada</a>
+<a href="join.html">💛 Join Us</a>
+<a href="partners.html">🤝 Kerja Sama</a>
+<a href="media.html">🖼 Media</a>
+<a href="settings.html">⚙ Pengaturan</a>
+<a href="#" data-logout>🚪 Logout</a>
+</nav>
+</aside>
+<div class="main">
+<div class="admin-top"><button class="btn btn-outline btn-sm" id="sideToggle">☰ Menu</button><strong>Struktur Organisasi (parentId)</strong><div><button class="btn btn-primary btn-sm" id="addBtn">＋ Tambah</button> <button class="btn btn-outline btn-sm" data-logout>Logout</button></div></div>
+<div class="admin-wrap">
+<div class="panel"><p class="muted" style="margin:0">Tentukan <strong>Atasan (parentId)</strong> untuk mengatur siapa berada di bawah siapa. Kepala Sekolah = tanpa atasan. Tampil sebagai org chart di <a href="../pages/profile/struktur.html" target="_blank">publik</a>.</p></div>
+<div class="panel"><div class="table-wrap"><table class="admin-table" id="tbl"></table></div></div>
+</div>
+</div>
+<div class="modal-backdrop" id="modal"><div class="modal"><h2 id="mTitle">Tambah</h2><form id="form"><input type="hidden" id="fId">
+<div class="form-group"><label>Nama *</label><input id="fName" required placeholder="[Data akan diisi]"></div>
+<div class="form-grid"><div class="form-group"><label>Jabatan *</label><input id="fPos" required placeholder="cth: Kepala Sekolah"></div><div class="form-group"><label>Unit/Bagian</label><input id="fUnit" placeholder="cth: Pimpinan"></div></div>
+<div class="form-group"><label>Atasan (parentId)</label><select id="fParent"><option value="">— Tanpa atasan (puncak) —</option></select></div>
+<div class="form-group"><label>URL Foto</label><input id="fPhoto" type="url" placeholder="https://..."><img id="fPrev" class="img-preview" style="display:none" alt=""></div>
+<div class="form-group"><label>Upload Foto</label><input id="fFile" type="file" accept="image/*"></div>
+<div class="form-group"><label>Deskripsi</label><textarea id="fDesc" style="min-height:80px"></textarea></div>
+<div style="display:flex;gap:10px;justify-content:flex-end"><button type="button" class="btn btn-outline" id="cancelBtn">Batal</button><button class="btn btn-primary">Simpan</button></div></form></div></div>
+<script src="../services/storage.js"></script>
+<script src="../services/collections.js"></script>
+<script src="../services/authService.js"></script>
+<script src="../js/utils.js"></script>
+<script src="../js/auth.js"></script>
+<script>
+let cache=[];
+const modal=document.getElementById('modal');
+function parentOptions(sel, exclude){
+  sel.innerHTML='<option value="">— Tanpa atasan (puncak) —</option>'+cache.filter(n=>n.id!==exclude).map(n=>`<option value="${n.id}">${Utils.esc(n.position||'')} — ${Utils.esc(n.name)}</option>`).join('');
+}
+function openModal(it){
+  document.getElementById('mTitle').textContent=it?'Edit':'Tambah';
+  document.getElementById('fId').value=it?.id||'';
+  document.getElementById('fName').value=it?.name||'';
+  document.getElementById('fPos').value=it?.position||'';
+  document.getElementById('fUnit').value=it?.unit||'';
+  parentOptions(document.getElementById('fParent'), it?.id);
+  document.getElementById('fParent').value=it?.parentId||'';
+  document.getElementById('fPhoto').value=it?.photo?.startsWith('data:')?'':(it?.photo||'');
+  document.getElementById('fDesc').value=it?.description||'';
+  const pv=document.getElementById('fPrev');
+  if(it?.photo){pv.src=it.photo;pv.style.display='block';pv.dataset.data=it.photo.startsWith('data:')?it.photo:'';}else{pv.src='';pv.style.display='none';pv.dataset.data='';}
+  modal.classList.add('open');
+}
+async function reload(){
+  cache=await orgService.getAll();
+  const nameOf=id=>{const n=cache.find(x=>x.id===id);return n?`${n.position} — ${n.name}`:'— puncak —';};
+  document.getElementById('tbl').innerHTML='<tr><th>Foto</th><th>Nama / Jabatan</th><th>Atasan</th><th>Aksi</th></tr>'+cache.map(n=>`<tr><td>${n.photo?`<img class="thumb" src="${Utils.esc(n.photo)}" alt="">`:'<span class="muted">—</span>'}</td><td><strong>${Utils.esc(n.name)}</strong><br><span class="badge">${Utils.esc(n.position||'')}</span> <small class="muted">${Utils.esc(n.unit||'')}</small></td><td><small>${Utils.esc(nameOf(n.parentId))}</small></td><td style="white-space:nowrap"><button class="btn btn-outline btn-sm" data-edit="${n.id}">Edit</button> <button class="btn btn-outline btn-sm" data-del="${n.id}">Hapus</button></td></tr>`).join('')||'<tr><td colspan="4">Belum ada data.</td></tr>';
+}
+document.addEventListener('DOMContentLoaded',async()=>{
+  authService.requireAuth();
+  document.getElementById('sideToggle').onclick=()=>document.getElementById('sidebar').classList.toggle('open');
+  const u=authService.currentUser(); if(u)document.getElementById('adminUser').textContent=u.username;
+  await reload();
+  document.getElementById('addBtn').onclick=()=>openModal(null);
+  document.getElementById('cancelBtn').onclick=()=>modal.classList.remove('open');
+  modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open');});
+  document.getElementById('fFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const p=document.getElementById('fPrev');p.src=r.result;p.style.display='block';p.dataset.data=r.result;};r.readAsDataURL(f);});
+  document.getElementById('form').addEventListener('submit',async e=>{
+    e.preventDefault();
+    const data={name:fName.value.trim(),position:fPos.value.trim(),unit:fUnit.value.trim(),parentId:document.getElementById('fParent').value||null,photo:document.getElementById('fPrev').dataset.data||document.getElementById('fPhoto').value.trim(),description:document.getElementById('fDesc').value.trim()};
+    const id=document.getElementById('fId').value;
+    if(id)await orgService.update(id,data);else await orgService.create(data);
+    document.getElementById('fPrev').dataset.data='';modal.classList.remove('open');await reload();alert('Struktur tersimpan.');
+  });
+  document.getElementById('tbl').addEventListener('click',async e=>{
+    const ed=e.target.dataset.edit,del=e.target.dataset.del;
+    if(ed)openModal(cache.find(x=>x.id===ed));
+    if(del&&confirm('Hapus? Bawahan node ini akan menjadi root; perbaiki parentId-nya.')){await orgService.remove(del);await reload();}
+  });
+});
+</script>
+</body>
+</html>

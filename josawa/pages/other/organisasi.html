@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Organisasi Siswa | SMK Negeri 1 Bantul</title>
+<meta name="description" content="Organisasi siswa SMK Negeri 1 Bantul dengan arsip periode kepengurusan.">
+<link rel="icon" type="image/svg+xml" href="../../assets/icons/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/global.css"><link rel="stylesheet" href="../../css/navbar.css"><link rel="stylesheet" href="../../css/home.css"><link rel="stylesheet" href="../../css/responsive.css">
+<style>.period-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.period-tabs button.active{background:var(--primary);color:#fff;border-color:var(--primary)}</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Lewati ke konten</a>
+<header id="site-header"></header>
+<main id="main">
+<section class="page-hero"><div class="container"><div class="breadcrumb"><a href="../../index.html">Beranda</a><span>/</span><span>Lainnya / Organisasi</span></div><h1>Organisasi Siswa</h1><p>Arsip berdasarkan tahun/periode kepengurusan. Pilih periode untuk melihat foto & dokumentasi.</p></div></section>
+<section class="section"><div class="container">
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px"><select id="orgSelect" aria-label="Pilih organisasi"></select></div>
+<div id="orgDetail"><p class="muted">Memuat...</p></div>
+<h2 style="color:var(--primary-dark);margin:28px 0 12px">Seluruh organisasi</h2>
+<div class="program-grid" id="orgGrid"></div>
+</div></section>
+</main>
+<footer id="site-footer"></footer>
+<script src="../../services/storage.js"></script>
+<script src="../../services/collections.js"></script>
+<script src="../../services/newsService.js"></script>
+<script src="../../services/achievementService.js"></script>
+<script src="../../services/partnerService.js"></script>
+<script src="../../services/authService.js"></script>
+<script src="../../js/utils.js"></script>
+<script src="../../js/navbar.js"></script>
+<script src="../../js/reveal.js"></script>
+<script src="../../js/layout.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', async ()=>{
+  const sel = document.getElementById('orgSelect'), detail = document.getElementById('orgDetail'), grid = document.getElementById('orgGrid');
+  let all = []; try{ all = await studentOrgService.getAll(); }catch(e){}
+  if(!all.length){
+    sel.innerHTML = '<option>[Data organisasi akan diisi]</option>';
+    detail.innerHTML = '<div class="card" style="padding:26px"><h3 style="margin:0 0 8px">[Data organisasi akan diisi melalui admin]</h3><p class="muted" style="margin:0">Contoh arsip: OSIS 2026/2027, 2025/2026, 2024/2025. Setiap periode memiliki foto, deskripsi, dokumentasi, dan struktur.</p></div>';
+    grid.innerHTML = '';
+    return;
+  }
+  const names = [...new Set(all.map(o=>o.name))];
+  sel.innerHTML = names.map(n=>`<option>${Utils.esc(n)}</option>`).join('');
+  function periodsOf(name){ return [...new Set(all.filter(o=>o.name===name).map(o=>o.period))].sort().reverse(); }
+  let activePeriod = periodsOf(sel.value)[0];
+  function renderDetail(){
+    const name = sel.value;
+    const periods = periodsOf(name);
+    if(!periods.includes(activePeriod)) activePeriod = periods[0];
+    const item = all.find(o=>o.name===name && o.period===activePeriod);
+    if(!item){ detail.innerHTML = '<p class="muted">Data tidak ditemukan.</p>'; return; }
+    const b = Utils.base();
+    detail.innerHTML = `<div class="card reveal visible" style="overflow:hidden"><img src="${Utils.esc(Utils.img(item.image||''))}" alt="${Utils.esc(item.name+' '+item.period)}" loading="lazy" style="width:100%;max-height:360px;object-fit:cover;background:#E2E8F0" onerror="this.src='${b}assets/images/placeholder-news.svg'"><div style="padding:24px"><span class="badge gold">${Utils.esc(item.period||'')}</span><h2 style="margin:8px 0">${Utils.esc(item.name)}</h2><div class="period-tabs">${periods.map(p=>`<button class="btn btn-outline btn-sm ${p===activePeriod?'active':''}" data-p="${Utils.esc(p)}">${Utils.esc(p)}</button>`).join('')}</div><p>${Utils.esc(item.description||'')}</p>${item.structure?`<h3>Struktur</h3><p class="muted">${Utils.esc(item.structure)}</p>`:''}${item.docs?`<p class="muted">📎 Dokumentasi: ${Utils.esc(item.docs)}</p>`:''}</div></div>`;
+    detail.querySelectorAll('[data-p]').forEach(btn=>btn.onclick=()=>{ activePeriod = btn.dataset.p; renderDetail(); });
+  }
+  function renderGrid(){
+    grid.innerHTML = names.map(n=>{ const latest = all.filter(o=>o.name===n).sort().pop(); return `<div class="program-card reveal visible"><div class="pad"><h3>${Utils.esc(n)}</h3><p class="muted">${Utils.esc((latest&&latest.description||'').slice(0,100))}</p><button class="btn btn-outline btn-sm" data-org="${Utils.esc(n)}">Lihat arsip →</button></div></div>`; }).join('');
+    grid.querySelectorAll('[data-org]').forEach(btn=>btn.onclick=()=>{ sel.value = btn.dataset.org; activePeriod = periodsOf(sel.value)[0]; renderDetail(); window.scrollTo({top:detail.offsetTop-100, behavior:'smooth'}); });
+  }
+  sel.addEventListener('change', ()=>{ activePeriod = periodsOf(sel.value)[0]; renderDetail(); });
+  renderDetail(); renderGrid();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+[
+  {
+    "id": "b1",
+    "title": "SMK Negeri 1 Bantul Raih Juara Umum LKS DIY 2026",
+    "image": "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1200&q=70&auto=format&fit=crop",
+    "category": "Prestasi",
+    "description": "Kontingen SMK Negeri 1 Bantul berhasil meraih juara umum pada ajang Lomba Kompetensi Siswa tingkat DIY dengan 5 medali emas.",
+    "publishedAt": "2026-08-20T08:00:00Z",
+    "content": "Kontingen SMK Negeri 1 Bantul menorehkan prestasi membanggakan pada Lomba Kompetensi Siswa (LKS) tingkat Daerah Istimewa Yogyakarta tahun 2026. Lima medali emas diraih dari bidang Akuntansi, RPL, DKV, Pemasaran, dan TKJ.\n\nKepala sekolah menyampaikan apresiasi setinggi-tingginya kepada seluruh pembimbing dan peserta. Prestasi ini menjadi bukti kualitas Teaching Factory dan pembelajaran berbasis proyek yang diterapkan di sekolah.",
+    "author": "Admin SMKN 1 Bantul",
+    "status": "published"
+  },
+  {
+    "id": "b2",
+    "title": "Job Fair & Edu Fair 2026: 32 Perusahaan Hadir di SMKN 1 Bantul",
+    "image": "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&q=70&auto=format&fit=crop",
+    "category": "Kegiatan",
+    "description": "Bursa kerja dan pameran pendidikan menghadirkan 32 perusahaan mitra serta perguruan tinggi favorit.",
+    "publishedAt": "2026-07-28T08:00:00Z",
+    "content": "SMK Negeri 1 Bantul menggelar Job Fair dan Edu Fair 2026 yang diikuti 32 perusahaan mitra dan 12 perguruan tinggi. Ratusan alumni dan siswa kelas XII memanfaatkan kesempatan walk-in interview dan konsultasi studi lanjut.",
+    "author": "Admin SMKN 1 Bantul",
+    "status": "published"
+  },
+  {
+    "id": "b3",
+    "title": "Teaching Factory RPL Luncurkan Aplikasi E-SPMB Sekolah",
+    "image": "https://images.unsplash.com/photo-1517180102446-f3ece451e9d8?w=800&q=70&auto=format&fit=crop",
+    "category": "Teaching Factory",
+    "description": "Siswa RPL mengembangkan aplikasi SPMB digital yang kini digunakan untuk pendaftaran siswa baru.",
+    "publishedAt": "2026-06-15T08:00:00Z",
+    "content": "Unit Teaching Factory Rekayasa Perangkat Lunak meluncurkan aplikasi E-SPMB versi 2.0. Aplikasi ini menangani pendaftaran, verifikasi berkas, pengumuman, hingga daftar ulang secara digital.",
+    "author": "Admin SMKN 1 Bantul",
+    "status": "published"
+  },
+  {
+    "id": "b4",
+    "title": "Sosialisasi SPMB 2026/2027: Daya Tampung 432 Siswa",
+    "image": "https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?w=800&q=70&auto=format&fit=crop",
+    "category": "SPMB",
+    "description": "Panitia SPMB mensosialisasikan alur pendaftaran, syarat berkas, dan jadwal seleksi tahun ajaran baru.",
+    "publishedAt": "2026-05-02T08:00:00Z",
+    "content": "Panitia SPMB SMK Negeri 1 Bantul resmi membuka sosialisasi penerimaan murid baru tahun ajaran 2026/2027 dengan daya tampung 12 kelas atau 432 siswa untuk 7 program keahlian.",
+    "author": "Admin SMKN 1 Bantul",
+    "status": "published"
+  },
+  {
+    "id": "b5",
+    "title": "Kerja Sama Baru dengan Bank Syariah dan Software House",
+    "image": "https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=800&q=70&auto=format&fit=crop",
+    "category": "Kerja Sama",
+    "description": "Penandatanganan MoU dengan 4 DUDI baru untuk PKL, magang guru, dan kelas industri.",
+    "publishedAt": "2026-04-10T08:00:00Z",
+    "content": "SMK Negeri 1 Bantul menandatangani nota kesepahaman dengan dua bank syariah, satu software house, dan satu agensi kreatif. Kerja sama mencakup sinkronisasi kurikulum, PKL, dan rekrutmen lulusan.",
+    "author": "Admin SMKN 1 Bantul",
+    "status": "published"
+  }
+]

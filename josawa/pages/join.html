@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Join Us | SMK Negeri 1 Bantul</title>
+<meta name="description" content="Calon siswa & orang tua: deskripsi sekolah, keunggulan, program keahlian, guru, dan materi pembelajaran.">
+<link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/global.css"><link rel="stylesheet" href="../css/navbar.css"><link rel="stylesheet" href="../css/home.css"><link rel="stylesheet" href="../css/responsive.css">
+<style>.curr-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}@media(max-width:1020px){.curr-grid{grid-template-columns:1fr}}.teacher-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}@media(max-width:1020px){.teacher-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:640px){.teacher-grid{grid-template-columns:1fr}}.t-card{background:#fff;border:1px solid var(--border);border-radius:14px;padding:16px;text-align:center}.t-card img{width:72px;height:72px;border-radius:50%;object-fit:cover;margin:0 auto 8px;background:#E2E8F0}</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Lewati ke konten</a>
+<header id="site-header"></header>
+<main id="main">
+<section class="page-hero"><div class="container"><div class="breadcrumb"><a href="../index.html">Beranda</a><span>/</span><span>Join Us</span></div><h1>Join Us</h1><p>Untuk calon siswa & orang tua: pahami lingkungan sekolah, program, fasilitas, guru, dan materi.</p></div></section>
+
+<section class="section"><div class="container">
+<div class="prose reveal visible" style="max-width:860px"><span class="eyebrow">E1 • Deskripsi Sekolah</span><h2 class="section-title">Mengenal SMK Negeri 1 Bantul</h2><div id="joinDesc"><p class="muted">Memuat...</p></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><a class="btn btn-accent" href="information/spmb.html">Lihat Berkas SPMB →</a><a class="btn btn-outline" href="profile/sejarah.html">Sejarah Sekolah →</a></div></div>
+</div></section>
+
+<section class="section" style="background:#fff;border-top:1px solid var(--border);border-bottom:1px solid var(--border)"><div class="container">
+<div class="section-head"><div><span class="eyebrow">E2 • Keunggulan</span><h2 class="section-title">Keunggulan Sekolah</h2><p class="section-sub">Berdasarkan data/fakta sekolah. Tanpa klaim komparatif tanpa dasar.</p></div></div>
+<div class="program-grid" id="advGrid"><p class="muted">Memuat...</p></div>
+</div></section>
+
+<section class="section"><div class="container">
+<div class="section-head"><div><span class="eyebrow">E3 • Program Keahlian</span><h2 class="section-title">7 Program Keahlian</h2><p class="section-sub">Klik kartu untuk masuk ke halaman detail program.</p></div></div>
+<div class="program-grid" id="joinPrograms"><p class="muted">Memuat...</p></div>
+</div></section>
+
+<section class="section" style="background:#fff;border-top:1px solid var(--border)"><div class="container">
+<div class="section-head"><div><span class="eyebrow">E4 • Guru Pengampu</span><h2 class="section-title">Guru per Program Keahlian</h2></div><div><select id="teacherProgram" aria-label="Filter guru per program"><option value="">Semua program</option></select></div></div>
+<div class="teacher-grid" id="teacherGrid"><p class="muted">Memuat...</p></div>
+<h2 class="section-title" style="font-size:22px;margin:28px 0 12px">E5 • Guru Normada (Mapel Umum)</h2>
+<div class="teacher-grid" id="normadaGrid"><p class="muted">Memuat...</p></div>
+</div></section>
+
+<section class="section"><div class="container">
+<div class="section-head"><div><span class="eyebrow">E6 • Materi</span><h2 class="section-title">Gambaran Materi per Tingkat</h2><p class="section-sub">Materi resmi diisi admin. Belum ada = placeholder jelas.</p></div><div><select id="currProgram" aria-label="Pilih program"></select></div></div>
+<div class="curr-grid" id="currGrid"><p class="muted">Memuat...</p></div>
+</div></section>
+</main>
+<footer id="site-footer"></footer>
+<script src="../services/storage.js"></script>
+<script src="../services/siteService.js"></script>
+<script src="../services/collections.js"></script>
+<script src="../services/newsService.js"></script>
+<script src="../services/achievementService.js"></script>
+<script src="../services/partnerService.js"></script>
+<script src="../services/authService.js"></script>
+<script src="../js/utils.js"></script>
+<script src="../js/navbar.js"></script>
+<script src="../js/reveal.js"></script>
+<script src="../js/layout.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', async ()=>{
+  const b = Utils.base();
+  // E1
+  try{
+    const j = await siteService.getJoin();
+    document.getElementById('joinDesc').innerHTML = `<p>${Utils.esc(j.description||'[Deskripsi sekolah akan diisi melalui admin]')}</p>${j.environment?`<p><strong>Lingkungan:</strong> ${Utils.esc(j.environment)}</p>`:''}${j.learningSystem?`<p><strong>Sistem pembelajaran:</strong> ${Utils.esc(j.learningSystem)}</p>`:''}`;
+    // E2
+    const adv = j.advantages||[];
+    document.getElementById('advGrid').innerHTML = adv.length ? adv.map(a=>`<div class="program-card reveal visible"><div class="pad"><h3>${Utils.esc(a.title||a)}</h3><p class="muted">${Utils.esc(a.description||'')}</p></div></div>`).join('') : ['Program keahlian','Fasilitas','Teaching Factory','Mitra industri','Kegiatan siswa','Prestasi','Pembelajaran praktik','Lingkungan sekolah'].map(t=>`<div class="program-card reveal visible"><div class="pad"><h3>${t}</h3><p class="muted">[Detail ${t.toLowerCase()} akan diisi melalui admin]</p></div></div>`).join('');
+  }catch(e){}
+  // E3 programs (single source from programService)
+  let progs = []; try{ progs = await programService.getAll(); }catch(e){}
+  document.getElementById('joinPrograms').innerHTML = progs.length ? progs.map(p=>`<a class="program-card reveal visible" href="programs/${Utils.esc(p.slug)}.html"><img src="${Utils.esc(Utils.img(p.image))}" alt="${Utils.esc(p.name)}" loading="lazy" onerror="this.src='${b}assets/images/placeholder-news.svg'"><div class="pad"><h3>${Utils.esc(p.name)}</h3><p class="muted">${Utils.esc(p.short||(p.description||'').slice(0,100))}</p></div></a>`).join('') : '<p class="muted">[Data program akan diisi]</p>';
+  // E4/E5 teachers
+  let teachers = []; try{ teachers = await teacherService.getAll(); }catch(e){}
+  const tSel = document.getElementById('teacherProgram');
+  const progNames = [...new Set([...progs.map(p=>p.name), ...teachers.flatMap(t=>t.programs||[])])].sort();
+  tSel.innerHTML = '<option value="">Semua program</option>' + progNames.map(n=>`<option>${Utils.esc(n)}</option>`).join('');
+  function tCard(t){ return `<div class="t-card"><img src="${Utils.esc(Utils.img(t.photo||''))}" alt="${Utils.esc(t.name)}" loading="lazy" onerror="this.src='${b}assets/images/placeholder-news.svg'"><strong>${Utils.esc(t.name||'[Data guru akan diisi melalui admin]')}</strong><br><small class="muted">${Utils.esc(t.subject||(t.subjects||[]).join(', ')||'')}</small><br><small>${Utils.esc((t.programs||[]).join(', '))}</small></div>`; }
+  function renderTeachers(){
+    const f = tSel.value;
+    const pengampu = teachers.filter(t=>!(t.isNormada));
+    const list = f ? pengampu.filter(t=>(t.programs||[]).includes(f)) : pengampu;
+    document.getElementById('teacherGrid').innerHTML = list.length ? list.map(tCard).join('') : '<p class="muted">[Data guru akan diisi melalui admin]</p>';
+    const norm = teachers.filter(t=>t.isNormada && (!f || (t.programs||[]).includes(f)));
+    document.getElementById('normadaGrid').innerHTML = norm.length ? norm.map(tCard).join('') : '<p class="muted">[Data guru normada akan diisi melalui admin]</p>';
+  }
+  tSel.addEventListener('change', renderTeachers);
+  renderTeachers();
+  // E6 curriculum
+  const cSel = document.getElementById('currProgram');
+  cSel.innerHTML = progs.map(p=>`<option value="${Utils.esc(p.slug)}">${Utils.esc(p.name)}</option>`).join('');
+  function renderCurr(){
+    const p = progs.find(x=>x.slug===cSel.value) || progs[0];
+    if(!p){ document.getElementById('currGrid').innerHTML = '<p class="muted">[Materi akan diisi]</p>'; return; }
+    const c = p.curriculum||{grade10:[],grade11:[],grade12:[]};
+    const box = (t,items,cls)=>`<div class="card" style="padding:20px"><h3 class="${cls}">${t}</h3><ul>${(items&&items.length?items:['[Materi '+t.toLowerCase()+' akan diisi]']).map(m=>`<li>${Utils.esc(m)}</li>`).join('')}</ul></div>`;
+    document.getElementById('currGrid').innerHTML = box('Kelas X',c.grade10)+box('Kelas XI',c.grade11)+box('Kelas XII',c.grade12);
+  }
+  cSel.addEventListener('change', renderCurr);
+  renderCurr();
+});
+</script>
+</body>
+</html>

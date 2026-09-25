@@ -1,0 +1,24 @@
+{
+  "historyTitle": "Sejarah SMK Negeri 1 Bantul",
+  "historySubtitle": "Perjalanan panjang dengan komitmen terhadap pendidikan berkualitas sejak 1968.",
+  "paragraphs": [
+    "SMK Negeri 1 Bantul memiliki perjalanan sejarah panjang yang penuh dengan komitmen terhadap pendidikan berkualitas. Berdiri pada tahun 1968 berdasarkan Surat Keputusan Menteri Pendidikan dan Kebudayaan Nomor: 213/UKK/III/1968 tertanggal 9 Juni 1968, sekolah ini awalnya bernama SMEA Negeri VI Bantul. Seiring waktu, nama sekolah berubah menjadi SMEA Negeri 1 Bantul dan kini dikenal sebagai SMK Negeri 1 Bantul.",
+    "Sejak awal, SMK Negeri 1 Bantul telah hadir sebagai lembaga pendidikan yang berfokus pada pengembangan keterampilan vokasional yang siap menghadapi tuntutan dunia kerja. Dalam perkembangannya, sekolah ini terus menunjukkan komitmen tinggi terhadap peningkatan mutu dan kualitas pendidikan.",
+    "Sebagai bukti dari komitmen ini, SMK Negeri 1 Bantul menerapkan Sistem Manajemen Mutu (SMM) ISO 9001:2008 sejak tanggal 21 Oktober 2010 hingga 29 Mei 2013. Upaya ini dilanjutkan dengan resertifikasi di awal tahun 2013 untuk memastikan bahwa standar kualitas yang diterapkan tetap konsisten dan diakui. Sertifikasi tersebut diberikan oleh lembaga sertifikasi internasional TÜV Rheinland Cert GmbH dengan nomor sertifikat 01.100.065 164. Penerapan standar internasional ini menunjukkan bahwa mutu pendidikan di SMK Negeri 1 Bantul telah diakui secara global, memberikan kepercayaan lebih kepada para siswa, orang tua, dan mitra industri.",
+    "Dengan pengalaman lebih dari lima dekade, SMK Negeri 1 Bantul terus berkembang dan berinovasi. Melalui peningkatan fasilitas, transformasi kurikulum, serta kemitraan dengan berbagai sektor industri, sekolah ini senantiasa berupaya mencetak lulusan yang tidak hanya terampil secara teknis, tetapi juga berkarakter dan siap bersaing di era digital dan industri 4.0.",
+    "SMK Negeri 1 Bantul bangga menjadi bagian penting dalam sejarah pendidikan vokasional di Kabupaten Bantul, dan dengan semangat “Cerdas, Istimewa, dan Berkarakter,” sekolah ini berkomitmen untuk terus memberikan kontribusi nyata dalam menciptakan generasi yang siap menghadapi tantangan global."
+  ],
+  "timeline": [
+    { "year": "1968", "title": "Berdiri sebagai SMEA Negeri VI Bantul", "text": "SK Mendikbud No: 213/UKK/III/1968 tertanggal 9 Juni 1968." },
+    { "year": "1968 – kini", "title": "SMEA Negeri 1 Bantul → SMK Negeri 1 Bantul", "text": "Transformasi nama mengikuti perkembangan pendidikan vokasional." },
+    { "year": "21 Okt 2010 – 29 Mei 2013", "title": "SMM ISO 9001:2008", "text": "Sertifikat 01.100.065 164 oleh TÜV Rheinland Cert GmbH. Resertifikasi awal 2013." },
+    { "year": "Kini", "title": "Era digital & industri 4.0", "text": "Peningkatan fasilitas, transformasi kurikulum, kemitraan industri. Semangat “Cerdas, Istimewa, dan Berkarakter”." }
+  ],
+  "highlights": [
+    { "label": "Tahun berdiri", "value": "1968" },
+    { "label": "SK Mendikbud", "value": "213/UKK/III/1968" },
+    { "label": "ISO 9001:2008", "value": "01.100.065 164" },
+    { "label": "Semangat", "value": "Cerdas, Istimewa, Berkarakter" }
+  ],
+  "updatedAt": "2026-01-01T00:00:00Z"
+}

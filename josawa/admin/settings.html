@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pengaturan | Admin</title><meta name="robots" content="noindex,nofollow">
+<link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/global.css"><link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="admin-body" data-require-auth>
+<aside class="sidebar" id="sidebar">
+<div class="sidebar-brand"><img class="brand-logo" src="../Logosekolah/logosekolah.png" alt="Logo"><div><strong>Admin SMKN 1 Bantul</strong><br><small id="adminUser">admin</small></div></div>
+<nav aria-label="Admin">
+<a href="dashboard.html" data-nav="dashboard">📊 Dashboard</a>
+<div style="padding:8px 12px 2px;font-size:11px;letter-spacing:.1em;color:#7C8DA6;font-weight:800">PROFIL SEKOLAH</div>
+<a href="sejarah.html" data-nav="sejarah">📜 Sejarah</a>
+<a href="visi-misi.html" data-nav="visi-misi">🎯 Visi & Misi</a>
+<a href="struktur.html" data-nav="struktur">🏛 Struktur Organisasi</a>
+<a href="sarana.html" data-nav="sarana">🏫 Sarana Prasarana</a>
+<a href="teaching-factory.html" data-nav="teaching-factory">🏭 Teaching Factory</a>
+<div style="padding:8px 12px 2px;font-size:11px;letter-spacing:.1em;color:#7C8DA6;font-weight:800">INFORMASI</div>
+<a href="news.html" data-nav="news">📰 Berita</a>
+<a href="achievements.html" data-nav="achievements">🏆 Prestasi</a>
+<a href="downloads.html" data-nav="downloads">⬇ Download</a>
+<a href="spmb.html" data-nav="spmb">📝 SPMB</a>
+<div style="padding:8px 12px 2px;font-size:11px;letter-spacing:.1em;color:#7C8DA6;font-weight:800">PROGRAM & LAINNYA</div>
+<a href="programs.html" data-nav="programs">🎓 Program Keahlian</a>
+<a href="extracurriculars.html" data-nav="extracurriculars">⚽ Ekstrakurikuler</a>
+<a href="organizations.html" data-nav="organizations">👥 Organisasi Siswa</a>
+<div style="padding:8px 12px 2px;font-size:11px;letter-spacing:.1em;color:#7C8DA6;font-weight:800">JOIN US & MEDIA</div>
+<a href="teachers.html" data-nav="teachers">👨‍🏫 Guru & Normada</a>
+<a href="join.html" data-nav="join">💛 Join Us</a>
+<a href="partners.html" data-nav="partners">🤝 Kerja Sama</a>
+<a href="media.html" data-nav="media">🖼 Media</a>
+<a href="settings.html" data-nav="settings" class="active">⚙ Pengaturan</a>
+<a href="#" data-logout>🚪 Logout</a>
+</nav>
+</aside>
+<div class="main"><div class="admin-top"><button class="btn btn-outline btn-sm" id="sideToggle">☰ Menu</button><strong>Pengaturan</strong><div><button class="btn btn-outline btn-sm" data-logout>Logout</button></div></div>
+<div class="admin-wrap">
+<div class="panel"><h2>Data Prototype</h2><p class="muted">Data tersimpan di localStorage browser (menggantikan MySQL pada prototype). Tombol di bawah untuk reset ke data awal / hapus semua. Daftar kunci: berita, prestasi, partner, site(sejarah), vision, org(struktur), facilities, tefa, programs, teachers, extras, studentOrgs, downloads, spmb, joinUs.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-outline" id="resetBtn">Reset ke Data Awal</button><button class="btn btn-outline" id="wipeBtn">Hapus Semua Data</button></div></div>
+<div class="panel"><h2>API & Production (Laravel + MySQL)</h2><p class="muted">Alur: Admin → Next.js Admin → Laravel API → MySQL → Website Publik. Endpoint: <code>GET /api/news, /api/achievements?search=&year=&level=, /api/study-programs/{slug}, /api/teachers, /api/facilities, /api/partners, /api/extracurriculars, /api/organizations, /api/downloads, /api/spmb</code> dengan query search/filter + pagination server-side. Untuk publikasi: ganti services/* dengan fetch REST + Sanctum, hashing password, env, Storage upload, HTTPS, rate-limit. UI tidak perlu diubah.</p></div>
+</div></div>
+<script src="../services/storage.js"></script>
+<script src="../services/authService.js"></script>
+<script src="../js/auth.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  authService.requireAuth();
+  document.getElementById('sideToggle').onclick=()=>document.getElementById('sidebar').classList.toggle('open');
+  const ALL_KEYS=['skanegara_news_v1','skanegara_ach_v1','skanegara_partners_v2','skanegara_seeded_v1','skanegara_site_v1','skanegara_vision_v1','skanegara_org_v1','skanegara_facilities_v1','skanegara_tefa_v1','skanegara_programs_v1','skanegara_teachers_v1','skanegara_extras_v1','skanegara_orgs_v1','skanegara_downloads_v1','skanegara_spmb_v1','skanegara_join_v1'];
+  document.getElementById('resetBtn').onclick=()=>{if(confirm('Reset ke data awal?')){ALL_KEYS.forEach(k=>localStorage.removeItem(k));location.reload();}};
+  document.getElementById('wipeBtn').onclick=()=>{if(confirm('Hapus semua data konten?')){ALL_KEYS.forEach(k=>{if(k!=='skanegara_seeded_v1')localStorage.setItem(k,'[]');});localStorage.removeItem('skanegara_seeded_v1');alert('Data dihapus.');}};
+});
+</script>
+</body>
+</html>

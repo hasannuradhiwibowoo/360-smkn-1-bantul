@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teaching Factory | SMK Negeri 1 Bantul</title>
+<meta name="description" content="Teaching Factory: hubungan program keahlian dan mitra industri SMK Negeri 1 Bantul.">
+<meta property="og:title" content="Teaching Factory | SMK Negeri 1 Bantul">
+<link rel="icon" type="image/svg+xml" href="../../assets/icons/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/global.css">
+<link rel="stylesheet" href="../../css/navbar.css">
+<link rel="stylesheet" href="../../css/home.css">
+<link rel="stylesheet" href="../../css/responsive.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Lewati ke konten</a>
+<header id="site-header"></header>
+<main id="main">
+<section class="page-hero"><div class="container">
+<div class="breadcrumb"><a href="../../index.html">Beranda</a><span>/</span><span>Profil / Teaching Factory</span></div>
+<h1>Teaching Factory</h1><p>Unit produksi siswa & kerja sama program keahlian — mitra industri. Satu program dapat memiliki banyak mitra.</p>
+</div></section>
+<section class="section"><div class="container">
+<div class="prose reveal visible"><span class="eyebrow">Pembelajaran Berbasis Produksi</span><h2 class="section-title">Teaching Factory SMKN 1 Bantul</h2><p class="section-sub">Siswa mengerjakan order nyata dari DUDI dengan pendampingan guru dan mentor industri.</p></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin:18px 0"><input id="tefaSearch" type="search" placeholder="Cari program / mitra..." aria-label="Cari teaching factory"><select id="tefaProgram" aria-label="Filter program"><option value="">Semua program</option></select></div>
+<div id="tefaWrap"><p class="muted">Memuat data…</p></div>
+</div></section>
+</main>
+<footer id="site-footer"></footer>
+<script src="../../services/storage.js"></script>
+<script src="../../services/collections.js"></script>
+<script src="../../services/newsService.js"></script>
+<script src="../../services/achievementService.js"></script>
+<script src="../../services/partnerService.js"></script>
+<script src="../../services/authService.js"></script>
+<script src="../../js/utils.js"></script>
+<script src="../../js/navbar.js"></script>
+<script src="../../js/reveal.js"></script>
+<script src="../../js/layout.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', async ()=>{
+  const wrap = document.getElementById('tefaWrap');
+  let all = []; try{ all = await tefaService.getAll(); }catch(e){}
+  if(!all.length){ wrap.innerHTML = '<div class="alert error">[Data teaching factory akan diisi melalui admin]</div>'; return; }
+  const sel = document.getElementById('tefaProgram');
+  const search = document.getElementById('tefaSearch');
+  const progs = [...new Set(all.map(t=>t.studyProgram).filter(Boolean))];
+  sel.innerHTML = '<option value="">Semua program</option>' + progs.map(p=>`<option>${Utils.esc(p)}</option>`).join('');
+  function card(t){
+    const b = Utils.base();
+    const logo = t.partnerLogo ? `<img src="${Utils.esc(Utils.img(t.partnerLogo))}" alt="Logo ${Utils.esc(t.partnerName)}" loading="lazy" style="height:64px;object-fit:contain;background:#fff" onerror="this.style.display='none'">` : '';
+    return `<article class="program-card reveal visible"><img src="${Utils.esc(Utils.img(t.image))}" alt="${Utils.esc(t.partnerName)}" loading="lazy" onerror="this.src='${b}assets/images/placeholder-partner.svg'"><div class="pad"><span class="badge green">${Utils.esc(t.studyProgram||'')}</span><h3 style="margin:8px 0">${Utils.esc(t.partnerName||'')}</h3>${logo}<p class="muted">${Utils.esc(t.description||'')}</p><p style="font-size:13.5px;margin:8px 0"><span class="badge">${Utils.esc(t.cooperationType||'Kerja sama')}</span> <span class="badge gold">${Utils.esc(String(t.year||''))}</span></p>${t.website?`<a class="btn btn-outline btn-sm" href="${Utils.esc(t.website)}" target="_blank" rel="noopener">Website mitra →</a>`:''}</div></article>`;
+  }
+  function render(){
+    const q = (search.value||'').toLowerCase();
+    const pf = sel.value;
+    const list = all.filter(t=>(!pf||t.studyProgram===pf) && (!q||((t.studyProgram+' '+t.partnerName+' '+(t.cooperationType||'')).toLowerCase().includes(q))));
+    if(!list.length){ wrap.innerHTML = '<p class="muted">Tidak ditemukan data yang sesuai.</p>'; return; }
+    const grouped = {};
+    list.forEach(t=>{ (grouped[t.studyProgram||'Lainnya']=grouped[t.studyProgram||'Lainnya']||[]).push(t); });
+    wrap.innerHTML = Object.entries(grouped).map(([prog, items])=>`<h2 style="color:var(--primary-dark);margin:26px 0 12px">${Utils.esc(prog)}</h2><div class="program-grid">${items.map(card).join('')}</div>`).join('');
+  }
+  search.addEventListener('input', render);
+  sel.addEventListener('change', render);
+  render();
+});
+</script>
+</body></html>

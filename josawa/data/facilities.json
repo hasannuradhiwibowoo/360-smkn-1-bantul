@@ -1,0 +1,8 @@
+[
+  { "id": "f1", "name": "Ruang Kelas Digital", "description": "Ruang kelas dengan smart TV, AC, dan WiFi untuk pembelajaran interaktif.", "category": "Ruang kelas", "location": "Gedung A", "image": "https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=800&q=60", "isPublished": true },
+  { "id": "f2", "name": "Lab Komputer & Server", "description": "Laboratorium praktik RPL/TKJ beserta data center sekolah.", "category": "Laboratorium", "location": "Gedung B", "image": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=800&q=60", "isPublished": true },
+  { "id": "f3", "name": "Bank Mini Syariah", "description": "Lab praktik Layanan Perbankan Syariah untuk literasi keuangan siswa.", "category": "Fasilitas program keahlian", "location": "Gedung C", "image": "https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=800&q=60", "isPublished": true },
+  { "id": "f4", "name": "Studio DKV & Fotografi", "description": "Studio foto, cetak, dan multimedia untuk Desain Komunikasi Visual.", "category": "Fasilitas program keahlian", "location": "Gedung D", "image": "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=800&q=60", "isPublished": true },
+  { "id": "f5", "name": "Perpustakaan Digital", "description": "E-library dan ruang baca modern. [Deskripsi dapat diubah melalui admin]", "category": "Perpustakaan", "location": "Gedung A", "image": "https://images.unsplash.com/photo-1571260899304-425eee4c7efc?w=800&q=60", "isPublished": true },
+  { "id": "f6", "name": "Sport Center, Aula & Kantin", "description": "Lapangan, aula, tempat ibadah, dan kantin sekolah.", "category": "Lapangan", "location": "Area sekolah", "image": "https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=800&q=60", "isPublished": true }
+]

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ekstrakurikuler | Admin</title><meta name="robots" content="noindex,nofollow">
+<link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/global.css"><link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="admin-body" data-require-auth>
+<aside class="sidebar" id="sidebar">
+<div class="sidebar-brand"><img class="brand-logo" src="../Logosekolah/logosekolah.png" alt="Logo"><div><strong>Admin SMKN 1 Bantul</strong><br><small id="adminUser">admin</small></div></div>
+<nav aria-label="Admin">
+<a href="dashboard.html" data-nav="dashboard">📊 Dashboard</a>
+<div style="padding:8px 12px 2px;font-size:11px;letter-spacing:.1em;color:#7C8DA6;font-weight:800">PROFIL SEKOLAH</div>
+<a href="sejarah.html" data-nav="sejarah">📜 Sejarah</a>
+<a href="visi-misi.html" data-nav="visi-misi">🎯 Visi & Misi</a>
+<a href="struktur.html" data-nav="struktur">🏛 Struktur Organisasi</a>
+<a href="sarana.html" data-nav="sarana">🏫 Sarana Prasarana</a>
+<a href="teaching-factory.html" data-nav="teaching-factory">🏭 Teaching Factory</a>
+<div style="padding:8px 12px 2px;font-size:11px;letter-spacing:.1em;color:#7C8DA6;font-weight:800">INFORMASI</div>
+<a href="news.html" data-nav="news">📰 Berita</a>
+<a href="achievements.html" data-nav="achievements">🏆 Prestasi</a>
+<a href="downloads.html" data-nav="downloads">⬇ Download</a>
+<a href="spmb.html" data-nav="spmb">📝 SPMB</a>
+<div style="padding:8px 12px 2px;font-size:11px;letter-spacing:.1em;color:#7C8DA6;font-weight:800">PROGRAM & LAINNYA</div>
+<a href="programs.html" data-nav="programs">🎓 Program Keahlian</a>
+<a href="extracurriculars.html" data-nav="extracurriculars" class="active">⚽ Ekstrakurikuler</a>
+<a href="organizations.html" data-nav="organizations">👥 Organisasi Siswa</a>
+<div style="padding:8px 12px 2px;font-size:11px;letter-spacing:.1em;color:#7C8DA6;font-weight:800">JOIN US & MEDIA</div>
+<a href="teachers.html" data-nav="teachers">👨‍🏫 Guru & Normada</a>
+<a href="join.html" data-nav="join">💛 Join Us</a>
+<a href="partners.html" data-nav="partners">🤝 Kerja Sama</a>
+<a href="media.html" data-nav="media">🖼 Media</a>
+<a href="settings.html" data-nav="settings">⚙ Pengaturan</a>
+<a href="#" data-logout>🚪 Logout</a>
+</nav>
+</aside>
+<div class="main">
+<div class="admin-top"><button class="btn btn-outline btn-sm" id="sideToggle">☰ Menu</button><strong>Ekstrakurikuler</strong><div><a class="btn btn-outline btn-sm" href="../index.html" target="_blank">Lihat Website →</a> <button class="btn btn-outline btn-sm" data-logout>Logout</button></div></div>
+<div class="admin-wrap">
+<div class="panel"><p class="muted" style="margin:0">Jangan mengarang daftar resmi; kosongkan bila belum ada. Mendukung status aktif.</p></div>
+<div class="panel" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><input id="q" type="search" placeholder="Cari..." aria-label="Cari" style="max-width:320px"><span style="flex:1"></span><button class="btn btn-primary btn-sm" id="addBtn">＋ Tambah</button></div>
+<div class="panel"><div class="table-wrap"><table class="admin-table" id="tbl"></table></div></div>
+</div>
+</div>
+<div class="modal-backdrop" id="modal"><div class="modal"><h2 id="mTitle">Tambah</h2><form id="crudForm"></form></div></div>
+<script src="../services/storage.js"></script>
+<script src="../services/siteService.js"></script>
+<script src="../services/collections.js"></script>
+<script src="../services/newsService.js"></script>
+<script src="../services/achievementService.js"></script>
+<script src="../services/partnerService.js"></script>
+<script src="../services/authService.js"></script>
+<script src="../js/utils.js"></script>
+<script src="../js/auth.js"></script>
+<script>window.CRUD={service:'extraService',title:'Ekstrakurikuler',
+searchKeys:['name','coach'],
+fields:[
+ {key:'name',label:'Nama',required:true},
+ {key:'image',label:'Foto/logo',type:'image'},
+ {key:'description',label:'Deskripsi',type:'textarea'},
+ {key:'coach',label:'Pembina'},
+ {key:'schedule',label:'Jadwal',placeholder:'cth: Jumat 15.30 WIB'},
+ {key:'place',label:'Tempat',placeholder:'cth: Lapangan sekolah'},
+ {key:'isActive',label:'Aktif',type:'checkbox'}
+],
+columns:[
+ {header:'Nama',html:'<strong>{{name}}</strong><br><small class="muted">{{coach}}</small>'},
+ {header:'Jadwal',html:'<small>{{schedule}} • {{place}}</small>'}
+]};</script>
+<script src="crud.js"></script>
+</body>
+</html>

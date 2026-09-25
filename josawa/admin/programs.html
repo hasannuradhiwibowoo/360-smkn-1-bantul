@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Program Keahlian | Admin</title><meta name="robots" content="noindex,nofollow">
+<link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/global.css"><link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="admin-body" data-require-auth>
+<aside class="sidebar" id="sidebar">
+<div class="sidebar-brand"><img class="brand-logo" src="../Logosekolah/logosekolah.png" alt="Logo"><div><strong>Admin SMKN 1 Bantul</strong><br><small id="adminUser">admin</small></div></div>
+<nav aria-label="Admin">
+<a href="dashboard.html" data-nav="dashboard">📊 Dashboard</a>
+<div style="padding:8px 12px 2px;font-size:11px;letter-spacing:.1em;color:#7C8DA6;font-weight:800">PROFIL SEKOLAH</div>
+<a href="sejarah.html" data-nav="sejarah">📜 Sejarah</a>
+<a href="visi-misi.html" data-nav="visi-misi">🎯 Visi & Misi</a>
+<a href="struktur.html" data-nav="struktur">🏛 Struktur Organisasi</a>
+<a href="sarana.html" data-nav="sarana">🏫 Sarana Prasarana</a>
+<a href="teaching-factory.html" data-nav="teaching-factory">🏭 Teaching Factory</a>
+<div style="padding:8px 12px 2px;font-size:11px;letter-spacing:.1em;color:#7C8DA6;font-weight:800">INFORMASI</div>
+<a href="news.html" data-nav="news">📰 Berita</a>
+<a href="achievements.html" data-nav="achievements">🏆 Prestasi</a>
+<a href="downloads.html" data-nav="downloads">⬇ Download</a>
+<a href="spmb.html" data-nav="spmb">📝 SPMB</a>
+<div style="padding:8px 12px 2px;font-size:11px;letter-spacing:.1em;color:#7C8DA6;font-weight:800">PROGRAM & LAINNYA</div>
+<a href="programs.html" data-nav="programs" class="active">🎓 Program Keahlian</a>
+<a href="extracurriculars.html" data-nav="extracurriculars">⚽ Ekstrakurikuler</a>
+<a href="organizations.html" data-nav="organizations">👥 Organisasi Siswa</a>
+<div style="padding:8px 12px 2px;font-size:11px;letter-spacing:.1em;color:#7C8DA6;font-weight:800">JOIN US & MEDIA</div>
+<a href="teachers.html" data-nav="teachers">👨‍🏫 Guru & Normada</a>
+<a href="join.html" data-nav="join">💛 Join Us</a>
+<a href="partners.html" data-nav="partners">🤝 Kerja Sama</a>
+<a href="media.html" data-nav="media">🖼 Media</a>
+<a href="settings.html" data-nav="settings">⚙ Pengaturan</a>
+<a href="#" data-logout>🚪 Logout</a>
+</nav>
+</aside>
+<div class="main">
+<div class="admin-top"><button class="btn btn-outline btn-sm" id="sideToggle">☰ Menu</button><strong>Program Keahlian (7)</strong><div><a class="btn btn-outline btn-sm" href="../index.html" target="_blank">Lihat Website →</a> <button class="btn btn-outline btn-sm" data-logout>Logout</button></div></div>
+<div class="admin-wrap">
+<div class="panel"><p class="muted" style="margin:0">Single source: nama program di sini dipakai navbar, join-us, prestasi filter, tefa. Materi satu-per-baris.</p></div>
+<div class="panel" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><input id="q" type="search" placeholder="Cari..." aria-label="Cari" style="max-width:320px"><span style="flex:1"></span><button class="btn btn-primary btn-sm" id="addBtn">＋ Tambah</button></div>
+<div class="panel"><div class="table-wrap"><table class="admin-table" id="tbl"></table></div></div>
+</div>
+</div>
+<div class="modal-backdrop" id="modal"><div class="modal"><h2 id="mTitle">Tambah</h2><form id="crudForm"></form></div></div>
+<script src="../services/storage.js"></script>
+<script src="../services/siteService.js"></script>
+<script src="../services/collections.js"></script>
+<script src="../services/newsService.js"></script>
+<script src="../services/achievementService.js"></script>
+<script src="../services/partnerService.js"></script>
+<script src="../services/authService.js"></script>
+<script src="../js/utils.js"></script>
+<script src="../js/auth.js"></script>
+<script>window.CRUD={service:'programService',title:'Program',
+searchKeys:['name','slug'],
+fields:[
+ {key:'name',label:'Nama program',required:true},
+ {key:'slug',label:'Slug (akuntansi, perbankan-syariah, manajemen-perkantoran, pemasaran, dkv, rpl, tkj)',required:true},
+ {key:'short',label:'Deskripsi singkat'},
+ {key:'description',label:'Deskripsi lengkap',type:'textarea'},
+ {key:'image',label:'Gambar',type:'image'},
+ {key:'grade10',label:'Materi Kelas X (satu per baris)',type:'lines',hint:'Materi akan diisi admin; kosong = placeholder.'},
+ {key:'grade11',label:'Materi Kelas XI (satu per baris)',type:'lines'},
+ {key:'grade12',label:'Materi Kelas XII (satu per baris)',type:'lines'},
+ {key:'facilities',label:'Fasilitas (satu per baris)',type:'lines'},
+ {key:'partners',label:'Mitra (satu per baris)',type:'lines'},
+ {key:'competencies',label:'Kompetensi (satu per baris)',type:'lines'},
+ {key:'careerProspects',label:'Prospek karier (satu per baris)',type:'lines'}
+],
+onReady:async()=>{},
+columns:[
+ {header:'Program',html:'<strong>{{name}}</strong><br><small class="muted">{{slug}}</small>'},
+ {header:'Singkat',html:'<small>{{short}}</small>'}
+],
+beforeSave:d=>{d.curriculum={grade10:d.grade10||[],grade11:d.grade11||[],grade12:d.grade12||[]};return d;}
+};</script>
+<script src="crud.js"></script>
+</body>
+</html>
