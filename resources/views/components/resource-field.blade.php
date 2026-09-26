@@ -1,0 +1,234 @@
+@props(['field', 'form' => [], 'record' => null, 'options' => []])
+
+@php
+    $value = old($field->name, $form[$field->name] ?? null);
+    $id = 'field-'.$field->name;
+    $span = $field->width === 12 || in_array($field->type, ['textarea', 'richtext', 'multiselect', 'file', 'image'], true) ? 'lg:col-span-3' : 'lg:col-span-1';
+    $errorId = $id.'-error';
+    $describedBy = $field->help !== '' || $errors->has($field->name) ? $errorId : null;
+@endphp
+
+<div class="{{ $span }} {{ $field->type === 'checkbox' ? 'flex items-start gap-3' : '' }}">
+    @if ($field->type === 'checkbox')
+        <input type="hidden" name="{{ $field->name }}" value="0">
+
+        <input id="{{ $id }}" type="checkbox" name="{{ $field->name }}" value="1"
+               @checked((bool) old($field->name, $form[$field->name] ?? false))
+               @error($field->name) aria-invalid="true" aria-describedby="{{ $errorId }}" @enderror
+               class="form-checkbox mt-0.5">
+
+        <div class="min-w-0 flex-1">
+            <label for="{{ $id }}" class="text-sm font-medium text-ink select-none">{{ $field->label }}</label>
+            @if ($field->help)
+                <p class="form-help">{{ $field->help }}</p>
+            @endif
+            @error($field->name)
+                <p id="{{ $errorId }}" class="error-message">{{ $message }}</p>
+            @enderror
+        </div>
+    @else
+        <label for="{{ $id }}" class="form-label">
+            {{ $field->label }}
+            @if ($field->required)
+                <span class="text-red-500" aria-hidden="true">*</span>
+            @endif
+        </label>
+
+        @switch($field->type)
+            @case('textarea')
+                <textarea id="{{ $id }}" name="{{ $field->name }}" rows="{{ $field->attributes['rows'] ?? 4 }}"
+                          @if ($field->required) required @endif
+                          @if ($describedBy) aria-describedby="{{ $describedBy }}" @endif
+                          @error($field->name) aria-invalid="true" @enderror
+                          class="form-textarea">{{ $value }}</textarea>
+                @break
+
+            @case('richtext')
+                <div x-data="richEditor()" class="overflow-hidden rounded-xl border border-slate-300 bg-white">
+                    <div class="flex flex-wrap items-center gap-1 border-b border-slate-200 bg-slate-50 px-2 py-1.5">
+                        @foreach ([
+                            ['command' => 'bold', 'label' => 'B', 'style' => 'font-bold'],
+                            ['command' => 'italic', 'label' => 'I', 'style' => 'italic'],
+                            ['command' => 'h2', 'label' => 'H2', 'style' => 'font-semibold'],
+                            ['command' => 'h3', 'label' => 'H3', 'style' => 'font-semibold'],
+                            ['command' => 'ul', 'label' => '• Daftar', 'style' => ''],
+                            ['command' => 'ol', 'label' => '1. Daftar', 'style' => ''],
+                            ['command' => 'link', 'label' => 'Tautan', 'style' => ''],
+                        ] as $tool)
+                            <button type="button" @click="exec('{{ $tool['command'] }}')"
+                                    class="rounded-md px-2 py-1 text-xs text-ink-muted transition-colors hover:bg-white hover:text-ink {{ $tool['style'] }}">{{ $tool['label'] }}</button>
+                        @endforeach
+                    </div>
+                    <div contenteditable="true" x-ref="editor"
+                         class="prose-school min-h-48 max-h-96 overflow-y-auto px-4 py-3 focus:outline-none"
+                         @input="sync()">{!! $value !!}</div>
+                    <textarea name="{{ $field->name }}" x-ref="input" class="hidden">@if ($errors->has($field->name)){{ old($field->name) }}@else{{ $value }}@endif</textarea>
+                </div>
+                @break
+
+            @case('select')
+                <select id="{{ $id }}" name="{{ $field->name }}"
+                        @if ($field->required) required @endif
+                        @if ($describedBy) aria-describedby="{{ $describedBy }}" @endif
+                        @error($field->name) aria-invalid="true" @enderror
+                        class="form-select">
+                    <option value="">— Pilih {{ strtolower($field->label) }} —</option>
+                    @foreach ($options as $key => $label)
+                        <option value="{{ $key }}" @selected((string) old($field->name, $value) === (string) $key)>{{ $label }}</option>
+                    @endforeach
+                </select>
+                @break
+
+            @case('multiselect')
+                <select id="{{ $id }}" name="{{ $field->name }}[]" multiple size="6"
+                        @if ($describedBy) aria-describedby="{{ $describedBy }}" @endif
+                        class="form-select">
+                    @foreach ($options as $key => $label)
+                        <option value="{{ $key }}" @selected(collect((array) old($field->name, $value))->contains((string) $key))>{{ $label }}</option>
+                    @endforeach
+                </select>
+                <p class="form-help">Tahan tombol Ctrl / Cmd untuk memilih lebih dari satu.</p>
+                @break
+
+            @case('number')
+                <input id="{{ $id }}" type="number" name="{{ $field->name }}"
+                       value="{{ old($field->name, $value) }}"
+                       step="{{ $field->attributes['step'] ?? 'any' }}"
+                       @if ($field->required) required @endif
+                       @if ($describedBy) aria-describedby="{{ $describedBy }}" @endif
+                       @error($field->name) aria-invalid="true" @enderror
+                       class="form-input">
+                @break
+
+            @case('integer')
+                <input id="{{ $id }}" type="number" name="{{ $field->name }}"
+                       value="{{ old($field->name, $value) }}" step="1"
+                       @if ($field->required) required @endif
+                       @error($field->name) aria-invalid="true" @enderror
+                       class="form-input">
+                @break
+
+            @case('date')
+                <input id="{{ $id }}" type="date" name="{{ $field->name }}"
+                       value="{{ old($field->name, $value) }}"
+                       @if ($field->required) required @endif
+                       @error($field->name) aria-invalid="true" @enderror
+                       class="form-input">
+                @break
+
+            @case('datetime')
+                <input id="{{ $id }}" type="datetime-local" name="{{ $field->name }}"
+                       value="{{ old($field->name, $value) }}"
+                       @if ($field->required) required @endif
+                       @error($field->name) aria-invalid="true" @enderror
+                       class="form-input">
+                @break
+
+            @case('color')
+                <div class="flex items-center gap-2">
+                    <input id="{{ $id }}" type="color" name="{{ $field->name }}"
+                           value="{{ old($field->name, $value ?: '#1d4ed8') }}"
+                           class="h-11 w-14 shrink-0 cursor-pointer rounded-xl border border-slate-300 bg-white p-1">
+                    <input type="text" value="{{ old($field->name, $value) }}"
+                           oninput="document.getElementById('{{ $id }}').value = this.value"
+                           placeholder="#1d4ed8"
+                           class="form-input font-mono text-sm">
+                </div>
+                @break
+
+            @case('email')
+                <input id="{{ $id }}" type="email" name="{{ $field->name }}"
+                       value="{{ old($field->name, $value) }}"
+                       @if ($field->required) required @endif
+                       @error($field->name) aria-invalid="true" @enderror
+                       class="form-input">
+                @break
+
+            @case('url')
+                <input id="{{ $id }}" type="url" name="{{ $field->name }}"
+                       value="{{ old($field->name, $value) }}" placeholder="https://"
+                       @if ($field->required) required @endif
+                       @error($field->name) aria-invalid="true" @enderror
+                       class="form-input">
+                @break
+
+            @case('slug')
+                <input id="{{ $id }}" type="text" name="{{ $field->name }}"
+                       value="{{ old($field->name, $value) }}"
+                       @if ($field->required) required @endif
+                       @error($field->name) aria-invalid="true" @enderror
+                       class="form-input font-mono text-sm">
+                @break
+
+            @case('image')
+                @php $current = is_string($value) ? $value : null; @endphp
+
+                @if ($current && \Illuminate\Support\Facades\Storage::disk('public')->exists($current))
+                    <div class="mb-2 flex items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 p-2">
+                        <img src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($current) }}"
+                             alt="" class="h-16 w-20 rounded-lg object-cover">
+                        <div class="min-w-0 flex-1">
+                            <p class="truncate font-mono text-xs text-ink-muted">{{ $current }}</p>
+                            <label class="mt-1.5 inline-flex cursor-pointer items-center gap-1.5 text-xs font-medium text-red-600">
+                                <input type="checkbox" name="{{ $field->name }}_remove" value="1" class="form-checkbox">
+                                <span>Hapus gambar</span>
+                            </label>
+                        </div>
+                    </div>
+                @endif
+
+                <input id="{{ $id }}" type="file" name="{{ $field->name }}" accept="image/*"
+                       @if ($field->required && ! $current) required @endif
+                       @error($field->name) aria-invalid="true" @enderror
+                       class="form-file">
+                @break
+
+            @case('file')
+                @php $currentFile = is_string($value) ? $value : null; @endphp
+
+                @if ($currentFile)
+                    <div class="mb-2 flex items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3">
+                        <x-icon name="document" class="h-8 w-8 shrink-0 text-brand-600" />
+                        <div class="min-w-0 flex-1">
+                            <a href="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($currentFile) }}"
+                               target="_blank" rel="noopener"
+                               class="block truncate text-sm font-medium text-brand-700 hover:underline">
+                                {{ $form[$field->name.'_original'] ?? basename($currentFile) }}
+                            </a>
+                            <label class="mt-1.5 inline-flex cursor-pointer items-center gap-1.5 text-xs font-medium text-red-600">
+                                <input type="checkbox" name="{{ $field->name }}_remove" value="1" class="form-checkbox">
+                                <span>Hapus berkas</span>
+                            </label>
+                        </div>
+                    </div>
+                @endif
+
+                <input id="{{ $id }}" type="file" name="{{ $field->name }}"
+                       @if ($field->accept()) accept="{{ $field->accept() }}" @endif
+                       @if ($field->required && ! $currentFile) required @endif
+                       @error($field->name) aria-invalid="true" @enderror
+                       class="form-file">
+                @break
+
+            @default
+                <input id="{{ $id }}" type="text" name="{{ $field->name }}"
+                       value="{{ old($field->name, $value) }}"
+                       maxlength="{{ $field->attributes['maxlength'] ?? 255 }}"
+                       placeholder="{{ $field->attributes['placeholder'] ?? '' }}"
+                       @if ($field->required) required @endif
+                       @if ($describedBy) aria-describedby="{{ $describedBy }}" @endif
+                       @error($field->name) aria-invalid="true" @enderror
+                       class="form-input">
+        @endswitch
+    @endif
+
+    @if ($field->type !== 'checkbox' && $field->help)
+        <p class="form-help">{{ $field->help }}</p>
+    @endif
+
+    @error($field->name)
+        @if ($field->type !== 'checkbox')
+            <p id="{{ $errorId }}" class="error-message">{{ $message }}</p>
+        @endif
+    @enderror
+</div>

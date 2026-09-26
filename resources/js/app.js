@@ -1,1 +1,512 @@
-//
+import Alpine from 'alpinejs';
+import collapse from '@alpinejs/collapse';
+import { qs, qsa, prefersReducedMotion } from './utils';
+
+window.Alpine = Alpine;
+
+Alpine.plugin(collapse);
+
+/* ==========================================================================
+   ADMIN — konfirmasi hapus (dipakai oleh x-confirm-delete)
+   ========================================================================== */
+let confirmDialogState = null;
+
+/**
+ * Dialog konfirmasi hapus — state dibagikan ke seluruh halaman.
+ */
+function confirmDialog() {
+    if (confirmDialogState) return confirmDialogState;
+
+    confirmDialogState = {
+        open: false,
+        title: 'Konfirmasi Penghapusan',
+        message: 'Tindakan ini tidak dapat dibatalkan.',
+        confirmLabel: 'Ya, Hapus',
+        onConfirm: null,
+
+        ask(config) {
+            this.title = config.title || this.title;
+            this.message = config.message || this.message;
+            this.confirmLabel = config.confirmLabel || this.confirmLabel;
+            this.onConfirm = config.onConfirm || null;
+            this.open = true;
+        },
+
+        cancel() {
+            this.open = false;
+            this.onConfirm = null;
+        },
+
+        confirm() {
+            const callback = this.onConfirm;
+            this.open = false;
+            this.onConfirm = null;
+            if (typeof callback === 'function') callback();
+        },
+    };
+
+    return confirmDialogState;
+}
+
+Alpine.data('confirmDialog', confirmDialog);
+
+/* ==========================================================================
+   NAVBAR — sticky, scroll state, mobile drawer, keyboard accessible
+   ========================================================================== */
+function initNavbar() {
+    const nav = qs('[data-navbar]');
+    if (!nav) return;
+
+    const onScroll = () => {
+        nav.classList.toggle('is-scrolled', window.scrollY > 8);
+    };
+
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    /* --- Mobile drawer --- */
+    const toggle = qs('[data-nav-toggle]');
+    const drawer = qs('[data-nav-drawer]');
+    const backdrop = qs('[data-nav-backdrop]');
+    const closeBtn = qs('[data-nav-close]');
+
+    if (!toggle || !drawer) return;
+
+    const setDrawer = (open) => {
+        drawer.classList.toggle('hidden', !open);
+        drawer.classList.toggle('translate-x-full', !open);
+        backdrop?.classList.toggle('hidden', !open);
+        toggle.setAttribute('aria-expanded', String(open));
+        document.body.classList.toggle('overflow-hidden', open);
+        if (open) {
+            drawer.querySelector('a, button')?.focus();
+        } else {
+            toggle.focus();
+        }
+    };
+
+    toggle.addEventListener('click', () => setDrawer(true));
+    closeBtn?.addEventListener('click', () => setDrawer(false));
+    backdrop?.addEventListener('click', () => setDrawer(false));
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !drawer.classList.contains('hidden')) setDrawer(false);
+    });
+
+    /* --- Desktop dropdown (hover + keyboard) --- */
+    qsa('[data-dropdown]').forEach((dd) => {
+        const trigger = dd.querySelector('[data-dropdown-trigger]');
+        const panel = dd.querySelector('[data-dropdown-panel]');
+        if (!trigger || !panel) return;
+
+        let closeTimer = null;
+
+        const open = () => {
+            clearTimeout(closeTimer);
+            dd.classList.add('is-open');
+            panel.classList.remove('invisible', 'opacity-0', 'translate-y-1');
+            panel.setAttribute('aria-hidden', 'false');
+            trigger.setAttribute('aria-expanded', 'true');
+        };
+
+        const close = () => {
+            panel.classList.add('invisible', 'opacity-0', 'translate-y-1');
+            panel.setAttribute('aria-hidden', 'true');
+            trigger.setAttribute('aria-expanded', 'false');
+            dd.classList.remove('is-open');
+        };
+
+        const scheduleClose = () => {
+            closeTimer = setTimeout(close, 140);
+        };
+
+        dd.addEventListener('mouseenter', open);
+        dd.addEventListener('mouseleave', scheduleClose);
+        dd.addEventListener('focusin', open);
+        dd.addEventListener('focusout', (e) => {
+            if (!dd.contains(e.relatedTarget)) close();
+        });
+
+        trigger.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowDown') {
+                e.preventDefault();
+                open();
+                panel.querySelector('a')?.focus();
+            }
+            if (e.key === 'Escape') {
+                close();
+                trigger.focus();
+            }
+        });
+
+        panel.addEventListener('keydown', (e) => {
+            const items = qsa('a, button:not([disabled])', panel);
+            const index = items.indexOf(document.activeElement);
+
+            if (e.key === 'ArrowDown') {
+                e.preventDefault();
+                items[(index + 1) % items.length]?.focus();
+            }
+            if (e.key === 'ArrowUp') {
+                e.preventDefault();
+                if (index <= 0) trigger.focus();
+                else items[index - 1]?.focus();
+            }
+            if (e.key === 'Escape') {
+                close();
+                trigger.focus();
+            }
+            if (e.key === 'Tab') close();
+        });
+
+        trigger.addEventListener('click', (e) => {
+            if (window.matchMedia('(max-width: 1023px)').matches) return;
+            e.preventDefault();
+            dd.classList.contains('is-open') ? close() : open();
+        });
+    });
+
+    /* --- Mobile accordion --- */
+    qsa('[data-accordion-trigger]').forEach((trigger) => {
+        trigger.addEventListener('click', () => {
+            const panel = trigger.nextElementSibling;
+            if (!panel) return;
+            const icon = trigger.querySelector('[data-accordion-icon]');
+            const open = panel.classList.toggle('hidden') === false;
+            icon?.classList.toggle('rotate-180', open);
+            trigger.setAttribute('aria-expanded', String(open));
+        });
+    });
+}
+
+/* ==========================================================================
+   SCROLL REVEAL — IntersectionObserver, hemat performa
+   ========================================================================== */
+function initScrollReveal() {
+    const items = qsa('[data-reveal]');
+    if (!items.length) return;
+
+    if (prefersReducedMotion() || !('IntersectionObserver' in window)) {
+        items.forEach((el) => el.classList.add('is-visible'));
+        return;
+    }
+
+    const observer = new IntersectionObserver(
+        (entries) => {
+            entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+            });
+        },
+        { rootMargin: '0px 0px -10% 0px', threshold: 0.08 },
+    );
+
+    items.forEach((el, i) => {
+        if (!el.style.getPropertyValue('--reveal-delay')) {
+            el.style.setProperty('--reveal-delay', `${Math.min(i % 6, 5) * 70}ms`);
+        }
+        observer.observe(el);
+    });
+}
+
+/* ==========================================================================
+   HERO VIDEO — lazy play, hemat data untuk perangkat low-end
+   ========================================================================== */
+function initHeroVideo() {
+    const video = qs('[data-hero-video]');
+    if (!video) return;
+
+    const poster = video.dataset.poster;
+
+    /* Lazy load sumber video lewat IntersectionObserver */
+    if (video.dataset.src && 'IntersectionObserver' in window) {
+        const io = new IntersectionObserver(
+            (entries, obs) => {
+                if (!entries.some((e) => e.isIntersecting)) return;
+                video.src = video.dataset.src;
+                video.load();
+                obs.disconnect();
+            },
+            { rootMargin: '200px' },
+        );
+        io.observe(video);
+    }
+
+    const tryPlay = () => {
+        const promise = video.play();
+        if (promise?.catch) promise.catch(() => {});
+    };
+
+    if (poster) video.poster = poster;
+
+    video.addEventListener('canplay', () => video.closest('section')?.classList.add('can-play'), { once: true });
+    video.addEventListener('error', () => video.classList.add('hidden'), { once: true });
+
+    if (!prefersReducedMotion()) {
+        if (document.visibilityState === 'visible') tryPlay();
+        video.addEventListener('loadeddata', tryPlay, { once: true });
+    } else {
+        video.pause();
+    }
+
+    document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'hidden') video.pause();
+        else if (!prefersReducedMotion()) tryPlay();
+    });
+}
+
+/* ==========================================================================
+   COUNTER ANGKA
+   ========================================================================== */
+function initCounters() {
+    const counters = qsa('[data-counter]');
+    if (!counters.length || !('IntersectionObserver' in window)) return;
+
+    const observer = new IntersectionObserver(
+        (entries) => {
+            entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                const el = entry.target;
+                const target = parseFloat(el.dataset.counter) || 0;
+                const suffix = el.dataset.counterSuffix ?? '';
+                const duration = 1200;
+
+                if (prefersReducedMotion()) {
+                    el.textContent = target.toLocaleString('id-ID') + suffix;
+                    observer.unobserve(el);
+                    return;
+                }
+
+                const start = performance.now();
+                const tick = (now) => {
+                    const p = Math.min((now - start) / duration, 1);
+                    const eased = 1 - (1 - p) ** 3;
+                    el.textContent = Math.round(target * eased).toLocaleString('id-ID') + suffix;
+                    if (p < 1) requestAnimationFrame(tick);
+                    else observer.unobserve(el);
+                };
+                requestAnimationFrame(tick);
+            });
+        },
+        { threshold: 0.4 },
+    );
+
+    counters.forEach((c) => observer.observe(c));
+}
+
+/* ==========================================================================
+   FILTER / SEARCH FORM — submit otomatis + chip removal
+   ========================================================================== */
+function initFilters() {
+    qsa('[data-filter-form]').forEach((form) => {
+        qsa('select[data-auto-submit]', form).forEach((select) => {
+            select.addEventListener('change', () => form.submit());
+        });
+
+        const search = qs('[data-filter-search]', form);
+        if (search) {
+            let timer = null;
+            search.addEventListener('input', () => {
+                clearTimeout(timer);
+                if (search.value === '') {
+                    form.submit();
+                    return;
+                }
+                timer = setTimeout(() => form.submit(), 600);
+            });
+        }
+    });
+
+    /* Chip filter aktif */
+    qsa('[data-filter-chip]').forEach((chip) => {
+        chip.addEventListener('click', () => {
+            const form = qs(`form[data-filter-form="${chip.dataset.filterChip}"]`);
+            if (!form) return;
+            const input = qs(`input[name="${chip.dataset.filterKey}"]`, form);
+            if (input) input.value = '';
+            form.submit();
+        });
+    });
+}
+
+/* ==========================================================================
+   MODAL — vanilla, accessible
+   ========================================================================== */
+function initModals() {
+    let lastFocused = null;
+
+    const openModal = (modal) => {
+        lastFocused = document.activeElement;
+        modal.classList.remove('hidden');
+        document.body.classList.add('overflow-hidden');
+        modal.querySelector('[data-modal-focus]')?.focus();
+    };
+
+    const closeModal = (modal) => {
+        modal.classList.add('hidden');
+        document.body.classList.remove('overflow-hidden');
+        lastFocused?.focus();
+    };
+
+    qsa('[data-modal-open]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const modal = qs(`#${btn.dataset.modalOpen}`);
+            if (modal) openModal(modal);
+        });
+    });
+
+    qsa('[data-modal-close]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const modal = btn.closest('[data-modal]');
+            if (modal) closeModal(modal);
+        });
+    });
+
+    qsa('[data-modal]').forEach((modal) => {
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal(modal);
+        });
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return;
+        const open = qs('[data-modal]:not(.hidden)');
+        if (open) closeModal(open);
+    });
+}
+
+/* ==========================================================================
+   KONFIRMASI HAPUS
+   ========================================================================== */
+function initConfirm() {
+    document.addEventListener('submit', (e) => {
+        const form = e.target.closest('[data-confirm]');
+        if (!form || form.dataset.confirmed === '1') return;
+
+        const dialog = confirmDialogState;
+
+        if (!dialog) {
+            // Fallback bila Alpine belum siap.
+            if (window.confirm(form.dataset.confirm || 'Hapus data ini?')) {
+                form.dataset.confirmed = '1';
+                return;
+            }
+            e.preventDefault();
+            e.stopPropagation();
+            return;
+        }
+
+        e.preventDefault();
+        e.stopPropagation();
+
+        dialog.ask({
+            title: form.dataset.confirmTitle || 'Konfirmasi Penghapusan',
+            message: form.dataset.confirmMessage || form.dataset.confirm || 'Tindakan ini tidak dapat dibatalkan.',
+            confirmLabel: form.dataset.confirmLabel || 'Ya, Hapus',
+            onConfirm: () => {
+                form.dataset.confirmed = '1';
+                form.submit();
+            },
+        });
+    });
+}
+
+/* ==========================================================================
+   IMAGE LAZY FALLBACK
+   ========================================================================== */
+function initImageFallback() {
+    document.addEventListener(
+        'error',
+        (e) => {
+            const img = e.target;
+            if (img instanceof HTMLImageElement && img.dataset.fallback && !img.dataset.failed) {
+                img.dataset.failed = '1';
+                img.src = img.dataset.fallback;
+            }
+        },
+        true,
+    );
+}
+
+/* ==========================================================================
+   TABS
+   ========================================================================== */
+function initTabs() {
+    qsa('[data-tabs]').forEach((group) => {
+        const tabs = qsa('[data-tab]', group);
+
+        const activate = (tab) => {
+            tabs.forEach((t) => {
+                const target = qs(`#${t.dataset.tab}`);
+                const panel = t.getAttribute('aria-controls') ? qs(`#${t.getAttribute('aria-controls')}`) : null;
+                const selected = t === tab;
+
+                t.setAttribute('aria-selected', String(selected));
+                t.setAttribute('tabindex', selected ? '0' : '-1');
+                t.classList.toggle('is-active', selected);
+                panel?.classList.toggle('hidden', !selected);
+            });
+        };
+
+        tabs.forEach((tab, i) => {
+            tab.addEventListener('click', () => activate(tab));
+            tab.addEventListener('keydown', (e) => {
+                const dir = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+                if (!dir) return;
+                e.preventDefault();
+                const next = tabs[(i + dir + tabs.length) % tabs.length];
+                next.focus();
+                activate(next);
+            });
+        });
+    });
+}
+
+/* ==========================================================================
+   BOOT
+   ========================================================================== */
+function boot() {
+    initNavbar();
+    initScrollReveal();
+    initHeroVideo();
+    initCounters();
+    initFilters();
+    initModals();
+    initConfirm();
+    initImageFallback();
+    initTabs();
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => {
+        boot();
+        Alpine.start();
+    }, { once: true });
+} else {
+    boot();
+    Alpine.start();
+}
+
+export { initNavbar, initScrollReveal, initHeroVideo, initModals };
+
+/* ==========================================================================
+   RICH EDITOR — konten kaya ringan untuk field konten/deskripsi panjang
+   ========================================================================== */
+Alpine.data('richEditor', () => ({
+    init() {
+        this.$nextTick(() => this.sync());
+    },
+
+    exec(command) {
+        this.$refs.editor.focus();
+        document.execCommand(command, false);
+        this.sync();
+    },
+
+    sync() {
+        if (this.$refs.input && this.$refs.editor) {
+            this.$refs.input.value = this.$refs.editor.innerHTML;
+        }
+    },
+}));
