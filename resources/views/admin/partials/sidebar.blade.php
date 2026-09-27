@@ -10,6 +10,15 @@
                 ['label' => 'Download', 'icon' => 'download', 'route' => 'admin.downloads.index'],
             ],
         ],
+        [
+            'label' => 'Halaman Join Us',
+            'icon' => 'user',
+            'items' => [
+                ['label' => 'Konten Halaman', 'icon' => 'pencil', 'route' => 'admin.join-us.edit', 'params' => ['konten']],
+                ['label' => 'Organisasi', 'icon' => 'users', 'route' => 'admin.organizations.index'],
+                ['label' => 'Guru', 'icon' => 'academic-cap', 'route' => 'admin.teachers.index'],
+            ],
+        ],
     ];
 @endphp
 
@@ -62,7 +71,7 @@
                         <ul class="mt-1 space-y-0.5 pl-4" x-show="open" x-collapse>
                             @foreach ($item['items'] as $child)
                                 <li>
-                                    <a href="{{ route($child['route']) }}"
+                                    <a href="{{ route($child['route'], $child['params'] ?? []) }}"
                                        @class([
                                            'flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm transition-colors',
                                            'bg-brand-50 font-semibold text-brand-800' => request()->routeIs($child['route']),

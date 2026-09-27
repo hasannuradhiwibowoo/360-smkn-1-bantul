@@ -53,10 +53,29 @@ class AdminAccessTest extends TestCase
 
     public function test_static_content_admin_routes_are_removed(): void
     {
-        $admin = User::factory()->create(['role' => User::ROLE_ADMIN, 'is_active' => true]);
-
-        foreach (['admin.settings.index', 'admin.users.index', 'admin.study-programs.index', 'admin.teachers.index', 'admin.partners.index'] as $route) {
+        foreach (['admin.settings.index', 'admin.users.index', 'admin.study-programs.index', 'admin.partners.index'] as $route) {
             $this->assertFalse(Route::has($route), "Route {$route} seharusnya tidak ada.");
         }
+    }
+
+    /**
+     * Route admin halaman Join Us (konten, organisasi, guru) memang disediakan
+     * karena informasi pada halaman publik Join Us harus bisa diubah dari CMS.
+     */
+    public function test_join_us_admin_routes_are_available(): void
+    {
+        $editor = User::factory()->create(['role' => User::ROLE_EDITOR, 'is_active' => true]);
+
+        $this->actingAs($editor)->get(route('admin.join-us.index'))->assertRedirect(route('admin.join-us.edit', 'konten'));
+        $this->actingAs($editor)->get(route('admin.join-us.edit', 'konten'))->assertOk();
+        $this->actingAs($editor)->get(route('admin.organizations.index'))->assertOk();
+        $this->actingAs($editor)->get(route('admin.teachers.index'))->assertOk();
+    }
+
+    public function test_guest_cannot_open_join_us_admin_pages(): void
+    {
+        $this->get(route('admin.join-us.edit', 'konten'))->assertRedirect(route('login'));
+        $this->get(route('admin.organizations.index'))->assertRedirect(route('login'));
+        $this->get(route('admin.teachers.index'))->assertRedirect(route('login'));
     }
 }

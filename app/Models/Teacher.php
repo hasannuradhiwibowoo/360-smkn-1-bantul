@@ -96,6 +96,11 @@ class Teacher extends Model
         };
     }
 
+    public function isNormada(): bool
+    {
+        return $this->category === self::CATEGORY_NORMADA;
+    }
+
     public function hasPhoto(): bool
     {
         return filled($this->photo);
