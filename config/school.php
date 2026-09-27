@@ -6,21 +6,23 @@ return [
         'name' => 'SMK Negeri 1 Bantul',
         'short_name' => 'SMKN 1 Bantul',
         'tagline' => 'Sekolah Menengah Kejuruan',
+        'logo' => 'gambar/logo.png',
     ],
 
     'contact' => [
         'phone' => '+62 851-2260-3820',
         'email' => 'info@smkn1bantul.sch.id',
-        'address' => 'Jl. Parangtritis Km. 11, Sabdodadi, Kec. Bantul, Kab. Bantul, Daerah Istimewa Yogyakarta 55715',
+        'address' => 'Jl. Parangtritis No.KM.11, Dukuh, Sabdodadi, Kec. Bantul, Kab. Bantul Daerah Istimewa Yogyakarta 55715',
         'map_url' => 'https://maps.app.goo.gl/oSFhstRdtoYyttwA7',
         'map_embed' => 'https://maps.google.com/maps?q=SMK%20Negeri%201%20Bantul&t=&z=16&ie=UTF8&iwloc=&output=embed',
+        'whatsapp' => '6285122603820',
     ],
 
     'socials' => [
-        ['name' => 'YouTube', 'handle' => '@officialsmkn1bantul', 'url' => 'https://www.youtube.com/@officialsmkn1bantul', 'icon' => 'youtube'],
-        ['name' => 'Instagram', 'handle' => '@smkn1bantul', 'url' => 'https://www.instagram.com/smkn1bantul', 'icon' => 'instagram'],
-        ['name' => 'Twitter / X', 'handle' => '@skansaba_id', 'url' => 'https://twitter.com/skansaba_id', 'icon' => 'twitter'],
-        ['name' => 'TikTok', 'handle' => '@skansaba.id', 'url' => 'https://www.tiktok.com/@skansaba.id', 'icon' => 'tiktok'],
+        ['name' => 'YouTube', 'handle' => '@officialsmkn1bantul', 'url' => 'https://www.youtube.com/@officialsmkn1bantul', 'icon' => 'youtube', 'logo' => 'media/youtube.png', 'zoom' => 1.0],
+        ['name' => 'Instagram', 'handle' => '@smkn1bantul', 'url' => 'https://www.instagram.com/smkn1bantul', 'icon' => 'instagram', 'logo' => 'media/instagram.jpeg', 'zoom' => 1.08],
+        ['name' => 'Twitter / X', 'handle' => '@skansaba_id', 'url' => 'https://twitter.com/skansaba_id', 'icon' => 'twitter', 'logo' => 'media/twiter.png', 'zoom' => 1.08],
+        ['name' => 'TikTok', 'handle' => '@skansaba.id', 'url' => 'https://www.tiktok.com/@skansaba.id', 'icon' => 'tiktok', 'logo' => 'media/tiktok.png', 'zoom' => 1.08],
     ],
 
     'hero' => [

@@ -26,7 +26,8 @@
     <meta name="twitter:image" content="@yield('og_image', asset('images/og-default.svg'))">
 
     <meta name="theme-color" content="#1d4ed8">
-    <link rel="icon" href="{{ asset('favicon.ico') }}">
+    <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
+    <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}">
 
     @fonts
 
@@ -40,9 +41,14 @@
         Lewati ke konten utama
     </a>
 
-    <x-navbar />
+    @php
+        /* Halaman yang diawali hero gelap: navbar transparan lalu putih blur saat scroll. */
+        $hasDarkHero = View::hasSection('dark-hero');
+    @endphp
 
-    <main id="main-content">
+    <x-navbar :has-hero="$hasDarkHero" />
+
+    <main id="main-content" class="{{ $hasDarkHero ? 'site-main-overlay' : '' }}">
         @include('partials.flash')
         @yield('content')
     </main>

@@ -12,9 +12,14 @@
 
     <section class="bg-surface-muted py-14 lg:py-20">
         <div class="container-page">
-            <x-empty-state class="mx-auto max-w-3xl" icon="users"
-                          message="Struktur organisasi akan ditampilkan di sini."
-                          hint="Data struktur organisasi belum tersedia. Bagian ini siap diisi melalui kode sumber." />
+            <div class="reveal mx-auto max-w-4xl" data-reveal>
+                <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white p-3 shadow-card sm:p-5">
+                    <img src="{{ asset('gambar/strukturorganisasi.png') }}"
+                         alt="Struktur Organisasi SMK Negeri 1 Bantul"
+                         loading="lazy" decoding="async"
+                         class="mx-auto h-auto w-full object-contain">
+                </div>
+            </div>
         </div>
     </section>
 

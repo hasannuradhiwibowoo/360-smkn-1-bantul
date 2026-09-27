@@ -57,11 +57,19 @@ function initNavbar() {
     const nav = qs('[data-navbar]');
     if (!nav) return;
 
-    const onScroll = () => {
+    /* State scroll — stabil, tanpa layout shift (hanya warna & shadow). */
+    let ticking = false;
+    const applyScrollState = () => {
         nav.classList.toggle('is-scrolled', window.scrollY > 8);
+        ticking = false;
+    };
+    const onScroll = () => {
+        if (ticking) return;
+        ticking = true;
+        window.requestAnimationFrame(applyScrollState);
     };
 
-    onScroll();
+    applyScrollState();
     window.addEventListener('scroll', onScroll, { passive: true });
 
     /* --- Mobile drawer --- */
@@ -93,16 +101,20 @@ function initNavbar() {
         if (e.key === 'Escape' && !drawer.classList.contains('hidden')) setDrawer(false);
     });
 
-    /* --- Desktop dropdown (hover + keyboard) --- */
+    /* --- Desktop dropdown — klik untuk buka/tutup (tanpa hover) --- */
+    const dropdownItems = [];
+
+    const closeAllDropdowns = () => {
+        dropdownItems.forEach((item) => item.close());
+    };
+
     qsa('[data-dropdown]').forEach((dd) => {
         const trigger = dd.querySelector('[data-dropdown-trigger]');
         const panel = dd.querySelector('[data-dropdown-panel]');
         if (!trigger || !panel) return;
 
-        let closeTimer = null;
-
         const open = () => {
-            clearTimeout(closeTimer);
+            closeAllDropdowns();
             dd.classList.add('is-open');
             panel.classList.remove('invisible', 'opacity-0', 'translate-y-1');
             panel.setAttribute('aria-hidden', 'false');
@@ -116,15 +128,11 @@ function initNavbar() {
             dd.classList.remove('is-open');
         };
 
-        const scheduleClose = () => {
-            closeTimer = setTimeout(close, 140);
-        };
-
-        dd.addEventListener('mouseenter', open);
-        dd.addEventListener('mouseleave', scheduleClose);
-        dd.addEventListener('focusin', open);
-        dd.addEventListener('focusout', (e) => {
-            if (!dd.contains(e.relatedTarget)) close();
+        trigger.addEventListener('click', (e) => {
+            if (window.matchMedia('(max-width: 1023px)').matches) return;
+            e.preventDefault();
+            e.stopPropagation();
+            dd.classList.contains('is-open') ? close() : open();
         });
 
         trigger.addEventListener('keydown', (e) => {
@@ -159,11 +167,22 @@ function initNavbar() {
             if (e.key === 'Tab') close();
         });
 
-        trigger.addEventListener('click', (e) => {
-            if (window.matchMedia('(max-width: 1023px)').matches) return;
-            e.preventDefault();
-            dd.classList.contains('is-open') ? close() : open();
-        });
+        dropdownItems.push({ dd, trigger, panel, open, close });
+    });
+
+    /* Klik di luar dropdown menutup dropdown yang terbuka. */
+    document.addEventListener('click', (e) => {
+        if (e.target.closest('[data-dropdown]')) return;
+        closeAllDropdowns();
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeAllDropdowns();
+    });
+
+    /* Tutup dropdown saat berpindah halaman lewat link di dalam panel. */
+    document.addEventListener('click', (e) => {
+        if (e.target.closest('[data-dropdown-panel] a')) closeAllDropdowns();
     });
 
     /* --- Mobile accordion --- */
@@ -181,6 +200,8 @@ function initNavbar() {
 
 /* ==========================================================================
    SCROLL REVEAL — IntersectionObserver, hemat performa
+   - Urutan animasi mengikuti urutan elemen di dalam induknya (bukan indeks global).
+   - Animasi dijalankan ulang setiap kali elemen kembali masuk ke layar.
    ========================================================================== */
 function initScrollReveal() {
     const items = qsa('[data-reveal]');
@@ -191,23 +212,35 @@ function initScrollReveal() {
         return;
     }
 
+    /* Stagger per induk: delay berdasarkan posisi elemen di antara saudaranya. */
+    const groups = new Map();
+    items.forEach((el) => {
+        const parent = el.parentElement ?? document.body;
+        if (!groups.has(parent)) groups.set(parent, []);
+        groups.get(parent).push(el);
+    });
+
+    groups.forEach((siblings) => {
+        siblings.forEach((el, index) => {
+            el.style.setProperty('--reveal-delay', `${Math.min(index, 6) * 80}ms`);
+        });
+    });
+
     const observer = new IntersectionObserver(
         (entries) => {
             entries.forEach((entry) => {
-                if (!entry.isIntersecting) return;
-                entry.target.classList.add('is-visible');
-                observer.unobserve(entry.target);
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                } else {
+                    /* Elemen keluar layar → reset agar animasi berjalan lagi saat muncul kembali. */
+                    entry.target.classList.remove('is-visible');
+                }
             });
         },
-        { rootMargin: '0px 0px -10% 0px', threshold: 0.08 },
+        { rootMargin: '0px 0px -8% 0px', threshold: 0 },
     );
 
-    items.forEach((el, i) => {
-        if (!el.style.getPropertyValue('--reveal-delay')) {
-            el.style.setProperty('--reveal-delay', `${Math.min(i % 6, 5) * 70}ms`);
-        }
-        observer.observe(el);
-    });
+    items.forEach((el) => observer.observe(el));
 }
 
 /* ==========================================================================

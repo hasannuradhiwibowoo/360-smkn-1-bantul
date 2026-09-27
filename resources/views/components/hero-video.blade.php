@@ -5,7 +5,9 @@
     $videoUrl = $video ? (str_starts_with($video, 'http') ? $video : asset($video)) : null;
 @endphp
 
-<section class="relative isolate flex min-h-[28rem] items-center overflow-hidden bg-surface-inverted sm:min-h-[34rem] lg:min-h-[42rem] {{ $class }}">
+@section('dark-hero', true)
+
+<section class="hero-full relative isolate flex items-center overflow-hidden bg-surface-inverted {{ $class }}">
     {{-- Fallback background image (selalu ada, di bawah video) --}}
     <img src="{{ $fallbackImage }}" alt="" aria-hidden="true" fetchpriority="high" decoding="async"
          class="absolute inset-0 -z-20 h-full w-full object-cover">
@@ -27,13 +29,7 @@
 
     <div class="container-page relative py-20 lg:py-28">
         <div class="mx-auto max-w-4xl text-center">
-            <span class="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.35em] text-accent-300 uppercase motion-safe:animate-fade-in">
-                <span class="h-px w-8 bg-accent-400/70" aria-hidden="true"></span>
-                Selamat Datang
-                <span class="h-px w-8 bg-accent-400/70" aria-hidden="true"></span>
-            </span>
-
-            <h1 class="mt-5 text-balance text-3xl font-extrabold leading-[1.08] tracking-tight text-white motion-safe:animate-fade-up sm:text-5xl lg:text-6xl">
+            <h1 class="text-balance text-3xl font-extrabold leading-[1.08] tracking-tight text-white motion-safe:animate-fade-up sm:text-5xl lg:text-6xl">
                 {{ $title }}
                 @if($titleAccent)
                     <span class="mt-2 block bg-gradient-to-r from-accent-200 via-accent-300 to-accent-500 bg-clip-text text-transparent">

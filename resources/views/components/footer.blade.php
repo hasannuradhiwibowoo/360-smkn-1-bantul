@@ -2,14 +2,46 @@
     $contact = $school['contact'] ?? [];
     $socials = $school['socials'] ?? [];
     $phone = $contact['phone'] ?? null;
-    $email = $contact['email'] ?? null;
+    $address = $contact['address'] ?? null;
     $mapEmbed = $contact['map_embed'] ?? null;
     $mapUrl = $contact['map_url'] ?? null;
+
+    /* Footer menampilkan 5 logo aplikasi (SVG, bukan gambar) termasuk WhatsApp. */
+    $footerApps = collect($socials)
+        ->map(fn (array $social): array => [
+            'name' => $social['name'],
+            'handle' => $social['handle'],
+            'url' => $social['url'],
+            'icon' => $social['icon'],
+            'brand' => match ($social['icon']) {
+                'youtube' => '#FF0000',
+                'instagram' => 'linear-gradient(45deg,#F58529,#DD2A7B,#8134AF,#515BD4)',
+                'twitter' => '#000000',
+                'tiktok' => '#010101',
+                default => '#1d4ed8',
+            },
+        ])
+        ->push([
+            'name' => 'WhatsApp',
+            'handle' => $phone,
+            'url' => 'https://wa.me/'.preg_replace('/[^0-9]/', '', (string) ($contact['whatsapp'] ?? $phone)),
+            'icon' => 'whatsapp',
+            'brand' => '#25D366',
+        ])
+        ->all();
+
+    $quickLinks = [
+        ['label' => 'Sejarah', 'href' => route('profil.sejarah')],
+        ['label' => 'Sarana Prasarana', 'href' => route('profil.sarana-prasarana')],
+        ['label' => 'Visi & Misi', 'href' => route('profil.visi-misi')],
+        ['label' => 'Struktur Organisasi', 'href' => route('profil.struktur-organisasi')],
+        ['label' => 'Teaching Factory', 'href' => route('profil.teaching-factory')],
+    ];
 @endphp
 
 <footer class="mt-auto bg-surface-inverted text-slate-300">
     <div class="container-page py-12 lg:py-16">
-        <div class="grid gap-10 lg:grid-cols-2 lg:gap-12">
+        <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-3 lg:gap-12">
             {{-- KONTAK --}}
             <div>
                 <h2 class="text-sm font-bold tracking-widest text-white uppercase">Kontak</h2>
@@ -17,7 +49,7 @@
                 <address class="mt-6 space-y-4 text-sm not-italic">
                     @if($phone)
                         <a href="tel:{{ preg_replace('/[^0-9+]/', '', $phone) }}"
-                           class="flex items-center gap-3 text-slate-300 transition hover:text-white">
+                           class="flex items-start gap-3 text-slate-300 transition hover:text-white">
                             <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/5 text-brand-400">
                                 <x-icon name="phone" class="h-5 w-5" />
                             </span>
@@ -28,34 +60,46 @@
                         </a>
                     @endif
 
-                    @if($email)
-                        <a href="mailto:{{ $email }}"
-                           class="flex items-center gap-3 text-slate-300 transition hover:text-white">
+                    @if($address)
+                        <div class="flex items-start gap-3">
                             <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/5 text-brand-400">
-                                <x-icon name="mail" class="h-5 w-5" />
+                                <x-icon name="map-pin" class="h-5 w-5" />
                             </span>
                             <span class="min-w-0">
-                                <span class="block text-xs font-semibold tracking-wide text-slate-500 uppercase">Email</span>
-                                <span class="block break-all font-semibold text-white">{{ $email }}</span>
+                                <span class="block text-xs font-semibold tracking-wide text-slate-500 uppercase">Alamat</span>
+                                <span class="block leading-relaxed text-slate-300">{{ $address }}</span>
                             </span>
-                        </a>
+                        </div>
                     @endif
                 </address>
 
-                @if($socials)
-                    <div class="mt-7">
-                        <p class="text-xs font-semibold tracking-widest text-slate-500 uppercase">Media Sosial</p>
-                        <div class="mt-3 flex flex-wrap gap-2.5">
-                            @foreach($socials as $social)
-                                <a href="{{ $social['url'] }}" target="_blank" rel="noopener noreferrer"
-                                   aria-label="{{ $social['name'] }}" title="{{ $social['name'] }} — {{ $social['handle'] }}"
-                                   class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white/5 text-slate-300 transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/10 hover:text-white">
-                                    <x-icon :name="$social['icon']" class="h-5 w-5" />
-                                </a>
-                            @endforeach
-                        </div>
+                @if($footerApps)
+                    <div class="mt-7 flex flex-wrap gap-2.5">
+                        @foreach($footerApps as $app)
+                            <a href="{{ $app['url'] }}" target="_blank" rel="noopener noreferrer"
+                               aria-label="{{ $app['name'] }}" title="{{ $app['name'] }} — {{ $app['handle'] }}"
+                               class="inline-flex h-11 w-11 items-center justify-center rounded-xl text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
+                               style="background: {{ $app['brand'] }}">
+                                <x-icon :name="$app['icon']" class="h-5.5 w-5.5" />
+                            </a>
+                        @endforeach
                     </div>
                 @endif
+            </div>
+
+            {{-- NAVIGASI SINGKAT --}}
+            <div>
+                <h2 class="text-sm font-bold tracking-widest text-white uppercase">Navigasi Singkat</h2>
+                <ul class="mt-6 space-y-2.5">
+                    @foreach($quickLinks as $link)
+                        <li>
+                            <a href="{{ $link['href'] }}"
+                               class="text-sm text-slate-400 transition hover:text-white">
+                                {{ $link['label'] }}
+                            </a>
+                        </li>
+                    @endforeach
+                </ul>
             </div>
 
             {{-- PETA SEKOLAH --}}
@@ -66,7 +110,7 @@
                     @if($mapEmbed)
                         <iframe src="{{ $mapEmbed }}" title="Peta lokasi SMK Negeri 1 Bantul"
                                 loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-                                class="h-56 w-full border-0 sm:h-64"></iframe>
+                                class="h-56 w-full border-0"></iframe>
                     @endif
                 </div>
 

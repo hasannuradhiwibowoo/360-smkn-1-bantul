@@ -10,7 +10,8 @@
     <meta name="robots" content="noindex, nofollow">
 
     <meta name="theme-color" content="#0f172a">
-    <link rel="icon" href="{{ asset('favicon.ico') }}">
+    <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
+    <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}">
 
     @fonts
 

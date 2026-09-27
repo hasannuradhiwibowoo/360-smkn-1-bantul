@@ -7,12 +7,14 @@
 @section('og_title', $news->meta_title ?: $news->title)
 @section('og_image', $news->imageUrl('image', asset('images/og-default.svg')))
 
+@section('dark-hero', true)
+
 @section('content')
 
     <article>
         {{-- ------------------------------- HEADER ------------------------------- --}}
         <header class="bg-surface-inverted">
-            <div class="container-page py-10 lg:py-14">
+            <div class="container-page pb-10 pt-24 lg:pb-14 lg:pt-28">
                 <x-breadcrumb :inverse="true"
                               :items="['Informasi' => route('informasi.index'), $news->category_label => null]" />
 

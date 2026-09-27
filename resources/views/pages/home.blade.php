@@ -86,33 +86,6 @@
         </div>
     </section>
 
-    {{-- ================================ PRESTASI TERBARU ================================ --}}
-    <section class="bg-white py-16 lg:py-24" aria-labelledby="prestasi-terbaru">
-        <div class="container-page">
-            <div class="flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-end">
-                <x-section-title eyebrow="Arsip" title="PRESTASI TERBARU" id="prestasi-terbaru"
-                               subtitle="Rekam jejak peserta didik di berbagai tingkat lomba." />
-                <x-button href="{{ route('informasi.prestasi') }}" variant="outline" size="md" icon="arrow-right" class="shrink-0">
-                    SHOW MORE
-                </x-button>
-            </div>
-
-            @if($achievements->isNotEmpty())
-                <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
-                    @foreach($achievements as $achievement)
-                        <div class="reveal" data-reveal>
-                            <x-achievement-card :achievement="$achievement" class="h-full" />
-                        </div>
-                    @endforeach
-                </div>
-            @else
-                <x-empty-state class="mt-10" icon="trophy"
-                              message="Belum ada data prestasi."
-                              hint="Data prestasi akan diisi melalui admin." />
-            @endif
-        </div>
-    </section>
-
     {{-- ==================================== KERJA SAMA ==================================== --}}
     <section class="bg-surface-muted py-16 lg:py-24" aria-labelledby="kerja-sama">
         <div class="container-page">
@@ -140,18 +113,39 @@
 
             {{-- Media Sosial --}}
             @if($socials)
+                @php
+                    /* Urutan tampilan beranda: TikTok, Instagram, Twitter/X, YouTube. */
+                    $homeOrder = ['tiktok', 'instagram', 'twitter', 'youtube'];
+                    $homeSocials = collect($socials)
+                        ->sortBy(fn (array $social): int => array_search($social['icon'], $homeOrder, true))
+                        ->values();
+                @endphp
+
                 <div class="mt-12 border-t border-slate-200 pt-8">
                     <p class="text-center text-xs font-semibold tracking-widest text-ink-subtle uppercase">
                         Media Sosial Resmi
                     </p>
-                    <div class="mt-4 flex flex-wrap items-center justify-center gap-3">
-                        @foreach($socials as $social)
+                    <div class="mt-6 flex flex-wrap items-start justify-center gap-6 sm:gap-8">
+                        @foreach($homeSocials as $social)
                             <a href="{{ $social['url'] }}" target="_blank" rel="noopener noreferrer"
                                aria-label="{{ $social['name'] }} — {{ $social['handle'] }}"
                                title="{{ $social['name'] }} — {{ $social['handle'] }}"
-                               class="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-ink-muted transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-200 hover:text-brand-800 hover:shadow-card">
-                                <x-icon :name="$social['icon']" class="h-4.5 w-4.5" />
-                                {{ $social['name'] }}
+                               class="group flex w-28 flex-col items-center gap-3">
+                                @if($social['logo'] ?? null)
+                                    <span class="flex h-24 w-24 items-center justify-center overflow-hidden rounded-3xl bg-white shadow-card ring-1 ring-slate-200/70 transition-transform duration-200 ease-out-expo group-hover:-translate-y-1 group-hover:shadow-card-hover">
+                                        <img src="{{ asset($social['logo']) }}" alt="{{ $social['name'] }}"
+                                             loading="lazy" decoding="async" width="96" height="96"
+                                             style="transform: scale({{ $social['zoom'] ?? 1 }});"
+                                             class="h-full w-full object-contain">
+                                    </span>
+                                @else
+                                    <span class="flex h-24 w-24 items-center justify-center rounded-3xl bg-[#25D366] text-white shadow-card transition-transform duration-200 ease-out-expo group-hover:-translate-y-1 group-hover:shadow-card-hover">
+                                        <x-icon :name="$social['icon']" class="h-11 w-11" />
+                                    </span>
+                                @endif
+                                <span class="text-center text-sm font-semibold text-ink-muted transition-colors group-hover:text-ink">
+                                    {{ $social['name'] }}
+                                </span>
                             </a>
                         @endforeach
                     </div>

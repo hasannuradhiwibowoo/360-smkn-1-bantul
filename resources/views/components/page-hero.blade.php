@@ -7,6 +7,8 @@
     'class' => '',
 ])
 
+@section('dark-hero', true)
+
 <header {{ $attributes->merge(['class' => 'relative overflow-hidden bg-surface-inverted '.trim($class)]) }}>
     @if($image)
         <img src="{{ $image }}" alt="" aria-hidden="true" loading="eager" decoding="async"
@@ -17,7 +19,7 @@
              style="background-image: radial-gradient(circle at 1px 1px, white 1px, transparent 0); background-size: 28px 28px;"></div>
     @endif
 
-    <div class="container-page relative py-12 lg:py-16">
+    <div class="container-page relative pb-12 pt-24 lg:pb-16 lg:pt-28">
         @include('components.breadcrumb', ['inverse' => true, 'items' => $items])
 
         <div class="mt-4 max-w-3xl">

@@ -23,6 +23,10 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'admin' => EnsureUserCanAccessAdmin::class,
         ]);
+
+        /* Pengguna yang sudah login dan membuka /login diarahkan ke panel admin,
+           bukan ke beranda. Ini mencegah "kembali ke beranda" saat ingin masuk admin lagi. */
+        $middleware->redirectUsersTo(fn (): string => route('admin.dashboard'));
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

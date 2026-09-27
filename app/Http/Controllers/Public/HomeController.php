@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\Public;
 
 use App\Http\Controllers\Controller;
-use App\Models\Achievement;
 use App\Models\News;
 use App\Support\SchoolContent;
 use Illuminate\Contracts\View\View;
@@ -22,18 +21,11 @@ class HomeController extends Controller
             ->take(5)
             ->get();
 
-        $achievements = Achievement::query()
-            ->published()->latest()
-            ->with('studyProgram:id,name,short_name')
-            ->take(3)
-            ->get();
-
         return view('pages.home', [
             'hero' => config('school.hero'),
             'greeting' => config('school.greeting'),
             'featuredNews' => $news->take(1),
             'sideNews' => $news->slice(1),
-            'achievements' => $achievements,
             'partners' => SchoolContent::partners(),
             'socials' => SchoolContent::socials(),
         ]);
