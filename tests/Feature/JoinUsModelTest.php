@@ -7,6 +7,7 @@ use App\Models\StudyProgram;
 use App\Models\Subject;
 use App\Models\Teacher;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
 class JoinUsModelTest extends TestCase
@@ -30,7 +31,27 @@ class JoinUsModelTest extends TestCase
 
     public function test_inisial_guru_selalu_terisi_meski_nama_satu_kata(): void
     {
-        $this->assertSame('B', Teacher::create(['name' => 'Budi'])->initials);
+        $this->assertSame('BU', Teacher::create(['name' => 'Budi'])->initials);
+    }
+
+    /**
+     * @return array<string, array{0: string, 1: string}>
+     */
+    public static function kasusInisial(): array
+    {
+        return [
+            'gelar depan dua kata' => ['Drs. Suparman, M.Pd.', 'SU'],
+            'tanpa gelar depan' => ['Sri Rahayu, S.Pd.', 'SR'],
+            'gelar panjang' => ['Hendra Kurniawan, S.Pd., M.Hum.', 'HK'],
+            'gelar H.' => ['H. Muhammad Arifin, S.Ag., M.Pd.I.', 'MA'],
+            'nama satu kata bergelar' => ['Drs. Budi, M.Pd.', 'BU'],
+        ];
+    }
+
+    #[DataProvider('kasusInisial')]
+    public function test_inisial_guru_mengabaikan_berbagai_gelar(string $name, string $expected): void
+    {
+        $this->assertSame($expected, Teacher::create(['name' => $name])->initials);
     }
 
     public function test_guru_punya_relasi_ke_subject_dan_program(): void

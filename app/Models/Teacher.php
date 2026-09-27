@@ -21,6 +21,18 @@ class Teacher extends Model
 
     public const CATEGORY_TATA_USAHA = 'tata_usaha';
 
+    /**
+     * Gelar yang tidak dipakai sebagai sumber inisial.
+     *
+     * @var array<int, string>
+     */
+    private const HONORIFICS = [
+        'drs', 'dra', 'dr', 'ir', 'hj', 'h',
+        's.pd', 's.t', 's.kom', 's.si', 's.e', 's.ag', 's.sn', 's.sos', 's.h', 's.ked', 's.st',
+        'm.pd', 'm.t', 'm.kom', 'm.si', 'm.m', 'm.ds', 'm.sn', 'm.hum', 'm.ed', 'm.ag', 'm.pd.i', 'm.si',
+        'a.md', 'ph.d',
+    ];
+
     protected $casts = [
         'is_active' => 'boolean',
         'sort_order' => 'integer',
@@ -54,16 +66,20 @@ class Teacher extends Model
 
     /**
      * Inisial nama untuk placeholder foto abu-abu.
+     * Gelar (Drs., S.Pd., M.Pd., dst.) diabaikan agar inisial tetap bermakna.
      */
     public function getInitialsAttribute(): string
     {
         $words = preg_split('/\s+/', trim((string) $this->name)) ?: [];
 
-        $initials = collect($words)
-            ->reject(fn (string $word): bool => in_array(Str::lower($word), ['drs.', 'dra.', 's.pd.', 's.t.', 'm.pd.', 'm.t.', 's.kom.', 'm.kom.', 'ir.', 'hj.', 'h.'], true))
-            ->take(2)
-            ->map(fn (string $word): string => Str::upper(Str::substr($word, 0, 1)))
-            ->implode('');
+        $names = collect($words)
+            ->map(fn (string $word): string => trim($word, '.,;'))
+            ->reject(fn (string $word): bool => $word === '' || in_array(Str::lower($word), self::HONORIFICS, true))
+            ->values();
+
+        $initials = $names->count() === 1
+            ? Str::upper(Str::substr($names->first(), 0, 2))
+            : $names->take(2)->map(fn (string $word): string => Str::upper(Str::substr($word, 0, 1)))->implode('');
 
         return $initials !== '' ? $initials : '?';
     }
