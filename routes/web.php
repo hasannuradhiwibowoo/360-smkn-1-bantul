@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Public\AchievementController;
+use App\Http\Controllers\Public\AssistantController;
 use App\Http\Controllers\Public\DownloadController;
 use App\Http\Controllers\Public\ExtracurricularController;
 use App\Http\Controllers\Public\HomeController;
@@ -59,6 +60,9 @@ Route::prefix('lainnya')->name('lainnya.')->group(function () {
 
 /* --------------------------------- Kontak --------------------------------- */
 Route::get('/kontak', [HomeController::class, 'kontak'])->name('kontak');
+
+/* --------------------------- Asisten Tanya Jawab --------------------------- */
+Route::post('/asisten/chat', AssistantController::class)->name('asisten.chat');
 
 /* --------------------------------__ SEO ----------------------------------- */
 Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');

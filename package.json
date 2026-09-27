@@ -18,6 +18,8 @@
     },
     "dependencies": {
         "@alpinejs/collapse": "^3.17.4",
-        "alpinejs": "^3.17.4"
+        "alpinejs": "^3.17.4",
+        "dompurify": "^3.4.16",
+        "marked": "^18.0.14"
     }
 }

@@ -5,8 +5,11 @@ namespace App\Http\Controllers\Public;
 use App\Http\Controllers\Controller;
 use App\Models\Achievement;
 use App\Models\News;
+use App\Models\Subject;
+use App\Models\Teacher;
 use App\Support\SchoolContent;
 use Illuminate\Contracts\View\View;
+use Illuminate\Database\Eloquent\Builder;
 
 class HomeController extends Controller
 {
@@ -51,6 +54,16 @@ class HomeController extends Controller
             'organizations' => SchoolContent::joinUsOrganizations(),
             'programs' => SchoolContent::programs(),
             'extracurriculars' => SchoolContent::extracurriculars(),
+            'teachers' => Teacher::query()
+                ->normada()->active()->ordered()
+                ->with('subject:id,name')
+                ->get(),
+            'subjects' => Subject::query()
+                ->ordered()
+                ->whereHas('teachers', fn (Builder $query) => $query
+                    ->where('category', Teacher::CATEGORY_NORMADA)
+                    ->where('is_active', true))
+                ->get(),
         ]);
     }
 

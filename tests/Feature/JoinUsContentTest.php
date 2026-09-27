@@ -42,6 +42,26 @@ class JoinUsContentTest extends TestCase
         }
     }
 
+    public function test_halaman_join_us_tetap_tampil_tanpa_setting(): void
+    {
+        $this->get(route('join-us'))
+            ->assertOk()
+            ->assertSee(config('school.join_us_content.hero_title_default'), escape: false);
+    }
+
+    public function test_teks_dari_setting_menimpa_config_di_halaman(): void
+    {
+        Setting::put(
+            JoinUsSetting::fullKey('hero_title'),
+            'Judul Dari Database',
+            Setting::GROUP_JOIN_US,
+        );
+
+        $this->get(route('join-us'))
+            ->assertOk()
+            ->assertSee('Judul Dari Database');
+    }
+
     public function test_statistik_berisi_empat_kartu(): void
     {
         $stats = SchoolContent::joinUsStats(SchoolContent::joinUs());

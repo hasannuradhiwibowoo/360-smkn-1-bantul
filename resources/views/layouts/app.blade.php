@@ -49,6 +49,8 @@
 
     <x-footer />
 
+    <x-assistant-widget />
+
     @stack('scripts')
 </body>
 </html>
