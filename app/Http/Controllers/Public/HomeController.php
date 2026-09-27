@@ -41,9 +41,16 @@ class HomeController extends Controller
 
     public function joinUs(): View
     {
+        $content = SchoolContent::joinUs();
+
         return view('pages.join-us', [
             'joinUs' => config('school.join_us'),
+            'content' => $content,
+            'stats' => SchoolContent::joinUsStats($content),
+            'benefits' => SchoolContent::joinUsBenefits(),
+            'organizations' => SchoolContent::joinUsOrganizations(),
             'programs' => SchoolContent::programs(),
+            'extracurriculars' => SchoolContent::extracurriculars(),
         ]);
     }
 

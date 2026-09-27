@@ -79,4 +79,50 @@ class SchoolContent
     {
         return config('school.hero', []);
     }
+
+    /**
+     * Konten halaman Join Us: nilai admin (tabel settings) menimpa config.
+     *
+     * @return array<string, string|null>
+     */
+    public static function joinUs(): array
+    {
+        return JoinUsSetting::values();
+    }
+
+    /**
+     * Empat kartu statistik di hero Join Us.
+     *
+     * @param  array<string, string|null>  $content
+     * @return list<array{value: string|null, label: string|null, icon: string}>
+     */
+    public static function joinUsStats(array $content): array
+    {
+        return [
+            ['value' => $content['stat_programs_value'] ?? null, 'label' => $content['stat_programs_label'] ?? null, 'icon' => 'layers'],
+            ['value' => $content['stat_accreditation_value'] ?? null, 'label' => $content['stat_accreditation_label'] ?? null, 'icon' => 'award'],
+            ['value' => $content['stat_partners_value'] ?? null, 'label' => $content['stat_partners_label'] ?? null, 'icon' => 'building'],
+            ['value' => $content['stat_readiness_value'] ?? null, 'label' => $content['stat_readiness_label'] ?? null, 'icon' => 'briefcase'],
+        ];
+    }
+
+    /**
+     * Organisasi siswa untuk kartu di halaman Join Us.
+     *
+     * @return list<array{name: string, slug: string, badge: string, description: string, points: list<string>, icon: string}>
+     */
+    public static function joinUsOrganizations(): array
+    {
+        return config('school.join_us_organizations', []);
+    }
+
+    /**
+     * Keunggulan sekolah untuk kartu di halaman Join Us.
+     *
+     * @return list<array{title: string, body: string, icon: string}>
+     */
+    public static function joinUsBenefits(): array
+    {
+        return config('school.join_us_benefits', []);
+    }
 }
