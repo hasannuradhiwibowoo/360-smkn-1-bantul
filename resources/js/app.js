@@ -1,6 +1,7 @@
 import Alpine from 'alpinejs';
 import collapse from '@alpinejs/collapse';
 import { qs, qsa, prefersReducedMotion } from './utils';
+import { initAssistant } from './assistant';
 
 window.Alpine = Alpine;
 
@@ -364,6 +365,65 @@ function initFilters() {
 }
 
 /* ==========================================================================
+   FILTER GURU NORMADA — cari nama + filter mata pelajaran (client-side)
+   ========================================================================== */
+function initTeacherFilter() {
+    const root = qs('[data-teacher-filter]');
+    if (!root) return;
+
+    const search = qs('[data-teacher-search]', root);
+    const grid = qs('[data-teacher-grid]', root);
+    const empty = qs('[data-teacher-empty]', root);
+    const count = qs('[data-teacher-count]', root);
+    const chips = qsa('[data-teacher-chip]', root);
+    const cards = qsa('[data-teacher-card]', root);
+
+    if (!grid || cards.length === 0) return;
+
+    let activeSubject = 'all';
+
+    const apply = () => {
+        const term = (search?.value ?? '').trim().toLowerCase();
+        let visible = 0;
+
+        cards.forEach((card) => {
+            const name = card.dataset.teacherName ?? '';
+            const subject = card.dataset.teacherSubject ?? '';
+
+            const matchName = term === '' || name.includes(term);
+            const matchSubject = activeSubject === 'all' || subject === activeSubject;
+            const show = matchName && matchSubject;
+
+            card.classList.toggle('is-hidden', !show);
+            if (show) visible += 1;
+        });
+
+        if (empty) empty.classList.toggle('is-hidden', visible > 0);
+        if (count) count.textContent = `Menampilkan ${visible} guru`;
+    };
+
+    if (search) {
+        search.addEventListener('input', apply);
+    }
+
+    chips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+            activeSubject = chip.dataset.teacherChip ?? 'all';
+
+            chips.forEach((other) => {
+                const isActive = other === chip;
+                other.classList.toggle('is-active', isActive);
+                other.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+            });
+
+            apply();
+        });
+    });
+
+    apply();
+}
+
+/* ==========================================================================
    MODAL — vanilla, accessible
    ========================================================================== */
 function initModals() {
@@ -505,10 +565,12 @@ function boot() {
     initHeroVideo();
     initCounters();
     initFilters();
+    initTeacherFilter();
     initModals();
     initConfirm();
     initImageFallback();
     initTabs();
+    initAssistant();
 }
 
 if (document.readyState === 'loading') {
@@ -521,7 +583,7 @@ if (document.readyState === 'loading') {
     Alpine.start();
 }
 
-export { initNavbar, initScrollReveal, initHeroVideo, initModals };
+export { initNavbar, initScrollReveal, initHeroVideo, initModals, initTeacherFilter, initAssistant };
 
 /* ==========================================================================
    RICH EDITOR — konten kaya ringan untuk field konten/deskripsi panjang

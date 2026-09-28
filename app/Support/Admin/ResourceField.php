@@ -245,15 +245,22 @@ class ResourceField
     }
 
     /**
+     * Select dengan opsi eksplisit divalidasi terhadap key-nya. Select yang
+     * opsinya berasal dari relasi (foreign key) divalidasi sebagai id integer.
+     *
      * @return array<int, mixed>|string
      */
     protected function optionsRule(): array|string
     {
-        if ($this->options === []) {
-            return 'string';
+        if ($this->options !== []) {
+            return Rule::in(array_keys($this->options));
         }
 
-        return Rule::in(array_keys($this->options));
+        if ($this->relation !== null) {
+            return 'integer';
+        }
+
+        return 'string';
     }
 
     /**

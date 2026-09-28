@@ -322,4 +322,139 @@ return [
         ],
     ],
 
+    /*
+    |----------------------------------------------------------------------
+    | HALAMAN JOIN US
+    |----------------------------------------------------------------------
+    | Semua teks di bawah ini bisa ditimpa dari admin (Pengaturan Join Us).
+    | Nilai di file ini adalah cadangan bila baris `settings` belum ada,
+    | jadi halaman tetap tampil walau database kosong.
+    |
+    | Key setting di database memakai awalan `join_us.`, misalnya
+    | `join_us.hero_badge`. Lihat App\SettingKeys untuk daftarnya.
+    */
+    'join_us_content' => [
+        /* --- HERO --- */
+        'hero_badge' => 'Pendaftaran Siswa Baru SMKN 1 Bantul',
+        'hero_title' => 'Wujudkan Masa Depan Gemilang Bersama SKANSABA',
+        'hero_subtitle' => 'Sekolah menengah kejuruan negeri unggulan di Bantul dengan 8 program keahlian, akreditasi A, dan kemitraan industri yang luas. Siap mencetak lulusan kompeten, berkarakter, dan siap kerja.',
+        'hero_cta_primary_label' => 'Daftar Sekarang',
+        'hero_cta_primary_url' => '/kontak',
+        'hero_cta_secondary_label' => 'Lihat Program Keahlian',
+        'hero_cta_secondary_url' => '/program-keahlian',
+        'hero_cta_tertiary_label' => 'Hubungi Kami',
+        'hero_cta_tertiary_url' => '/kontak',
+
+        /* --- STATISTIK HERO --- */
+        'stat_programs_value' => '8',
+        'stat_programs_label' => 'Program Keahlian',
+        'stat_accreditation_value' => 'A',
+        'stat_accreditation_label' => 'Akreditasi',
+        'stat_partners_value' => '50+',
+        'stat_partners_label' => 'Mitra Industri',
+        'stat_readiness_value' => '100%',
+        'stat_readiness_label' => 'Kesiapan Kerja',
+
+        /* --- JUDUL SECTION --- */
+        'benefits_eyebrow' => 'Keunggulan',
+        'benefits_title' => 'Kenapa Memilih SKANSABA?',
+        'benefits_subtitle' => 'Berbagai fasilitas dan program pendukung untuk memastikan lulusan siap bersaing di dunia kerja maupun melanjutkan pendidikan.',
+        'programs_eyebrow' => 'Program Keahlian',
+        'programs_title' => '8 Jurusan Unggulan',
+        'programs_subtitle' => 'Setiap program keahlian dirancang bersama industri untuk membekali siswa dengan kompetensi yang benar-benar dibutuhkan.',
+        'organizations_eyebrow' => 'Kegiatan Siswa',
+        'organizations_title' => 'Organisasi & Ekstrakurikuler',
+        'organizations_subtitle' => 'Kembangkan minat, bakat, dan jiwa kepemimpinan melalui organisasi dan kegiatan siswa di SKANSABA.',
+        'teachers_eyebrow' => 'Tenaga Pengajar',
+        'teachers_title' => 'Guru Normada & Produktif',
+        'teachers_subtitle' => 'Didukung tenaga pengajar berpengalaman dan bersertifikat di bidangnya masing-masing.',
+        'teachers_search_placeholder' => 'Cari nama guru atau mata pelajaran...',
+        'teachers_empty_message' => 'Tidak ada guru yang cocok dengan pencarian atau filter kamu.',
+        'teachers_count_suffix' => 'guru ditemukan',
+
+        /* --- CTA BAWAH --- */
+        'cta_title' => 'Siap Menjadi Bagian dari SKANSABA?',
+        'cta_subtitle' => 'Pendaftaran peserta didik baru dibuka setiap tahun. Pastikan kamu tidak melewatkan jadwalnya.',
+        'cta_primary_label' => 'Daftar SPMB',
+        'cta_primary_url' => '/kontak',
+        'cta_secondary_label' => 'Tanya via WhatsApp',
+        'cta_secondary_url' => 'https://wa.me/6281234567890',
+    ],
+
+    /*
+    | Kartu keunggulan di halaman Join Us (6 kartu).
+    */
+    'join_us_benefits' => [
+        ['title' => 'Sertifikasi BNSP', 'body' => 'Siswa mengikuti uji kompetensi dan meraih sertifikat BNSP sebelum lulus, sehingga diakui industri.', 'icon' => 'award'],
+        ['title' => 'BKK & Magang', 'body' => 'Bursa Kerja Khusus menjembatani siswa dengan dunia kerja, didukung program magang di mitra industri.', 'icon' => 'briefcase'],
+        ['title' => 'Fasilitas Modern & Teaching Factory', 'body' => 'Laboratorium dan Teaching Factory berstandar industri untuk praktik langsung sesuai bidang keahlian.', 'icon' => 'building'],
+        ['title' => 'Program Beasiswa (PIP)', 'body' => 'Tersedia bantuan biaya pendidikan melalui Program Indonesia Pintar bagi siswa yang memenuhi syarat.', 'icon' => 'sparkles'],
+        ['title' => 'Ekstrakurikuler Beragam', 'body' => 'Kembangkan minat dan bakat melalui berbagai kegiatan ekstrakurikuler di bidang olahraga, seni, dan teknologi.', 'icon' => 'users'],
+        ['title' => 'Bimbingan Karir & PTN', 'body' => 'Pendampingan untuk siswa yang ingin langsung bekerja maupun melanjutkan studi ke perguruan tinggi negeri.', 'icon' => 'academic-cap'],
+    ],
+
+    /*
+    | Kartu organisasi siswa di halaman Join Us (7 kartu).
+    | Sengaja terpisah dari `organizations` di atas karena keperluannya beda:
+    | yang di atas daftar singkat halaman profil, yang ini kartu promosi.
+    */
+    'join_us_organizations' => [
+        [
+            'name' => 'OSIS',
+            'slug' => 'osis',
+            'badge' => 'Kepemimpinan',
+            'icon' => 'users',
+            'description' => 'Organisasi Siswa Intra Sekolah menjadi wadah utama kepemimpinan siswa dan penyalur aspirasi seluruh peserta didik.',
+            'points' => ['Melatih jiwa kepemimpinan', 'Menyelenggarakan kegiatan sekolah', 'Menyalurkan aspirasi siswa'],
+        ],
+        [
+            'name' => 'Pramuka',
+            'slug' => 'pramuka',
+            'badge' => 'Karakter',
+            'icon' => 'leaf',
+            'description' => 'Gerakan Pramuka membentuk karakter disiplin, mandiri, dan cinta tanah air melalui kegiatan alam dan sosial.',
+            'points' => ['Kemah dan kegiatan alam', 'Latihan kedisiplinan', 'Kepedulian sosial'],
+        ],
+        [
+            'name' => 'Rohis',
+            'slug' => 'rohis',
+            'badge' => 'Keagamaan',
+            'icon' => 'book',
+            'description' => 'Rohani Islam mendukung pembinaan keimanan dan akhlak siswa melalui kajian rutin dan kegiatan keagamaan.',
+            'points' => ['Kajian rutin keislaman', 'Peringatan hari besar', 'Pembinaan akhlak'],
+        ],
+        [
+            'name' => 'PMR',
+            'slug' => 'pmr',
+            'badge' => 'Kesehatan',
+            'icon' => 'shield',
+            'description' => 'Palang Merah Remaja melatih keterampilan pertolongan pertama dan kepedulian terhadap kesehatan sesama.',
+            'points' => ['Pertolongan pertama', 'Donor darah', 'Penyuluhan kesehatan'],
+        ],
+        [
+            'name' => 'Paskibra',
+            'slug' => 'paskibra',
+            'badge' => 'Kedisiplinan',
+            'icon' => 'award',
+            'description' => 'Pasukan Pengibar Bendera melatih kedisiplinan, ketegasan, dan rasa nasionalisme melalui latihan baris-berbaris.',
+            'points' => ['Latihan PBB', 'Upacara bendera', 'Lomba tingkat daerah'],
+        ],
+        [
+            'name' => 'IT & Cyber Club',
+            'slug' => 'it-cyber-club',
+            'badge' => 'Teknologi',
+            'icon' => 'code',
+            'description' => 'Klub teknologi untuk siswa yang ingin mendalami pemrograman, jaringan, dan keamanan siber di luar jam pelajaran.',
+            'points' => ['Belajar pemrograman', 'Latihan keamanan siber', 'Kompetisi teknologi'],
+        ],
+        [
+            'name' => 'English Study Club',
+            'slug' => 'english-study-club',
+            'badge' => 'Bahasa',
+            'icon' => 'globe',
+            'description' => 'Klub bahasa Inggris untuk melatih kemampuan berbicara, menulis, dan kepercayaan diri berkomunikasi global.',
+            'points' => ['Latihan conversation', 'Public speaking', 'Lomba debat bahasa Inggris'],
+        ],
+    ],
+
 ];
