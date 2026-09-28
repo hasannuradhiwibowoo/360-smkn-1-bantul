@@ -10,10 +10,10 @@
                  subtitle="Peta jabatan dan hubungan kerja SMK Negeri 1 Bantul"
                  :items="['Profil Sekolah' => null, 'Struktur Organisasi' => null]" />
 
-    <section class="bg-surface-muted py-14 lg:py-20">
+    <section class="bg-surface-muted py-10 lg:py-14">
         <div class="container-page">
             <div class="reveal mx-auto max-w-4xl" data-reveal>
-                <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white p-3 shadow-card sm:p-5">
+                <div class="overflow-hidden rounded-xl border border-slate-200 bg-white p-3 sm:p-4">
                     <img src="{{ asset('gambar/strukturorganisasi.png') }}"
                          alt="Struktur Organisasi SMK Negeri 1 Bantul"
                          loading="lazy" decoding="async"

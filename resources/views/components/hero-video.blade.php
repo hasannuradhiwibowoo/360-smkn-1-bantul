@@ -23,23 +23,24 @@
         </video>
     @endif
 
-    {{-- Overlay agar teks terbaca --}}
-    <div class="absolute inset-0 -z-10 bg-gradient-to-b from-slate-950/80 via-slate-950/55 to-slate-950/85"></div>
-    <div class="absolute inset-0 -z-10 bg-gradient-to-r from-slate-950/70 via-transparent to-slate-950/40"></div>
+    {{-- Overlay sinematik: gelap merata + kedalaman di tepi, video tetap terbaca --}}
+    <div class="absolute inset-0 -z-10 bg-slate-950/55"></div>
+    <div class="absolute inset-0 -z-10 bg-gradient-to-b from-slate-950/70 via-transparent to-slate-950/80"></div>
+    <div class="absolute inset-0 -z-10 bg-gradient-to-r from-slate-950/60 via-transparent to-slate-950/30"></div>
 
-    <div class="container-page relative py-20 lg:py-28">
-        <div class="mx-auto max-w-4xl text-center">
-            <h1 class="text-balance text-3xl font-extrabold leading-[1.08] tracking-tight text-white motion-safe:animate-fade-up sm:text-5xl lg:text-6xl">
+    <div class="container-page relative py-24 lg:py-32">
+        <div class="max-w-3xl">
+            <h1 class="text-[1.875rem] leading-[1.1] font-bold tracking-tight text-white motion-safe:animate-fade-up sm:text-5xl lg:text-[3.25rem]">
                 {{ $title }}
                 @if($titleAccent)
-                    <span class="mt-2 block bg-gradient-to-r from-accent-200 via-accent-300 to-accent-500 bg-clip-text text-transparent">
+                    <span class="mt-1.5 block text-brand-300">
                         {{ $titleAccent }}
                     </span>
                 @endif
             </h1>
 
             @if($subtitle)
-                <p class="mx-auto mt-6 max-w-2xl text-pretty text-sm leading-relaxed text-slate-200 motion-safe:animate-fade-up sm:text-base lg:text-lg">
+                <p class="mt-5 max-w-xl text-pretty text-sm leading-relaxed text-slate-300 motion-safe:animate-fade-up sm:text-base">
                     {{ $subtitle }}
                 </p>
             @endif
@@ -47,9 +48,9 @@
     </div>
 
     {{-- Scroll hint --}}
-    <div class="absolute inset-x-0 bottom-6 hidden justify-center lg:flex" aria-hidden="true">
-        <span class="flex h-9 w-9 items-center justify-center rounded-full border border-white/25 text-white/70">
-            <x-icon name="arrow-up" class="h-4 w-4" />
+    <div class="absolute inset-x-0 bottom-5 hidden justify-center lg:flex" aria-hidden="true">
+        <span class="flex h-8 w-8 items-center justify-center rounded-full border border-white/20 text-white/60">
+            <x-icon name="arrow-up" class="h-3.5 w-3.5" />
         </span>
     </div>
 </section>

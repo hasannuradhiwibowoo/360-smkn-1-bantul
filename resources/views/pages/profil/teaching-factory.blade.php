@@ -10,7 +10,7 @@
                  subtitle="Pembelajaran praktik bersama mitra industri"
                  :items="['Profil Sekolah' => null, 'Teaching Factory' => null]" />
 
-    <section class="bg-surface-muted py-14 lg:py-20">
+    <section class="bg-surface-muted py-10 lg:py-14">
         <div class="container-page">
             <x-empty-state class="mx-auto max-w-3xl" icon="sparkles"
                           message="Data Teaching Factory akan ditampilkan di sini."

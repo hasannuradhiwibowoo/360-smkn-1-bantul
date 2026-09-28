@@ -11,24 +11,25 @@
                  subtitle="Materi yang dipelajari"
                  :items="['Program Keahlian' => route('program-keahlian.index'), $program['name'] => null]" />
 
-    <section class="bg-white py-14 lg:py-20">
+    <section class="bg-white py-10 lg:py-14">
         <div class="container-page">
             <div class="mx-auto max-w-3xl">
-                <h2 class="text-xl font-bold tracking-tight text-ink sm:text-2xl">
-                    Materi yang Dipelajari
-                </h2>
-                <p class="mt-2 text-sm leading-relaxed text-ink-muted">
-                    Tujuh materi utama pada program keahlian {{ $program['name'] }}.
-                </p>
+                <div class="flex items-baseline justify-between gap-4 border-b border-slate-200 pb-3">
+                    <h2 class="text-lg font-bold tracking-tight text-ink sm:text-xl">
+                        Materi yang Dipelajari
+                    </h2>
+                    <span class="shrink-0 text-xs text-ink-subtle tabular-nums">
+                        {{ count($program['materials']) }} materi
+                    </span>
+                </div>
 
-                <ol class="mt-8 space-y-3">
+                <ol class="mt-1 divide-y divide-slate-100">
                     @foreach($program['materials'] as $index => $material)
-                        <li class="reveal flex items-start gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-card" data-reveal>
-                            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-sm font-bold text-white"
-                                  style="background-color: {{ $program['accent_color'] }}">
+                        <li class="reveal flex items-start gap-4 py-3.5" data-reveal>
+                            <span class="mt-px flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-brand-50 text-xs font-bold text-brand-800 tabular-nums">
                                 {{ $index + 1 }}
                             </span>
-                            <span class="pt-1 text-sm leading-relaxed font-medium text-ink sm:text-base">
+                            <span class="text-sm leading-relaxed text-ink sm:text-[0.9375rem]">
                                 {{ $material }}
                             </span>
                         </li>

@@ -14,47 +14,55 @@
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
 
-    /* --- Brand: Biru Akademik --- */
-    --color-brand-50: oklch(0.97 0.014 254);
-    --color-brand-100: oklch(0.932 0.032 255);
-    --color-brand-200: oklch(0.882 0.059 254);
-    --color-brand-300: oklch(0.809 0.105 251);
-    --color-brand-400: oklch(0.707 0.165 254);
-    --color-brand-500: oklch(0.623 0.214 259);
-    --color-brand-600: oklch(0.546 0.245 262);
-    --color-brand-700: oklch(0.488 0.243 264);
-    --color-brand-800: oklch(0.424 0.199 265);
-    --color-brand-900: oklch(0.379 0.146 265);
-    --color-brand-950: oklch(0.282 0.091 267);
+    /* ------------------------------------------------------------------
+       Palet diturunkan dari logo SMK Negeri 1 Bantul:
+       azure #0090e0 (hue 244), navy #004060 (hue 239), gold #e0a800 (hue 84).
+       ------------------------------------------------------------------ */
 
-    /* --- Accent: Emas (prestasi) --- */
-    --color-accent-50: oklch(0.987 0.022 95);
-    --color-accent-100: oklch(0.951 0.059 95.6);
-    --color-accent-200: oklch(0.912 0.12 95.7);
-    --color-accent-300: oklch(0.879 0.169 91.6);
-    --color-accent-400: oklch(0.828 0.189 84.4);
-    --color-accent-500: oklch(0.769 0.188 70.1);
-    --color-accent-600: oklch(0.666 0.179 58.3);
-    --color-accent-700: oklch(0.555 0.163 49);
-    --color-accent-800: oklch(0.473 0.137 46.2);
-    --color-accent-900: oklch(0.414 0.112 45.9);
-    --color-accent-950: oklch(0.279 0.077 45.6);
+    /* --- Brand: Azure logo sekolah --- */
+    --color-brand-50: oklch(0.9750 0.0313 244.4);
+    --color-brand-100: oklch(0.9450 0.0626 244.4);
+    --color-brand-200: oklch(0.9000 0.0970 244.4);
+    --color-brand-300: oklch(0.8400 0.1252 244.4);
+    --color-brand-400: oklch(0.7600 0.1487 244.4);
+    --color-brand-500: oklch(0.7000 0.1565 244.4);
+    --color-brand-600: oklch(0.6300 0.1534 244.4);
+    --color-brand-700: oklch(0.5450 0.1409 244.4);
+    --color-brand-800: oklch(0.4650 0.1221 244.4);
+    --color-brand-900: oklch(0.4000 0.1002 244.4);
+    --color-brand-950: oklch(0.3000 0.0657 244.4);
 
-    /* --- Surface tokens --- */
-    --color-surface: oklch(0.99 0.002 250);
-    --color-surface-muted: oklch(0.972 0.004 250);
-    --color-surface-inverted: oklch(0.21 0.034 264);
+    /* --- Accent: Gold logo sekolah (dipakai terukur) --- */
+    --color-accent-50: oklch(0.9750 0.0391 84.4);
+    --color-accent-100: oklch(0.9450 0.0783 84.4);
+    --color-accent-200: oklch(0.9000 0.1174 84.4);
+    --color-accent-300: oklch(0.8500 0.1487 84.4);
+    --color-accent-400: oklch(0.7900 0.1565 84.4);
+    --color-accent-500: oklch(0.7300 0.1565 84.4);
+    --color-accent-600: oklch(0.6600 0.1487 84.4);
+    --color-accent-700: oklch(0.5700 0.1377 84.4);
+    --color-accent-800: oklch(0.4850 0.1190 84.4);
+    --color-accent-900: oklch(0.4200 0.0970 84.4);
+    --color-accent-950: oklch(0.3100 0.0626 84.4);
 
-    --color-ink: oklch(0.24 0.02 264);
-    --color-ink-muted: oklch(0.52 0.02 258);
-    --color-ink-subtle: oklch(0.65 0.015 256);
+    /* --- Surface tokens (putih/off-white sebagai ruang utama) --- */
+    --color-surface: oklch(0.9920 0.0030 238.9);
+    --color-surface-muted: oklch(0.9720 0.0060 238.9);
+    --color-surface-inverted: oklch(0.2450 0.0380 238.9);
 
-    --radius-4xl: 1.75rem;
-    --radius-5xl: 2.25rem;
+    --color-ink: oklch(0.2800 0.0400 238.9);
+    --color-ink-muted: oklch(0.5000 0.0300 238.9);
+    /* L .56 → rasio ±4.5:1 di atas surface (AA untuk teks kecil). */
+    --color-ink-subtle: oklch(0.5600 0.0220 238.9);
 
-    --shadow-card: 0 1px 2px 0 rgb(15 23 42 / 0.04), 0 8px 24px -12px rgb(15 23 42 / 0.12);
-    --shadow-card-hover: 0 2px 4px 0 rgb(15 23 42 / 0.06), 0 18px 40px -16px rgb(15 23 42 / 0.22);
-    --shadow-nav: 0 1px 0 0 rgb(15 23 42 / 0.06), 0 4px 20px -8px rgb(15 23 42 / 0.12);
+    /* Radius disiplin: kartu 12px, kontrol 10px — tidak membulat berlebihan. */
+    --radius-4xl: 1.25rem;
+    --radius-5xl: 1.5rem;
+
+    /* Shadow tipis; border yang menegaskan batas, bukan bayangan. */
+    --shadow-card: 0 1px 2px 0 rgb(13 35 49 / 0.04);
+    --shadow-card-hover: 0 2px 6px -1px rgb(13 35 49 / 0.08), 0 12px 24px -14px rgb(13 35 49 / 0.16);
+    --shadow-nav: 0 1px 0 0 rgb(13 35 49 / 0.05), 0 4px 16px -10px rgb(13 35 49 / 0.10);
 
     --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
     --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -131,6 +139,11 @@
         @apply font-semibold tracking-tight text-balance;
     }
 
+    /* Skala tipografi editorial: heading tidak seragam besar. */
+    h1 { @apply text-[1.75rem] leading-[1.15] sm:text-4xl; }
+    h2 { @apply text-[1.375rem] leading-tight sm:text-[1.625rem]; }
+    h3 { @apply text-lg leading-snug; }
+
     :focus-visible {
         @apply outline-2 outline-offset-2 outline-brand-600;
     }
@@ -153,55 +166,59 @@
         @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
     }
 
-    /* Tombol */
+    /* Tombol — tinggi terkendali, radius 10px, tanpa shadow tebal. */
     .btn {
-        @apply inline-flex items-center justify-center gap-2 rounded-xl text-sm font-semibold
+        @apply inline-flex items-center justify-center gap-2 rounded-[0.625rem] text-sm font-semibold
                transition-all duration-200 ease-out-expo select-none
                focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600
                disabled:pointer-events-none disabled:opacity-50;
     }
 
-    .btn-md { @apply px-5 py-2.5; }
-    .btn-sm { @apply px-3.5 py-2 text-xs; }
-    .btn-lg { @apply px-7 py-3.5 text-base; }
+    .btn-md { @apply px-4 py-2.5; }
+    .btn-sm { @apply px-3 py-1.5 text-xs; }
+    .btn-lg { @apply px-6 py-3 text-[0.9375rem]; }
 
     .btn-primary {
-        @apply bg-brand-700 text-white shadow-sm hover:bg-brand-800 hover:shadow-md active:scale-[0.98];
+        @apply bg-brand-700 text-white hover:bg-brand-800 active:scale-[0.98];
     }
 
     .btn-accent {
-        @apply bg-accent-500 text-ink shadow-sm hover:bg-accent-400 hover:shadow-md active:scale-[0.98];
+        @apply bg-accent-400 text-brand-950 hover:bg-accent-300 active:scale-[0.98];
     }
 
     .btn-outline {
-        @apply border-2 border-brand-700 text-brand-800 hover:bg-brand-700 hover:text-white active:scale-[0.98];
+        @apply border border-brand-700 text-brand-800 hover:bg-brand-700 hover:text-white active:scale-[0.98];
     }
 
     .btn-outline-light {
-        @apply border-2 border-white/70 text-white hover:bg-white hover:text-brand-900 active:scale-[0.98];
+        @apply border border-white/60 text-white hover:bg-white hover:text-brand-900 active:scale-[0.98];
     }
 
     .btn-ghost {
-        @apply text-ink-muted hover:bg-black/5 hover:text-ink active:scale-[0.98];
+        @apply text-ink-muted hover:bg-ink/5 hover:text-ink active:scale-[0.98];
+    }
+
+    .btn-ghost-light {
+        @apply text-white/90 hover:bg-white/10 hover:text-white active:scale-[0.98];
     }
 
     .btn-danger {
         @apply bg-red-600 text-white hover:bg-red-700 active:scale-[0.98];
     }
 
-    /* Card */
+    /* Card — alat pengelompok informasi, bukan dekorasi. */
     .card {
-        @apply rounded-2xl border border-slate-200/80 bg-white shadow-card transition-all duration-300 ease-out-expo;
+        @apply rounded-xl border border-slate-200 bg-white transition-all duration-300 ease-out-expo;
     }
 
     .card-hover {
-        @apply hover:-translate-y-1 hover:border-brand-200 hover:shadow-card-hover;
+        @apply hover:border-brand-300 hover:shadow-card-hover;
     }
 
-    /* Badge / Chip */
+    /* Badge / Chip — kecil, rapat, uppercase minimal. */
     .badge {
-        @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[0.6875rem]
-               font-semibold tracking-wide uppercase;
+        @apply inline-flex items-center gap-1.5 rounded-md px-2 py-0.5 text-[0.6875rem]
+               font-semibold tracking-wide;
     }
 
     .form-error {
@@ -212,11 +229,11 @@
         @apply mt-1.5 text-xs text-ink-subtle;
     }
 
-    /* Link nav underline */
+    /* Link nav — rapat, tanpa pill; indikator aktif berupa garis bawah. */
     .nav-link {
-        @apply relative inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium
+        @apply relative inline-flex items-center gap-1.5 rounded-md px-2.5 py-2 text-[0.8125rem] font-medium
                text-ink-muted transition-colors duration-200
-               hover:bg-brand-50 hover:text-brand-800;
+               hover:text-brand-800;
     }
 
     /* Navbar sticky — transparan di paling atas halaman, putih blur setelah scroll.
@@ -241,7 +258,7 @@
     /* Rentang lg (1024–1279px): rapatkan padding menu agar tidak terlipat. */
     @media (min-width: 64rem) and (max-width: 79.9375rem) {
         .site-navbar .nav-link {
-            padding-inline: 0.25rem;
+            padding-inline: 0.375rem;
         }
     }
 
@@ -252,20 +269,18 @@
 
     @media (min-width: 64rem) {
         .site-main-overlay {
-            margin-top: -5rem;
+            margin-top: -4.5rem;
         }
     }
 
     /* --- Navbar transparan di atas hero gelap: teks terang --- */
     .site-navbar .nav-brand-name { color: var(--color-white); }
-    .site-navbar .nav-link { color: color-mix(in oklab, var(--color-white) 85%, transparent); }
+    .site-navbar .nav-link { color: color-mix(in oklab, var(--color-white) 88%, transparent); }
     .site-navbar .nav-link:hover {
         color: var(--color-white);
-        background-color: color-mix(in oklab, var(--color-white) 14%, transparent);
     }
     .site-navbar .nav-link-active {
         color: var(--color-white);
-        background-color: color-mix(in oklab, var(--color-white) 16%, transparent);
     }
     .site-navbar .nav-link-active::after { background-color: var(--color-accent-400); }
     .site-navbar .nav-toggle {
@@ -280,11 +295,9 @@
     .site-navbar.is-scrolled .nav-link { color: var(--color-ink-muted); }
     .site-navbar.is-scrolled .nav-link:hover {
         color: var(--color-brand-800);
-        background-color: var(--color-brand-50);
     }
     .site-navbar.is-scrolled .nav-link-active {
         color: var(--color-brand-800);
-        background-color: var(--color-brand-50);
     }
     .site-navbar.is-scrolled .nav-link-active::after { background-color: var(--color-brand-600); }
     .site-navbar.is-scrolled .nav-toggle {
@@ -303,11 +316,9 @@
     .site-navbar.is-solid .nav-link { color: var(--color-ink-muted); }
     .site-navbar.is-solid .nav-link:hover {
         color: var(--color-brand-800);
-        background-color: var(--color-brand-50);
     }
     .site-navbar.is-solid .nav-link-active {
         color: var(--color-brand-800);
-        background-color: var(--color-brand-50);
     }
     .site-navbar.is-solid .nav-link-active::after { background-color: var(--color-brand-600); }
     .site-navbar.is-solid .nav-toggle {
@@ -324,28 +335,28 @@
     }
 
     .nav-link-active {
-        @apply bg-brand-50 text-brand-800;
+        @apply text-brand-800;
     }
 
     .nav-link-active::after {
         content: '';
-        @apply absolute inset-x-3 -bottom-px h-0.5 rounded-full bg-brand-600;
+        @apply absolute inset-x-2.5 -bottom-0.5 h-0.5 rounded-full bg-brand-600;
     }
 
-    /* Prose konten kaya */
+    /* Prose konten kaya — lebar baca nyaman, spacing konsisten. */
     .prose-school {
-        @apply text-[0.9375rem] leading-7 text-ink-muted;
+        @apply text-[0.9375rem] leading-[1.75] text-ink-muted;
     }
 
-    .prose-school h2 { @apply mt-8 mb-3 text-xl font-semibold text-ink; }
-    .prose-school h3 { @apply mt-6 mb-2 text-lg font-semibold text-ink; }
-    .prose-school p { @apply mb-4; }
-    .prose-school ul { @apply mb-4 list-disc space-y-1.5 pl-6; }
-    .prose-school ol { @apply mb-4 list-decimal space-y-1.5 pl-6; }
+    .prose-school h2 { @apply mt-7 mb-2.5 text-lg font-semibold text-ink sm:text-xl; }
+    .prose-school h3 { @apply mt-5 mb-2 text-base font-semibold text-ink; }
+    .prose-school p { @apply mb-3.5; }
+    .prose-school ul { @apply mb-3.5 list-disc space-y-1.5 pl-5; }
+    .prose-school ol { @apply mb-3.5 list-decimal space-y-1.5 pl-5; }
     .prose-school a { @apply font-medium text-brand-700 underline underline-offset-2 hover:text-brand-800; }
     .prose-school strong { @apply font-semibold text-ink; }
     .prose-school blockquote {
-        @apply my-5 rounded-r-xl border-l-4 border-brand-500 bg-brand-50/60 py-3 pl-4 pr-3 text-ink italic;
+        @apply my-4 rounded-r-lg border-l-2 border-brand-600 bg-brand-50/60 py-3 pl-4 pr-3 text-ink italic;
     }
 }
 
@@ -422,8 +433,8 @@
     }
 
     .assistant-avatar img {
-        @apply absolute left-1/2 block h-auto w-[230%] max-w-none -translate-x-1/2;
-        top: -4%;
+        @apply absolute left-1/2 block h-auto w-[200%] max-w-none -translate-x-1/2;
+        top: -6%;
     }
 
     .assistant-float {
@@ -544,15 +555,14 @@
    brand/accent di atas agar konsisten dengan halaman lain.
    ========================================================================== */
 @layer components {
-    /* --- Hero ----------------------------------------------------------- */
+    /* --- Hero: latar navy identitas, satu sorot halus, tanpa glow --- */
     .join-hero {
-        @apply relative overflow-hidden bg-brand-900 py-20 text-white sm:py-28;
+        @apply relative overflow-hidden bg-surface-inverted py-14 text-white sm:py-20;
     }
 
     .join-hero::before {
-        background-image: radial-gradient(circle at 20% 20%, var(--color-brand-700) 0%, transparent 55%),
-            radial-gradient(circle at 85% 15%, var(--color-accent-500) 0%, transparent 45%);
-        @apply pointer-events-none absolute inset-0 opacity-40;
+        background-image: radial-gradient(ellipse at 15% 0%, color-mix(in oklab, var(--color-brand-700) 55%, transparent) 0%, transparent 60%);
+        @apply pointer-events-none absolute inset-0;
         content: '';
     }
 
@@ -561,103 +571,107 @@
     }
 
     .join-hero-badge {
-        @apply inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10
-               px-4 py-1.5 text-xs font-semibold tracking-wide uppercase backdrop-blur;
+        @apply inline-flex items-center gap-2 rounded-md border border-white/20 bg-white/5
+               px-3 py-1 text-xs font-semibold tracking-wide;
     }
 
     .join-hero-title {
-        @apply mt-6 text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl;
+        @apply mt-5 text-[1.75rem] leading-[1.12] font-bold tracking-tight sm:text-4xl lg:text-5xl;
     }
 
     .join-hero-subtitle {
-        @apply mt-5 max-w-3xl text-base/relaxed text-brand-100 sm:text-lg;
+        @apply mt-4 max-w-2xl text-sm/relaxed text-slate-300 sm:text-base;
     }
 
     .join-hero-actions {
-        @apply mt-9 flex flex-wrap items-center gap-3;
+        @apply mt-7 flex flex-wrap items-center gap-2.5;
     }
 
     .join-hero-stats {
-        @apply mt-14 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4;
+        @apply mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-white/10 bg-white/10 lg:grid-cols-4;
     }
 
     .join-stat-card {
-        @apply rounded-2xl border border-white/15 bg-white/10 px-5 py-6 backdrop-blur-sm;
+        @apply bg-surface-inverted px-4 py-4 sm:px-5;
     }
 
     .join-stat-value {
-        @apply text-3xl font-bold tracking-tight sm:text-4xl;
+        @apply text-2xl font-bold tracking-tight sm:text-3xl;
     }
 
     .join-stat-label {
-        @apply mt-1.5 text-xs font-medium tracking-wide text-brand-100 uppercase;
+        @apply mt-1 text-xs font-medium text-slate-400;
     }
 
     /* --- Seksi umum ----------------------------------------------------- */
     .join-section {
-        @apply py-16 sm:py-20;
+        @apply py-12 sm:py-16;
     }
 
     .join-section-alt {
-        @apply bg-slate-50;
+        @apply bg-surface-muted;
     }
 
     .join-section-head {
-        @apply mx-auto max-w-3xl text-center;
+        @apply max-w-2xl;
+    }
+
+    .join-section-head.is-center {
+        @apply mx-auto text-center;
     }
 
     .join-section-eyebrow {
-        @apply text-xs font-bold tracking-[0.18em] text-brand-600 uppercase;
+        @apply text-xs font-semibold tracking-[0.14em] text-brand-700 uppercase;
     }
 
     .join-section-title {
-        @apply mt-3 text-3xl font-bold tracking-tight text-ink sm:text-4xl;
+        @apply mt-2 text-[1.375rem] font-bold tracking-tight text-ink sm:text-[1.625rem];
     }
 
     .join-section-subtitle {
-        @apply mt-4 text-base/relaxed text-ink-muted;
+        @apply mt-2 text-sm/relaxed text-ink-muted sm:text-[0.9375rem];
     }
 
-    /* --- Benefit -------------------------------------------------------- */
+    /* --- Benefit: list berdivider, bukan tumpukan kartu ---------------- */
     .benefit-grid {
-        @apply mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3;
+        @apply mt-8 grid gap-px overflow-hidden rounded-xl border border-slate-200 bg-slate-200 sm:grid-cols-2 lg:grid-cols-3;
     }
 
     .benefit-card {
-        @apply rounded-2xl border border-slate-200/80 bg-white shadow-card transition-all duration-300 ease-out-expo hover:-translate-y-1 hover:border-brand-200 hover:shadow-card-hover p-6;
+        @apply bg-white p-5 transition-colors duration-300 hover:bg-brand-50/40;
     }
 
     .benefit-icon {
-        @apply inline-flex h-12 w-12 items-center justify-center rounded-xl bg-brand-50 text-brand-700;
+        @apply inline-flex h-10 w-10 items-center justify-center rounded-lg bg-brand-50 text-brand-700;
     }
 
     .benefit-title {
-        @apply mt-5 text-lg font-bold text-ink;
+        @apply mt-3.5 text-[0.9375rem] font-semibold text-ink;
     }
 
     .benefit-desc {
-        @apply mt-2 text-sm/relaxed text-ink-muted;
+        @apply mt-1.5 text-sm/relaxed text-ink-muted;
     }
 
     /* --- Jurusan -------------------------------------------------------- */
     .jurusan-grid {
-        @apply mt-12 grid gap-6 lg:grid-cols-2;
+        @apply mt-8 grid gap-4 lg:grid-cols-2;
     }
 
     .jurusan-detail-card {
-        @apply rounded-2xl border border-slate-200/80 bg-white shadow-card transition-all duration-300 ease-out-expo flex flex-col p-6;
+        @apply flex flex-col rounded-xl border border-slate-200 bg-white p-5;
     }
 
     .jurusan-detail-head {
-        @apply flex items-start gap-4;
+        @apply flex items-start gap-3.5 border-b border-slate-100 pb-4;
     }
 
     .jurusan-code {
-        @apply inline-flex shrink-0 items-center rounded-xl bg-brand-700 px-3 py-2 text-sm font-bold text-white;
+        @apply inline-flex shrink-0 items-center rounded-md bg-brand-700 px-2.5 py-1.5 text-xs font-bold text-white;
     }
 
     .jurusan-name {
-        @apply text-lg font-bold text-ink;
+        @apply text-base font-semibold text-ink;
     }
 
     .jurusan-short {
@@ -669,11 +683,11 @@
     }
 
     .jurusan-block-title {
-        @apply mt-6 text-xs font-bold tracking-[0.14em] text-ink-subtle uppercase;
+        @apply mt-5 text-[0.6875rem] font-semibold tracking-[0.12em] text-ink-subtle uppercase;
     }
 
     .jurusan-materials {
-        @apply mt-3 grid gap-2 sm:grid-cols-2;
+        @apply mt-2.5 grid gap-1.5 sm:grid-cols-2;
     }
 
     .jurusan-material {
@@ -681,20 +695,20 @@
     }
 
     .jurusan-material::before {
-        @apply mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-500;
+        @apply mt-[0.4375rem] h-1.5 w-1.5 shrink-0 rounded-full bg-accent-500;
         content: '';
     }
 
     .jurusan-careers {
-        @apply mt-3 flex flex-wrap gap-2;
+        @apply mt-2.5 flex flex-wrap gap-1.5;
     }
 
     .jurusan-career-tag {
-        @apply rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-700;
+        @apply rounded-md bg-brand-50 px-2 py-1 text-xs font-medium text-brand-800;
     }
 
     .jurusan-teacher {
-        @apply mt-6 flex items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3;
+        @apply mt-5 flex items-center gap-3 border-t border-slate-100 pt-4;
     }
 
     .jurusan-teacher-meta {
@@ -702,7 +716,7 @@
     }
 
     .jurusan-teacher-label {
-        @apply text-[0.6875rem] font-semibold tracking-wide text-ink-subtle uppercase;
+        @apply text-[0.6875rem] font-medium text-ink-subtle;
     }
 
     .jurusan-teacher-name {
@@ -711,32 +725,32 @@
 
     /* --- Organisasi ----------------------------------------------------- */
     .org-grid {
-        @apply mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3;
+        @apply mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3;
     }
 
     .org-card {
-        @apply rounded-2xl border border-slate-200/80 bg-white shadow-card transition-all duration-300 ease-out-expo hover:-translate-y-1 hover:border-brand-200 hover:shadow-card-hover flex flex-col p-6;
+        @apply flex flex-col rounded-xl border border-slate-200 bg-white p-5 transition-colors duration-300 hover:border-brand-300;
     }
 
     .org-icon {
-        @apply inline-flex h-12 w-12 items-center justify-center rounded-xl bg-accent-50 text-accent-600;
+        @apply inline-flex h-10 w-10 items-center justify-center rounded-lg bg-accent-50 text-accent-700;
     }
 
     .org-name {
-        @apply mt-5 text-lg font-bold text-ink;
+        @apply mt-3.5 text-[0.9375rem] font-semibold text-ink;
     }
 
     .org-badge {
-        @apply mt-1 inline-flex w-fit rounded-md bg-slate-100 px-2 py-0.5 text-[0.6875rem]
-               font-bold tracking-wide text-ink-muted uppercase;
+        @apply mt-1 inline-flex w-fit rounded bg-slate-100 px-1.5 py-0.5 text-[0.6875rem]
+               font-semibold text-ink-muted;
     }
 
     .org-desc {
-        @apply mt-3 text-sm/relaxed text-ink-muted;
+        @apply mt-2.5 text-sm/relaxed text-ink-muted;
     }
 
     .org-points {
-        @apply mt-4 space-y-2 border-t border-slate-100 pt-4;
+        @apply mt-3.5 space-y-1.5 border-t border-slate-100 pt-3.5;
     }
 
     .org-point {
@@ -744,36 +758,36 @@
     }
 
     .org-point::before {
-        @apply mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-500;
+        @apply mt-[0.4375rem] h-1.5 w-1.5 shrink-0 rounded-full bg-brand-500;
         content: '';
     }
 
     /* --- Guru Normada --------------------------------------------------- */
     .normada-toolbar {
-        @apply mx-auto mt-10 max-w-3xl;
+        @apply mt-8;
     }
 
     .normada-search {
-        @apply relative;
+        @apply relative max-w-md;
     }
 
     .normada-search-input {
-        @apply w-full rounded-xl border border-slate-200 bg-white py-3.5 pr-4 pl-11 text-sm
-               text-ink shadow-sm transition-colors
-               focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15 focus:outline-none;
+        @apply w-full rounded-lg border border-slate-300 bg-white py-2.5 pr-4 pl-10 text-sm
+               text-ink transition-colors
+               focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 focus:outline-none;
     }
 
     .normada-search-icon {
-        @apply pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-ink-subtle;
+        @apply pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-ink-subtle;
     }
 
     .normada-chips {
-        @apply mt-4 flex flex-wrap justify-center gap-2;
+        @apply mt-3 flex flex-wrap gap-1.5;
     }
 
     .normada-chip {
-        @apply cursor-pointer rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs
-               font-semibold text-ink-muted transition-colors
+        @apply cursor-pointer rounded-md border border-slate-200 bg-white px-2.5 py-1.5 text-xs
+               font-medium text-ink-muted transition-colors
                hover:border-brand-300 hover:text-brand-700;
     }
 
@@ -782,20 +796,20 @@
     }
 
     .normada-count {
-        @apply mt-5 text-center text-sm text-ink-subtle;
+        @apply mt-3 text-sm text-ink-subtle;
     }
 
     .normada-grid {
-        @apply mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4;
+        @apply mt-6 grid gap-px overflow-hidden rounded-xl border border-slate-200 bg-slate-200 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4;
     }
 
     .normada-card {
-        @apply rounded-2xl border border-slate-200/80 bg-white shadow-card transition-all duration-300 ease-out-expo hover:-translate-y-1 hover:border-brand-200 hover:shadow-card-hover flex flex-col items-center p-6 text-center;
+        @apply flex flex-col items-center bg-white p-5 text-center transition-colors duration-300 hover:bg-brand-50/40;
     }
 
     .normada-photo {
-        @apply flex h-20 w-20 items-center justify-center overflow-hidden rounded-full
-               bg-slate-200 text-xl font-bold text-slate-500;
+        @apply flex h-16 w-16 items-center justify-center overflow-hidden rounded-full
+               bg-slate-100 text-lg font-semibold text-slate-500;
     }
 
     .normada-photo img {
@@ -803,52 +817,52 @@
     }
 
     .normada-name {
-        @apply mt-4 text-base font-bold text-ink;
+        @apply mt-3 text-[0.9375rem] font-semibold text-ink;
     }
 
     .normada-subject {
-        @apply mt-1 text-sm font-semibold text-brand-700;
+        @apply mt-0.5 text-sm font-medium text-brand-700;
     }
 
     .normada-education {
-        @apply mt-1 text-xs text-ink-subtle;
+        @apply mt-0.5 text-xs text-ink-subtle;
     }
 
     .normada-desc {
-        @apply mt-3 text-sm/relaxed text-ink-muted;
+        @apply mt-2.5 text-sm/relaxed text-ink-muted;
     }
 
     .normada-empty {
-        @apply mt-8 rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-12 text-center;
+        @apply mt-6 rounded-xl border border-dashed border-slate-300 bg-white px-6 py-10 text-center;
     }
 
     .normada-empty-title {
-        @apply text-base font-semibold text-ink;
+        @apply text-[0.9375rem] font-semibold text-ink;
     }
 
     .normada-empty-desc {
-        @apply mt-1.5 text-sm text-ink-muted;
+        @apply mt-1 text-sm text-ink-muted;
     }
 
     .is-hidden {
         display: none !important;
     }
 
-    /* --- CTA ------------------------------------------------------------ */
+    /* --- CTA: panel navy tegas, bukan kartu mengambang ------------------ */
     .join-cta {
-        @apply relative overflow-hidden rounded-3xl bg-brand-800 px-6 py-14 text-center text-white sm:px-12;
+        @apply relative overflow-hidden rounded-xl bg-surface-inverted px-6 py-10 text-white sm:px-10 sm:py-12;
     }
 
     .join-cta-title {
-        @apply text-3xl font-bold tracking-tight sm:text-4xl;
+        @apply text-[1.375rem] font-bold tracking-tight sm:text-[1.625rem];
     }
 
     .join-cta-desc {
-        @apply mx-auto mt-4 max-w-2xl text-base/relaxed text-brand-100;
+        @apply mt-2.5 max-w-2xl text-sm/relaxed text-slate-300 sm:text-[0.9375rem];
     }
 
     .join-cta-actions {
-        @apply mt-8 flex flex-wrap items-center justify-center gap-3;
+        @apply mt-6 flex flex-wrap items-center gap-2.5;
     }
 }
 

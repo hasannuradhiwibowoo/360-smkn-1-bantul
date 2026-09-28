@@ -11,7 +11,7 @@
     </button>
 
     <div data-dropdown-panel aria-hidden="true"
-         class="invisible absolute top-full z-50 mt-1 w-64 translate-y-1 rounded-2xl border border-slate-200/80 bg-white p-2 opacity-0 shadow-nav transition-all duration-200 ease-out-expo
+         class="invisible absolute top-full z-50 mt-1.5 w-60 translate-y-1 rounded-lg border border-slate-200 bg-white p-1.5 opacity-0 shadow-nav transition-all duration-200 ease-out-expo
                 {{ $align === 'right' ? 'right-0' : 'left-0' }}">
         <ul class="space-y-0.5">
             {{ $slot }}

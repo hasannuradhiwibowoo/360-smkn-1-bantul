@@ -18,7 +18,7 @@
         <section id="assistant-panel"
                  data-assistant-panel
                  hidden
-                 class="pointer-events-auto flex h-[min(34rem,calc(100dvh-7rem))] w-full flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-card-hover
+                 class="pointer-events-auto flex h-[min(34rem,calc(100dvh-7rem))] w-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-card-hover
                         sm:h-[34rem] sm:w-[24rem]"
                  role="dialog"
                  aria-modal="false"
@@ -27,10 +27,10 @@
             {{-- Header --}}
             <header class="flex shrink-0 items-center gap-3 border-b border-slate-200 bg-brand-700 px-4 py-3 text-white">
                 <span class="assistant-avatar h-10 w-10 shrink-0 bg-white/15 ring-2 ring-white/25">
-                    <img src="{{ asset('gambar/asisten/maskot.png') }}"
+                    <img src="{{ asset('gambar/gambarchatbot.png') }}"
                          alt=""
-                         width="408"
-                         height="612"
+                         width="1254"
+                         height="1254"
                          decoding="async">
                 </span>
                 <div class="min-w-0 flex-1">
@@ -63,11 +63,11 @@
 
                 {{-- Sambutan --}}
                 <div data-assistant-welcome class="flex h-full flex-col items-center justify-center text-center">
-                    <span class="assistant-float mb-3 block h-36 w-24">
-                        <img src="{{ asset('gambar/asisten/maskot.png') }}"
+                    <span class="assistant-float mb-3 block h-36 w-36">
+                        <img src="{{ asset('gambar/gambarchatbot.png') }}"
                              alt="Maskot asisten SMK Negeri 1 Bantul"
-                             width="408"
-                             height="612"
+                             width="1254"
+                             height="1254"
                              loading="lazy"
                              decoding="async"
                              class="h-full w-full object-contain drop-shadow-[0_10px_24px_rgba(15,23,42,0.16)]">
@@ -100,7 +100,7 @@
 
             {{-- Kolom ketik --}}
             <form data-assistant-form class="shrink-0 border-t border-slate-200 bg-white px-3 py-3">
-                <div class="flex items-end gap-2 rounded-2xl border border-slate-200 bg-surface-muted px-3 py-2 transition-colors focus-within:border-brand-500 focus-within:bg-white">
+                <div class="flex items-end gap-2 rounded-xl border border-slate-200 bg-surface-muted px-3 py-2 transition-colors focus-within:border-brand-500 focus-within:bg-white">
                     <label for="assistant-input" class="sr-only">Tulis pertanyaan</label>
                     <textarea id="assistant-input"
                               data-assistant-input
@@ -133,10 +133,10 @@
                 aria-expanded="false"
                 aria-controls="assistant-panel">
             <span class="assistant-avatar h-12 w-12">
-                <img src="{{ asset('gambar/asisten/maskot.png') }}"
+                <img src="{{ asset('gambar/gambarchatbot.png') }}"
                      alt=""
-                     width="408"
-                     height="612"
+                     width="1254"
+                     height="1254"
                      decoding="async">
             </span>
 

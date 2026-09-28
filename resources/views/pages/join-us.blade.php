@@ -18,14 +18,14 @@
             <p class="join-hero-subtitle">{{ ($content['hero_subtitle'] ?? null) }}</p>
 
             <div class="join-hero-actions">
-                <x-button href="{{ ($content['hero_primary_url'] ?? null) }}" variant="accent" size="lg" icon="arrow-right">
-                    {{ ($content['hero_primary_label'] ?? null) }}
+                <x-button href="{{ ($content['hero_cta_primary_url'] ?? null) }}" variant="accent" size="lg" icon="arrow-right">
+                    {{ ($content['hero_cta_primary_label'] ?? null) }}
                 </x-button>
-                <x-button href="{{ ($content['hero_secondary_url'] ?? null) }}" variant="outline-light" size="lg" icon="download">
-                    {{ ($content['hero_secondary_label'] ?? null) }}
+                <x-button href="{{ ($content['hero_cta_secondary_url'] ?? null) }}" variant="outline-light" size="lg" icon="download">
+                    {{ ($content['hero_cta_secondary_label'] ?? null) }}
                 </x-button>
-                <x-button href="{{ ($content['hero_tertiary_url'] ?? null) }}" variant="ghost" size="lg" icon="phone">
-                    {{ ($content['hero_tertiary_label'] ?? null) }}
+                <x-button href="{{ ($content['hero_cta_tertiary_url'] ?? null) }}" variant="ghost-light" size="lg" icon="phone">
+                    {{ ($content['hero_cta_tertiary_label'] ?? null) }}
                 </x-button>
             </div>
 
@@ -249,7 +249,7 @@
         <div class="container-page">
             <div class="join-cta">
                 <h2 class="join-cta-title">{{ ($content['cta_title'] ?? null) }}</h2>
-                <p class="join-cta-desc">{{ ($content['cta_description'] ?? null) }}</p>
+                <p class="join-cta-desc">{{ ($content['cta_subtitle'] ?? null) }}</p>
                 <div class="join-cta-actions">
                     <x-button href="{{ ($content['cta_primary_url'] ?? null) }}" variant="accent" size="lg" icon="arrow-right">
                         {{ ($content['cta_primary_label'] ?? null) }}

@@ -10,7 +10,7 @@
                  subtitle="Peta dan lokasi SMK Negeri 1 Bantul"
                  :items="['School Map' => null]" />
 
-    <section class="bg-white py-16 lg:py-24">
+    <section class="bg-white py-10 lg:py-14">
         <div class="container-page">
             <x-empty-state class="mx-auto max-w-3xl" icon="map"
                           message="Halaman School Map sedang disiapkan."

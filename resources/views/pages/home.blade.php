@@ -14,36 +14,36 @@
                   :subtitle="$hero['subtitle'] ?? null" />
 
     {{-- ============================ SAMBUTAN KEPALA SEKOLAH ============================ --}}
-    <section class="bg-white py-16 lg:py-24" aria-labelledby="sambutan-kepala-sekolah">
+    <section class="bg-white py-12 lg:py-16" aria-labelledby="sambutan-kepala-sekolah">
         <div class="container-page">
-            <div class="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-                <div class="reveal" data-reveal>
-                    <div class="relative mx-auto max-w-md lg:max-w-none">
-                        <div class="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-brand-100 to-accent-100" aria-hidden="true"></div>
-                        <div class="relative overflow-hidden rounded-[1.75rem] bg-slate-100 shadow-card">
-                            <img src="{{ asset($greeting['photo']) }}"
-                                 data-fallback="{{ asset('images/placeholder.svg') }}"
-                                 alt="{{ $greeting['name'] }}"
-                                 loading="lazy" decoding="async" width="600" height="700"
-                                 class="aspect-4/5 w-full object-cover">
-                        </div>
+            <div class="grid gap-8 lg:grid-cols-12 lg:gap-10">
+                {{-- Foto --}}
+                <div class="reveal lg:col-span-4" data-reveal>
+                    <div class="relative overflow-hidden rounded-xl bg-slate-100">
+                        <img src="{{ asset($greeting['photo']) }}"
+                             data-fallback="{{ asset('images/placeholder.svg') }}"
+                             alt="{{ $greeting['name'] }}"
+                             loading="lazy" decoding="async" width="600" height="700"
+                             class="aspect-4/5 w-full object-cover">
                     </div>
                 </div>
 
-                <div class="reveal" data-reveal>
-                    <span class="badge bg-brand-50 text-brand-700">
-                        <x-icon name="user" class="h-3.5 w-3.5" />
+                {{-- Informasi + isi sambutan --}}
+                <div class="reveal lg:col-span-8" data-reveal>
+                    <p class="text-xs font-semibold tracking-[0.14em] text-brand-700 uppercase">
                         Sambutan Kepala Sekolah
-                    </span>
+                    </p>
 
-                    <h2 id="sambutan-kepala-sekolah" class="mt-3 text-balance text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+                    <h2 id="sambutan-kepala-sekolah" class="mt-1.5 text-xl font-bold tracking-tight text-ink sm:text-2xl">
                         {{ $greeting['name'] }}
                     </h2>
-                    <p class="mt-1 text-sm font-medium text-ink-subtle">
+                    <p class="mt-0.5 text-sm font-medium text-ink-subtle">
                         {{ $greeting['position'] }}
                     </p>
 
-                    <div class="prose-school mt-5 space-y-4">
+                    <div class="mt-4 h-px w-12 bg-accent-400" aria-hidden="true"></div>
+
+                    <div class="prose-school mt-4 space-y-3.5">
                         @foreach($greeting['paragraphs'] as $paragraph)
                             <p>{{ $paragraph }}</p>
                         @endforeach
@@ -54,32 +54,34 @@
     </section>
 
     {{-- ================================ BERITA TERBARU ================================ --}}
-    <section class="bg-surface-muted py-16 lg:py-24" aria-labelledby="berita-terbaru">
+    <section class="border-t border-slate-200 bg-surface-muted py-12 lg:py-16" aria-labelledby="berita-terbaru">
         <div class="container-page">
-            <div class="flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-end">
-                <x-section-title eyebrow="Informasi" title="BERITA TERBARU" id="berita-terbaru"
+            <div class="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+                <x-section-title eyebrow="Informasi" title="Berita Terbaru" id="berita-terbaru"
                                subtitle="Kabar terbaru kegiatan, program, dan informasi sekolah." />
-                <x-button href="{{ route('informasi.index') }}" variant="outline" size="md" icon="arrow-right" class="shrink-0">
-                    SHOW MORE
+                <x-button href="{{ route('informasi.index') }}" variant="outline" size="sm" iconRight="arrow-right" class="shrink-0">
+                    Lihat semua berita
                 </x-button>
             </div>
 
             @if($featuredNews->isNotEmpty())
-                <div class="mt-10 grid gap-5 lg:grid-cols-3 lg:gap-6">
-                    <div class="reveal lg:col-span-2" data-reveal>
-                        <x-news-card :news="$featuredNews->first()" variant="feature" />
+                <div class="mt-7 grid gap-5 lg:grid-cols-12 lg:gap-6">
+                    <div class="reveal lg:col-span-7" data-reveal>
+                        <x-news-card :news="$featuredNews->first()" variant="feature" class="h-full" />
                     </div>
 
-                    <div class="space-y-3.5">
-                        @foreach($sideNews as $item)
-                            <div class="reveal" data-reveal>
-                                <x-news-card :news="$item" />
-                            </div>
-                        @endforeach
+                    <div class="lg:col-span-5">
+                        <div class="flex h-full flex-col divide-y divide-slate-200 border-y border-slate-200 lg:border-t-0">
+                            @foreach($sideNews as $item)
+                                <div class="reveal flex flex-1 items-center py-4 first:pt-0 last:pb-0 lg:py-5" data-reveal>
+                                    <x-news-card :news="$item" class="w-full" />
+                                </div>
+                            @endforeach
+                        </div>
                     </div>
                 </div>
             @else
-                <x-empty-state class="mt-10" icon="document-text"
+                <x-empty-state class="mt-7" icon="document-text"
                               message="Belum ada berita yang dipublikasikan."
                               hint="Berita akan tampil di sini setelah ditambahkan melalui admin." />
             @endif
@@ -87,26 +89,24 @@
     </section>
 
     {{-- ==================================== KERJA SAMA ==================================== --}}
-    <section class="bg-surface-muted py-16 lg:py-24" aria-labelledby="kerja-sama">
+    <section class="border-t border-slate-200 bg-white py-12 lg:py-16" aria-labelledby="kerja-sama">
         <div class="container-page">
-            <x-section-title eyebrow="Mitra" title="KERJA SAMA" id="kerja-sama" align="center"
+            <x-section-title eyebrow="Mitra" title="Kerja Sama" id="kerja-sama"
                            subtitle="Kemitraan sekolah dengan industri dan institusi untuk pengalaman belajar peserta didik." />
 
             @if(count($partners) > 0)
-                <div class="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-6 lg:gap-4">
+                <div class="mt-7 grid grid-cols-3 gap-px overflow-hidden rounded-xl border border-slate-200 bg-slate-200 sm:grid-cols-4 lg:grid-cols-6">
                     @foreach($partners as $partner)
-                        <div class="reveal" data-reveal>
-                            <div class="flex h-24 flex-col items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-white p-3 text-center transition-all duration-300 ease-out-expo hover:-translate-y-1 hover:border-brand-200 hover:shadow-card">
-                                <img src="{{ $partner['url'] }}" alt="{{ $partner['name'] }}"
-                                     loading="lazy" decoding="async"
-                                     data-fallback="{{ asset('images/placeholder.svg') }}"
-                                     class="h-14 w-full object-contain">
-                            </div>
+                        <div class="reveal flex h-20 items-center justify-center bg-white p-3 sm:h-24" data-reveal>
+                            <img src="{{ $partner['url'] }}" alt="{{ $partner['name'] }}"
+                                 loading="lazy" decoding="async"
+                                 data-fallback="{{ asset('images/placeholder.svg') }}"
+                                 class="max-h-12 w-full object-contain sm:max-h-14">
                         </div>
                     @endforeach
                 </div>
             @else
-                <x-empty-state class="mt-10" icon="globe"
+                <x-empty-state class="mt-7" icon="globe"
                               message="Belum ada data mitra kerja sama."
                               hint="Tambahkan logo mitra pada folder public/gambar/kerjasama." />
             @endif
@@ -121,29 +121,29 @@
                         ->values();
                 @endphp
 
-                <div class="mt-12 border-t border-slate-200 pt-8">
-                    <p class="text-center text-xs font-semibold tracking-widest text-ink-subtle uppercase">
+                <div class="mt-10 border-t border-slate-200 pt-7">
+                    <p class="text-xs font-semibold tracking-[0.14em] text-ink-subtle uppercase">
                         Media Sosial Resmi
                     </p>
-                    <div class="mt-6 flex flex-wrap items-start justify-center gap-6 sm:gap-8">
+                    <div class="mt-5 flex flex-wrap items-start gap-5 sm:gap-7">
                         @foreach($homeSocials as $social)
                             <a href="{{ $social['url'] }}" target="_blank" rel="noopener noreferrer"
                                aria-label="{{ $social['name'] }} — {{ $social['handle'] }}"
                                title="{{ $social['name'] }} — {{ $social['handle'] }}"
-                               class="group flex w-28 flex-col items-center gap-3">
+                               class="group flex w-20 flex-col items-center gap-2">
                                 @if($social['logo'] ?? null)
-                                    <span class="flex h-24 w-24 items-center justify-center overflow-hidden rounded-3xl bg-white shadow-card ring-1 ring-slate-200/70 transition-transform duration-200 ease-out-expo group-hover:-translate-y-1 group-hover:shadow-card-hover">
+                                    <span class="flex h-16 w-16 items-center justify-center overflow-hidden rounded-xl border border-slate-200 bg-white transition-colors duration-200 group-hover:border-brand-300">
                                         <img src="{{ asset($social['logo']) }}" alt="{{ $social['name'] }}"
-                                             loading="lazy" decoding="async" width="96" height="96"
+                                             loading="lazy" decoding="async" width="64" height="64"
                                              style="transform: scale({{ $social['zoom'] ?? 1 }});"
                                              class="h-full w-full object-contain">
                                     </span>
                                 @else
-                                    <span class="flex h-24 w-24 items-center justify-center rounded-3xl bg-[#25D366] text-white shadow-card transition-transform duration-200 ease-out-expo group-hover:-translate-y-1 group-hover:shadow-card-hover">
-                                        <x-icon :name="$social['icon']" class="h-11 w-11" />
+                                    <span class="flex h-16 w-16 items-center justify-center rounded-xl bg-[#25D366] text-white">
+                                        <x-icon :name="$social['icon']" class="h-8 w-8" />
                                     </span>
                                 @endif
-                                <span class="text-center text-sm font-semibold text-ink-muted transition-colors group-hover:text-ink">
+                                <span class="text-center text-xs font-medium text-ink-muted transition-colors group-hover:text-ink">
                                     {{ $social['name'] }}
                                 </span>
                             </a>

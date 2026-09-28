@@ -10,7 +10,7 @@
                  subtitle="Fasilitas pendukung kegiatan belajar dan mengajar"
                  :items="['Profil Sekolah' => null, 'Sarana Prasarana' => null]" />
 
-    <section class="bg-white py-14 lg:py-20">
+    <section class="bg-white py-10 lg:py-14">
         <div class="container-page">
             <x-empty-state class="mx-auto max-w-3xl" icon="building"
                           message="Data sarana dan prasarana akan ditampilkan di sini."

@@ -42,7 +42,7 @@ function avatarHtml() {
 
     return `
         <span class="assistant-avatar h-7 w-7 shrink-0" aria-hidden="true">
-            <img src="${escapeHtml(src)}" alt="" width="408" height="612" decoding="async">
+            <img src="${escapeHtml(src)}" alt="" width="1254" height="1254" decoding="async">
         </span>
     `;
 }

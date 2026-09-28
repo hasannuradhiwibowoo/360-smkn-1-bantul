@@ -9,20 +9,20 @@
 
 @php
     $alignClass = $align === 'center' ? 'items-center text-center mx-auto' : 'items-start text-left';
-    $headingClass = 'text-2xl font-bold tracking-tight text-ink sm:text-3xl lg:text-4xl';
+    $headingClass = 'text-[1.375rem] font-bold tracking-tight text-ink sm:text-[1.625rem]';
 @endphp
 
 <div class="reveal {{ $alignClass }} {{ $attributes->merge(['class' => $class]) }}" data-reveal>
     @if($eyebrow)
-        <span class="badge bg-brand-50 text-brand-700">{{ $eyebrow }}</span>
+        <p class="text-xs font-semibold tracking-[0.14em] text-brand-700 uppercase">{{ $eyebrow }}</p>
     @endif
 
     @if($title)
-        <{{ $level }} class="mt-2 {{ $headingClass }}">{{ $title }}</{{ $level }}>
+        <{{ $level }} class="{{ $eyebrow ? 'mt-1.5' : '' }} {{ $headingClass }}">{{ $title }}</{{ $level }}>
     @endif
 
     @if($subtitle)
-        <p class="mt-3 max-w-2xl text-pretty text-base leading-relaxed text-ink-muted {{ $align === 'center' ? 'mx-auto' : '' }}">
+        <p class="mt-2 max-w-xl text-pretty text-sm leading-relaxed text-ink-muted sm:text-[0.9375rem] {{ $align === 'center' ? 'mx-auto' : '' }}">
             {{ $subtitle }}
         </p>
     @endif

@@ -10,13 +10,13 @@
                  subtitle="Jejak prestasi siswa dan guru di berbagai kompetisi."
                  :items="['Informasi' => route('informasi.index'), 'Prestasi' => null]" />
 
-    <section class="bg-white py-12 lg:py-16">
+    <section class="bg-white py-10 lg:py-14">
         <div class="container-page">
 
             {{-- Pencarian (opsional) --}}
             <form method="GET" action="{{ route('informasi.prestasi') }}"
-                  class="flex flex-wrap items-center gap-2 rounded-2xl border border-slate-200 bg-slate-50/70 p-3">
-                <div class="relative min-w-0 flex-1">
+                  class="flex flex-wrap items-center gap-2 border-b border-slate-200 pb-4">
+                <div class="relative min-w-0 flex-1 basis-56">
                     <span class="pointer-events-none absolute inset-y-0 left-3 flex items-center">
                         <x-icon name="search" class="h-4 w-4 text-ink-subtle" />
                     </span>
@@ -46,25 +46,25 @@
                 @endif
             </form>
 
-            <div class="mt-8 flex items-center justify-between gap-3">
-                <h2 class="text-lg font-bold tracking-tight text-ink sm:text-xl">Prestasi Terbaru</h2>
-                <p class="text-sm text-ink-muted">
-                    Menampilkan <span class="font-semibold text-ink">{{ $achievements->total() }}</span> prestasi
+            <div class="mt-5 flex items-baseline justify-between gap-3">
+                <h2 class="text-lg font-bold tracking-tight text-ink">Prestasi Terbaru</h2>
+                <p class="text-xs text-ink-subtle">
+                    {{ $achievements->total() }} prestasi
                 </p>
             </div>
 
             @if($achievements->isNotEmpty())
-                <div class="mt-6 space-y-4">
+                <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                     @foreach($achievements as $achievement)
                         <div class="reveal" data-reveal>
-                            <x-achievement-card :achievement="$achievement" variant="row" class="w-full" />
+                            <x-achievement-card :achievement="$achievement" class="h-full" />
                         </div>
                     @endforeach
                 </div>
 
                 <x-pagination :paginator="$achievements" />
             @else
-                <x-empty-state class="mt-6" icon="trophy"
+                <x-empty-state class="mt-5" icon="trophy"
                               message="Belum ada prestasi yang tercatat."
                               hint="Prestasi akan tampil di sini setelah diisi melalui admin." />
             @endif
