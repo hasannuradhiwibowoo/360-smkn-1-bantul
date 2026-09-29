@@ -44,18 +44,25 @@
     @php
         /* Halaman yang diawali hero gelap: navbar transparan lalu putih blur saat scroll. */
         $hasDarkHero = View::hasSection('dark-hero');
+
+        /* Halaman imersif (mis. School Map): navbar tetap transparan & footer disembunyikan. */
+        $alwaysTransparentNavbar = View::hasSection('navbar-transparent');
     @endphp
 
-    <x-navbar :has-hero="$hasDarkHero" />
+    <x-navbar :has-hero="$hasDarkHero" :always-transparent="$alwaysTransparentNavbar" />
 
     <main id="main-content" class="{{ $hasDarkHero ? 'site-main-overlay' : '' }}">
         @include('partials.flash')
         @yield('content')
     </main>
 
-    <x-footer />
+    @unless(View::hasSection('no-footer'))
+        <x-footer />
+    @endunless
 
-    <x-assistant-widget />
+    @unless(View::hasSection('no-assistant'))
+        <x-assistant-widget />
+    @endunless
 
     @stack('scripts')
 </body>

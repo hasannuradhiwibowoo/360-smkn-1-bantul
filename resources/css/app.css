@@ -313,6 +313,26 @@
     }
     .site-navbar.is-scrolled .nav-toggle:hover { background-color: var(--color-slate-50); }
 
+    /* --- Navbar tembus pandang penuh (halaman imersif): tetap transparan walau di-scroll --- */
+    .site-navbar.is-always-transparent,
+    .site-navbar.is-always-transparent.is-scrolled {
+        background-color: transparent;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        box-shadow: none;
+    }
+    .site-navbar.is-always-transparent .nav-brand-name { color: var(--color-white); }
+    .site-navbar.is-always-transparent .nav-link { color: color-mix(in oklab, var(--color-white) 88%, transparent); }
+    .site-navbar.is-always-transparent .nav-link:hover { color: var(--color-white); }
+    .site-navbar.is-always-transparent .nav-link-active { color: var(--color-white); }
+    .site-navbar.is-always-transparent .nav-link-active::after { background-color: var(--color-accent-400); }
+    .site-navbar.is-always-transparent .nav-toggle {
+        color: var(--color-white);
+        border-color: color-mix(in oklab, var(--color-white) 30%, transparent);
+        background-color: color-mix(in oklab, var(--color-white) 10%, transparent);
+    }
+    .site-navbar.is-always-transparent .nav-toggle:hover { background-color: color-mix(in oklab, var(--color-white) 20%, transparent); }
+
     /* --- Navbar selalu putih pada halaman tanpa hero gelap (mis. halaman error) --- */
     .site-navbar.is-solid {
         background-color: var(--color-white);

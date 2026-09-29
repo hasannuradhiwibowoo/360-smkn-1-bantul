@@ -13,11 +13,19 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('news', function (Blueprint $table) {
-            $table->string('location')->nullable()->after('description');
-            $table->string('involved')->nullable()->after('location');
-            $table->date('event_date')->nullable()->after('involved');
-        });
+        if (! Schema::hasColumn('news', 'location')) {
+            Schema::table('news', function (Blueprint $table) {
+                $table->string('location')->nullable()->after('description');
+                $table->string('involved')->nullable()->after('location');
+                $table->date('event_date')->nullable()->after('involved');
+            });
+        }
+
+        /* Status lama di luar enum (mis. 'archived') dinormalisasi lebih dulu,
+           agar salinan data saat rebuild tabel tidak melanggar CHECK constraint. */
+        DB::table('news')
+            ->whereNotIn('status', ['draft', 'published'])
+            ->update(['status' => 'published']);
 
         /* Tidak ada lagi konsep draf: seluruh berita langsung tampil. */
         Schema::table('news', function (Blueprint $table) {

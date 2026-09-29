@@ -15,8 +15,19 @@ return new class extends Migration
     {
         Schema::table('achievements', function (Blueprint $table) {
             $table->string('level', 100)->nullable()->change();
-            $table->string('location')->nullable()->after('level');
         });
+
+        if (! Schema::hasColumn('achievements', 'location')) {
+            Schema::table('achievements', function (Blueprint $table) {
+                $table->string('location')->nullable()->after('level');
+            });
+        }
+
+        /* Status lama di luar enum dinormalisasi lebih dulu agar rebuild tabel
+           tidak melanggar CHECK constraint. */
+        DB::table('achievements')
+            ->whereNotIn('status', ['draft', 'published'])
+            ->update(['status' => 'published']);
 
         /* Tidak ada lagi konsep draf/unggulan: seluruh prestasi langsung tampil. */
         Schema::table('achievements', function (Blueprint $table) {

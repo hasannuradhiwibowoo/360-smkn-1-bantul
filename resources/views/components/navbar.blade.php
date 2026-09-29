@@ -1,4 +1,4 @@
-@props(['transparent' => true, 'hasHero' => false])
+@props(['transparent' => true, 'hasHero' => false, 'alwaysTransparent' => false])
 
 @php
     $routeName = request()->route()?->getName() ?? '';
@@ -12,11 +12,11 @@
     $isPrestasi = in_array($routeName, ['informasi.prestasi', 'informasi.prestasi.show'], true);
 
     /* Transparan hanya bila halaman memiliki hero gelap di belakang navbar. */
-    $solid = ! $transparent || ! $hasHero;
+    $solid = ! $alwaysTransparent && (! $transparent || ! $hasHero);
 @endphp
 
 <header data-navbar
-        class="site-navbar w-full {{ $solid ? 'is-solid' : '' }}">
+        class="site-navbar w-full {{ $solid ? 'is-solid' : '' }} {{ $alwaysTransparent ? 'is-always-transparent' : '' }}">
     <div class="container-page">
         <div class="flex h-16 items-center justify-between gap-3 lg:h-18">
             {{-- Logo --}}
