@@ -29,8 +29,8 @@
     <div class="absolute inset-0 -z-10 bg-gradient-to-r from-slate-950/60 via-transparent to-slate-950/30"></div>
 
     <div class="container-page relative py-24 lg:py-32">
-        <div class="max-w-3xl">
-            <h1 class="text-[1.875rem] leading-[1.1] font-bold tracking-tight text-white motion-safe:animate-fade-up sm:text-5xl lg:text-[3.25rem]">
+        <div class="mx-auto max-w-3xl text-center">
+            <h1 class="text-balance text-[1.875rem] leading-[1.1] font-bold tracking-tight text-white motion-safe:animate-fade-up sm:text-5xl lg:text-[3.25rem]">
                 {{ $title }}
                 @if($titleAccent)
                     <span class="mt-1.5 block text-brand-300">
@@ -40,7 +40,7 @@
             </h1>
 
             @if($subtitle)
-                <p class="mt-5 max-w-xl text-pretty text-sm leading-relaxed text-slate-300 motion-safe:animate-fade-up sm:text-base">
+                <p class="mx-auto mt-5 max-w-xl text-pretty text-sm leading-relaxed text-slate-300 motion-safe:animate-fade-up sm:text-base">
                     {{ $subtitle }}
                 </p>
             @endif

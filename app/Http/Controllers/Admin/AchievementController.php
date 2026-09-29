@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Models\Achievement;
 use App\Support\Admin\ResourceField;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -37,17 +38,17 @@ class AchievementController extends ResourceController
 
     protected function indexRelations(): array
     {
-        return ['studyProgram:id,name,short_name'];
+        return [];
     }
 
     protected function searchable(): array
     {
-        return ['student_name', 'competition_name', 'rank'];
+        return ['student_name', 'competition_name', 'level', 'location'];
     }
 
     protected function sortable(): array
     {
-        return ['date', 'level'];
+        return ['date', 'created_at', 'level'];
     }
 
     /**
@@ -56,42 +57,34 @@ class AchievementController extends ResourceController
     public function fields(): array
     {
         return [
-            ResourceField::make('student_name', 'Nama Siswa', 'text', ['required' => true, 'width' => 6]),
-            ResourceField::make('class_name', 'Kelas', 'text', ['required' => false, 'width' => 6]),
-            ResourceField::select('study_program_id', 'Program keahlian', [], 'studyProgram', false),
-            ResourceField::make('competition_name', 'Nama Lomba', 'text', ['required' => true, 'width' => 8]),
-            ResourceField::make('competition_type', 'Jenis Lomba', 'text', ['required' => false, 'width' => 6]),
-            ResourceField::make('rank', 'Peringkat', 'text', ['required' => false, 'width' => 6, 'help' => 'Contoh: 1, 2, 3, Harapan 1.']),
-            ResourceField::select('level', 'Tingkat', self::LEVELS, true),
-            ResourceField::make('date', 'Tanggal', 'date', ['width' => 6, 'required' => true]),
-            ResourceField::select('status', 'Status', self::STATUSES, true),
-            ResourceField::image('image', 'Foto Dokumentasi', ''),
-            ResourceField::checkbox('is_featured', 'Tampilkan sebagai prestasi unggulan'),
-            ResourceField::textarea('description', 'Keterangan', false, 4),
+            ResourceField::image('image', 'Gambar Prestasi', 'Rasio 16:9, maksimal 2MB.'),
+            ResourceField::make('level', 'Tingkat Lomba', 'text', [
+                'required' => true,
+                'width' => 12,
+                'help' => 'Contoh: Kecamatan, Kabupaten, Provinsi, Nasional, Internasional.',
+            ]),
+            ResourceField::make('competition_name', 'Judul Lomba', 'text', ['required' => true, 'width' => 12]),
+            ResourceField::make('student_name', 'Nama Peserta / Kelompok', 'text', ['required' => true, 'width' => 12]),
+            ResourceField::textarea('description', 'Penjelasan Lomba', false, 3),
+            ResourceField::make('location', 'Lokasi', 'text', ['required' => false, 'width' => 12, 'inTable' => false, 'help' => 'Tempat perlombaan, contoh: Yogyakarta.']),
+            ResourceField::make('date', 'Tanggal', 'date', ['required' => true, 'width' => 12, 'help' => 'Cukup tanggal, bulan, dan tahun.']),
         ];
     }
 
-    public const LEVELS = [
-        'Kecamatan' => 'Kecamatan',
-        'Kabupaten' => 'Kabupaten',
-        'Provinsi' => 'Provinsi',
-        'Nasional' => 'Nasional',
-        'Internasional' => 'Internasional',
-    ];
-
-    public const STATUSES = ['draft' => 'Draf', 'published' => 'Terbit', 'archived' => 'Arsip'];
-
-    protected function slugSource(): string
+    public function describe(Model $record): string
     {
-        return 'competition_name';
+        return (string) ($record->competition_name ?: 'ID '.$record->getKey());
     }
 
-    public function options(): array
+    public function rowActions(Model $record): array
     {
-        return [
-            'level' => self::LEVELS,
-            'status' => self::STATUSES,
-        ];
+        return [[
+            'url' => route('informasi.prestasi.show', $record),
+            'icon' => 'eye',
+            'title' => 'Lihat di website',
+            'class' => 'bg-slate-100 text-slate-600 hover:bg-slate-200',
+            'target' => 'blank',
+        ]];
     }
 
     public function destroy(Request $request, string $id): RedirectResponse

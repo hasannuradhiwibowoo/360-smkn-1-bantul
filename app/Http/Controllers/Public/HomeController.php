@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Public;
 
 use App\Http\Controllers\Controller;
+use App\Models\Achievement;
 use App\Models\News;
 use App\Models\Subject;
 use App\Models\Teacher;
@@ -20,15 +21,19 @@ class HomeController extends Controller
     public function index(): View
     {
         $news = News::query()
-            ->published()->latest()
+            ->terbaru()
             ->take(5)
             ->get();
 
         return view('pages.home', [
             'hero' => config('school.hero'),
             'greeting' => config('school.greeting'),
-            'featuredNews' => $news->take(1),
+            'featuredNews' => $news->first(),
             'sideNews' => $news->slice(1),
+            'achievements' => Achievement::query()
+                ->terbaru()
+                ->take(3)
+                ->get(),
             'partners' => SchoolContent::partners(),
             'socials' => SchoolContent::socials(),
         ]);

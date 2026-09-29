@@ -381,17 +381,28 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    /* Scroll reveal */
+    /* Scroll reveal — hanya opacity + transform (composited, murah).
+       `will-change` tidak dipasang permanen agar memori GPU tidak menumpuk. */
     .reveal {
         opacity: 0;
-        transform: translateY(1.5rem);
-        transition: opacity 0.7s var(--ease-out-expo), transform 0.7s var(--ease-out-expo);
+        transform: translate3d(0, 1.5rem, 0);
+        transition: opacity 0.6s var(--ease-out-expo), transform 0.6s var(--ease-out-expo);
         transition-delay: var(--reveal-delay, 0ms);
     }
 
     .reveal.is-visible {
         opacity: 1;
-        transform: translateY(0);
+        transform: translate3d(0, 0, 0);
+    }
+
+    /* Logo mitra — sekali tampil, tidak dianimasikan ulang saat scroll naik-turun. */
+    .reveal[data-reveal-once] {
+        transform: translate3d(0, 1rem, 0);
+        transition-duration: 0.5s;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .reveal[data-reveal-once] { transform: none; }
     }
 
     /* Skeleton */

@@ -7,6 +7,10 @@
     $isProgram = str_starts_with($routeName, 'program-keahlian');
     $isLainnya = str_starts_with($routeName, 'lainnya.');
 
+    /* Halaman detail ikut menandai menu Berita/Prestasi tetap aktif. */
+    $isBerita = in_array($routeName, ['informasi.index', 'informasi.show'], true);
+    $isPrestasi = in_array($routeName, ['informasi.prestasi', 'informasi.prestasi.show'], true);
+
     /* Transparan hanya bila halaman memiliki hero gelap di belakang navbar. */
     $solid = ! $transparent || ! $hasHero;
 @endphp
@@ -49,9 +53,9 @@
 
                     <x-dropdown label="Informasi" :active="$isInfo">
                         <x-dropdown-item label="Berita" href="{{ route('informasi.index') }}" icon="document-text"
-                                        :active="$routeName === 'informasi.index'" />
+                                        :active="$isBerita" />
                         <x-dropdown-item label="Prestasi" href="{{ route('informasi.prestasi') }}" icon="trophy"
-                                        :active="$routeName === 'informasi.prestasi'" />
+                                        :active="$isPrestasi" />
                         <x-dropdown-item label="Download" href="{{ route('informasi.download') }}" icon="download"
                                         :active="$routeName === 'informasi.download'" />
                         <x-dropdown-item label="Berkas SPMB" href="{{ route('informasi.spmb') }}" icon="upload"

@@ -31,7 +31,6 @@ class DashboardController extends Controller
             ['label' => 'Berita', 'icon' => 'document-text', 'value' => News::query()->count(), 'route' => 'admin.news.index', 'tone' => 'brand'],
             ['label' => 'Prestasi', 'icon' => 'trophy', 'value' => Achievement::query()->count(), 'route' => 'admin.achievements.index', 'tone' => 'amber'],
             ['label' => 'Berkas Download', 'icon' => 'download', 'value' => Download::query()->count(), 'route' => 'admin.downloads.index', 'tone' => 'emerald'],
-            ['label' => 'Draf Berita', 'icon' => 'pencil', 'value' => News::query()->where('status', 'draft')->count(), 'route' => 'admin.news.index', 'tone' => 'violet'],
         ];
     }
 
@@ -41,8 +40,7 @@ class DashboardController extends Controller
     private function latestNews()
     {
         return News::query()
-            ->orderByDesc('published_at')
-            ->orderByDesc('id')
+            ->terbaru()
             ->limit(5)
             ->get();
     }
@@ -53,8 +51,7 @@ class DashboardController extends Controller
     private function latestAchievements()
     {
         return Achievement::query()
-            ->orderByDesc('date')
-            ->orderByDesc('id')
+            ->terbaru()
             ->limit(5)
             ->get(['id', 'student_name', 'competition_name', 'level', 'date']);
     }

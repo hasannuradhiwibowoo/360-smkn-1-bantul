@@ -4,7 +4,6 @@ namespace App\Http\Controllers\Admin;
 
 use App\Models\News;
 use App\Support\Admin\ResourceField;
-use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -44,63 +43,40 @@ class NewsController extends ResourceController
 
     protected function searchable(): array
     {
-        return ['title', 'description', 'author'];
+        return ['title', 'description', 'location', 'involved', 'content'];
     }
 
     protected function sortable(): array
     {
-        return ['published_at', 'title', 'created_at'];
-    }
-
-    protected function applyFilters(Builder $query, Request $request): void
-    {
-        $query->when($request->query('status'), fn (Builder $q, $value) => $q->where('status', $value))
-            ->when($request->query('category'), fn (Builder $q, $value) => $q->where('category', $value));
+        return ['created_at', 'event_date', 'title'];
     }
 
     /**
+     * Form 5W1H: apa, mengapa, di mana, kapan, siapa, bagaimana + gambar.
+     *
      * @return list<ResourceField>
      */
     public function fields(): array
     {
         return [
-            ResourceField::make('title', 'Judul Berita', 'text', ['required' => true, 'width' => 8]),
-            ResourceField::make('slug', 'Slug URL', 'slug', ['required' => false, 'width' => 4, 'help' => 'Kosongkan untuk otomatis.']),
-            ResourceField::make('category', 'Kategori', 'text', ['required' => false, 'width' => 6, 'help' => 'Contoh: Prestasi, Kegiatan, Pengumuman.']),
-            ResourceField::make('author', 'Penulis', 'text', ['required' => false, 'width' => 6, 'help' => 'Kosongkan untuk memakai nama akun.']),
-            ResourceField::make('published_at', 'Tanggal Terbit', 'datetime', ['width' => 6]),
-            ResourceField::select('status', 'Status', self::STATUSES, true),
-            ResourceField::image('image', 'Gambar Utama', 'Rasio 16:9, maksimal 2MB.'),
-            ResourceField::textarea('description', 'Ringkasan', false, 3),
-            ResourceField::textarea('content', 'Isi Berita', true, 4),
-            ResourceField::textarea('meta_description', 'Meta Description (SEO)', false, 2),
-            ResourceField::make('meta_title', 'Meta Title (SEO)', 'text', ['required' => false, 'width' => 6, 'inTable' => false]),
-            ResourceField::make('views', 'Jumlah Dilihat', 'integer', ['required' => false, 'width' => 6, 'inTable' => false]),
+            ResourceField::image('image', 'Gambar Berita', 'Rasio 16:9, maksimal 2MB.'),
+            ResourceField::make('title', 'Judul Berita', 'text', ['required' => true, 'width' => 12]),
+            ResourceField::textarea('description', 'Mengapa / Ringkasan', false, 3),
+            ResourceField::make('location', 'Lokasi', 'text', ['required' => false, 'width' => 12, 'inTable' => false, 'help' => 'Tempat kejadian, contoh: Yogyakarta.']),
+            ResourceField::make('event_date', 'Tanggal', 'date', ['required' => true, 'width' => 12, 'help' => 'Cukup tanggal, bulan, dan tahun.']),
+            ResourceField::make('involved', 'Siapa yang Terlibat', 'text', ['required' => false, 'width' => 12, 'inTable' => false, 'help' => 'Nama siswa, guru, kelas, atau pihak yang berkaitan.']),
+            ResourceField::textarea('content', 'Isi Berita', true, 6),
         ];
     }
 
-    public const STATUSES = ['draft' => 'Draf', 'published' => 'Terbit', 'archived' => 'Arsip'];
-
-    protected function slugSource(): string
+    public function describe(Model $record): string
     {
-        return 'title';
-    }
-
-    public function options(): array
-    {
-        return ['status' => self::STATUSES];
-    }
-
-    protected function afterWrite(Model $record, Request $request): void
-    {
-        if (blank($record->author)) {
-            $record->forceFill(['author' => $request->user()?->name])->save();
-        }
+        return (string) ($record->title ?: 'ID '.$record->getKey());
     }
 
     public function rowActions(Model $record): array
     {
-        if ($record->status !== 'published' || blank($record->slug)) {
+        if (blank($record->slug)) {
             return [];
         }
 

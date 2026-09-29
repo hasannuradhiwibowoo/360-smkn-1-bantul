@@ -43,6 +43,7 @@ Route::prefix('informasi')->name('informasi.')->group(function () {
     Route::get('/spmb', [SpmbController::class, 'index'])->name('spmb');
     Route::get('/download/{download}/file', [DownloadController::class, 'download'])->name('download.file');
     Route::get('/prestasi', [AchievementController::class, 'index'])->name('prestasi');
+    Route::get('/prestasi/{achievement}', [AchievementController::class, 'show'])->name('prestasi.show');
     Route::get('/{news:slug}', [NewsController::class, 'show'])->name('show');
 });
 

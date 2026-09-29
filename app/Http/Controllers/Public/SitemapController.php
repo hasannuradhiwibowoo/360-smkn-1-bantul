@@ -34,7 +34,7 @@ class SitemapController extends Controller
             'programs' => collect(SchoolContent::programs())
                 ->map(fn (array $program): string => route('program-keahlian.show', $program['slug']))
                 ->all(),
-            'news' => News::query()->published()->latest()->take(500)->get()->map(fn ($n) => route('informasi.show', $n))->all(),
+            'news' => News::query()->terbaru()->take(500)->get()->map(fn ($n) => route('informasi.show', $n))->all(),
             'organizations' => [],
         ])->header('Content-Type', 'application/xml; charset=UTF-8');
     }

@@ -54,7 +54,7 @@
     </section>
 
     {{-- ================================ BERITA TERBARU ================================ --}}
-    <section class="border-t border-slate-200 bg-surface-muted py-12 lg:py-16" aria-labelledby="berita-terbaru">
+    <section class="border-t border-slate-200 bg-white py-12 lg:py-16" aria-labelledby="berita-terbaru">
         <div class="container-page">
             <div class="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
                 <x-section-title eyebrow="Informasi" title="Berita Terbaru" id="berita-terbaru"
@@ -64,26 +64,55 @@
                 </x-button>
             </div>
 
-            @if($featuredNews->isNotEmpty())
-                <div class="mt-7 grid gap-5 lg:grid-cols-12 lg:gap-6">
+            @if($featuredNews)
+                <div class="mt-7 grid gap-6 lg:grid-cols-12 lg:gap-7">
                     <div class="reveal lg:col-span-7" data-reveal>
-                        <x-news-card :news="$featuredNews->first()" variant="feature" class="h-full" />
+                        <x-news-card :news="$featuredNews" variant="feature" :featured="true" />
                     </div>
 
-                    <div class="lg:col-span-5">
-                        <div class="flex h-full flex-col divide-y divide-slate-200 border-y border-slate-200 lg:border-t-0">
-                            @foreach($sideNews as $item)
-                                <div class="reveal flex flex-1 items-center py-4 first:pt-0 last:pb-0 lg:py-5" data-reveal>
-                                    <x-news-card :news="$item" class="w-full" />
-                                </div>
-                            @endforeach
+                    @if($sideNews->isNotEmpty())
+                        <div class="lg:col-span-5">
+                            <div class="flex h-full flex-col divide-y divide-slate-200 border-y border-slate-200 lg:border-t-0">
+                                @foreach($sideNews as $item)
+                                    <div class="reveal flex flex-1 items-center py-4 first:pt-0 last:pb-0 lg:py-5" data-reveal>
+                                        <x-news-card :news="$item" variant="side" class="w-full" />
+                                    </div>
+                                @endforeach
+                            </div>
                         </div>
-                    </div>
+                    @endif
                 </div>
             @else
                 <x-empty-state class="mt-7" icon="document-text"
-                              message="Belum ada berita yang dipublikasikan."
+                              message="Belum ada berita."
                               hint="Berita akan tampil di sini setelah ditambahkan melalui admin." />
+            @endif
+        </div>
+    </section>
+
+    {{-- ================================ PRESTASI TERBARU ================================ --}}
+    <section class="border-t border-slate-200 bg-white py-12 lg:py-16" aria-labelledby="prestasi-terbaru">
+        <div class="container-page">
+            <div class="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+                <x-section-title eyebrow="Informasi" title="Prestasi Terbaru" id="prestasi-terbaru"
+                               subtitle="Jejak prestasi siswa dan guru di berbagai kompetisi." />
+                <x-button href="{{ route('informasi.prestasi') }}" variant="outline" size="sm" iconRight="arrow-right" class="shrink-0">
+                    Lihat semua prestasi
+                </x-button>
+            </div>
+
+            @if($achievements->isNotEmpty())
+                <div class="mt-7 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                    @foreach($achievements as $achievement)
+                        <div class="reveal" data-reveal>
+                            <x-achievement-card :achievement="$achievement" class="h-full" />
+                        </div>
+                    @endforeach
+                </div>
+            @else
+                <x-empty-state class="mt-7" icon="trophy"
+                              message="Belum ada prestasi."
+                              hint="Prestasi akan tampil di sini setelah ditambahkan melalui admin." />
             @endif
         </div>
     </section>
@@ -95,16 +124,16 @@
                            subtitle="Kemitraan sekolah dengan industri dan institusi untuk pengalaman belajar peserta didik." />
 
             @if(count($partners) > 0)
-                <div class="mt-7 grid grid-cols-3 gap-px overflow-hidden rounded-xl border border-slate-200 bg-slate-200 sm:grid-cols-4 lg:grid-cols-6">
+                <ul class="mt-7 grid grid-cols-4 gap-x-5 gap-y-7 sm:gap-x-7 lg:grid-cols-6">
                     @foreach($partners as $partner)
-                        <div class="reveal flex h-20 items-center justify-center bg-white p-3 sm:h-24" data-reveal>
+                        <li class="reveal flex h-14 items-center justify-center sm:h-16" data-reveal data-reveal-once>
                             <img src="{{ $partner['url'] }}" alt="{{ $partner['name'] }}"
                                  loading="lazy" decoding="async"
                                  data-fallback="{{ asset('images/placeholder.svg') }}"
-                                 class="max-h-12 w-full object-contain sm:max-h-14">
-                        </div>
+                                 class="max-h-12 w-full object-contain transition-transform duration-300 ease-out-expo hover:-translate-y-0.5 sm:max-h-14">
+                        </li>
                     @endforeach
-                </div>
+                </ul>
             @else
                 <x-empty-state class="mt-7" icon="globe"
                               message="Belum ada data mitra kerja sama."

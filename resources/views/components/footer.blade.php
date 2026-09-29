@@ -127,9 +127,8 @@
     </div>
 
     <div class="border-t border-white/10">
-        <div class="container-page flex flex-col items-center justify-between gap-1.5 py-4 text-xs text-slate-500 sm:flex-row">
+        <div class="container-page py-4 text-center text-xs text-slate-500">
             <p>&copy; {{ date('Y') }} {{ $school['identity']['name'] ?? 'SMK Negeri 1 Bantul' }}. Seluruh hak cipta dilindungi.</p>
-            <p>Dibangun dengan Laravel</p>
         </div>
     </div>
 </footer>

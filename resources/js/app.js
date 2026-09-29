@@ -52,6 +52,27 @@ function confirmDialog() {
 Alpine.data('confirmDialog', confirmDialog);
 
 /* ==========================================================================
+   RICH EDITOR — konten kaya ringan untuk field konten/deskripsi panjang
+   ========================================================================== */
+Alpine.data('richEditor', () => ({
+    init() {
+        this.$nextTick(() => this.sync());
+    },
+
+    exec(command) {
+        this.$refs.editor.focus();
+        document.execCommand(command, false);
+        this.sync();
+    },
+
+    sync() {
+        if (this.$refs.input && this.$refs.editor) {
+            this.$refs.input.value = this.$refs.editor.innerHTML;
+        }
+    },
+}));
+
+/* ==========================================================================
    NAVBAR — sticky, scroll state, mobile drawer, keyboard accessible
    ========================================================================== */
 function initNavbar() {
@@ -202,7 +223,9 @@ function initNavbar() {
 /* ==========================================================================
    SCROLL REVEAL — IntersectionObserver, hemat performa
    - Urutan animasi mengikuti urutan elemen di dalam induknya (bukan indeks global).
-   - Animasi dijalankan ulang setiap kali elemen kembali masuk ke layar.
+   - Animasi dijalankan ulang setiap kali elemen kembali masuk ke layar,
+     kecuali elemen bertanda `data-reveal-once` (mis. grid logo mitra):
+     setelah tampil, observer dilepas supaya scroll tetap ringan.
    ========================================================================== */
 function initScrollReveal() {
     const items = qsa('[data-reveal]');
@@ -223,7 +246,7 @@ function initScrollReveal() {
 
     groups.forEach((siblings) => {
         siblings.forEach((el, index) => {
-            el.style.setProperty('--reveal-delay', `${Math.min(index, 6) * 80}ms`);
+            el.style.setProperty('--reveal-delay', `${Math.min(index, 5) * 60}ms`);
         });
     });
 
@@ -232,6 +255,10 @@ function initScrollReveal() {
             entries.forEach((entry) => {
                 if (entry.isIntersecting) {
                     entry.target.classList.add('is-visible');
+
+                    if (entry.target.hasAttribute('data-reveal-once')) {
+                        observer.unobserve(entry.target);
+                    }
                 } else {
                     /* Elemen keluar layar → reset agar animasi berjalan lagi saat muncul kembali. */
                     entry.target.classList.remove('is-visible');
@@ -584,24 +611,3 @@ if (document.readyState === 'loading') {
 }
 
 export { initNavbar, initScrollReveal, initHeroVideo, initModals, initTeacherFilter, initAssistant };
-
-/* ==========================================================================
-   RICH EDITOR — konten kaya ringan untuk field konten/deskripsi panjang
-   ========================================================================== */
-Alpine.data('richEditor', () => ({
-    init() {
-        this.$nextTick(() => this.sync());
-    },
-
-    exec(command) {
-        this.$refs.editor.focus();
-        document.execCommand(command, false);
-        this.sync();
-    },
-
-    sync() {
-        if (this.$refs.input && this.$refs.editor) {
-            this.$refs.input.value = this.$refs.editor.innerHTML;
-        }
-    },
-}));

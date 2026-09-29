@@ -7,7 +7,7 @@
 @section('content')
 
     {{-- Kartu statistik --}}
-    <div class="grid grid-cols-2 gap-4 lg:grid-cols-4">
+    <div class="grid grid-cols-3 gap-4">
         @foreach ($counts as $stat)
             <a href="{{ route($stat['route']) }}"
                class="card card-hover group p-4 sm:p-5">
@@ -68,13 +68,12 @@
                                         {{ $item->title }}
                                     </a>
                                     <p class="mt-0.5 truncate text-xs text-ink-subtle">
-                                        {{ $item->category ?? 'Tanpa kategori' }}
-                                        @if ($item->published_at)
-                                            &middot; {{ $item->published_at->translatedFormat('d M Y') }}
+                                        @if ($item->location)
+                                            {{ $item->location }} &middot;
                                         @endif
+                                        {{ $item->created_at->translatedFormat('d M Y') }}
                                     </p>
                                 </div>
-                                <x-status-badge :status="$item->status" />
                             </li>
                         @endforeach
                     </ul>
