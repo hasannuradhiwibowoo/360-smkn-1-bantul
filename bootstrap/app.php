@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Middleware\EnsureUserCanAccessAdmin;
+use App\Http\Middleware\SecurityHeaders;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -24,7 +25,13 @@ return Application::configure(basePath: dirname(__DIR__))
             'admin' => EnsureUserCanAccessAdmin::class,
         ]);
 
-        /* Pengguna yang sudah login dan membuka /login diarahkan ke panel admin,
+        $middleware->append(SecurityHeaders::class);
+
+        /* Panel admin hanya bisa dicapai setelah melewati halaman /login/admin.
+           Pengunjung yang belum login selalu diarahkan ke sana, bukan ke /admin. */
+        $middleware->redirectGuestsTo(fn (): string => route('admin.login'));
+
+        /* Pengguna yang sudah login dan membuka /login/admin diarahkan ke panel admin,
            bukan ke beranda. Ini mencegah "kembali ke beranda" saat ingin masuk admin lagi. */
         $middleware->redirectUsersTo(fn (): string => route('admin.dashboard'));
     })

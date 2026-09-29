@@ -21,7 +21,7 @@ class EnsureUserCanAccessAdmin
                 return response()->json(['message' => 'Unauthenticated.'], 401);
             }
 
-            return redirect()->guest(route('login'));
+            return redirect()->guest(route('admin.login'));
         }
 
         if (! $user->canAccessAdmin()) {
@@ -35,8 +35,8 @@ class EnsureUserCanAccessAdmin
             $request->session()->regenerateToken();
 
             return redirect()
-                ->route('login')
-                ->withErrors(['email' => 'Akun Anda tidak memiliki akses ke panel administration.']);
+                ->route('admin.login')
+                ->withErrors(['username' => 'Akun Anda tidak memiliki akses ke panel administration.']);
         }
 
         return $next($request);

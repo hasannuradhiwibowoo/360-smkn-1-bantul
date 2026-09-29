@@ -17,9 +17,11 @@ class LoginRequest extends FormRequest
     private const MAX_ATTEMPTS = 5;
 
     /**
-     * Lamanya penguncian dalam detik.
+     * Lamanya penguncian dalam detik. Nilai ini jauh lebih panjang daripada
+     * jendela login biasa, sehingga penyerang tidak bisa lolos dari rate
+     * limiter hanya dengan menunggu satu menit lalu mencoba lagi.
      */
-    private const DECAY_SECONDS = 60;
+    private const DECAY_SECONDS = 300;
 
     public function authorize(): bool
     {

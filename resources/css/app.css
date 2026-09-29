@@ -6,6 +6,12 @@
 /* Dokumen pengetahuan asisten bukan sumber kelas Tailwind. */
 @source not '../knowledge';
 
+/* Elemen ber-x-cloak disembunyikan sampai Alpine selesai inisialisasi,
+   supaya tidak ada kedipan konten sebelum state terbaca. */
+[x-cloak] {
+    display: none !important;
+}
+
 /* ==========================================================================
    DESIGN TOKENS — SMK NEGERI 1 BANTUL
    Single source of truth untuk warna, tipografi, radius, shadow, animasi.

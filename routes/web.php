@@ -74,11 +74,20 @@ Route::get('/robots.txt', [SitemapController::class, 'robots'])->name('robots');
 |--------------------------------------------------------------------------
 */
 
+/*
+| Halaman login diletakkan di /login/admin, bukan /login atau /admin/login,
+| supaya URL panel admin tidak mudah ditebak oleh pemindai otomatis.
+| Route lama (/login dan /admin/login) sengaja dihapus agar tidak menjadi
+| pintu masuk alternatif. Admin wajib melewati halaman ini sebelum /admin.
+*/
 Route::middleware('guest')->group(function () {
-    Route::get('/login', [AuthenticatedSessionController::class, 'create'])->name('login');
-    Route::post('/login', [AuthenticatedSessionController::class, 'store'])->name('login.store');
+    Route::get('/login/admin', [AuthenticatedSessionController::class, 'create'])->name('admin.login');
 
-    Route::redirect('/admin/login', '/login')->name('login.admin');
+    /* throttle di sini membatasi percobaan per IP, sebagai lapisan kedua di
+       samping rate limiter per username + IP di dalam LoginRequest. */
+    Route::post('/login/admin', [AuthenticatedSessionController::class, 'store'])
+        ->middleware('throttle:20,1')
+        ->name('admin.login.store');
 });
 
 Route::middleware('auth')->group(function () {

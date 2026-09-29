@@ -20,7 +20,7 @@ class LoginTest extends TestCase
 
     public function test_login_page_renders_username_field(): void
     {
-        $this->get(route('login'))
+        $this->get(route('admin.login'))
             ->assertOk()
             ->assertSee('name="username"', false)
             ->assertDontSee('name="email"', false)
@@ -31,7 +31,7 @@ class LoginTest extends TestCase
     {
         $user = $this->activeAdmin();
 
-        $this->post(route('login.store'), [
+        $this->post(route('admin.login.store'), [
             'username' => $user->username,
             'password' => 'rahasia-admin',
         ])->assertRedirect(route('admin.dashboard'));
@@ -43,7 +43,7 @@ class LoginTest extends TestCase
     {
         $user = $this->activeAdmin();
 
-        $this->post(route('login.store'), [
+        $this->post(route('admin.login.store'), [
             'username' => strtoupper($user->username),
             'password' => 'rahasia-admin',
         ])->assertRedirect(route('admin.dashboard'));
@@ -55,12 +55,12 @@ class LoginTest extends TestCase
     {
         $user = $this->activeAdmin();
 
-        $this->from(route('login'))
-            ->post(route('login.store'), [
+        $this->from(route('admin.login'))
+            ->post(route('admin.login.store'), [
                 'username' => $user->username,
                 'password' => 'salah-total',
             ])
-            ->assertRedirect(route('login'))
+            ->assertRedirect(route('admin.login'))
             ->assertSessionHasErrors('username');
 
         $this->assertGuest();
@@ -68,8 +68,8 @@ class LoginTest extends TestCase
 
     public function test_login_rejects_username_with_invalid_characters(): void
     {
-        $this->from(route('login'))
-            ->post(route('login.store'), [
+        $this->from(route('admin.login'))
+            ->post(route('admin.login.store'), [
                 'username' => 'admin@mail.com',
                 'password' => 'rahasia-admin',
             ])
@@ -82,8 +82,8 @@ class LoginTest extends TestCase
     {
         $user = $this->activeAdmin(['is_active' => false]);
 
-        $this->from(route('login'))
-            ->post(route('login.store'), [
+        $this->from(route('admin.login'))
+            ->post(route('admin.login.store'), [
                 'username' => $user->username,
                 'password' => 'rahasia-admin',
             ])
@@ -96,12 +96,33 @@ class LoginTest extends TestCase
     {
         $user = $this->activeAdmin(['role' => User::ROLE_STAFF]);
 
-        $this->from(route('login'))
-            ->post(route('login.store'), [
+        $this->from(route('admin.login'))
+            ->post(route('admin.login.store'), [
                 'username' => $user->username,
                 'password' => 'rahasia-admin',
             ])
             ->assertSessionHasErrors('username');
+
+        $this->assertGuest();
+    }
+
+    public function test_repeated_failures_lock_the_username_out(): void
+    {
+        $user = $this->activeAdmin();
+
+        foreach (range(1, 5) as $ignored) {
+            $this->post(route('admin.login.store'), [
+                'username' => $user->username,
+                'password' => 'salah-total',
+            ]);
+        }
+
+        $response = $this->post(route('admin.login.store'), [
+            'username' => $user->username,
+            'password' => 'rahasia-admin',
+        ]);
+
+        $response->assertSessionHasErrors('username');
 
         $this->assertGuest();
     }

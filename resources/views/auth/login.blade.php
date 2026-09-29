@@ -61,53 +61,66 @@
                     </a>
                 </div>
 
-                <div class="mt-10 lg:mt-0">
-                    <h2 class="text-2xl font-bold tracking-tight text-ink">Masuk ke Akun Anda</h2>
-                    <p class="mt-2 text-sm text-ink-muted">
-                        Gunakan username dan kata sandi yang diberikan administrator.
-                    </p>
+                <div class="mt-10 rounded-2xl border border-slate-200 bg-white p-6 shadow-card-hover sm:p-8 lg:mt-0">
+
+                    <div>
+                        <h2 class="text-2xl font-bold tracking-tight text-ink">Masuk ke Akun Anda</h2>
+                        <p class="mt-2 text-sm text-ink-muted">
+                            Gunakan username dan kata sandi yang diberikan administrator.
+                        </p>
+                    </div>
+
+                    @include('partials.flash')
+
+                    <form method="POST" action="{{ route('admin.login.store') }}" class="mt-8 space-y-5">
+                        @csrf
+
+                        <div>
+                            <label for="username" class="form-label">Username</label>
+                            <input id="username" name="username" type="text" autocomplete="username"
+                                   autocapitalize="none" spellcheck="false"
+                                   required autofocus value="{{ old('username') }}"
+                                   @error('username') aria-invalid="true" aria-describedby="username-error" @enderror
+                                   class="form-input @error('username') border-red-300 @enderror">
+                            @error('username')
+                                <p id="username-error" class="error-message">{{ $message }}</p>
+                            @enderror
+                        </div>
+
+                        <div x-data="{ show: false }">
+                            <label for="password" class="form-label">Kata Sandi</label>
+                            <div class="relative">
+                                <input id="password" name="password" :type="show ? 'text' : 'password'"
+                                       autocomplete="current-password"
+                                       required
+                                       @error('password') aria-invalid="true" aria-describedby="password-error" @enderror
+                                       class="form-input pr-11 @error('password') border-red-300 @enderror">
+                                <button type="button" @click="show = !show"
+                                        class="absolute inset-y-0 right-0 flex w-11 items-center justify-center rounded-r-xl text-ink-subtle transition hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-inset"
+                                        :aria-label="show ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'"
+                                        :aria-pressed="show ? 'true' : 'false'">
+                                    <x-icon name="eye" class="h-5 w-5" x-show="!show" />
+                                    <x-icon name="eye-slash" class="h-5 w-5" x-show="show" x-cloak />
+                                </button>
+                            </div>
+                            @error('password')
+                                <p id="password-error" class="error-message">{{ $message }}</p>
+                            @enderror
+                        </div>
+
+                        <label class="flex cursor-pointer items-center gap-2.5 text-sm text-ink-muted">
+                            <input type="checkbox" name="remember" value="1"
+                                   class="form-checkbox"
+                                   @checked(old('remember'))>
+                            <span>Ingat saya di perangkat ini</span>
+                        </label>
+
+                        <button type="submit" class="btn btn-primary btn-md w-full justify-center">
+                            <x-icon name="login" class="h-4 w-4" />
+                            <span>Masuk</span>
+                        </button>
+                    </form>
                 </div>
-
-                @include('partials.flash')
-
-                <form method="POST" action="{{ route('login.store') }}" class="mt-8 space-y-5">
-                    @csrf
-
-                    <div>
-                        <label for="username" class="form-label">Username</label>
-                        <input id="username" name="username" type="text" autocomplete="username"
-                               autocapitalize="none" spellcheck="false"
-                               required autofocus value="{{ old('username') }}"
-                               @error('username') aria-invalid="true" aria-describedby="username-error" @enderror
-                               class="form-input @error('username') border-red-300 @enderror">
-                        @error('username')
-                            <p id="username-error" class="error-message">{{ $message }}</p>
-                        @enderror
-                    </div>
-
-                    <div>
-                        <label for="password" class="form-label">Kata Sandi</label>
-                        <input id="password" name="password" type="password" autocomplete="current-password"
-                               required
-                               @error('password') aria-invalid="true" aria-describedby="password-error" @enderror
-                               class="form-input @error('password') border-red-300 @enderror">
-                        @error('password')
-                            <p id="password-error" class="error-message">{{ $message }}</p>
-                        @enderror
-                    </div>
-
-                    <label class="flex cursor-pointer items-center gap-2.5 text-sm text-ink-muted">
-                        <input type="checkbox" name="remember" value="1"
-                               class="form-checkbox"
-                               @checked(old('remember'))>
-                        <span>Ingat saya di perangkat ini</span>
-                    </label>
-
-                    <button type="submit" class="btn btn-primary btn-md w-full justify-center">
-                        <x-icon name="login" class="h-4 w-4" />
-                        <span>Masuk</span>
-                    </button>
-                </form>
 
                 <p class="mt-8 text-center text-sm text-ink-muted">
                     <a href="{{ route('beranda') }}" class="inline-flex items-center gap-1.5 font-medium text-brand-700 transition hover:text-brand-800">
