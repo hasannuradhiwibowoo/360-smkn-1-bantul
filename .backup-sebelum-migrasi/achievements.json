@@ -1,0 +1,19 @@
+[
+    {
+        "id": 1,
+        "student_name": "guwa",
+        "class_name": "ix",
+        "study_program_id": 6,
+        "competition_name": "ngck nama",
+        "competition_type": "ngck jenis",
+        "rank": "peringkat",
+        "level": "Internasional",
+        "image": "image\/WsR7zbveCTr9Vuf43afzqfdeVuSaaFFIUB67N1LM.png",
+        "date": "2026-09-17",
+        "description": "keterangan",
+        "is_featured": 1,
+        "status": "published",
+        "created_at": "2026-09-29 00:33:38",
+        "updated_at": "2026-09-29 00:33:38"
+    }
+]

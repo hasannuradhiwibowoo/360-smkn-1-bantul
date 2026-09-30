@@ -22,35 +22,74 @@ class JoinUsSeeder extends Seeder
     public function run(): void
     {
         $this->seedBenefits();
+        $this->seedAlur();
+        $this->seedFaq();
         $this->seedOrganizations();
         $this->seedNormadaTeachers();
     }
 
     /**
      * Enam kartu keunggulan.
+     *
+     * Sumbernya config('school.join_us_benefit_items'), bukan daftar lokal,
+     * supaya teks awal di database sama persis dengan tampilan halaman publik.
      */
     private function seedBenefits(): void
     {
-        foreach ($this->benefits() as $index => $benefit) {
+        $types = ['title' => 'text', 'desc' => 'textarea', 'icon' => 'text'];
+
+        foreach (config('school.join_us_benefit_items', []) as $index => $benefit) {
+            foreach ($types as $field => $type) {
+                Setting::put(
+                    JoinUsSetting::fullKey("benefit_{$index}_{$field}"),
+                    $benefit[$field] ?? '',
+                    Setting::GROUP_JOIN_US,
+                    $type,
+                );
+            }
+        }
+    }
+
+    /**
+     * Lima langkah alur SPMB.
+     */
+    private function seedAlur(): void
+    {
+        foreach (config('school.join_us_alur', []) as $index => $step) {
             Setting::put(
-                JoinUsSetting::fullKey("benefit_{$index}_title"),
-                $benefit['title'],
+                JoinUsSetting::fullKey("alur_{$index}_title"),
+                $step['title'] ?? '',
                 Setting::GROUP_JOIN_US,
                 'text',
             );
 
             Setting::put(
-                JoinUsSetting::fullKey("benefit_{$index}_desc"),
-                $benefit['desc'],
+                JoinUsSetting::fullKey("alur_{$index}_desc"),
+                $step['desc'] ?? '',
                 Setting::GROUP_JOIN_US,
                 'textarea',
             );
+        }
+    }
 
+    /**
+     * Lima pasang tanya jawab.
+     */
+    private function seedFaq(): void
+    {
+        foreach (config('school.join_us_faq', []) as $index => $faq) {
             Setting::put(
-                JoinUsSetting::fullKey("benefit_{$index}_icon"),
-                $benefit['icon'],
+                JoinUsSetting::fullKey("faq_{$index}_question"),
+                $faq['question'] ?? '',
                 Setting::GROUP_JOIN_US,
                 'text',
+            );
+
+            Setting::put(
+                JoinUsSetting::fullKey("faq_{$index}_answer"),
+                $faq['answer'] ?? '',
+                Setting::GROUP_JOIN_US,
+                'textarea',
             );
         }
     }
@@ -86,57 +125,26 @@ class JoinUsSeeder extends Seeder
                 ['name' => $teacher['subject'], 'category' => 'normada'],
             );
 
-            Teacher::updateOrCreate(
-                ['name' => $teacher['name']],
-                [
-                    'position' => $teacher['position'],
-                    'description' => $teacher['description'],
-                    'subject_id' => $subject->id,
-                    'category' => Teacher::CATEGORY_NORMADA,
-                    'is_active' => true,
-                    'sort_order' => $index + 1,
-                ],
-            );
-        }
-    }
+            $record = Teacher::firstOrNew(['name' => $teacher['name']]);
 
-    /**
-     * @return array<int, array{icon: string, title: string, desc: string}>
-     */
-    private function benefits(): array
-    {
-        return [
-            [
-                'icon' => 'id-card-clip',
-                'title' => 'Sertifikasi BNSP & Lisensi Industri',
-                'desc' => 'Lulusan tidak hanya mendapatkan ijazah formal, tetapi juga Sertifikat Kompetensi BNSP yang diakui oleh dunia kerja skala nasional dan internasional.',
-            ],
-            [
-                'icon' => 'building-user',
-                'title' => 'Bursa Kerja Khusus (BKK) & Magang',
-                'desc' => 'Fasilitas penyaluran kerja langsung dan magang (PKL) di 50+ jaringan perusahaan ternama, BUMN, instansi pemerintah, dan startup terkemuka.',
-            ],
-            [
-                'icon' => 'laptop-code',
-                'title' => 'Fasilitas Modern & Teaching Factory',
-                'desc' => 'Laboratorium komputer spesifikasi tinggi, studio multimedia, mini bank syariah real-action, serta business center untuk praktik bisnis nyata.',
-            ],
-            [
-                'icon' => 'piggy-bank',
-                'title' => 'Program Beasiswa Lengkap',
-                'desc' => 'Tersedia beasiswa bagi siswa berprestasi akademik, non-akademik, beasiswa Program Indonesia Pintar (PIP), serta bantuan dana dari mitra industri.',
-            ],
-            [
-                'icon' => 'users-gear',
-                'title' => '15+ Ekstrakurikuler & Organisasi',
-                'desc' => 'Wadah pengembangan bakat, kreativitas, kepemimpinan, serta ajang kompetisi hingga tingkat nasional melalui berbagai klub dan organisasi siswa.',
-            ],
-            [
-                'icon' => 'route',
-                'title' => 'Bimbingan Karir & Perguruan Tinggi',
-                'desc' => 'Program bimbingan intensif bagi siswa yang ingin melanjutkan studi ke Perguruan Tinggi Negeri (PTN) favorit atau membangun wirausaha mandiri.',
-            ],
-        ];
+            $record->fill([
+                'position' => $teacher['position'],
+                'description' => $teacher['description'],
+                'subject_id' => $subject->id,
+                'category' => Teacher::CATEGORY_NORMADA,
+                'is_active' => true,
+                'sort_order' => $index + 1,
+            ]);
+
+            // Foto contoh hanya dipasang kalau kolomnya masih kosong. Dengan
+            // begitu menjalankan ulang seeder tidak menimpa foto yang sudah
+            // diunggah admin lewat admin.teachers.
+            if (blank($record->photo)) {
+                $record->photo = $teacher['photo'];
+            }
+
+            $record->save();
+        }
     }
 
     /**
@@ -226,66 +234,76 @@ class JoinUsSeeder extends Seeder
     }
 
     /**
-     * @return array<int, array{subject: string, name: string, position: string, description: string}>
+     * @return array<int, array{photo: string, subject: string, name: string, position: string, description: string}>
      */
     private function teachers(): array
     {
         return [
             [
+                'photo' => 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=350&q=80',
                 'subject' => 'Bahasa Indonesia',
                 'name' => 'Drs. Suparman, M.Pd.',
                 'position' => 'Guru Bahasa Indonesia — S2 Pendidikan Bahasa Indonesia, UNY',
                 'description' => 'Pengajar senior Bahasa Indonesia berdedikasi tinggi dengan fokus pada literasi, tata bahasa jurnalistik, dan apresiasi sastra Indonesia. Pengalaman mengajar 18 tahun.',
             ],
             [
+                'photo' => 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=350&q=80',
                 'subject' => 'Bahasa Jawa',
                 'name' => 'Sri Rahayu, S.Pd.',
                 'position' => 'Guru Bahasa Jawa — S1 Pendidikan Bahasa Jawa, UNY',
                 'description' => 'Pengampu mata pelajaran Bahasa Jawa yang aktif melestarikan budaya lokal melalui pembelajaran sastra, tembang, dan pewayangan. Pengalaman mengajar 10 tahun.',
             ],
             [
+                'photo' => 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=350&q=80',
                 'subject' => 'Bahasa Inggris',
                 'name' => 'Hendra Kurniawan, S.Pd., M.Hum.',
                 'position' => 'Guru Bahasa Inggris — S2 Sastra Inggris, UGM',
                 'description' => 'Pengajar Bahasa Inggris dengan spesialisasi academic writing dan persiapan tes kemampuan bahasa untuk studi lanjut. Pengalaman mengajar 12 tahun.',
             ],
             [
+                'photo' => 'https://images.unsplash.com/photo-1531427186611-ecfd6d936c79?auto=format&fit=crop&w=350&q=80',
                 'subject' => 'Matematika',
                 'name' => 'Dra. Tri Wahyuni, M.Pd.',
                 'position' => 'Guru Matematika — S2 Pendidikan Matematika, UNY',
                 'description' => 'Pembimbing olimpiade matematika tingkat kabupaten dan provinsi dengan pendekatan pembelajaran logika terapan. Pengalaman mengajar 15 tahun.',
             ],
             [
+                'photo' => 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=350&q=80',
                 'subject' => 'PJOK / Olahraga',
                 'name' => 'Agus Setiawan, S.Pd.',
                 'position' => 'Guru PJOK — S1 Pendidikan Jasmani & Kesehatan, UNY',
                 'description' => 'Pelatih kegiatan olahraga sekolah dan pembina ekstrakurikuler yang mendorong gaya hidup sehat serta sportivitas siswa. Pengalaman mengajar 9 tahun.',
             ],
             [
+                'photo' => 'https://images.unsplash.com/photo-1552058544-f2b08422138a?auto=format&fit=crop&w=350&q=80',
                 'subject' => 'Pendidikan Agama',
                 'name' => 'H. Muhammad Arifin, S.Ag., M.Pd.I.',
                 'position' => 'Guru Pendidikan Agama Islam — S2 Pendidikan Islam, UIN Sunan Kalijaga',
                 'description' => 'Pembina kegiatan keagamaan sekolah dan pembimbing rohis dengan fokus pembinaan akhlak serta toleransi beragama. Pengalaman mengajar 14 tahun.',
             ],
             [
+                'photo' => 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=350&q=80',
                 'subject' => 'PPKn & Sejarah',
                 'name' => 'Drs. Bambang Sutrisno, M.Si.',
                 'position' => 'Guru PPKn & Sejarah — S2 Ketahanan Nasional, UGM',
                 'description' => 'Pengajar PPKn dan Sejarah yang menekankan wawasan kebangsaan, berpikir kritis, serta pemahaman nilai-nilai Pancasila. Pengalaman mengajar 20 tahun.',
             ],
             [
+                'photo' => 'https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=350&q=80',
                 'subject' => 'IPAS & Seni Budaya',
                 'name' => 'Dewi Kartika, S.Pd., M.Sn.',
                 'position' => 'Guru IPAS & Seni Budaya — S2 Seni Pertunjukan, ISI Yogyakarta',
                 'description' => 'Pengampu IPAS dan Seni Budaya yang aktif membina kegiatan seni pertunjukan dan pameran karya siswa. Pengalaman mengajar 11 tahun.',
             ],
             [
+                'photo' => 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=350&q=80',
                 'subject' => 'Bahasa Indonesia',
                 'name' => 'Anisa Nurhayati, S.Pd.',
                 'position' => 'Guru Bahasa Indonesia — S1 Pendidikan Bahasa & Sastra, UNY',
                 'description' => 'Pengajar Bahasa Indonesia dengan pendekatan kreatif melalui jurnalistik sekolah dan lomba menulis siswa. Pengalaman mengajar 7 tahun.',
             ],
             [
+                'photo' => 'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=350&q=80',
                 'subject' => 'Bahasa Inggris',
                 'name' => 'David Pratama, S.Pd., M.Ed.',
                 'position' => 'Guru Bahasa Inggris — S2 TESOL, Monash University',

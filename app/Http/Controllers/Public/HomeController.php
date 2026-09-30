@@ -5,11 +5,9 @@ namespace App\Http\Controllers\Public;
 use App\Http\Controllers\Controller;
 use App\Models\Achievement;
 use App\Models\News;
-use App\Models\Subject;
 use App\Models\Teacher;
 use App\Support\SchoolContent;
 use Illuminate\Contracts\View\View;
-use Illuminate\Database\Eloquent\Builder;
 
 class HomeController extends Controller
 {
@@ -47,19 +45,18 @@ class HomeController extends Controller
             'joinUs' => config('school.join_us'),
             'content' => $content,
             'stats' => SchoolContent::joinUsStats($content),
+            'alur' => SchoolContent::joinUsAlur(),
             'benefits' => SchoolContent::joinUsBenefits(),
-            'organizations' => SchoolContent::joinUsOrganizations(),
-            'programs' => SchoolContent::programs(),
-            'extracurriculars' => SchoolContent::extracurriculars(),
+            'faq' => SchoolContent::joinUsFaq(),
+            'organisasi' => SchoolContent::joinUsOrganizations(),
+            // Kartu guru normada diambil dari tabel teachers supaya bisa
+            // diubah lewat admin.teachers. Urutannya sort_order lalu nama,
+            // sama dengan urutan kartu pada desain aslinya.
             'teachers' => Teacher::query()
-                ->normada()->active()->ordered()
-                ->with('subject:id,name')
-                ->get(),
-            'subjects' => Subject::query()
+                ->normada()
+                ->active()
                 ->ordered()
-                ->whereHas('teachers', fn (Builder $query) => $query
-                    ->where('category', Teacher::CATEGORY_NORMADA)
-                    ->where('is_active', true))
+                ->with('subject:id,name')
                 ->get(),
         ]);
     }

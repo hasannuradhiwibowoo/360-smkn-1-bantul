@@ -145,8 +145,14 @@
                 @break
 
             @case('url')
-                <input id="{{ $id }}" type="url" name="{{ $field->name }}"
-                       value="{{ old($field->name, $value) }}" placeholder="https://"
+                {{-- type="text", BUKAN type="url": input type="url" menolak
+                     path relatif ("/kontak") dan anchor ("#bagian") di sisi
+                     browser, lalu memblokir submit SELURUH formulir tanpa
+                     pesan. Validasi tautan dikerjakan di server lewat
+                     ResourceField::linkRule(), yang menerima ketiganya.
+                     inputmode="url" tetap dipakai agar papan ketik HP sesuai. --}}
+                <input id="{{ $id }}" type="text" inputmode="url" name="{{ $field->name }}"
+                       value="{{ old($field->name, $value) }}" placeholder="https://… atau /path"
                        @if ($field->required) required @endif
                        @error($field->name) aria-invalid="true" @enderror
                        class="form-input">

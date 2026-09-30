@@ -117,12 +117,32 @@ class SchoolContent
     }
 
     /**
-     * Keunggulan sekolah untuk kartu di halaman Join Us.
+     * Langkah alur SPMB: nilai admin menimpa data awal di config.
      *
-     * @return list<array{title: string, body: string, icon: string}>
+     * @return list<array<string, string|null>>
+     */
+    public static function joinUsAlur(): array
+    {
+        return JoinUsSetting::repeatValues('alur');
+    }
+
+    /**
+     * Kartu keunggulan: nilai admin menimpa data awal di config.
+     *
+     * @return list<array<string, string|null>>
      */
     public static function joinUsBenefits(): array
     {
-        return config('school.join_us_benefits', []);
+        return JoinUsSetting::repeatValues('benefit');
+    }
+
+    /**
+     * Tanya jawab: nilai admin menimpa data awal di config.
+     *
+     * @return list<array<string, string|null>>
+     */
+    public static function joinUsFaq(): array
+    {
+        return JoinUsSetting::repeatValues('faq');
     }
 }

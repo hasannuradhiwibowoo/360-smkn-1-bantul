@@ -11,6 +11,11 @@
         @method('PUT')
 
         @foreach ($groups as $groupKey => $group)
+            @php
+                $repeat = $group['repeatable'] ?? null;
+                $repeatRows = $repeat ? ($repeatables[$repeat] ?? null) : null;
+            @endphp
+
             <div class="card overflow-hidden">
                 <div class="border-b border-slate-100 px-5 py-4">
                     <h2 class="flex items-center gap-2 text-sm font-bold text-ink">
@@ -19,35 +24,51 @@
                     </h2>
                 </div>
 
-                <div class="grid grid-cols-1 gap-5 p-5 sm:grid-cols-2">
-                    @foreach ($group['fields'] as $field)
-                        @php
-                            $value = $values[$field] ?? '';
-                            $isLong = in_array($field, $longFields, true);
-                            $isUrl = in_array($field, $urlFields, true);
-                            $inputId = 'field-'.$field;
-                        @endphp
+                @if (count($group['fields']))
+                    <div class="grid grid-cols-1 gap-5 p-5 sm:grid-cols-2">
+                        @foreach ($group['fields'] as $field)
+                            @include('admin.join-us.partials.field', [
+                                'field' => $field,
+                                'value' => $values[$field] ?? '',
+                                'label' => $labels[$field] ?? $field,
+                                'longFields' => $longFields,
+                                'urlFields' => $urlFields,
+                            ])
+                        @endforeach
+                    </div>
+                @endif
 
-                        <div class="{{ $isLong ? 'sm:col-span-2' : '' }}">
-                            <label for="{{ $inputId }}" class="mb-1.5 block text-sm font-semibold text-ink">
-                                {{ $labels[$field] ?? $field }}
-                            </label>
+                {{--
+                    Field berulang (kartu keunggulan, langkah alur, tanya jawab).
+                    Setiap baris memakai key berindeks, mis. benefit_0_title,
+                    sehingga controller menyimpannya sebagai satu baris setting
+                    sendiri tanpa perlu penanganan khusus.
+                --}}
+                @if ($repeatRows)
+                    <div class="space-y-5 border-t border-slate-100 p-5">
+                        @for ($index = 0; $index < $repeatRows['count']; $index++)
+                            <fieldset class="rounded-xl border border-slate-200 p-4">
+                                <legend class="px-1.5 text-xs font-bold uppercase tracking-wide text-ink-muted">
+                                    {{ $repeatRows['label'] }} {{ $index + 1 }}
+                                </legend>
 
-                            @if ($isLong)
-                                <textarea id="{{ $inputId }}" name="{{ $field }}" rows="3"
-                                          class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-ink focus:border-brand-500 focus:ring-2 focus:ring-brand-200">{{ old($field, $value) }}</textarea>
-                            @else
-                                <input id="{{ $inputId }}" type="{{ $isUrl ? 'url' : 'text' }}" name="{{ $field }}"
-                                       value="{{ old($field, $value) }}"
-                                       class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-ink focus:border-brand-500 focus:ring-2 focus:ring-brand-200">
-                            @endif
+                                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                                    @foreach ($repeatRows['fields'] as $field => $fieldLabel)
+                                        @php $key = "{$repeat}_{$index}_{$field}"; @endphp
 
-                            @error($field)
-                                <p class="mt-1.5 text-xs font-medium text-red-600">{{ $message }}</p>
-                            @enderror
-                        </div>
-                    @endforeach
-                </div>
+                                        @include('admin.join-us.partials.field', [
+                                            'field' => $key,
+                                            'value' => $values[$key] ?? '',
+                                            'label' => $fieldLabel,
+                                            'longFields' => $longFields,
+                                            'urlFields' => $urlFields,
+                                        ])
+                                    @endforeach
+                                </div>
+                            </fieldset>
+                        @endfor
+                    </div>
+                @endif
             </div>
         @endforeach
 

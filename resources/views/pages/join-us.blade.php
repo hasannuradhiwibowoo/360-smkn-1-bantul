@@ -1,265 +1,118 @@
 @extends('layouts.app')
 
-@section('title', (($content['hero_title'] ?? null) ?? 'Join Us').' | SMK Negeri 1 Bantul')
-@section('meta_description', ($content['hero_subtitle'] ?? null) ?? 'Informasi penerimaan peserta didik baru SMK Negeri 1 Bantul.')
+{{--
+    Halaman Join Us — versi Laravel dari join-us.html (uji-coba).
+
+    Tata letak, gaya, dan perilaku diambil apa adanya dari uji-coba.
+    Teksnya (hero, statistik, alur, keunggulan, FAQ, ajakan) diambil dari
+    setting grup "join_us" yang diubah lewat admin.join-us, dengan
+    config('school.join_us_*') sebagai nilai awal. Bagian organisasi
+    memakai tabel organizations, sedangkan kartu jurusan dan kartu guru
+    masih statis di partial-nya.
+--}}
+
+@section('title', 'Join Us | SMK Negeri 1 Bantul')
+@section('meta_description', 'Calon siswa & orang tua: kenali SMK Negeri 1 Bantul, delapan jurusan, guru, organisasi, dan alur pendaftaran SPMB.')
+
+{{-- Hero-nya berlatar biru tua, jadi navbar dibuat transparan lalu memutih saat digulir. --}}
+@section('dark-hero', true)
+
+@push('head')
+    {{-- Font Awesome dipakai ±83 ikon di halaman ini, termasuk 3 pseudo-element
+         di join-us.css yang mengambil glyph lewat font-family "Font Awesome 6 Free"
+         (::after pada summary FAQ dan ::before pada daftar centang jurusan).
+         Jadi stylesheet ini wajib dimuat, bukan sekadar pemanis. --}}
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap">
+
+    {{-- Dimuat SETELAH app.css dan font bawaan layout.
+         Aturan di berkas ini sengaja tidak dibungkus @layer, sedangkan Tailwind v4
+         menaruh gayanya di dalam @layer base/components/utilities. Gaya tanpa layer
+         selalu menang atas gaya berlayer, sehingga 19 nama kelas yang dipakai kedua
+         berkas (join-hero, org-card, normada-card, dst.) konsisten memakai versi
+         halaman ini tanpa perlu !important. --}}
+    <link rel="stylesheet" href="{{ asset('css/join-us.css') }}">
+
+    {{-- Rotasi dek guru bergantung pada tema terang; kunci agar tidak ikut gelap. --}}
+    <meta name="color-scheme" content="light">
+@endpush
 
 @section('content')
-
-    {{-- 1. HERO ------------------------------------------------------------ --}}
-    <section class="join-hero">
-        <div class="container-page">
-            <span class="join-hero-badge">
-                <x-icon name="sparkles" class="h-4 w-4" />
-                {{ ($content['hero_badge'] ?? null) }}
-            </span>
-
-            <h1 class="join-hero-title">{{ ($content['hero_title'] ?? null) }}</h1>
-
-            <p class="join-hero-subtitle">{{ ($content['hero_subtitle'] ?? null) }}</p>
-
-            <div class="join-hero-actions">
-                <x-button href="{{ ($content['hero_cta_primary_url'] ?? null) }}" variant="accent" size="lg" icon="arrow-right">
-                    {{ ($content['hero_cta_primary_label'] ?? null) }}
-                </x-button>
-                <x-button href="{{ ($content['hero_cta_secondary_url'] ?? null) }}" variant="outline-light" size="lg" icon="download">
-                    {{ ($content['hero_cta_secondary_label'] ?? null) }}
-                </x-button>
-                <x-button href="{{ ($content['hero_cta_tertiary_url'] ?? null) }}" variant="ghost-light" size="lg" icon="phone">
-                    {{ ($content['hero_cta_tertiary_label'] ?? null) }}
-                </x-button>
-            </div>
-
-            <dl class="join-hero-stats">
-                @foreach($stats as $stat)
-                    <div class="join-stat-card">
-                        <div class="flex items-center gap-2">
-                            <x-icon :name="$stat['icon']" class="h-5 w-5 text-accent-300" />
-                            <dd class="join-stat-value">{{ $stat['value'] }}</dd>
-                        </div>
-                        <dt class="join-stat-label">{{ $stat['label'] }}</dt>
-                    </div>
-                @endforeach
-            </dl>
-        </div>
-    </section>
-
-    {{-- 2. KEUNGGULAN ------------------------------------------------------ --}}
-    <section class="join-section">
-        <div class="container-page">
-            <div class="join-section-head">
-                <p class="join-section-eyebrow">Keunggulan</p>
-                <h2 class="join-section-title">Alasan Bergabung dengan SKANSABA</h2>
-                <p class="join-section-subtitle">
-                    Enam keunggulan utama yang membuat lulusan SMK Negeri 1 Bantul siap kerja dan siap kuliah.
-                </p>
-            </div>
-
-            <div class="benefit-grid">
-                @foreach($benefits as $benefit)
-                    <article class="benefit-card reveal" data-reveal>
-                        <span class="benefit-icon">
-                            <x-icon :name="$benefit['icon']" class="h-6 w-6" />
-                        </span>
-                        <h3 class="benefit-title">{{ $benefit['title'] }}</h3>
-                        <p class="benefit-desc">{{ $benefit['body'] }}</p>
-                    </article>
-                @endforeach
-            </div>
-        </div>
-    </section>
-
-    {{-- 3. PROGRAM KEAHLIAN ------------------------------------------------ --}}
-    <section class="join-section join-section-alt">
-        <div class="container-page">
-            <div class="join-section-head">
-                <p class="join-section-eyebrow">Program Keahlian</p>
-                <h2 class="join-section-title">Delapan Jurusan, Satu Tujuan</h2>
-                <p class="join-section-subtitle">
-                    Setiap jurusan dilengkapi materi pembelajaran dan prospek karier yang jelas.
-                </p>
-            </div>
-
-            <div class="jurusan-grid">
-                @foreach($programs as $program)
-                    <article class="jurusan-detail-card reveal" data-reveal>
-                        <div class="jurusan-detail-head">
-                            <span class="jurusan-code">{{ $program['short_name'] }}</span>
-                            <div>
-                                <h3 class="jurusan-name">{{ $program['name'] }}</h3>
-                                @if(! empty($program['short_label']))
-                                    <p class="jurusan-short">{{ $program['short_label'] }}</p>
-                                @endif
-                            </div>
-                        </div>
-
-                        <p class="jurusan-desc">{{ $program['description'] ?? '' }}</p>
-
-                        @if(! empty($program['materials']))
-                            <p class="jurusan-block-title">Materi Utama</p>
-                            <ul class="jurusan-materials">
-                                @foreach($program['materials'] as $material)
-                                    <li class="jurusan-material">{{ $material }}</li>
-                                @endforeach
-                            </ul>
-                        @endif
-
-                        @if(! empty($program['career_prospects']))
-                            <p class="jurusan-block-title">Prospek Karier</p>
-                            <div class="jurusan-careers">
-                                @foreach($program['career_prospects'] as $career)
-                                    <span class="jurusan-career-tag">{{ $career }}</span>
-                                @endforeach
-                            </div>
-                        @endif
-
-                        @if(! empty($program['teacher']))
-                            <div class="jurusan-teacher">
-                                <x-icon name="academic-cap" class="h-5 w-5 shrink-0 text-brand-600" />
-                                <div class="jurusan-teacher-meta">
-                                    <p class="jurusan-teacher-label">Guru Pendamping</p>
-                                    <p class="jurusan-teacher-name">{{ $program['teacher'] }}</p>
-                                </div>
-                            </div>
-                        @endif
-                    </article>
-                @endforeach
-            </div>
-        </div>
-    </section>
-
-    {{-- 4. ORGANISASI ------------------------------------------------------ --}}
-    <section class="join-section">
-        <div class="container-page">
-            <div class="join-section-head">
-                <p class="join-section-eyebrow">Organisasi</p>
-                <h2 class="join-section-title">Wadah Pengembangan Diri</h2>
-                <p class="join-section-subtitle">
-                    Tujuh organisasi siswa untuk melatih kepemimpinan, kedisiplinan, dan kerja sama.
-                </p>
-            </div>
-
-            <div class="org-grid">
-                @foreach($organizations as $organization)
-                    <article class="org-card reveal" data-reveal>
-                        <span class="org-icon">
-                            <x-icon :name="$organization['icon']" class="h-6 w-6" />
-                        </span>
-                        <h3 class="org-name">{{ $organization['name'] }}</h3>
-                        @if(! empty($organization['abbreviation']))
-                            <span class="org-badge">{{ $organization['abbreviation'] }}</span>
-                        @endif
-                        <p class="org-desc">{{ $organization['description'] }}</p>
-
-                        @if(! empty($organization['points']))
-                            <ul class="org-points">
-                                @foreach($organization['points'] as $point)
-                                    <li class="org-point">{{ $point }}</li>
-                                @endforeach
-                            </ul>
-                        @endif
-                    </article>
-                @endforeach
-            </div>
-        </div>
-    </section>
-
-    {{-- 5. GURU NORMADA ---------------------------------------------------- --}}
-    <section class="join-section join-section-alt" data-teacher-filter>
-        <div class="container-page">
-            <div class="join-section-head">
-                <p class="join-section-eyebrow">Guru Normada</p>
-                <h2 class="join-section-title">Kenali Guru Mapel Umum</h2>
-                <p class="join-section-subtitle">
-                    Sepuluh guru mata pelajaran normada yang mendampingi siswa selama belajar di SKANSABA.
-                </p>
-            </div>
-
-            <div class="normada-toolbar">
-                <div class="normada-search">
-                    <x-icon name="search" class="normada-search-icon h-5 w-5" />
-                    <label for="normada-search" class="sr-only">Cari guru</label>
-                    <input type="search"
-                           id="normada-search"
-                           class="normada-search-input"
-                           placeholder="Cari nama guru atau mata pelajaran…"
-                           data-teacher-search
-                           autocomplete="off">
-                </div>
-
-                <div class="normada-chips" role="group" aria-label="Filter mata pelajaran">
-                    <button type="button" class="normada-chip is-active" data-teacher-chip="all" aria-pressed="true">
-                        Semua
-                    </button>
-                    @foreach($subjects as $subject)
-                        <button type="button"
-                                class="normada-chip"
-                                data-teacher-chip="{{ $subject->id }}"
-                                aria-pressed="false">
-                            {{ $subject->name }}
-                        </button>
-                    @endforeach
-                </div>
-
-                <p class="normada-count" data-teacher-count aria-live="polite">
-                    Menampilkan {{ $teachers->count() }} guru
-                </p>
-            </div>
-
-            <div class="normada-grid" data-teacher-grid>
-                @foreach($teachers as $teacher)
-                    <article class="normada-card reveal"
-                             data-reveal
-                             data-teacher-card
-                             data-teacher-name="{{ Str::lower($teacher->name) }}"
-                             data-teacher-subject="{{ $teacher->subject_id }}">
-                        <div class="normada-photo">
-                            @if($teacher->hasPhoto())
-                                <img src="{{ asset('storage/'.$teacher->photo) }}" alt="Foto {{ $teacher->name }}">
-                            @else
-                                <span aria-hidden="true">{{ $teacher->initials }}</span>
-                            @endif
-                        </div>
-
-                        <h3 class="normada-name">{{ $teacher->name }}</h3>
-
-                        @if($teacher->subject)
-                            <p class="normada-subject">{{ $teacher->subject->name }}</p>
-                        @endif
-
-                        @if(! empty($teacher->education))
-                            <p class="normada-education">{{ $teacher->education }}</p>
-                        @endif
-
-                        @if(! empty($teacher->description))
-                            <p class="normada-desc">{{ $teacher->description }}</p>
-                        @endif
-                    </article>
-                @endforeach
-            </div>
-
-            <div class="normada-empty is-hidden" data-teacher-empty>
-                <p class="normada-empty-title">Guru tidak ditemukan</p>
-                <p class="normada-empty-desc">Coba kata kunci lain atau pilih mata pelajaran yang berbeda.</p>
-            </div>
-        </div>
-    </section>
-
-    {{-- 6. CTA ------------------------------------------------------------- --}}
-    <section class="join-section">
-        <div class="container-page">
-            <div class="join-cta">
-                <h2 class="join-cta-title">{{ ($content['cta_title'] ?? null) }}</h2>
-                <p class="join-cta-desc">{{ ($content['cta_subtitle'] ?? null) }}</p>
-                <div class="join-cta-actions">
-                    <x-button href="{{ ($content['cta_primary_url'] ?? null) }}" variant="accent" size="lg" icon="arrow-right">
-                        {{ ($content['cta_primary_label'] ?? null) }}
-                    </x-button>
-                    <x-button href="{{ ($content['cta_secondary_url'] ?? null) }}" variant="outline-light" size="lg" icon="whatsapp">
-                        {{ ($content['cta_secondary_label'] ?? null) }}
-                    </x-button>
-                </div>
-            </div>
-        </div>
-    </section>
-
+    <div class="join-us-page">
+        @include('pages.partials.join-us-page')
+    </div>
 @endsection
+
+@push('scripts')
+    <script src="{{ asset('js/join-us.js') }}" defer></script>
+@endpush
+
+@push('head')
+<script type="application/ld+json">
+{
+    "@@context": "https://schema.org",
+    "@type": "School",
+    "name": "SMK Negeri 1 Bantul",
+    "description": "Sekolah menengah kejuruan negeri di Bantul, Daerah Istimewa Yogyakarta. Terakreditasi A dan SMK Pusat Keunggulan, dengan 8 program keahlian vokasi, praktik industri, sertifikasi kompetensi BNSP, serta bimbingan kerja dan perguruan tinggi.",
+    "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Bantul",
+        "addressRegion": "Daerah Istimewa Yogyakarta",
+        "addressCountry": "ID"
+    },
+    "accreditationRating": "A",
+    "numberOfStudents": 576
+}
+</script>
+<script type="application/ld+json">
+{
+    "@@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+        {
+            "@type": "Question",
+            "name": "Apakah pendaftaran SPMB berbayar?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Tidak. SPMB DIY tidak memungut biaya pendaftaran. Kalau ada pihak yang meminta uang untuk pendaftaran, laporkan ke sekolah."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Apakah lulusan SMK bisa kuliah di PTN?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Bisa. Lulusan SMK dapat masuk PTN lewat jalur SNBP dan SNBT, termasuk ke jurusan yang sejalan dengan jurusan SMK-nya. Sekolah menyediakan bimbingan khusus untuk siswa yang ingin lanjut kuliah."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Bagaimana kalau saya masih bingung memilih jurusan?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Lihat daftar mata pelajaran inti dan prospek karir tiap jurusan di halaman ini, lalu konsultasi lewat WhatsApp sekolah. Tim SPMB membantu mengarahkan sesuai minat dan nilai Anda."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Apa bedanya SMK dengan SMA?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "SMK langsung mengajarkan keahlian jurusan dan menjalani PKL di mitra industri, jadi lulusan lebih siap kerja. Tetap ada jalur kuliah bagi yang ingin melanjutkan studi."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Kalau nilai rapor saya biasa saja, apa masih bisa masuk?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "SPMB DIY punya beberapa jalur seleksi. Sebagian jalur berbasis jarak domisili (zonasi), bukan hanya nilai. Cek jalur yang tersedia di portal SPMB DIY dan pilih yang paling sesuai kondisi Anda."
+            }
+        }
+    ]
+}
+</script>
+@endpush

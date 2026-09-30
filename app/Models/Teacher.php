@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasImage;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
@@ -15,6 +16,7 @@ use Illuminate\Support\Str;
 ])]
 class Teacher extends Model
 {
+    use HasImage;
     public const CATEGORY_KEJURUAN = 'kejuruan';
 
     public const CATEGORY_NORMADA = 'normada';
@@ -104,6 +106,82 @@ class Teacher extends Model
     public function hasPhoto(): bool
     {
         return filled($this->photo);
+    }
+
+    /**
+     * URL foto guru.
+     *
+     * HasImage::imageUrl() sudah menangani tiga bentuk isi kolom `photo`:
+     * URL penuh (http/https), path storage ("teachers/abc.jpg"), dan kosong
+     * (memakai $fallback). Itulah sebabnya foto contoh dari Unsplash bisa
+     * dipakai apa adanya tanpa diunggah lebih dulu.
+     */
+    public function photoUrl(?string $fallback = null): string
+    {
+        return $this->imageUrl('photo', $fallback);
+    }
+
+    /**
+     * Jenjang pendidikan untuk kartu guru.
+     *
+     * Kolom `position` menyimpan jabatan dan pendidikan dalam satu kalimat,
+     * contoh: "Guru Matematika — S2 Pendidikan Matematika, UNY". Bagian
+     * setelah pemisah itulah yang tampil di kartu.
+     *
+     * Pemisahnya yang dipakai sebagai penanda, BUKAN nama mata pelajaran.
+     * Alasannya dua kasus nyata pada data sekolah ini:
+     *   "Guru PJOK — S1 ..."                  → mapelnya "PJOK / Olahraga"
+     *   "Guru Pendidikan Agama Islam — S2 ..." → mapelnya "Pendidikan Agama"
+     * Keduanya tidak sama persis dengan nama mapel, jadi mencocokkan mapel
+     * akan salah memotong ("Islam — S2 Pendidikan Islam, ...").
+     *
+     * Kalau pemisahnya tidak ada, seluruh isi position dikembalikan supaya
+     * tidak ada yang hilang.
+     */
+    public function education(): ?string
+    {
+        $position = trim((string) $this->position);
+
+        if ($position === '') {
+            return null;
+        }
+
+        // Pemisah yang lazim dipakai: em dash, en dash, atau hyphen berdiri sendiri.
+        $parts = preg_split('/\s+[—–]\s+|\s+-\s+/u', $position, 2);
+
+        if (is_array($parts) && count($parts) === 2) {
+            $candidate = trim($parts[1]);
+
+            // Hanya dipakai kalau bentuknya memang jenjang pendidikan
+            // (S1/S2/S3/D3/D4, atau gelar profesi). Ini yang mencegah
+            // "Islam — S2 ..." lolos ketika pemisahnya tidak ada.
+            if (preg_match('/^(S[123]|D[34])\b/u', $candidate) === 1) {
+                return $candidate;
+            }
+        }
+
+        return $position;
+    }
+
+    /**
+     * Lama pengalaman mengajar dalam tahun, diambil dari kalimat penutup
+     * deskripsi ("… Pengalaman mengajar 15 tahun.").
+     *
+     * Sengaja diturunkan, bukan kolom tersendiri: teksnya sudah ada di
+     * deskripsi sehingga tidak ada dua sumber yang bisa saling bertentangan.
+     * Mengubah angka berarti mengubah kalimat penutup deskripsi — dan kalau
+     * kalimat itu dihapus, barisnya tidak ditampilkan sama sekali alih-alih
+     * menampilkan angka basi.
+     */
+    public function experience(): ?int
+    {
+        $description = (string) $this->description;
+
+        if (preg_match('/pengalaman\s+(?:mengajar\s+)?(\d+)\s*tahun/iu', $description, $matches) !== 1) {
+            return null;
+        }
+
+        return (int) $matches[1];
     }
 
     #[Scope]

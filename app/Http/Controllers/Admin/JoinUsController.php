@@ -33,6 +33,7 @@ class JoinUsController extends Controller
             'groups' => JoinUsSetting::groups(),
             'labels' => JoinUsSetting::labels(),
             'values' => JoinUsSetting::values(),
+            'repeatables' => JoinUsSetting::repeatableForms(),
             'urlFields' => JoinUsSetting::urlFields(),
             'longFields' => JoinUsSetting::longFields(),
         ]);
@@ -47,7 +48,7 @@ class JoinUsController extends Controller
                 JoinUsSetting::fullKey($key),
                 $validated[$key] ?? '',
                 Setting::GROUP_JOIN_US,
-                in_array($key, JoinUsSetting::longFields(), true) ? 'textarea' : 'text',
+                JoinUsSetting::fieldType($key),
             );
         }
 
@@ -57,6 +58,13 @@ class JoinUsController extends Controller
     }
 
     /**
+     * Aturan validasi tiap field.
+     *
+     * Field tautan sengaja TIDAK memakai aturan `url` bawaan Laravel: tombol
+     * hero memakai anchor dalam halaman ("#join-jurusan") dan sebagian tautan
+     * berupa path relatif ("/kontak"), yang keduanya ditolak aturan itu.
+     * Dipakai isValidLink() supaya ketiganya diterima.
+     *
      * @return array<string, string|null>
      */
     private function validateValues(Request $request): array
@@ -65,7 +73,11 @@ class JoinUsController extends Controller
 
         foreach (JoinUsSetting::keys() as $key) {
             $rules[$key] = in_array($key, JoinUsSetting::urlFields(), true)
-                ? ['nullable', 'url', 'max:500']
+                ? ['nullable', 'string', 'max:500', function (string $attribute, mixed $value, \Closure $fail): void {
+                    if (is_string($value) && $value !== '' && ! JoinUsSetting::isValidLink($value)) {
+                        $fail('Isi dengan URL lengkap (https://…), path seperti /kontak, atau anchor seperti #join-jurusan.');
+                    }
+                }]
                 : ['nullable', 'string', 'max:2000'];
         }
 

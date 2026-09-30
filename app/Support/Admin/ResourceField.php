@@ -231,7 +231,7 @@ class ResourceField
             'integer' => [$required, 'integer'],
             'color' => [$required, 'regex:/^#[0-9a-fA-F]{6}$/'],
             'email' => [$required, 'email', 'max:255'],
-            'url' => [$required, 'url', 'max:255'],
+            'url' => $this->linkRule($required),
             'slug' => [$required, 'max:255', $this->uniqueRule($record, $this->table($model), 'slug')],
             'datetime' => [$required, 'date'],
             'date' => [$required, 'date'],
@@ -242,6 +242,40 @@ class ResourceField
             'multiselect.*' => [$this->optionsRule()],
             default => [$required, 'string', 'max:255'],
         };
+    }
+
+    /**
+     * Aturan untuk field bertipe `url`.
+     *
+     * Sengaja TIDAK memakai aturan `url` bawaan Laravel. Aturan itu menolak
+     * path relatif ("/kontak") dan anchor dalam halaman ("#bagian"), padahal
+     * keduanya tautan yang sah dan sering dipakai tombol di halaman publik.
+     * Karena field ini juga dirender sebagai input teks biasa, penolakan di
+     * server akan tampak sebagai kegagalan simpan tanpa sebab yang jelas.
+     * Dipakai isValidLink() supaya URL lengkap, path relatif, dan anchor
+     * sama-sama diterima.
+     *
+     * @return array<int, mixed>
+     */
+    protected function linkRule(string $required): array
+    {
+        return [$required, 'string', 'max:255', function (string $attribute, mixed $value, \Closure $fail): void {
+            if (is_string($value) && $value !== '' && ! static::isValidLink($value)) {
+                $fail('Isi dengan URL lengkap (https://…), path seperti /kontak, atau anchor seperti #bagian.');
+            }
+        }];
+    }
+
+    /**
+     * Tautan yang boleh disimpan: URL lengkap, path relatif, atau anchor.
+     */
+    public static function isValidLink(string $value): bool
+    {
+        if (str_starts_with($value, '#') || str_starts_with($value, '/')) {
+            return true;
+        }
+
+        return filter_var($value, FILTER_VALIDATE_URL) !== false;
     }
 
     /**
