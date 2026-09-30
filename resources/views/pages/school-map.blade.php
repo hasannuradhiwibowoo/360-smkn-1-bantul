@@ -36,60 +36,120 @@
             }
         }
 
-        /* Modern Pulsing Hotspot Marker */
+        /* Hotspot ala Google Maps: panah navigasi rata lantai + titik info bulat. */
         .tour-hotspot {
-            width: 38px;
-            height: 38px;
-            border-radius: 50%;
-            background: rgba(0, 144, 224, 0.85);
-            border: 2px solid #ffffff;
-            box-shadow: 0 0 15px rgba(0, 144, 224, 0.9), 0 0 0 4px rgba(255, 255, 255, 0.4);
+            display: block;
             cursor: pointer;
+        }
+
+        /* Pannellum sudah menaruh titik hotspot di posisi proyeksi yang benar, jadi
+           panah cukup dibuat "datar" (rotateX) agar terbaca seperti di lantai. */
+        .tour-hotspot--nav {
+            width: 120px;
+            height: 60px;
+        }
+
+        .tour-arrow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 120px;
+            height: 60px;
+            margin: -30px 0 0 -60px;
+            transform: translateY(-14px) perspective(280px) rotateX(62deg);
+            transform-origin: 50% 50%;
+            opacity: 0.72;
+            transition: opacity 0.2s ease;
+            will-change: transform;
+        }
+
+        /* Dipisah dari transform yang ditulis tiap frame, supaya pembesarannya
+           saat kursor mendekat bisa dianimasikan halus lewat CSS. */
+        .tour-arrow__glyph {
+            display: block;
+            width: 100%;
+            height: 100%;
+            transform-origin: 50% 50%;
+            filter: drop-shadow(0 3px 4px rgba(15, 23, 42, 0.5));
+            transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .tour-arrow svg {
+            display: block;
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+        }
+
+        .tour-arrow__shape {
+            fill: #1a73e8;
+            fill-opacity: 0.92;
+            stroke: rgba(255, 255, 255, 0.95);
+            stroke-width: 5;
+            stroke-linejoin: round;
+            paint-order: stroke fill;
+        }
+
+        .tour-hotspot--nav:hover .tour-arrow {
+            opacity: 1;
+        }
+
+        .tour-hotspot--nav:hover .tour-arrow__glyph {
+            transform: scale(1.35);
+        }
+
+        .tour-hotspot--nav:hover .tour-arrow__shape {
+            fill: #4285f4;
+        }
+
+        .tour-hotspot--info {
             display: flex;
+            width: 22px;
+            height: 22px;
             align-items: center;
             justify-content: center;
+            border-radius: 50%;
+            background: #1a73e8;
+            border: 2px solid #ffffff;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
             color: #ffffff;
-            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s;
-            animation: pulse-ring 2s infinite;
+            font-size: 13px;
+            font-weight: 700;
+            line-height: 1;
+            transition: transform 0.15s ease;
         }
 
-        .tour-hotspot:hover {
-            transform: scale(1.22);
-            background: #0077b6;
-            box-shadow: 0 0 25px rgba(0, 144, 224, 1), 0 0 0 6px rgba(255, 255, 255, 0.7);
+        .tour-hotspot--info::after {
+            content: 'i';
         }
 
-        .tour-hotspot-info {
-            background: rgba(224, 168, 0, 0.9);
-            box-shadow: 0 0 15px rgba(224, 168, 0, 0.9), 0 0 0 4px rgba(255, 255, 255, 0.4);
+        .tour-hotspot--info:hover {
+            transform: scale(1.15);
         }
 
-        .tour-hotspot-info:hover {
-            background: #c59100;
+        /* Chip label ala Google Maps, muncul saat hover. */
+        .tour-chip {
+            position: absolute;
+            left: 50%;
+            bottom: 100%;
+            margin-bottom: 6px;
+            padding: 4px 8px;
+            transform: translateX(-50%);
+            border-radius: 4px;
+            background: #ffffff;
+            color: #202124;
+            font-size: 12px;
+            font-weight: 600;
+            line-height: 1.4;
+            white-space: nowrap;
+            box-shadow: 0 1px 3px rgba(60, 64, 67, 0.3);
+            opacity: 0;
+            transition: opacity 0.15s ease;
+            pointer-events: none;
         }
 
-        @keyframes pulse-ring {
-            0% {
-                box-shadow: 0 0 0 0 rgba(0, 144, 224, 0.7), 0 0 12px rgba(0, 144, 224, 0.8);
-            }
-            70% {
-                box-shadow: 0 0 0 12px rgba(0, 144, 224, 0), 0 0 20px rgba(0, 144, 224, 0.5);
-            }
-            100% {
-                box-shadow: 0 0 0 0 rgba(0, 144, 224, 0), 0 0 12px rgba(0, 144, 224, 0.8);
-            }
-        }
-
-        /* Tooltip text styling */
-        .pnlm-tooltip span {
-            background: rgba(15, 23, 42, 0.9) !important;
-            color: #f8fafc !important;
-            border-radius: 8px !important;
-            padding: 6px 12px !important;
-            font-size: 13px !important;
-            font-weight: 600 !important;
-            border: 1px solid rgba(255, 255, 255, 0.15) !important;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3) !important;
+        .tour-hotspot:hover .tour-chip {
+            opacity: 1;
         }
     </style>
 @endpush
@@ -112,8 +172,9 @@
                 <div class="min-w-0">
                     <h2 id="schoolmap-warning-title" class="text-base font-bold text-ink">Halaman Belum Selesai</h2>
                     <p class="mt-1.5 text-sm leading-relaxed text-ink-muted">
-                        Tur 360° School Map ini masih dalam tahap pengembangan. Sebagian ruangan masih memakai
-                        foto uji coba dan titik hotspot belum final, jadi tampilan bisa berubah sewaktu-waktu.
+                        Tur 360° School Map ini masih dalam tahap pengembangan. Saat ini baru tersedia area
+                        Gerbang, Depan Lobby, Lobby, dan Belakang Lobby; ruangan lain akan menyusul. Titik
+                        hotspot masih bisa berubah sewaktu-waktu.
                     </p>
                 </div>
             </div>
@@ -130,89 +191,151 @@
     <script src="{{ asset('vendor/pannellum/pannellum.js') }}"></script>
     <script>
         (function () {
+            const navArrowSvg =
+                '<svg viewBox="0 0 120 76" aria-hidden="true" focusable="false">' +
+                '<path class="tour-arrow__shape" d="M6 34 60 4l54 30-13 11-41-25-41 25z" />' +
+                '<path class="tour-arrow__shape" d="M6 62 60 32l54 30-13 12-41-22-41 22z" />' +
+                '</svg>';
+
+            /**
+             * Ganti tampilan bawaan Pannellum: panah rata lantai untuk navigasi
+             * antar scene, titik bulat untuk hotspot informasi.
+             */
+            function createHotspotTooltip(hotSpotDiv, args) {
+                if (args.variant === 'nav') {
+                    const arrow = document.createElement('span');
+                    const glyph = document.createElement('span');
+
+                    arrow.className = 'tour-arrow';
+                    glyph.className = 'tour-arrow__glyph';
+                    glyph.innerHTML = navArrowSvg;
+                    arrow.appendChild(glyph);
+                    hotSpotDiv.dataset.navYaw = String(args.yaw);
+                    hotSpotDiv.appendChild(arrow);
+                }
+
+                const chip = document.createElement('span');
+
+                chip.className = 'tour-chip';
+                chip.textContent = args.text;
+                hotSpotDiv.appendChild(chip);
+            }
+
             const scenesConfig = {
-                lab18: {
-                    title: 'Laboratorium 18 (Lab RPL / Komputer)',
-                    image: "{{ asset('panoramas/Lab18.jpg') }}",
+                gerbang: {
+                    title: 'Gerbang Utama',
+                    image: "{{ asset('panoramas/Gerbang.jpg') }}",
                     pitch: -2,
-                    yaw: 10,
+                    yaw: 0,
+                    northOffset: 17,
                     hotSpots: [
                         {
-                            pitch: -4.0,
-                            yaw: -170.0,
+                            pitch: -25.0,
+                            yaw: 0.0,
                             type: "scene",
-                            text: "Pintu Keluar menuju Koridor & Lobby",
+                            text: "Menuju Depan Lobby",
+                            sceneId: "depan-lobby",
+                            targetYaw: 180,
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        }
+                    ]
+                },
+                'depan-lobby': {
+                    title: 'Depan Lobby',
+                    image: "{{ asset('panoramas/Depan Lobby.jpg') }}",
+                    pitch: -2,
+                    yaw: 180,
+                    northOffset: 185,
+                    hotSpots: [
+                        {
+                            pitch: -25.0,
+                            yaw: 0.0,
+                            type: "scene",
+                            text: "Menuju Gerbang",
+                            sceneId: "gerbang",
+                            targetYaw: 180,
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            pitch: -25.0,
+                            yaw: 180.0,
+                            type: "scene",
+                            text: "Masuk ke Lobby",
                             sceneId: "lobby",
-                            cssClass: "tour-hotspot"
-                        },
-                        {
-                            pitch: 2.0,
-                            yaw: -35.0,
-                            type: "info",
-                            text: "Workstation & Fasilitas Komputer Siswa Lab 18",
-                            cssClass: "tour-hotspot tour-hotspot-info"
-                        },
-                        {
-                            pitch: 5.0,
-                            yaw: 40.0,
-                            type: "info",
-                            text: "Papan Interaktif & Area Instruksi Guru",
-                            cssClass: "tour-hotspot tour-hotspot-info"
+                            targetYaw: 180,
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
                         }
                     ]
                 },
                 lobby: {
-                    title: 'Lobby Utama & Gedung Utama',
-                    image: "{{ asset('panoramas/sample-lobby.jpg') }}",
-                    pitch: -3,
-                    yaw: 110,
+                    title: 'Lobby Utama',
+                    image: "{{ asset('panoramas/Lobby.jpg') }}",
+                    pitch: -2,
+                    yaw: 0,
+                    northOffset: 176,
                     hotSpots: [
                         {
-                            pitch: -2.1,
-                            yaw: 132.9,
+                            pitch: -25.0,
+                            yaw: 0.0,
                             type: "scene",
-                            text: "Masuk ke Laboratorium 18 (RPL)",
-                            sceneId: "lab18",
-                            cssClass: "tour-hotspot"
+                            text: "Keluar ke Depan Lobby",
+                            sceneId: "depan-lobby",
+                            targetYaw: 0,
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
                         },
                         {
-                            pitch: -1.0,
-                            yaw: 45.0,
+                            pitch: -25.0,
+                            yaw: 180.0,
                             type: "scene",
-                            text: "Pergi ke Area Terbuka / Lapangan",
-                            sceneId: "field",
-                            cssClass: "tour-hotspot"
+                            text: "Menuju Belakang Lobby",
+                            sceneId: "belakang-lobby",
+                            targetYaw: 180,
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
                         },
                         {
-                            pitch: 5.5,
-                            yaw: 90.2,
+                            pitch: -5.0,
+                            yaw: -50.0,
                             type: "info",
-                            text: "Pusat Informasi & Pelayanan Administrasi Siswa",
-                            cssClass: "tour-hotspot tour-hotspot-info"
+                            text: "Resepsionis & Pusat Informasi",
+                            cssClass: "tour-hotspot tour-hotspot--info"
+                        },
+                        {
+                            pitch: -2.0,
+                            yaw: 82.0,
+                            type: "info",
+                            text: "Lemari Piala & Galeri Prestasi",
+                            cssClass: "tour-hotspot tour-hotspot--info"
                         }
                     ]
                 },
-                field: {
-                    title: 'Area Terbuka / Lapangan Sekolah',
-                    image: "{{ asset('panoramas/sample-field.jpg') }}",
-                    pitch: 0,
+                'belakang-lobby': {
+                    title: 'Belakang Lobby',
+                    image: "{{ asset('panoramas/Belakang Lobby.jpg') }}",
+                    pitch: -2,
                     yaw: 0,
+                    northOffset: 186,
                     hotSpots: [
                         {
-                            pitch: -1.5,
-                            yaw: -45.0,
+                            pitch: -25.0,
+                            yaw: 0.0,
                             type: "scene",
-                            text: "Kembali ke Lobby Utama",
+                            text: "Kembali ke Lobby",
                             sceneId: "lobby",
-                            cssClass: "tour-hotspot"
+                            targetYaw: 0,
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
                         },
                         {
-                            pitch: -1.0,
-                            yaw: 15.0,
-                            type: "scene",
-                            text: "Masuk ke Lab 18",
-                            sceneId: "lab18",
-                            cssClass: "tour-hotspot"
+                            pitch: -2.0,
+                            yaw: 180.0,
+                            type: "info",
+                            text: "Teras & Taman Belakang",
+                            cssClass: "tour-hotspot tour-hotspot--info"
                         }
                     ]
                 }
@@ -232,15 +355,25 @@
                         panorama: item.image,
                         pitch: item.pitch,
                         yaw: item.yaw,
+                        northOffset: item.northOffset,
                         hfov: 110,
                         autoLoad: true,
-                        hotSpots: item.hotSpots
+                        hotSpots: item.hotSpots.map((hotspot) => ({
+                            ...hotspot,
+                            createTooltipFunc: createHotspotTooltip,
+                            createTooltipArgs: {
+                                text: hotspot.text,
+                                yaw: hotspot.yaw,
+                                variant: hotspot.type === "scene" ? "nav" : "info"
+                            }
+                        }))
                     };
                 }
 
-                pannellum.viewer('panorama-viewer', {
+                const container = document.getElementById('panorama-viewer');
+                const viewer = pannellum.viewer(container, {
                     default: {
-                        firstScene: 'lab18',
+                        firstScene: 'gerbang',
                         sceneFadeDuration: 800,
                         autoLoad: true,
                         showControls: false,
@@ -248,6 +381,53 @@
                         northOffset: 0
                     },
                     scenes: scenes
+                });
+
+                // Panah navigasi dibuat rata lantai, lalu ikut diputar dan
+                // diperbesar mengikuti sudut pandang pengguna.
+                const pointer = { x: -9999, y: -9999 };
+
+                container.addEventListener('mousemove', (event) => {
+                    pointer.x = event.clientX;
+                    pointer.y = event.clientY;
+                });
+
+                container.addEventListener('mouseleave', () => {
+                    pointer.x = -9999;
+                    pointer.y = -9999;
+                });
+
+                viewer.on('render', function () {
+                    const halfFov = Math.min(viewer.getHfov(), 110) / 2;
+                    const viewYaw = viewer.getYaw();
+                    const arrows = [];
+
+                    container.querySelectorAll('.tour-hotspot--nav').forEach((node) => {
+                        if (node.style.visibility === 'hidden') {
+                            return;
+                        }
+
+                        const rect = node.getBoundingClientRect();
+                        const distance = Math.hypot(
+                            pointer.x - (rect.left + rect.width / 2),
+                            pointer.y - (rect.top + rect.height / 2)
+                        );
+
+                        arrows.push([node, Math.max(0, Math.min(1, (160 - distance) / 110))]);
+                    });
+
+                    arrows.forEach(([node, proximity]) => {
+                        const offset = ((Number(node.dataset.navYaw) - viewYaw + 540) % 360) - 180;
+                        const edge = Math.min(Math.abs(offset) / halfFov, 1);
+                        const scale = (0.62 + 0.42 * edge) * (1 + 0.6 * proximity);
+                        const tilt = offset * 0.45;
+                        const arrow = node.querySelector('.tour-arrow');
+
+                        arrow.style.opacity = (0.7 + 0.3 * proximity).toFixed(2);
+                        arrow.style.transform =
+                            'translateY(-14px) perspective(280px) rotateX(62deg) rotateZ(' +
+                            tilt.toFixed(2) + 'deg) scale(' + scale.toFixed(3) + ')';
+                    });
                 });
             }
 
