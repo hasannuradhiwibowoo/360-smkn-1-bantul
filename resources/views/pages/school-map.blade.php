@@ -22,7 +22,7 @@
             height: 100svh;
         }
 
-        /* Kompas Pannellum default di kanan bawah — bertabrakan dengan tombol
+        /* Kompas Pannellum default di kanan bawah - bertabrakan dengan tombol
            asisten. Pindahkan ke kanan atas, turun sedikit agar tidak tertutup navbar. */
         #panorama-viewer .pnlm-compass {
             top: 4.75rem;
@@ -36,7 +36,7 @@
             }
         }
 
-        /* Hotspot ala Google Maps: panah navigasi rata lantai + titik info bulat. */
+        /* Hotspot ala Google Maps: panah navigasi rata lantai. */
         .tour-hotspot {
             display: block;
             cursor: pointer;
@@ -102,31 +102,6 @@
             fill: #4285f4;
         }
 
-        .tour-hotspot--info {
-            display: flex;
-            width: 22px;
-            height: 22px;
-            align-items: center;
-            justify-content: center;
-            border-radius: 50%;
-            background: #1a73e8;
-            border: 2px solid #ffffff;
-            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
-            color: #ffffff;
-            font-size: 13px;
-            font-weight: 700;
-            line-height: 1;
-            transition: transform 0.15s ease;
-        }
-
-        .tour-hotspot--info::after {
-            content: 'i';
-        }
-
-        .tour-hotspot--info:hover {
-            transform: scale(1.15);
-        }
-
         /* Chip label ala Google Maps, muncul saat hover. */
         .tour-chip {
             position: absolute;
@@ -157,6 +132,22 @@
 @section('content')
     <div id="panorama-viewer" class="w-full select-none"></div>
 
+    {{-- Riwayat scene, dipakai tombol "Kembali" supaya pengunjung tidak tersesat
+         saat sudah menjelajah area yang lebih jauh. --}}
+    <div class="pointer-events-none fixed inset-x-0 bottom-0 z-[60] flex justify-center p-4">
+        <div class="pointer-events-auto flex items-center gap-2 rounded-full bg-ink/80 py-1.5 pl-1.5 pr-4 text-sm text-white shadow-card-hover backdrop-blur-sm"
+             id="schoolmap-back"
+             style="display: none;">
+            <span class="flex h-8 w-8 items-center justify-center rounded-full bg-white/15">
+                <x-icon name="arrow-left" class="h-4 w-4" />
+            </span>
+            <span class="leading-tight">
+                <span id="schoolmap-back-title" class="block font-semibold"></span>
+                <span class="block text-[11px] text-white/70">Kembali</span>
+            </span>
+        </div>
+    </div>
+
     {{-- Peringatan: halaman belum selesai --}}
     <div id="schoolmap-warning"
          class="fixed inset-0 z-[70] items-center justify-center p-4"
@@ -172,9 +163,10 @@
                 <div class="min-w-0">
                     <h2 id="schoolmap-warning-title" class="text-base font-bold text-ink">Halaman Belum Selesai</h2>
                     <p class="mt-1.5 text-sm leading-relaxed text-ink-muted">
-                        Tur 360° School Map ini masih dalam tahap pengembangan. Saat ini baru tersedia area
-                        Gerbang, Depan Lobby, Lobby, dan Belakang Lobby; ruangan lain akan menyusul. Titik
-                        hotspot masih bisa berubah sewaktu-waktu.
+                        Tur 360&deg; School Map ini masih dalam tahap pengembangan. Saat ini baru tersedia area
+                        Gerbang, Depan Lobby, Lobby, Belakang Lobby, Kanan Belakang Lobby, Kiri Belakang Lobby,
+                        dan Kiri Belakang Lobby (Jauh); ruangan lain akan menyusul. Titik hotspot masih bisa
+                        berubah sewaktu-waktu.
                     </p>
                 </div>
             </div>
@@ -199,25 +191,22 @@
 
             /**
              * Ganti tampilan bawaan Pannellum: panah rata lantai untuk navigasi
-             * antar scene, titik bulat untuk hotspot informasi.
+             * antar scene, dengan chip label yang muncul saat hover.
              */
-            function createHotspotTooltip(hotSpotDiv, args) {
-                if (args.variant === 'nav') {
-                    const arrow = document.createElement('span');
-                    const glyph = document.createElement('span');
-
-                    arrow.className = 'tour-arrow';
-                    glyph.className = 'tour-arrow__glyph';
-                    glyph.innerHTML = navArrowSvg;
-                    arrow.appendChild(glyph);
-                    hotSpotDiv.dataset.navYaw = String(args.yaw);
-                    hotSpotDiv.appendChild(arrow);
-                }
-
+            function createNavHotspot(hotSpotDiv, args) {
+                const arrow = document.createElement('span');
+                const glyph = document.createElement('span');
                 const chip = document.createElement('span');
 
+                arrow.className = 'tour-arrow';
+                glyph.className = 'tour-arrow__glyph';
+                glyph.innerHTML = navArrowSvg;
                 chip.className = 'tour-chip';
                 chip.textContent = args.text;
+
+                arrow.appendChild(glyph);
+                hotSpotDiv.dataset.navYaw = String(args.yaw);
+                hotSpotDiv.appendChild(arrow);
                 hotSpotDiv.appendChild(chip);
             }
 
@@ -299,20 +288,6 @@
                             targetYaw: 180,
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
-                        },
-                        {
-                            pitch: -5.0,
-                            yaw: -50.0,
-                            type: "info",
-                            text: "Resepsionis & Pusat Informasi",
-                            cssClass: "tour-hotspot tour-hotspot--info"
-                        },
-                        {
-                            pitch: -2.0,
-                            yaw: 82.0,
-                            type: "info",
-                            text: "Lemari Piala & Galeri Prestasi",
-                            cssClass: "tour-hotspot tour-hotspot--info"
                         }
                     ]
                 },
@@ -321,7 +296,7 @@
                     image: "{{ asset('panoramas/optimized/belakang-lobby.jpg') }}",
                     preview: "{{ asset('panoramas/preview/belakang-lobby.jpg') }}",
                     pitch: -2,
-                    yaw: 0,
+                    yaw: 180,
                     northOffset: 186,
                     hotSpots: [
                         {
@@ -335,17 +310,101 @@
                             cssClass: "tour-hotspot tour-hotspot--nav"
                         },
                         {
-                            pitch: -2.0,
+                            pitch: -25.0,
+                            yaw: 90.0,
+                            type: "scene",
+                            text: "Menuju Kiri Belakang Lobby",
+                            sceneId: "kiri-belakang-lobby",
+                            targetYaw: 0,
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            pitch: -25.0,
+                            yaw: 270.0,
+                            type: "scene",
+                            text: "Menuju Kanan Belakang Lobby",
+                            sceneId: "kanan-belakang-lobby",
+                            targetYaw: 0,
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        }
+                    ]
+                },
+                'kanan-belakang-lobby': {
+                    title: 'Kanan Belakang Lobby',
+                    image: "{{ asset('panoramas/optimized/kanan-belakang-lobby.jpg') }}",
+                    preview: "{{ asset('panoramas/preview/kanan-belakang-lobby.jpg') }}",
+                    pitch: -2,
+                    yaw: 0,
+                    northOffset: 186,
+                    hotSpots: [
+                        {
+                            pitch: -25.0,
                             yaw: 180.0,
-                            type: "info",
-                            text: "Teras & Taman Belakang",
-                            cssClass: "tour-hotspot tour-hotspot--info"
+                            type: "scene",
+                            text: "Kembali ke Belakang Lobby",
+                            sceneId: "belakang-lobby",
+                            targetYaw: 180,
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        }
+                    ]
+                },
+                'kiri-belakang-lobby': {
+                    title: 'Kiri Belakang Lobby',
+                    image: "{{ asset('panoramas/optimized/kiri-belakang-lobby.jpg') }}",
+                    preview: "{{ asset('panoramas/preview/kiri-belakang-lobby.jpg') }}",
+                    pitch: -2,
+                    yaw: 0,
+                    northOffset: 186,
+                    hotSpots: [
+                        {
+                            pitch: -25.0,
+                            yaw: 180.0,
+                            type: "scene",
+                            text: "Kembali ke Belakang Lobby",
+                            sceneId: "belakang-lobby",
+                            targetYaw: 180,
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            pitch: -25.0,
+                            yaw: 90.0,
+                            type: "scene",
+                            text: "Lanjut ke Area Lebih Jauh",
+                            sceneId: "kiri-belakang-lobby-jauh",
+                            targetYaw: 0,
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        }
+                    ]
+                },
+                'kiri-belakang-lobby-jauh': {
+                    title: 'Kiri Belakang Lobby (Jauh)',
+                    image: "{{ asset('panoramas/optimized/kiri-belakang-lobby-jauh.jpg') }}",
+                    preview: "{{ asset('panoramas/preview/kiri-belakang-lobby-jauh.jpg') }}",
+                    pitch: -2,
+                    yaw: 0,
+                    northOffset: 186,
+                    hotSpots: [
+                        {
+                            pitch: -25.0,
+                            yaw: 270.0,
+                            type: "scene",
+                            text: "Kembali ke Kiri Belakang Lobby",
+                            sceneId: "kiri-belakang-lobby",
+                            targetYaw: 0,
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
                         }
                     ]
                 }
             };
 
             const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+            const firstScene = 'gerbang';
 
             function initViewer() {
                 if (typeof pannellum === 'undefined') {
@@ -367,11 +426,10 @@
                         autoLoad: true,
                         hotSpots: item.hotSpots.map((hotspot) => ({
                             ...hotspot,
-                            createTooltipFunc: createHotspotTooltip,
+                            createTooltipFunc: createNavHotspot,
                             createTooltipArgs: {
                                 text: hotspot.text,
-                                yaw: hotspot.yaw,
-                                variant: hotspot.type === "scene" ? "nav" : "info"
+                                yaw: hotspot.yaw
                             }
                         }))
                     };
@@ -380,7 +438,7 @@
                 const container = document.getElementById('panorama-viewer');
                 const viewer = pannellum.viewer(container, {
                     default: {
-                        firstScene: 'gerbang',
+                        firstScene: firstScene,
                         sceneFadeDuration: 800,
                         autoLoad: true,
                         showControls: false,
@@ -390,6 +448,109 @@
                     },
                     scenes: scenes
                 });
+
+                // Supaya perpindahan scene terasa instan, panorama scene tujuan
+                // dimuat diam-diam sebelum hotspot diklik, sehingga klik berikutnya
+                // hanya ambil dari cache browser. Panorama berukuran besar, jadi
+                // hanya scene yang terhubung langsung dari scene sekarang yang diantri.
+                const queuedScenes = new Set([firstScene]);
+                const preloadQueue = [];
+
+                const preloadNextScene = function () {
+                    const next = preloadQueue.shift();
+
+                    if (! next) {
+                        return;
+                    }
+
+                    const image = new Image();
+
+                    image.onload = image.onerror = preloadNextScene;
+                    image.src = next;
+                };
+
+                const queueNeighbourScenes = function (sceneId) {
+                    const scene = scenesConfig[sceneId];
+
+                    if (! scene) {
+                        return;
+                    }
+
+                    scene.hotSpots.forEach((hotspot) => {
+                        if (hotspot.type !== 'scene' || queuedScenes.has(hotspot.sceneId)) {
+                            return;
+                        }
+
+                        queuedScenes.add(hotspot.sceneId);
+                        preloadQueue.push(scenesConfig[hotspot.sceneId].image);
+                    });
+
+                    preloadNextScene();
+                };
+
+                const onIdle = window.requestIdleCallback || function (callback) { return setTimeout(callback, 400); };
+
+                let currentSceneId = firstScene;
+                const sceneHistory = [];
+
+                const backButton = document.getElementById('schoolmap-back');
+                const backTitle = document.getElementById('schoolmap-back-title');
+
+                const renderBackButton = function () {
+                    if (! backButton) {
+                        return;
+                    }
+
+                    const previousSceneId = sceneHistory[sceneHistory.length - 1];
+
+                    if (! previousSceneId) {
+                        backButton.style.display = 'none';
+
+                        return;
+                    }
+
+                    backTitle.textContent = scenesConfig[previousSceneId].title;
+                    backButton.style.display = 'flex';
+                };
+
+                viewer.on('load', function () {
+                    renderBackButton();
+                    onIdle(function () {
+                        queueNeighbourScenes(currentSceneId);
+                    });
+                });
+
+                viewer.on('scenechange', function (sceneId) {
+                    if (sceneId !== currentSceneId) {
+                        sceneHistory.push(currentSceneId);
+                        currentSceneId = sceneId;
+                    }
+
+                    renderBackButton();
+                    onIdle(function () {
+                        queueNeighbourScenes(sceneId);
+                    });
+                });
+
+                if (backButton) {
+                    backButton.addEventListener('click', function () {
+                        const previousSceneId = sceneHistory.pop();
+
+                        if (! previousSceneId) {
+                            return;
+                        }
+
+                        currentSceneId = previousSceneId;
+
+                        // Pannellum memakai `undefined` sebagai penanda "tidak diubah",
+                        // jadi pitch dan yaw harus selalu dikirim lengkap agar kamera
+                        // tidak kehilangan sudut pandang.
+                        const target = scenesConfig[previousSceneId];
+
+                        viewer.loadScene(previousSceneId, target.pitch, target.yaw, viewer.getHfov());
+                        renderBackButton();
+                    });
+                }
 
                 // Pannellum 2.5 masih memakai event "mousewheel" lama untuk zoom,
                 // sehingga gestur dua jari di trackpad ikut jadi zoom. Kita matikan
