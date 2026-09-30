@@ -6,6 +6,15 @@
 
 @section('content')
 
+    @php $hasIconField = collect($controller->fields())->contains(fn ($f) => $f->isIcon()); @endphp
+    @if ($hasIconField)
+        {{-- Hanya formulir yang punya field ikon yang memuat stylesheet ini,
+             supaya halaman admin lain tidak menanggung unduhan tambahan. --}}
+        @push('head')
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+        @endpush
+    @endif
+
     <form method="POST" action="{{ route($controller->indexRoute().'.store') }}" enctype="multipart/form-data" class="space-y-6">
         @csrf
 
@@ -17,7 +26,7 @@
                 </h2>
             </div>
 
-            <div class="grid grid-cols-1 gap-5 p-5 sm:grid-cols-2 lg:grid-cols-3">
+            <div class="grid grid-cols-1 gap-5 p-5 sm:grid-cols-2 lg:grid-cols-12">
                 @foreach ($controller->fields() as $field)
                     <x-resource-field :field="$field" :form="$form" :record="$record" :options="$controller->optionsFor($field)" />
                 @endforeach

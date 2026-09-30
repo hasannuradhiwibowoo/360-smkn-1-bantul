@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Setting;
+use App\Support\Admin\IconSet;
 use App\Support\JoinUsSetting;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
@@ -32,21 +33,70 @@ class JoinUsController extends Controller
         return view('admin.join-us.edit', [
             'groups' => JoinUsSetting::groups(),
             'labels' => JoinUsSetting::labels(),
+            'help' => JoinUsSetting::help(),
+            'repeatHelp' => JoinUsSetting::repeatHelp(),
             'values' => JoinUsSetting::values(),
+            'defaults' => JoinUsSetting::defaultValues(),
+            'overridden' => JoinUsSetting::overriddenKeys(),
             'repeatables' => JoinUsSetting::repeatableForms(),
             'urlFields' => JoinUsSetting::urlFields(),
             'longFields' => JoinUsSetting::longFields(),
         ]);
     }
 
+    /**
+     * Kembalikan satu field ke nilai bawaan config.
+     *
+     * Barisnya dihapus, bukan diisi string kosong: nilai kosong akan menutupi
+     * nilai bawaan secara permanen, sehingga field yang sengaja dikosongkan
+     * tidak bisa dibedakan dari field yang belum pernah disentuh.
+     */
+    public function resetField(Request $request, string $id, string $key): RedirectResponse
+    {
+        abort_unless(in_array($key, JoinUsSetting::keys(), true), 404);
+
+        Setting::forget(JoinUsSetting::fullKey($key));
+
+        return redirect()
+            ->route('admin.join-us.edit', self::RECORD_ID)
+            ->with('success', 'Field dikembalikan ke nilai bawaan.');
+    }
+
     public function update(Request $request, string $id): RedirectResponse
     {
         $validated = $this->validateValues($request);
+        $defaults = JoinUsSetting::defaultValues();
 
         foreach (JoinUsSetting::keys() as $key) {
+            // Key yang tidak dikirim formulir dilewati, BUKAN dianggap kosong.
+            // Membedakan "tidak dikirim" dari "dikirim kosong" itu penting:
+            // staf mengosongkan field berarti mengirim key dengan isi "", dan
+            // itu memang harus tersimpan. Sedangkan key yang tidak ada sama
+            // sekali berarti formulir ini tidak mengurusnya — memperlakukannya
+            // sebagai kosong akan menghapus isi halaman publik tanpa peringatan
+            // begitu ada satu field yang gagal dirender atau ada POST sebagian.
+            if (! $request->has($key)) {
+                continue;
+            }
+
+            $value = (string) ($validated[$key] ?? '');
+
+            // Field yang isinya sama dengan nilai bawaan tidak disimpan sama
+            // sekali. Barisnya dihapus bila ada, sehingga pembacanya kembali
+            // ke config. Dua akibatnya: (1) mengosongkan field tidak lagi
+            // menutupi nilai bawaan secara permanen tanpa cara membatalkan,
+            // dan (2) penanda "sudah diubah" di formulir hanya menyala untuk
+            // field yang benar-benar berbeda dari bawaan — sebelumnya semua
+            // field ikut ditulis, jadi semuanya tampak sudah diubah.
+            if ($value === (string) ($defaults[$key] ?? '')) {
+                Setting::forget(JoinUsSetting::fullKey($key));
+
+                continue;
+            }
+
             Setting::put(
                 JoinUsSetting::fullKey($key),
-                $validated[$key] ?? '',
+                $value,
                 Setting::GROUP_JOIN_US,
                 JoinUsSetting::fieldType($key),
             );
@@ -72,6 +122,16 @@ class JoinUsController extends Controller
         $rules = [];
 
         foreach (JoinUsSetting::keys() as $key) {
+            if (JoinUsSetting::isIconKey($key)) {
+                $rules[$key] = ['nullable', 'string', 'max:100', function (string $attribute, mixed $value, \Closure $fail): void {
+                    if (! IconSet::isValid(is_string($value) ? $value : null)) {
+                        $fail('Pilih ikon dari daftar yang tersedia.');
+                    }
+                }];
+
+                continue;
+            }
+
             $rules[$key] = in_array($key, JoinUsSetting::urlFields(), true)
                 ? ['nullable', 'string', 'max:500', function (string $attribute, mixed $value, \Closure $fail): void {
                     if (is_string($value) && $value !== '' && ! JoinUsSetting::isValidLink($value)) {

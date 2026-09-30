@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Public;
 use App\Http\Controllers\Controller;
 use App\Models\Achievement;
 use App\Models\News;
+use App\Models\StudyProgram;
 use App\Models\Teacher;
 use App\Support\SchoolContent;
 use Illuminate\Contracts\View\View;
@@ -41,6 +42,16 @@ class HomeController extends Controller
     {
         $content = SchoolContent::joinUs();
 
+        // Kartu guru normada diambil dari tabel teachers supaya bisa diubah
+        // lewat admin.teachers. Urutannya sort_order lalu nama, sama dengan
+        // urutan kartu pada desain aslinya.
+        $teachers = Teacher::query()
+            ->normada()
+            ->active()
+            ->ordered()
+            ->with('subject:id,name')
+            ->get();
+
         return view('pages.join-us', [
             'joinUs' => config('school.join_us'),
             'content' => $content,
@@ -48,16 +59,24 @@ class HomeController extends Controller
             'alur' => SchoolContent::joinUsAlur(),
             'benefits' => SchoolContent::joinUsBenefits(),
             'faq' => SchoolContent::joinUsFaq(),
+            // Kartu organisasi kini dibaca dari tabel organizations supaya
+            // bisa diubah lewat admin.organizations. Sebelumnya dibaca dari
+            // config, dan itu yang membuat menu admin Organisasi tidak
+            // berpengaruh apa pun ke halaman ini.
             'organisasi' => SchoolContent::joinUsOrganizations(),
-            // Kartu guru normada diambil dari tabel teachers supaya bisa
-            // diubah lewat admin.teachers. Urutannya sort_order lalu nama,
-            // sama dengan urutan kartu pada desain aslinya.
-            'teachers' => Teacher::query()
-                ->normada()
+            // Kartu jurusan beserta guru pengajarnya. Relasi teachers dibatasi
+            // ke guru aktif dan diurutkan, supaya urutan kartu di dalam dek
+            // tidak bergantung pada urutan id di database.
+            'programs' => StudyProgram::query()
                 ->active()
                 ->ordered()
-                ->with('subject:id,name')
+                ->with(['teachers' => fn ($query) => $query->active()->ordered()])
                 ->get(),
+            'teachers' => $teachers,
+            // Chip filter mata pelajaran, dibaca dari tabel subjects. Dihitung
+            // dari koleksi guru di atas supaya chip dan kartu tidak mungkin
+            // berbeda sumber.
+            'subjectChips' => SchoolContent::joinUsSubjects($teachers),
         ]);
     }
 

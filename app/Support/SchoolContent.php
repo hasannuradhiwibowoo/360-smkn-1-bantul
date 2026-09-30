@@ -2,6 +2,9 @@
 
 namespace App\Support;
 
+use App\Models\Organization;
+use App\Models\Subject;
+use App\Models\Teacher;
 use Illuminate\Support\Arr;
 
 class SchoolContent
@@ -109,11 +112,98 @@ class SchoolContent
     /**
      * Organisasi siswa untuk kartu di halaman Join Us.
      *
+     * Sumbernya tabel organizations, bukan config, supaya perubahan dari
+     * admin.organizations benar-benar sampai ke halaman publik. Sebelumnya
+     * fungsi ini membaca config dan akibatnya menu admin Organisasi bisa
+     * disimpan tanpa mengubah apa pun di halaman ini.
+     *
+     * Nilai config tetap dipakai sebagai cadangan per baris: kalau sebuah
+     * kolom masih kosong (misalnya admin baru mengisi nama dan deskripsi),
+     * isinya diambil dari entri config dengan slug yang sama. Dengan begitu
+     * organisasi hasil seeding lama tidak kehilangan ikon atau labelnya, dan
+     * database kosong pun halaman tetap tampil seperti semula.
+     *
      * @return list<array{name: string, slug: string, badge: string, description: string, points: list<string>, icon: string}>
      */
     public static function joinUsOrganizations(): array
     {
-        return config('school.join_us_organizations', []);
+        $fallbacks = collect(config('school.join_us_organizations', []))->keyBy('slug');
+
+        $organizations = Organization::query()
+            ->active()
+            ->ordered()
+            ->get();
+
+        if ($organizations->isEmpty()) {
+            return $fallbacks->values()->all();
+        }
+
+        return $organizations->map(function (Organization $organization) use ($fallbacks): array {
+            $fallback = $fallbacks->get($organization->slug, []);
+
+            return [
+                'name' => $organization->name ?: ($fallback['name'] ?? ''),
+                'slug' => $organization->slug,
+                'badge' => $organization->badge ?: ($fallback['badge'] ?? ''),
+                'icon' => $organization->icon ?: ($fallback['icon'] ?? ''),
+                'description' => $organization->description ?: ($fallback['description'] ?? ''),
+                // Poin disimpan sebagai array di kolom JSON. Kalau kosong,
+                // dipakai poin dari config supaya kartu tidak kehilangan
+                // daftar benefitnya.
+                'points' => filled($organization->points)
+                    ? array_values($organization->points)
+                    : ($fallback['points'] ?? []),
+            ];
+        })->all();
+    }
+
+    /**
+     * Chip filter mata pelajaran di bagian Guru Normada.
+     *
+     * Chip di halaman publik dulu ditulis tetap di Blade, sehingga mata
+     * pelajaran yang ditambahkan staf tidak pernah punya chip sendiri. Sekarang
+     * chip dibaca dari tabel subjects.
+     *
+     * Koleksi guru sengaja diterima sebagai parameter, bukan di-query ulang di
+     * sini: koleksi yang sama persis yang merender kartu guru, sehingga
+     * kesesuaian chip dengan kartu terjaga secara struktural. Chip hanya dibuat
+     * untuk mapel yang benar-benar punya guru normada aktif — tanpa syarat itu
+     * akan muncul chip yang selalu menampilkan keadaan kosong.
+     *
+     * Tidak ada cadangan dari config seperti pada joinUsOrganizations():
+     * cadangan di sini justru menghasilkan chip tanpa kartu pasangan.
+     *
+     * @param  iterable<Teacher>  $teachers  guru normada aktif
+     * @return list<array{name: string, label: string, icon: string}>
+     */
+    public static function joinUsSubjects(iterable $teachers): array
+    {
+        $names = collect($teachers)
+            ->map(fn (Teacher $teacher): ?string => $teacher->subject?->name)
+            ->filter()
+            ->unique()
+            ->values()
+            ->all();
+
+        if ($names === []) {
+            return [];
+        }
+
+        return Subject::query()
+            ->whereIn('name', $names)
+            ->ordered()
+            ->get(['id', 'name', 'chip_label', 'icon'])
+            ->map(fn (Subject $subject): array => [
+                // `name`, BUKAN `chip_label`: join-us.js mencocokkan
+                // data-subject chip dengan data-subject kartu guru, dan kartu
+                // memakai $teacher->subject->name. Kalau chip memakai teks
+                // pendeknya, chip "IPAS & Seni" tidak akan pernah cocok dengan
+                // kartu mana pun.
+                'name' => $subject->name,
+                'label' => $subject->chip_label ?: $subject->name,
+                'icon' => $subject->icon ?: 'book',
+            ])
+            ->all();
     }
 
     /**

@@ -6,6 +6,8 @@ use App\Models\Achievement;
 use App\Models\Download;
 use App\Models\News;
 use App\Models\Organization;
+use App\Models\StudyProgram;
+use App\Models\Subject;
 use App\Models\Teacher;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
@@ -45,6 +47,10 @@ class AdminSmokeTest extends TestCase
             'news.create' => ['admin.news.create', []],
             'organizations.index' => ['admin.organizations.index', []],
             'organizations.create' => ['admin.organizations.create', []],
+            'study-programs.index' => ['admin.study-programs.index', []],
+            'study-programs.create' => ['admin.study-programs.create', []],
+            'subjects.index' => ['admin.subjects.index', []],
+            'subjects.create' => ['admin.subjects.create', []],
             'teachers.index' => ['admin.teachers.index', []],
             'teachers.create' => ['admin.teachers.create', []],
             'join-us.edit' => ['admin.join-us.edit', ['konten']],
@@ -71,6 +77,8 @@ class AdminSmokeTest extends TestCase
             'downloads.edit' => ['admin.downloads.edit', Download::class],
             'news.edit' => ['admin.news.edit', News::class],
             'organizations.edit' => ['admin.organizations.edit', Organization::class],
+            'study-programs.edit' => ['admin.study-programs.edit', StudyProgram::class],
+            'subjects.edit' => ['admin.subjects.edit', Subject::class],
             'teachers.edit' => ['admin.teachers.edit', Teacher::class],
         ];
     }
@@ -102,6 +110,8 @@ class AdminSmokeTest extends TestCase
             Achievement::class => ['student_name' => 'Siswa Contoh', 'competition_name' => 'Lomba Contoh'],
             News::class => ['title' => 'Berita Contoh'],
             Organization::class => ['name' => 'Organisasi Contoh', 'slug' => 'organisasi-contoh'],
+            StudyProgram::class => ['name' => 'Jurusan Contoh', 'short_name' => 'JC'],
+            Subject::class => ['name' => 'Mapel Contoh'],
             Teacher::class => ['name' => 'Guru Contoh, S.Pd.'],
             default => [],
         };

@@ -14,8 +14,8 @@ use Illuminate\Support\Str;
  * Mengisi data halaman Join Us dari hasil migrasi situs statis:
  * benefit, 7 organisasi siswa, dan 10 guru normada.
  *
- * Data jurusan TIDAK di-seed di sini karena halaman publik memakai
- * config('school.programs') sebagai sumber tunggal (lihat SchoolContent::programs()).
+ * Data jurusan dan guru kejuruan di-seed oleh JoinUsProgramSeeder, bukan di
+ * sini, karena keduanya terikat pada baris study_programs yang sudah ada.
  */
 class JoinUsSeeder extends Seeder
 {
@@ -100,30 +100,93 @@ class JoinUsSeeder extends Seeder
     private function seedOrganizations(): void
     {
         foreach ($this->organizations() as $index => $organization) {
-            Organization::updateOrCreate(
-                ['slug' => $organization['slug']],
-                [
-                    'name' => $organization['name'],
-                    'abbreviation' => $organization['abbreviation'],
-                    'description' => trim($organization['description']."\n\n".implode("\n", $organization['points'])),
-                    'category' => 'siswa',
-                    'status' => Organization::STATUS_ACTIVE,
-                    'sort_order' => $index + 1,
-                ],
-            );
+            $record = Organization::firstOrNew(['slug' => $organization['slug']]);
+
+            $record->fill([
+                'name' => $organization['name'],
+                'abbreviation' => $organization['abbreviation'],
+                'badge' => $organization['badge'] ?? null,
+                'icon' => $organization['icon'] ?? null,
+                // Deskripsi ditulis ulang dari config setiap kali seeder jalan.
+                // Itu memang yang diinginkan: baris hasil seeding lama masih
+                // membawa ketiga poin benefit menempel di ujung kalimat ini,
+                // dan hanya penulisan ulang yang bisa membersihkannya.
+                'description' => $organization['description'],
+                'category' => 'siswa',
+                'status' => Organization::STATUS_ACTIVE,
+                'sort_order' => $index + 1,
+            ]);
+
+            // Poin hanya dipasang kalau kolomnya masih kosong, supaya
+            // menjalankan ulang seeder tidak menimpa poin yang sudah disunting
+            // admin lewat admin.organizations — pola yang sama dengan foto guru
+            // di seedNormadaTeachers(). Baris lama yang kolom poinnya masih
+            // kosong (karena dulu poinnya menempel di deskripsi) ikut terisi
+            // di sini.
+            if (blank($record->points)) {
+                $record->points = $organization['points'] ?? [];
+            }
+
+            $record->save();
         }
     }
+
+    /**
+     * Urutan, ikon, dan teks pendek chip filter tiap mata pelajaran.
+     *
+     * Daftar ini kembar dengan yang ada di migrasi
+     * 2026_09_30_000200_add_display_columns_to_subjects_table.php. Memang
+     * sengaja disalin, bukan diambil dari satu sumber bersama: migrasi harus
+     * tetap berjalan apa adanya walau kode aplikasi berubah nanti, jadi ia
+     * tidak boleh bergantung pada kelas di app/. Salinan ini yang dipakai
+     * untuk instalasi baru, karena pada `migrate:fresh --seed` backfill
+     * migrasi berjalan lebih dulu — saat itu tabel subjects masih kosong.
+     *
+     * Urutannya bukan alfabetis dan tidak boleh "dirapikan": inilah urutan
+     * chip yang dilihat pengunjung.
+     *
+     * @var array<string, array{0: string, 1: string|null}>
+     */
+    private const SUBJECT_CHIPS = [
+        'Bahasa Indonesia' => ['book', null],
+        'Bahasa Jawa' => ['scroll', null],
+        'Bahasa Inggris' => ['language', null],
+        'Matematika' => ['calculator', null],
+        'PJOK / Olahraga' => ['volleyball', null],
+        'Pendidikan Agama' => ['hands-praying', null],
+        'PPKn & Sejarah' => ['landmark', null],
+        'IPAS & Seni Budaya' => ['palette', 'IPAS & Seni'],
+    ];
 
     /**
      * Sepuluh guru normada (mapel umum) dengan subject terhubung.
      */
     private function seedNormadaTeachers(): void
     {
+        $urutanMapel = array_keys(self::SUBJECT_CHIPS);
+
         foreach ($this->teachers() as $index => $teacher) {
             $subject = Subject::firstOrCreate(
                 ['slug' => Str::slug($teacher['subject'])],
                 ['name' => $teacher['subject'], 'category' => 'normada'],
             );
+
+            // Hanya diisi kalau belum pernah diisi, supaya menjalankan ulang
+            // seeder tidak menimpa urutan/ikon yang sudah diatur staf lewat
+            // menu Mata Pelajaran.
+            //
+            // Dibandingkan dengan === 0, bukan blank(): blank(0) bernilai
+            // false di Laravel, jadi memakai blank() di sini membuat seluruh
+            // blok ini tidak pernah berjalan dan kolomnya tetap kosong.
+            if ((int) $subject->sort_order === 0) {
+                [$icon, $chipLabel] = self::SUBJECT_CHIPS[$teacher['subject']] ?? [null, null];
+
+                $subject->forceFill([
+                    'sort_order' => array_search($teacher['subject'], $urutanMapel, true) + 1,
+                    'icon' => $icon,
+                    'chip_label' => $chipLabel,
+                ])->save();
+            }
 
             $record = Teacher::firstOrNew(['name' => $teacher['name']]);
 
@@ -148,89 +211,18 @@ class JoinUsSeeder extends Seeder
     }
 
     /**
-     * @return array<int, array{name: string, slug: string, abbreviation: string, description: string, points: array<int, string>}>
+     * Tujuh organisasi siswa, dibaca dari config('school.join_us_organizations').
+     *
+     * Sebelumnya daftar ini ditulis ulang di sini, padahal config memuat data
+     * yang sama. Dua salinan itu berisiko berbeda diam-diam: kartu di halaman
+     * publik membaca config, sedangkan tabel organizations diisi dari sini.
+     * Sekarang keduanya berangkat dari satu sumber.
+     *
+     * @return array<int, array{name: string, slug: string, abbreviation: string, badge: string, icon: string, description: string, points: array<int, string>}>
      */
     private function organizations(): array
     {
-        return [
-            [
-                'name' => 'OSIS (Organisasi Siswa Intra Sekolah)',
-                'slug' => 'osis',
-                'abbreviation' => 'OSIS',
-                'description' => 'Wadah utama penggerak seluruh aktivitas kesiswaan, penyelenggara event sekolah, bakti sosial, dan pilar kepemimpinan siswa.',
-                'points' => [
-                    'Pengalaman kepemimpinan & manajemen event nasional',
-                    'Sertifikat Pengurus OSIS resmi untuk jalur prestasi',
-                    'Kemampuan publik speaking dan negosiasi tinggi',
-                ],
-            ],
-            [
-                'name' => 'Pramuka (Gudep SMKN 1 Bantul)',
-                'slug' => 'pramuka',
-                'abbreviation' => 'Pramuka',
-                'description' => 'Pendidikan karakter kedisiplinan, perkemahan bakti, latihan keterampilan outdoor, survival skill, serta kegiatan kemanusiaan.',
-                'points' => [
-                    'Kedisiplinan tinggi, kemandirian, & kerja sama tim',
-                    'Sertifikat Syarat Kecakapan Umum (SKU) Pramuka Penegak',
-                    'Peluang mengikuti Raimuna & Kemah Budaya Nasional',
-                ],
-            ],
-            [
-                'name' => 'Rohis (Rohani Islam)',
-                'slug' => 'rohis',
-                'abbreviation' => 'Rohis',
-                'description' => 'Pembinaan keimanan dan ketakwaan, kajian rutin, tahsin Al-Qur\'an, serta kegiatan sosial keagamaan di lingkungan sekolah.',
-                'points' => [
-                    'Pembinaan akhlak & peningkatan ibadah harian',
-                    'Kemampuan public speaking dakwah dan kepemimpinan religius',
-                    'Terlibat aktif dalam kegiatan sosial keagamaan',
-                ],
-            ],
-            [
-                'name' => 'PMR (Palang Merah Remaja)',
-                'slug' => 'pmr',
-                'abbreviation' => 'PMR',
-                'description' => 'Pelatihan pertolongan pertama, kesehatan remaja, donor darah, serta kegiatan kemanusiaan bersama PMI.',
-                'points' => [
-                    'Sertifikasi keterampilan pertolongan pertama (P3K)',
-                    'Kemampuan kerja sama tim dalam situasi darurat',
-                    'Jiwa sosial dan kepedulian terhadap sesama yang tinggi',
-                ],
-            ],
-            [
-                'name' => 'Paskibra (Pasukan Pengibar Bendera)',
-                'slug' => 'paskibra',
-                'abbreviation' => 'Paskibra',
-                'description' => 'Latihan kedisiplinan, baris-berbaris, dan ketangkasan dengan peluang menjadi pengibar bendera pada upacara tingkat sekolah hingga kabupaten.',
-                'points' => [
-                    'Kedisiplinan fisik dan mental yang terlatih',
-                    'Peluang mewakili sekolah di tingkat kabupaten / provinsi',
-                    'Postur, ketangkasan, dan kepercayaan diri meningkat',
-                ],
-            ],
-            [
-                'name' => 'IT & Cyber Tech Club',
-                'slug' => 'it-cyber-tech-club',
-                'abbreviation' => 'IT Club',
-                'description' => 'Klub belajar pemrograman, keamanan siber, robotika, dan persiapan kompetisi IT tingkat nasional seperti LKS dan CTF.',
-                'points' => [
-                    'Portofolio proyek pemrograman dan keamanan siber',
-                    'Persiapan kompetisi IT nasional (LKS, CTF, robotik)',
-                    'Kemampuan problem solving dan berpikir komputasional',
-                ],
-            ],
-            [
-                'name' => 'English Study Club (ESC)',
-                'slug' => 'english-study-club',
-                'abbreviation' => 'ESC',
-                'description' => 'Pengembangan kemampuan bahasa Inggris melalui debat, speech, story telling, serta persiapan lomba dan uji kompetensi bahasa.',
-                'points' => [
-                    'Kemampuan berbicara bahasa Inggris yang lebih percaya diri',
-                    'Persiapan lomba debat & speech tingkat nasional',
-                    'Nilai tambah untuk studi lanjut dan dunia kerja global',
-                ],
-            ],
-        ];
+        return config('school.join_us_organizations', []);
     }
 
     /**

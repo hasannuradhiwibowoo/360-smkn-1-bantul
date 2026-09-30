@@ -10,10 +10,18 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Str;
 
 #[Fillable([
-    'name', 'slug', 'category',
+    'name', 'slug', 'category', 'sort_order', 'icon', 'chip_label',
 ])]
 class Subject extends Model
 {
+    protected $casts = [
+        'sort_order' => 'integer',
+    ];
+
+    protected $attributes = [
+        'sort_order' => 0,
+    ];
+
     protected static function booted(): void
     {
         static::saving(function (self $subject): void {
@@ -48,9 +56,16 @@ class Subject extends Model
         return $this->name;
     }
 
+    /**
+     * Urutan chip filter di halaman Join Us.
+     *
+     * Tiebreaker-nya `id`, bukan `name`: baris yang sort_order-nya masih 0
+     * (mis. mapel yang dibuat lewat tes) jadi berurutan sesuai urutan
+     * pembuatannya, bukan bergantung pada aturan pengurutan huruf database.
+     */
     #[Scope]
     protected function ordered(Builder $query): Builder
     {
-        return $query->orderBy('name');
+        return $query->orderBy('sort_order')->orderBy('id');
     }
 }

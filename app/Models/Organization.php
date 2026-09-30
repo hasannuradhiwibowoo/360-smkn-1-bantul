@@ -10,8 +10,8 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
 
 #[Fillable([
-    'name', 'slug', 'abbreviation', 'description', 'logo', 'image',
-    'category', 'status', 'sort_order',
+    'name', 'slug', 'abbreviation', 'description', 'icon', 'badge', 'points',
+    'logo', 'image', 'category', 'status', 'sort_order',
 ])]
 class Organization extends Model
 {
@@ -23,6 +23,8 @@ class Organization extends Model
 
     protected $casts = [
         'sort_order' => 'integer',
+        // Daftar poin benefit disimpan sebagai JSON dan dirender sebagai <li>.
+        'points' => 'array',
     ];
 
     public function getRouteKeyName(): string

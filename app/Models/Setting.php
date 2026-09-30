@@ -47,4 +47,17 @@ class Setting extends Model
             ->pluck('value', 'key')
             ->all();
     }
+
+    /**
+     * Hapus satu setting, sehingga pembacanya kembali ke nilai bawaan config.
+     *
+     * Dipakai tombol "kembalikan ke bawaan" pada editor konten Join Us.
+     * Menghapus barisnya lebih tepat daripada menulis string kosong: nilai
+     * kosong akan menutupi nilai bawaan secara permanen dan tidak bisa
+     * dibedakan dari field yang memang sengaja dikosongkan staf.
+     */
+    public static function forget(string $key): void
+    {
+        static::query()->where('key', $key)->delete();
+    }
 }

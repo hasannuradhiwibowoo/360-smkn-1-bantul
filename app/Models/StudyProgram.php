@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasImage;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
@@ -16,9 +17,16 @@ use Illuminate\Support\Str;
 ])]
 class StudyProgram extends Model
 {
+    use HasImage;
+
     protected $casts = [
         'is_active' => 'boolean',
         'sort_order' => 'integer',
+        // Ketiga kolom ini menyimpan daftar (satu item per baris di formulir
+        // admin) dan dirender sebagai <li> / tag pada kartu jurusan.
+        'what_is_learned' => 'array',
+        'competencies' => 'array',
+        'career_prospects' => 'array',
     ];
 
     public function getRouteKeyName(): string
@@ -53,6 +61,16 @@ class StudyProgram extends Model
     public function achievements(): HasMany
     {
         return $this->hasMany(Achievement::class);
+    }
+
+    /**
+     * Guru pengajar program keahlian ini, dipakai kartu jurusan di Join Us.
+     *
+     * @return HasMany<Teacher, $this>
+     */
+    public function teachers(): HasMany
+    {
+        return $this->hasMany(Teacher::class);
     }
 
     public function getLabelAttribute(): string

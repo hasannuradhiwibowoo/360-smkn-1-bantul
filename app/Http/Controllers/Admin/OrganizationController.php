@@ -46,6 +46,11 @@ class OrganizationController extends ResourceController
         return ['sort_order', 'name', 'created_at'];
     }
 
+    protected function defaultSortDirection(): string
+    {
+        return 'asc';
+    }
+
     protected function applyFilters(Builder $query, Request $request): void
     {
         $query->when($request->query('status'), fn (Builder $q, string $value) => $q->where('status', $value));
@@ -63,8 +68,19 @@ class OrganizationController extends ResourceController
             ResourceField::make('category', 'Kategori', 'text', ['required' => false, 'width' => 6, 'help' => 'Contoh: siswa, keagamaan.']),
             ResourceField::select('status', 'Status', self::STATUSES, null, true),
             ResourceField::make('sort_order', 'Urutan Tampil', 'integer', ['required' => false, 'width' => 6]),
-            ResourceField::image('logo', 'Logo', 'Format PNG/SVG, maksimal 1MB.'),
-            ResourceField::image('image', 'Foto Kegiatan', 'Rasio 4:3, maksimal 2MB.'),
+
+            // Tiga field di bawah hanya dipakai kartu organisasi di halaman
+            // Join Us. Organisasi dengan urutan tampil paling kecil otomatis
+            // jadi kartu lebar di baris pertama, jadi urutan itu menentukan
+            // organisasi mana yang ditonjolkan.
+            ResourceField::make('badge', 'Label Kecil di Kartu', 'text', [
+                'required' => false,
+                'width' => 6,
+                'help' => 'Tampil di bawah nama, contoh: Organisasi Induk.',
+            ]),
+            ResourceField::icon('icon', 'Ikon Kartu', 'Ikon di kartu organisasi pada halaman Join Us.'),
+            ResourceField::list('points', 'Poin Benefit di Kartu', 5, 'Satu poin per baris.'),
+
             ResourceField::textarea('description', 'Deskripsi', false, 5),
         ];
     }

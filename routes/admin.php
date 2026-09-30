@@ -6,6 +6,8 @@ use App\Http\Controllers\Admin\DownloadController;
 use App\Http\Controllers\Admin\JoinUsController;
 use App\Http\Controllers\Admin\NewsController;
 use App\Http\Controllers\Admin\OrganizationController;
+use App\Http\Controllers\Admin\StudyProgramController;
+use App\Http\Controllers\Admin\SubjectController;
 use App\Http\Controllers\Admin\TeacherController;
 use Illuminate\Support\Facades\Route;
 
@@ -14,9 +16,11 @@ use Illuminate\Support\Facades\Route;
 | Admin Routes
 |--------------------------------------------------------------------------
 |
-| Hanya tiga jenis konten yang dikelola melalui admin:
-| Berita, Prestasi, dan Berkas Download. Seluruh konten lain bersifat
-| statis dan ditentukan langsung melalui source code / folder aset.
+| Konten yang dikelola melalui admin: Berita, Prestasi, Berkas Download,
+| dan seluruh isi halaman Join Us (teks, organisasi, jurusan, guru).
+|
+| Halaman publik lain (profil, sarana, kontak) masih statis dan ditentukan
+| langsung melalui config/school.php.
 |
 */
 
@@ -31,5 +35,12 @@ Route::resource('downloads', DownloadController::class)->except('show');
 Route::get('join-us', [JoinUsController::class, 'index'])->name('join-us.index');
 Route::get('join-us/{id}/edit', [JoinUsController::class, 'edit'])->name('join-us.edit');
 Route::put('join-us/{id}', [JoinUsController::class, 'update'])->name('join-us.update');
+
+// Kembalikan satu field ke nilai bawaan config. Dipisah dari update() supaya
+// staf bisa membatalkan satu field tanpa kehilangan perubahan lain di halaman
+// yang sama — halaman ini menyimpan 85 field sekaligus.
+Route::delete('join-us/{id}/field/{key}', [JoinUsController::class, 'resetField'])->name('join-us.reset-field');
 Route::resource('organizations', OrganizationController::class)->except('show');
+Route::resource('study-programs', StudyProgramController::class)->except('show');
+Route::resource('subjects', SubjectController::class)->except('show');
 Route::resource('teachers', TeacherController::class)->except('show');

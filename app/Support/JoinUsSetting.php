@@ -32,8 +32,6 @@ class JoinUsSetting
             'hero_cta_primary_url' => 'Tombol 1 — tautan',
             'hero_cta_secondary_label' => 'Tombol 2 — teks',
             'hero_cta_secondary_url' => 'Tombol 2 — tautan',
-            'hero_cta_tertiary_label' => 'Tombol 3 — teks',
-            'hero_cta_tertiary_url' => 'Tombol 3 — tautan',
 
             'stat_programs_value' => 'Statistik 1 — angka',
             'stat_programs_label' => 'Statistik 1 — keterangan',
@@ -50,15 +48,20 @@ class JoinUsSetting
             'programs_eyebrow' => 'Jurusan — label kecil',
             'programs_title' => 'Jurusan — judul',
             'programs_subtitle' => 'Jurusan — deskripsi',
+            'programs_learned_label' => 'Jurusan — label blok "yang dipelajari"',
+            'programs_career_label' => 'Jurusan — label blok prospek karir',
+            'programs_teacher_label' => 'Jurusan — judul kotak guru ({kode} = kode jurusan)',
             'organizations_eyebrow' => 'Organisasi — label kecil',
             'organizations_title' => 'Organisasi — judul',
             'organizations_subtitle' => 'Organisasi — deskripsi',
+            'organizations_benefit_label' => 'Organisasi — label daftar benefit',
             'teachers_eyebrow' => 'Guru — label kecil',
             'teachers_title' => 'Guru — judul',
             'teachers_subtitle' => 'Guru — deskripsi',
             'teachers_search_placeholder' => 'Guru — placeholder pencarian',
+            'teachers_empty_title' => 'Guru — judul saat tidak ada hasil',
             'teachers_empty_message' => 'Guru — pesan bila kosong',
-            'teachers_count_suffix' => 'Guru — teks jumlah hasil',
+            'teachers_reset_label' => 'Guru — teks tombol reset filter',
 
             'alur_eyebrow' => 'Alur SPMB — label kecil',
             'alur_title' => 'Alur SPMB — judul',
@@ -95,7 +98,6 @@ class JoinUsSetting
                     'hero_badge', 'hero_title', 'hero_subtitle',
                     'hero_cta_primary_label', 'hero_cta_primary_url',
                     'hero_cta_secondary_label', 'hero_cta_secondary_url',
-                    'hero_cta_tertiary_label', 'hero_cta_tertiary_url',
                 ],
             ],
             'stats' => [
@@ -115,7 +117,7 @@ class JoinUsSetting
                 'repeat_fields' => [
                     'title' => 'Judul kartu',
                     'desc' => 'Deskripsi',
-                    'icon' => 'Ikon (Font Awesome)',
+                    'icon' => 'Ikon kartu',
                 ],
             ],
             'alur' => [
@@ -140,18 +142,24 @@ class JoinUsSetting
             ],
             'programs' => [
                 'title' => 'Bagian Jurusan',
-                'fields' => ['programs_eyebrow', 'programs_title', 'programs_subtitle'],
+                'fields' => [
+                    'programs_eyebrow', 'programs_title', 'programs_subtitle',
+                    'programs_learned_label', 'programs_career_label', 'programs_teacher_label',
+                ],
             ],
             'organizations' => [
                 'title' => 'Bagian Organisasi',
-                'fields' => ['organizations_eyebrow', 'organizations_title', 'organizations_subtitle'],
+                'fields' => [
+                    'organizations_eyebrow', 'organizations_title', 'organizations_subtitle',
+                    'organizations_benefit_label',
+                ],
             ],
             'teachers' => [
                 'title' => 'Bagian Guru',
                 'fields' => [
                     'teachers_eyebrow', 'teachers_title', 'teachers_subtitle',
-                    'teachers_search_placeholder', 'teachers_empty_message',
-                    'teachers_count_suffix',
+                    'teachers_search_placeholder', 'teachers_empty_title',
+                    'teachers_empty_message', 'teachers_reset_label',
                 ],
             ],
             'cta' => [
@@ -178,7 +186,7 @@ class JoinUsSetting
     public static function urlFields(): array
     {
         return [
-            'hero_cta_primary_url', 'hero_cta_secondary_url', 'hero_cta_tertiary_url',
+            'hero_cta_primary_url', 'hero_cta_secondary_url',
             'cta_primary_url', 'cta_secondary_url',
         ];
     }
@@ -209,6 +217,72 @@ class JoinUsSetting
             'hero_subtitle', 'benefits_subtitle', 'programs_subtitle',
             'organizations_subtitle', 'teachers_subtitle', 'cta_subtitle',
             'teachers_empty_message',
+            // Label blok dan judul panjang: isinya satu kalimat penuh, jadi
+            // textarea lebih nyaman daripada input satu baris.
+            'programs_learned_label', 'programs_career_label', 'programs_teacher_label',
+            'organizations_benefit_label', 'teachers_empty_title',
+        ];
+    }
+
+    /**
+     * Keterangan singkat di bawah tiap isian pada formulir admin.
+     *
+     * Hanya key yang benar-benar butuh penjelasan yang didaftarkan di sini:
+     * field yang sudah jelas dari labelnya dibiarkan tanpa keterangan supaya
+     * formulir tidak penuh teks yang tidak dibaca. Yang dijelaskan di sini
+     * adalah field yang punya aturan tidak terlihat — batas panjang, placeholder
+     * yang harus ditulis apa adanya, atau hubungannya dengan bagian lain halaman.
+     *
+     * @return array<string, string>
+     */
+    public static function help(): array
+    {
+        return [
+            'hero_badge' => 'Tulisan kecil di atas judul, maksimal sekitar 30 karakter.',
+            'hero_title' => 'Judul terbesar di halaman, idealnya di bawah 60 karakter.',
+            'hero_subtitle' => 'Dua sampai tiga baris. Kalimat ini juga dipakai Google sebagai deskripsi halaman.',
+            'hero_cta_primary_url' => 'Boleh URL lengkap (https://…), path seperti /kontak, atau anchor seperti #join-jurusan.',
+            'hero_cta_secondary_url' => 'Boleh URL lengkap (https://…), path seperti /kontak, atau anchor seperti #join-jurusan.',
+
+            'stat_programs_value' => 'Angka saja, misalnya 8. Satuan ditulis di kolom keterangan.',
+            'stat_accreditation_value' => 'Angka saja, misalnya 8. Satuan ditulis di kolom keterangan.',
+            'stat_partners_value' => 'Angka saja, misalnya 8. Satuan ditulis di kolom keterangan.',
+            'stat_readiness_value' => 'Angka saja, misalnya 8. Satuan ditulis di kolom keterangan.',
+
+            'benefits_eyebrow' => 'Label kecil di atas judul bagian ini.',
+            'programs_learned_label' => 'Judul blok daftar mata pelajaran di dalam kartu jurusan.',
+            'programs_career_label' => 'Judul blok daftar prospek karir di dalam kartu jurusan.',
+            'programs_teacher_label' => 'Judul kotak guru di dalam kartu jurusan. Tulisan {kode} otomatis diganti kode jurusan, misalnya RPL. Hapus {kode} bila tidak ingin kode tampil.',
+            'organizations_benefit_label' => 'Judul di atas daftar poin benefit pada kartu organisasi.',
+            'teachers_search_placeholder' => 'Tulisan abu-abu di dalam kotak pencarian guru.',
+            'teachers_empty_title' => 'Judul yang muncul bila pencarian guru tidak menemukan hasil.',
+            'teachers_empty_message' => 'Penjelasan di bawah judul tersebut.',
+            'teachers_reset_label' => 'Tulisan pada tombol yang menghapus filter guru.',
+
+            'alur_subtitle' => 'Keterangan singkat di bawah judul bagian alur.',
+            'faq_subtitle' => 'Keterangan singkat di bawah judul bagian tanya jawab.',
+            'faq_title' => 'Pertanyaan dan jawaban di bawah ini juga dikirim ke Google sebagai data tanya jawab, jadi usahakan jawabannya lengkap.',
+
+            'cta_subtitle' => 'Kalimat ajakan di bagian paling bawah halaman.',
+            'cta_primary_url' => 'Boleh URL lengkap (https://…), path seperti /kontak, atau anchor seperti #join-jurusan.',
+            'cta_secondary_url' => 'Boleh URL lengkap (https://…), path seperti /kontak, atau anchor seperti #join-jurusan.',
+        ];
+    }
+
+    /**
+     * Keterangan untuk field berulang, dipilih lewat nama field-nya
+     * (title, desc, icon, question, answer).
+     *
+     * @return array<string, string>
+     */
+    public static function repeatHelp(): array
+    {
+        return [
+            'title' => 'Satu kalimat pendek, tampil sebagai judul.',
+            'desc' => 'Dua sampai tiga baris agar kartu tidak terlalu tinggi.',
+            'icon' => 'Pilih dari daftar. Ikon yang salah ketik akan hilang tanpa pesan.',
+            'question' => 'Tulis sebagai pertanyaan yang benar-benar ditanyakan calon siswa.',
+            'answer' => 'Jawaban lengkap. Teks ini juga dibaca Google sebagai data tanya jawab.',
         ];
     }
 
@@ -269,6 +343,17 @@ class JoinUsSetting
         }
 
         return $keys;
+    }
+
+    /**
+     * Apakah key ini menyimpan nama ikon Font Awesome.
+     *
+     * Hanya field `icon` pada blok berulang (benefit_0_icon, benefit_1_icon, …)
+     * yang begitu; tidak ada field ikon tunggal di editor ini.
+     */
+    public static function isIconKey(string $key): bool
+    {
+        return str_ends_with($key, '_icon');
     }
 
     /**
@@ -394,14 +479,71 @@ class JoinUsSetting
     public static function values(): array
     {
         $stored = Setting::group(Setting::GROUP_JOIN_US);
+        $defaults = static::defaultValues();
         $values = [];
 
         foreach (static::keys() as $key) {
             $full = static::fullKey($key);
-            $values[$key] = $stored[$full] ?? (static::defaults()[$key] ?? null);
+            $values[$key] = $stored[$full] ?? ($defaults[$key] ?? null);
         }
 
         return $values;
+    }
+
+    /**
+     * Key yang nilainya sudah pernah disimpan staf, bukan lagi nilai bawaan.
+     *
+     * Formulir menggabungkan nilai database dan nilai bawaan config menjadi
+     * satu map, sehingga tampilannya sama saja — staf tidak bisa tahu field
+     * mana yang sudah pernah disentuh dan mana yang masih asli. Daftar ini
+     * dipakai formulir untuk menandai field yang sudah diubah dan menawarkan
+     * tombol kembalikan ke nilai bawaan.
+     *
+     * @return list<string>
+     */
+    public static function overriddenKeys(): array
+    {
+        $stored = Setting::group(Setting::GROUP_JOIN_US);
+
+        return array_values(array_filter(
+            static::keys(),
+            fn (string $key): bool => array_key_exists(static::fullKey($key), $stored),
+        ));
+    }
+
+    /**
+     * Nilai bawaan dari config, terpisah dari nilai yang tersimpan.
+     *
+     * Dipakai formulir untuk menandai field yang sudah diubah, dan dipakai
+     * update() untuk memutuskan apakah sebuah field perlu disimpan sama sekali.
+     * Field berulang (kartu keunggulan, langkah alur, tanya jawab) bawaannya
+     * TIDAK ada di join_us_content melainkan di config terpisah yang ditunjuk
+     * REPEAT_SOURCES, jadi keduanya harus dibaca di sini — kalau tidak, field
+     * berulang akan dianggap "selalu berbeda dari bawaan" dan penandanya
+     * menyala untuk semua baris sejak halaman pertama dibuka.
+     *
+     * @return array<string, string|null>
+     */
+    public static function defaultValues(): array
+    {
+        $defaults = static::defaults();
+        $out = [];
+
+        foreach (static::keys() as $key) {
+            $out[$key] = $defaults[$key] ?? null;
+        }
+
+        foreach (static::REPEAT_SOURCES as $prefix => $configKey) {
+            $rows = config('school.'.$configKey, []);
+
+            foreach ($rows as $index => $row) {
+                foreach ((array) $row as $field => $value) {
+                    $out["{$prefix}_{$index}_{$field}"] = is_scalar($value) ? (string) $value : null;
+                }
+            }
+        }
+
+        return $out;
     }
 
     /**

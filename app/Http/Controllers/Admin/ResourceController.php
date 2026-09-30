@@ -66,6 +66,20 @@ abstract class ResourceController extends Controller
     }
 
     /**
+     * Arah urutan default untuk kolom pertama di sortable().
+     *
+     * Defaultnya menurun, cocok untuk kolom waktu seperti created_at
+     * (yang terbaru di atas). Resource yang urutan tampilnya ditentukan
+     * staf lewat kolom sort_order harus mengembalikan 'asc', supaya tabel
+     * admin searah dengan halaman publik — keduanya sama-sama menaik,
+     * sehingga "Urutan Tampil 1" tampil paling atas di kedua tempat.
+     */
+    protected function defaultSortDirection(): string
+    {
+        return 'desc';
+    }
+
+    /**
      * Query dasar dengan relasi yang dibutuhkan.
      */
     protected function query(): Builder
@@ -156,7 +170,10 @@ abstract class ResourceController extends Controller
                         in_array($sort, $this->sortable(), true) ? $sort : ($this->sortable()[0] ?? 'id'),
                         $request->query('dir') === 'asc' ? 'asc' : 'desc',
                     ),
-                    fn (Builder $inner) => $inner->orderByDesc($this->sortable()[0] ?? 'id'),
+                    fn (Builder $inner) => $inner->orderBy(
+                        $this->sortable()[0] ?? 'id',
+                        $this->defaultSortDirection(),
+                    ),
                 ),
             )
             ->paginate($this->perPage())
@@ -167,7 +184,7 @@ abstract class ResourceController extends Controller
             'items' => $items,
             'search' => $search,
             'sort' => (string) $request->query('sort', ''),
-            'direction' => (string) $request->query('dir', 'desc'),
+            'direction' => (string) $request->query('dir', $this->defaultSortDirection()),
         ]);
     }
 
@@ -272,6 +289,13 @@ abstract class ResourceController extends Controller
 
             if ($field->isRichText() && filled($data[$field->name] ?? null)) {
                 $data[$field->name] = RichTextSanitizer::clean($data[$field->name]);
+            }
+
+            // Field `list` disunting sebagai textarea (satu baris per item)
+            // tetapi kolomnya menyimpan array. Diubah di sini supaya model
+            // cukup memberi cast 'array' dan view tinggal meloopnya.
+            if ($field->type === 'list') {
+                $data[$field->name] = ResourceField::stringToList($data[$field->name] ?? null);
             }
 
             if ($field->isSluggable() && blank($data[$field->name] ?? null)) {

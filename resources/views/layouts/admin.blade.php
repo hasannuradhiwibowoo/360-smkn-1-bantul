@@ -24,7 +24,22 @@
         Lewati ke konten utama
     </a>
 
-    <div x-data="{ sidebar: false }" class="min-h-full">
+    {{--
+        `wide` melacak apakah layar selebar desktop (>= 1024px, titik `lg`).
+
+        Sidebar memakai `x-show="sidebar || wide"`. Sebelumnya `x-show="sidebar
+        || undefined"`: nilai `undefined` itu falsy, jadi Alpine menulis
+        display:none pada sidebar di SEMUA lebar layar — termasuk desktop.
+        Akibatnya menu admin tidak pernah tampil di desktop, sementara tombol
+        pembukanya disembunyikan (`lg:hidden`) dan layout tetap menyisakan
+        ruangnya (`lg:pl-72`). Diperiksa di 1920px: sidebar ber-display none.
+    --}}
+    <div x-data="{
+            sidebar: false,
+            wide: window.matchMedia('(min-width: 1024px)').matches,
+         }"
+         @resize.window.debounce.100ms="wide = window.matchMedia('(min-width: 1024px)').matches"
+         class="min-h-full">
 
         {{-- Sidebar --}}
         @include('admin.partials.sidebar')

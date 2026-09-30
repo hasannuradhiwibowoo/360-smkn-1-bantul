@@ -11,6 +11,9 @@ class DatabaseSeeder extends Seeder
         $this->call([
             AdminSeeder::class,
             StudyProgramSeeder::class,
+            // Setelah StudyProgramSeeder: program keahlian sudah ada, jadi
+            // seeder ini tinggal mengisi isi kartunya dan guru pengajarnya.
+            JoinUsProgramSeeder::class,
             JoinUsSeeder::class,
         ]);
     }

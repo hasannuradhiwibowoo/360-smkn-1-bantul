@@ -99,709 +99,83 @@
 
         <div class="jurusan-list">
 
-            <!-- 1. RPL -->
-            <article class="jurusan-detail-card" id="jurusan-rpl">
-                <img class="jurusan-card-img" src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=70" alt="" aria-hidden="true" loading="lazy" decoding="async" width="800" height="450">
-                <div class="jurusan-card-header">
-                    <div class="jurusan-badge-icon">
-                        <i aria-hidden="true" class="fa-solid fa-code"></i>
-                    </div>
-                    <div class="jurusan-header-info">
-                        <div class="jurusan-tag-code">RPL</div>
-                        <h3>Rekayasa Perangkat Lunak</h3>
-                        <p class="jurusan-short-desc">Fokus pada pembuatan software, aplikasi web, mobile app, UI/UX design, dan basis data modern.</p>
-                    </div>
-                </div>
-                <div class="jurusan-card-body">
-                    <div class="jurusan-info-block">
-                        <p class="jurusan-block-label"><i aria-hidden="true" class="fa-solid fa-book-open"></i> Garis Besar Yang Dipelajari:</p>
-                        <ul class="jurusan-check-list">
-                            <li> Pemrograman Web (HTML, CSS, JavaScript, Framework React/Laravel)</li>
-                            <li> Pemrograman Aplikasi Mobile (Android / Flutter)</li>
-                            <li> Desain Antarmuka & Pengalaman Pengguna (UI/UX)</li>
-                            <li> Pengelolaan Basis Data (MySQL, PostgreSQL, Firebase)</li>
-                            <li> Object Oriented Programming & Algoritma Lanjut</li>
-                        </ul>
-                    </div>
-                    <div class="jurusan-info-block">
-                        <p class="jurusan-block-label"><i aria-hidden="true" class="fa-solid fa-briefcase"></i> Prospek Profesi & Karir:</p>
-                        <div class="career-tags">
-                            <span class="career-tag">Full-Stack Web Developer</span>
-                            <span class="career-tag">Mobile App Developer</span>
-                            <span class="career-tag">UI/UX Designer</span>
-                            <span class="career-tag">Software QA Tester</span>
-                            <span class="career-tag">Database Administrator</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="jurusan-teacher-box">
-                    <div class="teacher-box-title"><i aria-hidden="true" class="fa-solid fa-chalkboard-user"></i> Guru Pengajar RPL</div>
+            @foreach ($programs as $program)
+                @php
+                    // Nama variabel sengaja bukan $teachers: di section guru
+                    // normada di bawah, $teachers dipakai untuk daftar guru
+                    // mapel umum. Menimpanya di sini akan membuat section itu
+                    // menampilkan guru kejuruan.
+                    $pengajar = $program->teachers;
+                    $slug = $program->slug;
+                @endphp
 
-                    <div class="teacher-deck" data-teacher-deck>
-                        <div class="teacher-deck-stage">
-                            <article class="teacher-card" data-pos="0">
-                                <button type="button" class="teacher-photo-btn" aria-expanded="false" aria-controls="jurusan-rpl-bio-1">
-                                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80" alt="" class="teacher-img" loading="lazy" decoding="async" width="300" height="300">
-                                </button>
-                                <p class="teacher-name">Drs. Eko Prasetyo, M.Kom</p>
-                                <div class="teacher-card-detail" id="jurusan-rpl-bio-1">
-                                    <div class="teacher-card-detail-inner">
-                                        <span class="teacher-role">Ketua Program Keahlian</span>
-                                        <p class="teacher-expertise"><strong>Keahlian:</strong> web architecture, software engineering, cloud systems.</p>
-                                        <p class="teacher-bio">12+ tahun mengajar. Membimbing siswa juara LKS IT Software Solution.</p>
-                                    </div>
-                                </div>
-                            </article>
-                            <article class="teacher-card" data-pos="1">
-                                <button type="button" class="teacher-photo-btn" aria-expanded="false" aria-controls="jurusan-rpl-bio-2">
-                                    <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=300&q=80" alt="" class="teacher-img" loading="lazy" decoding="async" width="300" height="300">
-                                </button>
-                                <p class="teacher-name">Rina Kusumawati, S.Kom., M.T.</p>
-                                <div class="teacher-card-detail" id="jurusan-rpl-bio-2">
-                                    <div class="teacher-card-detail-inner">
-                                        <span class="teacher-role">Guru Produktif</span>
-                                        <p class="teacher-expertise"><strong>Keahlian:</strong> pemrograman mobile, Flutter, Android native.</p>
-                                        <p class="teacher-bio">Mendampingi proyek aplikasi mobile dan tugas akhir berbasis kebutuhan industri.</p>
-                                    </div>
-                                </div>
-                            </article>
-                            <article class="teacher-card" data-pos="2">
-                                <button type="button" class="teacher-photo-btn" aria-expanded="false" aria-controls="jurusan-rpl-bio-3">
-                                    <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=300&q=80" alt="" class="teacher-img" loading="lazy" decoding="async" width="300" height="300">
-                                </button>
-                                <p class="teacher-name">Yoga Pratama, S.Kom.</p>
-                                <div class="teacher-card-detail" id="jurusan-rpl-bio-3">
-                                    <div class="teacher-card-detail-inner">
-                                        <span class="teacher-role">Pembimbing Coding Club</span>
-                                        <p class="teacher-expertise"><strong>Keahlian:</strong> frontend development, React, UI implementation.</p>
-                                        <p class="teacher-bio">Mendampingi siswa di kompetisi web design dan proyek open source sekolah.</p>
-                                    </div>
-                                </div>
-                            </article>
+                <article class="jurusan-detail-card" id="jurusan-{{ $slug }}">
+                    <img class="jurusan-card-img" src="{{ $program->imageUrl() }}" alt="" aria-hidden="true" loading="lazy" decoding="async" width="800" height="450">
+                    <div class="jurusan-card-header">
+                        <div class="jurusan-badge-icon">
+                            <i aria-hidden="true" class="fa-solid fa-{{ $program->icon }}"></i>
                         </div>
-                        <div class="teacher-deck-controls">
-                            <button type="button" class="teacher-deck-arrow" data-deck-prev aria-label="Guru sebelumnya"><i aria-hidden="true" class="fa-solid fa-chevron-left"></i></button>
-                            <button type="button" class="teacher-deck-arrow" data-deck-next aria-label="Guru berikutnya"><i aria-hidden="true" class="fa-solid fa-chevron-right"></i></button>
+                        <div class="jurusan-header-info">
+                            <div class="jurusan-tag-code">{{ $program->short_name }}</div>
+                            <h3>{{ $program->name }}</h3>
+                            <p class="jurusan-short-desc">{{ $program->description }}</p>
                         </div>
                     </div>
-                </div>
-            </article>
+                    <div class="jurusan-card-body">
+                        <div class="jurusan-info-block">
+                            <p class="jurusan-block-label"><i aria-hidden="true" class="fa-solid fa-book-open"></i> {{ $content['programs_learned_label'] }}</p>
+                            <ul class="jurusan-check-list">
+                                @foreach ($program->what_is_learned ?? [] as $item)
+                                    <li>{{ $item }}</li>
+                                @endforeach
+                            </ul>
+                        </div>
+                        <div class="jurusan-info-block">
+                            <p class="jurusan-block-label"><i aria-hidden="true" class="fa-solid fa-briefcase"></i> {{ $content['programs_career_label'] }}</p>
+                            <div class="career-tags">
+                                @foreach ($program->career_prospects ?? [] as $career)
+                                    <span class="career-tag">{{ $career }}</span>
+                                @endforeach
+                            </div>
+                        </div>
+                    </div>
+                    <div class="jurusan-teacher-box">
+                        {{-- {kode} diganti kode singkat jurusan (mis. RPL). Admin
+                             boleh menghapusnya kalau tidak ingin kode tampil. --}}
+                        <div class="teacher-box-title"><i aria-hidden="true" class="fa-solid fa-chalkboard-user"></i> {{ str_replace('{kode}', $program->short_name, $content['programs_teacher_label']) }}</div>
 
-            <!-- 2. TKJ -->
-            <article class="jurusan-detail-card" id="jurusan-tkj">
-                <img class="jurusan-card-img" src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=70" alt="" aria-hidden="true" loading="lazy" decoding="async" width="800" height="450">
-                <div class="jurusan-card-header">
-                    <div class="jurusan-badge-icon">
-                        <i aria-hidden="true" class="fa-solid fa-network-wired"></i>
-                    </div>
-                    <div class="jurusan-header-info">
-                        <div class="jurusan-tag-code">TKJ</div>
-                        <h3>Teknik Komputer & Jaringan</h3>
-                        <p class="jurusan-short-desc">Pendalaman arsitektur jaringan komputer, keamanan siber, administrator server, dan teknologi Fiber Optic.</p>
-                    </div>
-                </div>
-                <div class="jurusan-card-body">
-                    <div class="jurusan-info-block">
-                        <p class="jurusan-block-label"><i aria-hidden="true" class="fa-solid fa-book-open"></i> Garis Besar Yang Dipelajari:</p>
-                        <ul class="jurusan-check-list">
-                            <li> Administrasi Infrastruktur Jaringan (MikroTik & Cisco)</li>
-                            <li> Pengoperasian & Keamanan Server Linux/Windows</li>
-                            <li> Instalasi & Splicing Jaringan Fiber Optic</li>
-                            <li> Fundamentals Cyber Security & Ethical Hacking</li>
-                            <li> Cloud Computing & Internet of Things (IoT)</li>
-                        </ul>
-                    </div>
-                    <div class="jurusan-info-block">
-                        <p class="jurusan-block-label"><i aria-hidden="true" class="fa-solid fa-briefcase"></i> Prospek Profesi & Karir:</p>
-                        <div class="career-tags">
-                            <span class="career-tag">Network Engineer</span>
-                            <span class="career-tag">System Administrator</span>
-                            <span class="career-tag">Cyber Security Specialist</span>
-                            <span class="career-tag">Fiber Optic Technician</span>
-                            <span class="career-tag">IT Support Specialist</span>
+                        <div class="teacher-deck" data-teacher-deck>
+                            <div class="teacher-deck-stage">
+                                @foreach ($pengajar as $urutan => $guru)
+                                    <article class="teacher-card" data-pos="{{ $urutan }}">
+                                        <button type="button" class="teacher-photo-btn" aria-expanded="false" aria-controls="jurusan-{{ $slug }}-bio-{{ $urutan + 1 }}">
+                                            <img src="{{ $guru->photoUrl() }}" alt="" class="teacher-img" loading="lazy" decoding="async" width="300" height="300">
+                                        </button>
+                                        <p class="teacher-name">{{ $guru->name }}</p>
+                                        <div class="teacher-card-detail" id="jurusan-{{ $slug }}-bio-{{ $urutan + 1 }}">
+                                            <div class="teacher-card-detail-inner">
+                                                @if (filled($guru->position))
+                                                    <span class="teacher-role">{{ $guru->position }}</span>
+                                                @endif
+                                                @if (filled($guru->expertise))
+                                                    <p class="teacher-expertise"><strong>Keahlian:</strong> {{ $guru->expertise }}</p>
+                                                @endif
+                                                @if (filled($guru->description))
+                                                    <p class="teacher-bio">{{ $guru->description }}</p>
+                                                @endif
+                                            </div>
+                                        </div>
+                                    </article>
+                                @endforeach
+                            </div>
+                            <div class="teacher-deck-controls">
+                                <button type="button" class="teacher-deck-arrow" data-deck-prev aria-label="Guru sebelumnya"><i aria-hidden="true" class="fa-solid fa-chevron-left"></i></button>
+                                <button type="button" class="teacher-deck-arrow" data-deck-next aria-label="Guru berikutnya"><i aria-hidden="true" class="fa-solid fa-chevron-right"></i></button>
+                            </div>
                         </div>
                     </div>
-                </div>
-                <div class="jurusan-teacher-box">
-                    <div class="teacher-box-title"><i aria-hidden="true" class="fa-solid fa-chalkboard-user"></i> Guru Pengajar TKJ</div>
-
-                    <div class="teacher-deck" data-teacher-deck>
-                        <div class="teacher-deck-stage">
-                            <article class="teacher-card" data-pos="0">
-                                <button type="button" class="teacher-photo-btn" aria-expanded="false" aria-controls="jurusan-tkj-bio-1">
-                                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80" alt="" class="teacher-img" loading="lazy" decoding="async" width="300" height="300">
-                                </button>
-                                <p class="teacher-name">Rahmad Hidayat, S.ST., M.T.</p>
-                                <div class="teacher-card-detail" id="jurusan-tkj-bio-1">
-                                    <div class="teacher-card-detail-inner">
-                                        <span class="teacher-role">Koordinator Lab Jaringan</span>
-                                        <p class="teacher-expertise"><strong>Keahlian:</strong> jaringan Cisco, MikroTik MTCNA, keamanan server.</p>
-                                        <p class="teacher-bio">Praktisi jaringan tersertifikasi internasional. Fokus pada infrastruktur jaringan modern.</p>
-                                    </div>
-                                </div>
-                            </article>
-                            <article class="teacher-card" data-pos="1">
-                                <button type="button" class="teacher-photo-btn" aria-expanded="false" aria-controls="jurusan-tkj-bio-2">
-                                    <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=300&q=80" alt="" class="teacher-img" loading="lazy" decoding="async" width="300" height="300">
-                                </button>
-                                <p class="teacher-name">Slamet Riyadi, S.Kom., M.Kom.</p>
-                                <div class="teacher-card-detail" id="jurusan-tkj-bio-2">
-                                    <div class="teacher-card-detail-inner">
-                                        <span class="teacher-role">Guru Produktif</span>
-                                        <p class="teacher-expertise"><strong>Keahlian:</strong> fiber optic, routing MikroTik, routing Cisco.</p>
-                                        <p class="teacher-bio">Instruktur instalasi jaringan. Pembimbing siswa di uji kompetensi keahlian.</p>
-                                    </div>
-                                </div>
-                            </article>
-                            <article class="teacher-card" data-pos="2">
-                                <button type="button" class="teacher-photo-btn" aria-expanded="false" aria-controls="jurusan-tkj-bio-3">
-                                    <img src="https://images.unsplash.com/photo-1531427186611-ecfd6d936c79?auto=format&fit=crop&w=300&q=80" alt="" class="teacher-img" loading="lazy" decoding="async" width="300" height="300">
-                                </button>
-                                <p class="teacher-name">Dwi Lestari, S.T.</p>
-                                <div class="teacher-card-detail" id="jurusan-tkj-bio-3">
-                                    <div class="teacher-card-detail-inner">
-                                        <span class="teacher-role">Pembimbing Laboratorium</span>
-                                        <p class="teacher-expertise"><strong>Keahlian:</strong> keamanan siber, server Linux, administrasi jaringan.</p>
-                                        <p class="teacher-bio">Mengelola laboratorium jaringan sekolah. Melatih simulasi pengujian keamanan dasar.</p>
-                                    </div>
-                                </div>
-                            </article>
-                        </div>
-                        <div class="teacher-deck-controls">
-                            <button type="button" class="teacher-deck-arrow" data-deck-prev aria-label="Guru sebelumnya"><i aria-hidden="true" class="fa-solid fa-chevron-left"></i></button>
-                            <button type="button" class="teacher-deck-arrow" data-deck-next aria-label="Guru berikutnya"><i aria-hidden="true" class="fa-solid fa-chevron-right"></i></button>
-                        </div>
-                    </div>
-                </div>
-            </article>
-
-            <!-- 3. LPS -->
-            <article class="jurusan-detail-card" id="jurusan-lps">
-                <img class="jurusan-card-img" src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=800&q=70" alt="" aria-hidden="true" loading="lazy" decoding="async" width="800" height="450">
-                <div class="jurusan-card-header">
-                    <div class="jurusan-badge-icon">
-                        <i aria-hidden="true" class="fa-solid fa-coins"></i>
-                    </div>
-                    <div class="jurusan-header-info">
-                        <div class="jurusan-tag-code">LPS</div>
-                        <h3>Layanan Perbankan Syariah</h3>
-                        <p class="jurusan-short-desc">Menguasai transaksi keuangan syariah, operasional teller & customer service bank syariah, serta manajemen microfinance.</p>
-                    </div>
-                </div>
-                <div class="jurusan-card-body">
-                    <div class="jurusan-info-block">
-                        <p class="jurusan-block-label"><i aria-hidden="true" class="fa-solid fa-book-open"></i> Garis Besar Yang Dipelajari:</p>
-                        <ul class="jurusan-check-list">
-                            <li> Akad dan Pengelolaan Keuangan Syariah (Mudharabah, Musyarakah, dll)</li>
-                            <li> Simulasi Operasional Bank & Praktik Mini Bank</li>
-                            <li> Pelayanan Nasabah (Customer Service & Frontliner)</li>
-                            <li> Akuntansi & Penyusunan Laporan Keuangan Lembaga Syariah</li>
-                            <li> Manajemen BMT & Lembaga Keuangan Mikro Syariah</li>
-                        </ul>
-                    </div>
-                    <div class="jurusan-info-block">
-                        <p class="jurusan-block-label"><i aria-hidden="true" class="fa-solid fa-briefcase"></i> Prospek Profesi & Karir:</p>
-                        <div class="career-tags">
-                            <span class="career-tag">Teller Bank Syariah</span>
-                            <span class="career-tag">Customer Service Bank</span>
-                            <span class="career-tag">Staff Akuntansi Syariah</span>
-                            <span class="career-tag">Financial Advisor</span>
-                            <span class="career-tag">Pengelola BMT & Koperasi</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="jurusan-teacher-box">
-                    <div class="teacher-box-title"><i aria-hidden="true" class="fa-solid fa-chalkboard-user"></i> Guru Pengajar LPS</div>
-
-                    <div class="teacher-deck" data-teacher-deck>
-                        <div class="teacher-deck-stage">
-                            <article class="teacher-card" data-pos="0">
-                                <button type="button" class="teacher-photo-btn" aria-expanded="false" aria-controls="jurusan-lps-bio-1">
-                                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=300&q=80" alt="" class="teacher-img" loading="lazy" decoding="async" width="300" height="300">
-                                </button>
-                                <p class="teacher-name">Hj. Siti Nurjanah, S.E., M.Si.</p>
-                                <div class="teacher-card-detail" id="jurusan-lps-bio-1">
-                                    <div class="teacher-card-detail-inner">
-                                        <span class="teacher-role">Pembimbing Mini Bank Syariah</span>
-                                        <p class="teacher-expertise"><strong>Keahlian:</strong> keuangan syariah, microbanking, relasi nasabah.</p>
-                                        <p class="teacher-bio">Pakar transaksi keuangan syariah. Mendampingi laboratorium perbankan sekolah.</p>
-                                    </div>
-                                </div>
-                            </article>
-                            <article class="teacher-card" data-pos="1">
-                                <button type="button" class="teacher-photo-btn" aria-expanded="false" aria-controls="jurusan-lps-bio-2">
-                                    <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=300&q=80" alt="" class="teacher-img" loading="lazy" decoding="async" width="300" height="300">
-                                </button>
-                                <p class="teacher-name">Ahmad Fauzi, S.E.</p>
-                                <div class="teacher-card-detail" id="jurusan-lps-bio-2">
-                                    <div class="teacher-card-detail-inner">
-                                        <span class="teacher-role">Guru Produktif</span>
-                                        <p class="teacher-expertise"><strong>Keahlian:</strong> akuntansi perbankan, analisis kredit, operasional teller.</p>
-                                        <p class="teacher-bio">Membimbing simulasi transaksi perbankan dan pelayanan nasabah di mini bank.</p>
-                                    </div>
-                                </div>
-                            </article>
-                            <article class="teacher-card" data-pos="2">
-                                <button type="button" class="teacher-photo-btn" aria-expanded="false" aria-controls="jurusan-lps-bio-3">
-                                    <img src="https://images.unsplash.com/photo-1552058544-f2b08422138a?auto=format&fit=crop&w=300&q=80" alt="" class="teacher-img" loading="lazy" decoding="async" width="300" height="300">
-                                </button>
-                                <p class="teacher-name">Ratna Puspita, S.E., M.M.</p>
-                                <div class="teacher-card-detail" id="jurusan-lps-bio-3">
-                                    <div class="teacher-card-detail-inner">
-                                        <span class="teacher-role">Pembimbing PKL</span>
-                                        <p class="teacher-expertise"><strong>Keahlian:</strong> manajemen keuangan, pasar modal, asuransi syariah.</p>
-                                        <p class="teacher-bio">Menjembatani siswa dengan industri perbankan dan lembaga keuangan mitra.</p>
-                                    </div>
-                                </div>
-                            </article>
-                        </div>
-                        <div class="teacher-deck-controls">
-                            <button type="button" class="teacher-deck-arrow" data-deck-prev aria-label="Guru sebelumnya"><i aria-hidden="true" class="fa-solid fa-chevron-left"></i></button>
-                            <button type="button" class="teacher-deck-arrow" data-deck-next aria-label="Guru berikutnya"><i aria-hidden="true" class="fa-solid fa-chevron-right"></i></button>
-                        </div>
-                    </div>
-                </div>
-            </article>
-
-            <!-- 4. BD -->
-            <article class="jurusan-detail-card" id="jurusan-bd">
-                <img class="jurusan-card-img" src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=70" alt="" aria-hidden="true" loading="lazy" decoding="async" width="800" height="450">
-                <div class="jurusan-card-header">
-                    <div class="jurusan-badge-icon">
-                        <i aria-hidden="true" class="fa-solid fa-chart-line"></i>
-                    </div>
-                    <div class="jurusan-header-info">
-                        <div class="jurusan-tag-code">BD</div>
-                        <h3>Bisnis Digital</h3>
-                        <p class="jurusan-short-desc">Mengembangkan strategi pemasaran online, pengelolaan marketplace, social media marketing, dan bisnis e-commerce.</p>
-                    </div>
-                </div>
-                <div class="jurusan-card-body">
-                    <div class="jurusan-info-block">
-                        <p class="jurusan-block-label"><i aria-hidden="true" class="fa-solid fa-book-open"></i> Garis Besar Yang Dipelajari:</p>
-                        <ul class="jurusan-check-list">
-                            <li> Digital Marketing & Social Media Management (Instagram, TikTok, Meta Ads)</li>
-                            <li> Search Engine Optimization (SEO) & Copywriting</li>
-                            <li> Operasional Marketplace & E-Commerce Store Management</li>
-                            <li> Digital Content Creation & Live Streaming Commerce</li>
-                            <li> Analisis Data Penjualan & Digital Advertising</li>
-                        </ul>
-                    </div>
-                    <div class="jurusan-info-block">
-                        <p class="jurusan-block-label"><i aria-hidden="true" class="fa-solid fa-briefcase"></i> Prospek Profesi & Karir:</p>
-                        <div class="career-tags">
-                            <span class="career-tag">Digital Marketer</span>
-                            <span class="career-tag">Social Media Specialist</span>
-                            <span class="career-tag">E-Commerce Specialist</span>
-                            <span class="career-tag">SEO Content Creator</span>
-                            <span class="career-tag">Digital Entrepreneur</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="jurusan-teacher-box">
-                    <div class="teacher-box-title"><i aria-hidden="true" class="fa-solid fa-chalkboard-user"></i> Guru Pengajar Bisnis Digital</div>
-
-                    <div class="teacher-deck" data-teacher-deck>
-                        <div class="teacher-deck-stage">
-                            <article class="teacher-card" data-pos="0">
-                                <button type="button" class="teacher-photo-btn" aria-expanded="false" aria-controls="jurusan-bd-bio-1">
-                                    <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=300&q=80" alt="" class="teacher-img" loading="lazy" decoding="async" width="300" height="300">
-                                </button>
-                                <p class="teacher-name">Andi Wijaya, S.Pd., M.M.</p>
-                                <div class="teacher-card-detail" id="jurusan-bd-bio-1">
-                                    <div class="teacher-card-detail-inner">
-                                        <span class="teacher-role">Ketua Konsentrasi</span>
-                                        <p class="teacher-expertise"><strong>Keahlian:</strong> operasional e-commerce, performance marketing, SEO.</p>
-                                        <p class="teacher-bio">Praktisi digital marketing. Mendampingi siswa membangun toko online dan startup.</p>
-                                    </div>
-                                </div>
-                            </article>
-                            <article class="teacher-card" data-pos="1">
-                                <button type="button" class="teacher-photo-btn" aria-expanded="false" aria-controls="jurusan-bd-bio-2">
-                                    <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=300&q=80" alt="" class="teacher-img" loading="lazy" decoding="async" width="300" height="300">
-                                </button>
-                                <p class="teacher-name">Nadia Safira, S.E., M.B.A.</p>
-                                <div class="teacher-card-detail" id="jurusan-bd-bio-2">
-                                    <div class="teacher-card-detail-inner">
-                                        <span class="teacher-role">Guru Produktif</span>
-                                        <p class="teacher-expertise"><strong>Keahlian:</strong> digital marketing, e-commerce, business analytics.</p>
-                                        <p class="teacher-bio">Mendampingi siswa mengelola toko online sekolah dan strategi pemasaran digital.</p>
-                                    </div>
-                                </div>
-                            </article>
-                            <article class="teacher-card" data-pos="2">
-                                <button type="button" class="teacher-photo-btn" aria-expanded="false" aria-controls="jurusan-bd-bio-3">
-                                    <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=300&q=80" alt="" class="teacher-img" loading="lazy" decoding="async" width="300" height="300">
-                                </button>
-                                <p class="teacher-name">Rizky Ramadhan, S.Kom.</p>
-                                <div class="teacher-card-detail" id="jurusan-bd-bio-3">
-                                    <div class="teacher-card-detail-inner">
-                                        <span class="teacher-role">Pembimbing Startup</span>
-                                        <p class="teacher-expertise"><strong>Keahlian:</strong> social media marketing, copywriting, SEO.</p>
-                                        <p class="teacher-bio">Melatih siswa membangun brand digital dan mengikuti kompetisi rencana bisnis.</p>
-                                    </div>
-                                </div>
-                            </article>
-                        </div>
-                        <div class="teacher-deck-controls">
-                            <button type="button" class="teacher-deck-arrow" data-deck-prev aria-label="Guru sebelumnya"><i aria-hidden="true" class="fa-solid fa-chevron-left"></i></button>
-                            <button type="button" class="teacher-deck-arrow" data-deck-next aria-label="Guru berikutnya"><i aria-hidden="true" class="fa-solid fa-chevron-right"></i></button>
-                        </div>
-                    </div>
-                </div>
-            </article>
-
-            <!-- 5. BR -->
-            <article class="jurusan-detail-card" id="jurusan-br">
-                <img class="jurusan-card-img" src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=800&q=70" alt="" aria-hidden="true" loading="lazy" decoding="async" width="800" height="450">
-                <div class="jurusan-card-header">
-                    <div class="jurusan-badge-icon">
-                        <i aria-hidden="true" class="fa-solid fa-store"></i>
-                    </div>
-                    <div class="jurusan-header-info">
-                        <div class="jurusan-tag-code">BR</div>
-                        <h3>Bisnis Ritel</h3>
-                        <p class="jurusan-short-desc">Pengelolaan manajemen toko ritel modern, penataan produk (visual merchandising), serta pelayanan kasir POS modern.</p>
-                    </div>
-                </div>
-                <div class="jurusan-card-body">
-                    <div class="jurusan-info-block">
-                        <p class="jurusan-block-label"><i aria-hidden="true" class="fa-solid fa-book-open"></i> Garis Besar Yang Dipelajari:</p>
-                        <ul class="jurusan-check-list">
-                            <li> Management Ritel Modern & Supply Chain Management</li>
-                            <li> Visual Merchandising (Penataan Display Produk)</li>
-                            <li> Pengoperasian Mesin Kasir & Point of Sale (POS) System</li>
-                            <li> Pengelolaan Stok Barang (Inventory Control)</li>
-                            <li> Service Excellence & Manajemen Kepuasan Pelanggan</li>
-                        </ul>
-                    </div>
-                    <div class="jurusan-info-block">
-                        <p class="jurusan-block-label"><i aria-hidden="true" class="fa-solid fa-briefcase"></i> Prospek Profesi & Karir:</p>
-                        <div class="career-tags">
-                            <span class="career-tag">Store Manager / Supervisor</span>
-                            <span class="career-tag">Visual Merchandiser</span>
-                            <span class="career-tag">Inventory Control Staff</span>
-                            <span class="career-tag">Head Cashier Modern Store</span>
-                            <span class="career-tag">Wirausahawan Ritel</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="jurusan-teacher-box">
-                    <div class="teacher-box-title"><i aria-hidden="true" class="fa-solid fa-chalkboard-user"></i> Guru Pengajar Bisnis Ritel</div>
-
-                    <div class="teacher-deck" data-teacher-deck>
-                        <div class="teacher-deck-stage">
-                            <article class="teacher-card" data-pos="0">
-                                <button type="button" class="teacher-photo-btn" aria-expanded="false" aria-controls="jurusan-br-bio-1">
-                                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=300&q=80" alt="" class="teacher-img" loading="lazy" decoding="async" width="300" height="300">
-                                </button>
-                                <p class="teacher-name">Budi Santoso, S.E.</p>
-                                <div class="teacher-card-detail" id="jurusan-br-bio-1">
-                                    <div class="teacher-card-detail-inner">
-                                        <span class="teacher-role">Pengelola Business Center</span>
-                                        <p class="teacher-expertise"><strong>Keahlian:</strong> manajemen ritel, kontrol inventaris, sistem POS.</p>
-                                        <p class="teacher-bio">Praktisi manajemen ritel modern. Membimbing siswa mengelola mini-market sekolah.</p>
-                                    </div>
-                                </div>
-                            </article>
-                            <article class="teacher-card" data-pos="1">
-                                <button type="button" class="teacher-photo-btn" aria-expanded="false" aria-controls="jurusan-br-bio-2">
-                                    <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=300&q=80" alt="" class="teacher-img" loading="lazy" decoding="async" width="300" height="300">
-                                </button>
-                                <p class="teacher-name">Sari Wulandari, S.Pd.</p>
-                                <div class="teacher-card-detail" id="jurusan-br-bio-2">
-                                    <div class="teacher-card-detail-inner">
-                                        <span class="teacher-role">Guru Produktif</span>
-                                        <p class="teacher-expertise"><strong>Keahlian:</strong> manajemen ritel, visual merchandising, pelayanan konsumen.</p>
-                                        <p class="teacher-bio">Mengelola business center sekolah. Melatih siswa praktik pelayanan konsumen.</p>
-                                    </div>
-                                </div>
-                            </article>
-                            <article class="teacher-card" data-pos="2">
-                                <button type="button" class="teacher-photo-btn" aria-expanded="false" aria-controls="jurusan-br-bio-3">
-                                    <img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=300&q=80" alt="" class="teacher-img" loading="lazy" decoding="async" width="300" height="300">
-                                </button>
-                                <p class="teacher-name">Hendra Gunawan, S.E.</p>
-                                <div class="teacher-card-detail" id="jurusan-br-bio-3">
-                                    <div class="teacher-card-detail-inner">
-                                        <span class="teacher-role">Pembimbing Praktik</span>
-                                        <p class="teacher-expertise"><strong>Keahlian:</strong> supply chain, manajemen stok, kasir digital.</p>
-                                        <p class="teacher-bio">Membimbing pengelolaan stok, penataan produk, dan transaksi ritel modern.</p>
-                                    </div>
-                                </div>
-                            </article>
-                        </div>
-                        <div class="teacher-deck-controls">
-                            <button type="button" class="teacher-deck-arrow" data-deck-prev aria-label="Guru sebelumnya"><i aria-hidden="true" class="fa-solid fa-chevron-left"></i></button>
-                            <button type="button" class="teacher-deck-arrow" data-deck-next aria-label="Guru berikutnya"><i aria-hidden="true" class="fa-solid fa-chevron-right"></i></button>
-                        </div>
-                    </div>
-                </div>
-            </article>
-
-            <!-- 6. AK / AKL -->
-            <article class="jurusan-detail-card" id="jurusan-ak">
-                <img class="jurusan-card-img" src="https://images.unsplash.com/photo-1554224154-26032ffc0d07?auto=format&fit=crop&w=800&q=70" alt="" aria-hidden="true" loading="lazy" decoding="async" width="800" height="450">
-                <div class="jurusan-card-header">
-                    <div class="jurusan-badge-icon">
-                        <i aria-hidden="true" class="fa-solid fa-calculator"></i>
-                    </div>
-                    <div class="jurusan-header-info">
-                        <div class="jurusan-tag-code">AKL</div>
-                        <h3>Akuntansi & Keuangan Lembaga</h3>
-                        <p class="jurusan-short-desc">Penyusunan laporan keuangan akurat, sistem perpajakan, komputer akuntansi (MYOB/Accurate), serta analisis audit.</p>
-                    </div>
-                </div>
-                <div class="jurusan-card-body">
-                    <div class="jurusan-info-block">
-                        <p class="jurusan-block-label"><i aria-hidden="true" class="fa-solid fa-book-open"></i> Garis Besar Yang Dipelajari:</p>
-                        <ul class="jurusan-check-list">
-                            <li> Siklus Akuntansi Perusahaan Jasa, Dagang & Manufaktur</li>
-                            <li> Pengoperasian Software Komputer Akuntansi (MYOB / Accurate)</li>
-                            <li> Administrasi Perpajakan Indonesia (PPh, PPN, e-SPT)</li>
-                            <li> Akuntansi Keuangan Pemerintah & Lembaga Nirlaba</li>
-                            <li> Audit Keuangan Dasar & Analisis Laporan Keuangan</li>
-                        </ul>
-                    </div>
-                    <div class="jurusan-info-block">
-                        <p class="jurusan-block-label"><i aria-hidden="true" class="fa-solid fa-briefcase"></i> Prospek Profesi & Karir:</p>
-                        <div class="career-tags">
-                            <span class="career-tag">Junior Accountant</span>
-                            <span class="career-tag">Tax Officer / Admin Pajak</span>
-                            <span class="career-tag">Financial Auditor Assistant</span>
-                            <span class="career-tag">Payroll & Staff Ledger</span>
-                            <span class="career-tag">Analisis Keuangan Publik</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="jurusan-teacher-box">
-                    <div class="teacher-box-title"><i aria-hidden="true" class="fa-solid fa-chalkboard-user"></i> Guru Pengajar Akuntansi (AKL)</div>
-
-                    <div class="teacher-deck" data-teacher-deck>
-                        <div class="teacher-deck-stage">
-                            <article class="teacher-card" data-pos="0">
-                                <button type="button" class="teacher-photo-btn" aria-expanded="false" aria-controls="jurusan-ak-bio-1">
-                                    <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=300&q=80" alt="" class="teacher-img" loading="lazy" decoding="async" width="300" height="300">
-                                </button>
-                                <p class="teacher-name">Dra. Endang Sri Wahyuni, M.Pd.</p>
-                                <div class="teacher-card-detail" id="jurusan-ak-bio-1">
-                                    <div class="teacher-card-detail-inner">
-                                        <span class="teacher-role">Asesor Kompetensi LSP</span>
-                                        <p class="teacher-expertise"><strong>Keahlian:</strong> akuntansi keuangan, administrasi pajak, MYOB.</p>
-                                        <p class="teacher-bio">Asesor LSP Akuntansi Nasional. Telah meluluskan ribuan akuntan muda.</p>
-                                    </div>
-                                </div>
-                            </article>
-                            <article class="teacher-card" data-pos="1">
-                                <button type="button" class="teacher-photo-btn" aria-expanded="false" aria-controls="jurusan-ak-bio-2">
-                                    <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=300&q=80" alt="" class="teacher-img" loading="lazy" decoding="async" width="300" height="300">
-                                </button>
-                                <p class="teacher-name">Bambang Riyanto, S.Pd., M.Ak.</p>
-                                <div class="teacher-card-detail" id="jurusan-ak-bio-2">
-                                    <div class="teacher-card-detail-inner">
-                                        <span class="teacher-role">Guru Produktif</span>
-                                        <p class="teacher-expertise"><strong>Keahlian:</strong> akuntansi keuangan, perpajakan, aplikasi Accurate.</p>
-                                        <p class="teacher-bio">Menyiapkan siswa menghadapi sertifikasi akuntansi dan praktik pembukuan.</p>
-                                    </div>
-                                </div>
-                            </article>
-                            <article class="teacher-card" data-pos="2">
-                                <button type="button" class="teacher-photo-btn" aria-expanded="false" aria-controls="jurusan-ak-bio-3">
-                                    <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=300&q=80" alt="" class="teacher-img" loading="lazy" decoding="async" width="300" height="300">
-                                </button>
-                                <p class="teacher-name">Fitri Handayani, S.E.</p>
-                                <div class="teacher-card-detail" id="jurusan-ak-bio-3">
-                                    <div class="teacher-card-detail-inner">
-                                        <span class="teacher-role">Pembimbing LSP</span>
-                                        <p class="teacher-expertise"><strong>Keahlian:</strong> auditing, akuntansi biaya, laporan keuangan.</p>
-                                        <p class="teacher-bio">Mendampingi siswa menyusun laporan keuangan dan asesmen kompetensi BNSP.</p>
-                                    </div>
-                                </div>
-                            </article>
-                        </div>
-                        <div class="teacher-deck-controls">
-                            <button type="button" class="teacher-deck-arrow" data-deck-prev aria-label="Guru sebelumnya"><i aria-hidden="true" class="fa-solid fa-chevron-left"></i></button>
-                            <button type="button" class="teacher-deck-arrow" data-deck-next aria-label="Guru berikutnya"><i aria-hidden="true" class="fa-solid fa-chevron-right"></i></button>
-                        </div>
-                    </div>
-                </div>
-            </article>
-
-            <!-- 7. DKV -->
-            <article class="jurusan-detail-card" id="jurusan-dkv">
-                <img class="jurusan-card-img" src="https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=800&q=70" alt="" aria-hidden="true" loading="lazy" decoding="async" width="800" height="450">
-                <div class="jurusan-card-header">
-                    <div class="jurusan-badge-icon">
-                        <i aria-hidden="true" class="fa-solid fa-pen-nib"></i>
-                    </div>
-                    <div class="jurusan-header-info">
-                        <div class="jurusan-tag-code">DKV</div>
-                        <h3>Desain Komunikasi Visual</h3>
-                        <p class="jurusan-short-desc">Eksplorasi kreativitas melalui desain grafis, ilustrasi digital, videografi, perancangan brand identity, dan animasi.</p>
-                    </div>
-                </div>
-                <div class="jurusan-card-body">
-                    <div class="jurusan-info-block">
-                        <p class="jurusan-block-label"><i aria-hidden="true" class="fa-solid fa-book-open"></i> Garis Besar Yang Dipelajari:</p>
-                        <ul class="jurusan-check-list">
-                            <li> Desain Grafis & Typography (Photoshop, Illustrator, CorelDRAW)</li>
-                            <li> Ilustrasi Digital & Character Design</li>
-                            <li> Fotografi Studio & Videografi Komersial</li>
-                            <li> Branding, Logo Design & Visual Identity Systems</li>
-                            <li> Motion Graphic & Animasi 2D/3D Basic</li>
-                        </ul>
-                    </div>
-                    <div class="jurusan-info-block">
-                        <p class="jurusan-block-label"><i aria-hidden="true" class="fa-solid fa-briefcase"></i> Prospek Profesi & Karir:</p>
-                        <div class="career-tags">
-                            <span class="career-tag">Graphic Designer</span>
-                            <span class="career-tag">Digital Illustrator</span>
-                            <span class="career-tag">Video Editor & Videographer</span>
-                            <span class="career-tag">Brand Identity Specialist</span>
-                            <span class="career-tag">Creative Content Creator</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="jurusan-teacher-box">
-                    <div class="teacher-box-title"><i aria-hidden="true" class="fa-solid fa-chalkboard-user"></i> Guru Pengajar DKV</div>
-
-                    <div class="teacher-deck" data-teacher-deck>
-                        <div class="teacher-deck-stage">
-                            <article class="teacher-card" data-pos="0">
-                                <button type="button" class="teacher-photo-btn" aria-expanded="false" aria-controls="jurusan-dkv-bio-1">
-                                    <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=300&q=80" alt="" class="teacher-img" loading="lazy" decoding="async" width="300" height="300">
-                                </button>
-                                <p class="teacher-name">Farhan Kurniawan, S.Sn., M.Ds.</p>
-                                <div class="teacher-card-detail" id="jurusan-dkv-bio-1">
-                                    <div class="teacher-card-detail-inner">
-                                        <span class="teacher-role">Kepala Studio Kreatif</span>
-                                        <p class="teacher-expertise"><strong>Keahlian:</strong> desain grafis, motion graphics, visual branding.</p>
-                                        <p class="teacher-bio">Desainer dan videografer profesional. Pembimbing lomba LKS Design.</p>
-                                    </div>
-                                </div>
-                            </article>
-                            <article class="teacher-card" data-pos="1">
-                                <button type="button" class="teacher-photo-btn" aria-expanded="false" aria-controls="jurusan-dkv-bio-2">
-                                    <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=300&q=80" alt="" class="teacher-img" loading="lazy" decoding="async" width="300" height="300">
-                                </button>
-                                <p class="teacher-name">Arif Maulana, S.Ds.</p>
-                                <div class="teacher-card-detail" id="jurusan-dkv-bio-2">
-                                    <div class="teacher-card-detail-inner">
-                                        <span class="teacher-role">Guru Produktif</span>
-                                        <p class="teacher-expertise"><strong>Keahlian:</strong> desain grafis, Adobe Creative Suite, tipografi.</p>
-                                        <p class="teacher-bio">Membimbing karya visual sekolah dan lomba desain poster tingkat provinsi.</p>
-                                    </div>
-                                </div>
-                            </article>
-                            <article class="teacher-card" data-pos="2">
-                                <button type="button" class="teacher-photo-btn" aria-expanded="false" aria-controls="jurusan-dkv-bio-3">
-                                    <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=300&q=80" alt="" class="teacher-img" loading="lazy" decoding="async" width="300" height="300">
-                                </button>
-                                <p class="teacher-name">Maya Anggraini, S.Sn.</p>
-                                <div class="teacher-card-detail" id="jurusan-dkv-bio-3">
-                                    <div class="teacher-card-detail-inner">
-                                        <span class="teacher-role">Pembimbing Studio Kreatif</span>
-                                        <p class="teacher-expertise"><strong>Keahlian:</strong> fotografi, videografi, motion graphics.</p>
-                                        <p class="teacher-bio">Mengelola studio kreatif sekolah. Melatih produksi konten visual media sosial.</p>
-                                    </div>
-                                </div>
-                            </article>
-                        </div>
-                        <div class="teacher-deck-controls">
-                            <button type="button" class="teacher-deck-arrow" data-deck-prev aria-label="Guru sebelumnya"><i aria-hidden="true" class="fa-solid fa-chevron-left"></i></button>
-                            <button type="button" class="teacher-deck-arrow" data-deck-next aria-label="Guru berikutnya"><i aria-hidden="true" class="fa-solid fa-chevron-right"></i></button>
-                        </div>
-                    </div>
-                </div>
-            </article>
-
-            <!-- 8. MP -->
-            <article class="jurusan-detail-card" id="jurusan-mp">
-                <img class="jurusan-card-img" src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=800&q=70" alt="" aria-hidden="true" loading="lazy" decoding="async" width="800" height="450">
-                <div class="jurusan-card-header">
-                    <div class="jurusan-badge-icon">
-                        <i aria-hidden="true" class="fa-solid fa-file-signature"></i>
-                    </div>
-                    <div class="jurusan-header-info">
-                        <div class="jurusan-tag-code">MP</div>
-                        <h3>Manajemen Perkantoran</h3>
-                        <p class="jurusan-short-desc">Pengelolaan tata kelola administrasi perkantoran modern, kearsipan digital (E-Filing), public relations, dan layanan bisnis.</p>
-                    </div>
-                </div>
-                <div class="jurusan-card-body">
-                    <div class="jurusan-info-block">
-                        <p class="jurusan-block-label"><i aria-hidden="true" class="fa-solid fa-book-open"></i> Garis Besar Yang Dipelajari:</p>
-                        <ul class="jurusan-check-list">
-                            <li> Otomatisasi Tata Kelola Perkantoran & Kearsipan Digital (E-Filing System)</li>
-                            <li> Administrasi Keuangan Perkantoran & Pengelolaan Agenda Rapat/Dinas</li>
-                            <li> Komunikasi Bisnis, Public Relations & Service Excellence Front Office</li>
-                            <li> Pengoperasian Aplikasi Office Modern (Microsoft 365, Google Workspace, Typist 10 Jari)</li>
-                            <li> Manajemen Logistik Perkantoran & Protokoler Kepresidensial/Instansi</li>
-                        </ul>
-                    </div>
-                    <div class="jurusan-info-block">
-                        <p class="jurusan-block-label"><i aria-hidden="true" class="fa-solid fa-briefcase"></i> Prospek Profesi & Karir:</p>
-                        <div class="career-tags">
-                            <span class="career-tag">Administrative Assistant</span>
-                            <span class="career-tag">Executive Secretary / Sekretaris Direksi</span>
-                            <span class="career-tag">Public Relations Officer</span>
-                            <span class="career-tag">Front Office & Guest Relations</span>
-                            <span class="career-tag">E-Filing & Records Specialist</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="jurusan-teacher-box">
-                    <div class="teacher-box-title"><i aria-hidden="true" class="fa-solid fa-chalkboard-user"></i> Guru Pengajar MP</div>
-
-                    <div class="teacher-deck" data-teacher-deck>
-                        <div class="teacher-deck-stage">
-                            <article class="teacher-card" data-pos="0">
-                                <button type="button" class="teacher-photo-btn" aria-expanded="false" aria-controls="jurusan-mp-bio-1">
-                                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=300&q=80" alt="" class="teacher-img" loading="lazy" decoding="async" width="300" height="300">
-                                </button>
-                                <p class="teacher-name">Drs. Hj. Nurul Hidayah, M.Pd.</p>
-                                <div class="teacher-card-detail" id="jurusan-mp-bio-1">
-                                    <div class="teacher-card-detail-inner">
-                                        <span class="teacher-role">Ketua Program Keahlian</span>
-                                        <p class="teacher-expertise"><strong>Keahlian:</strong> office automation, kearsipan digital, public relations.</p>
-                                        <p class="teacher-bio">Asesor kompetensi perkantoran nasional. Membimbing juara LKS Office Administration.</p>
-                                    </div>
-                                </div>
-                            </article>
-                            <article class="teacher-card" data-pos="1">
-                                <button type="button" class="teacher-photo-btn" aria-expanded="false" aria-controls="jurusan-mp-bio-2">
-                                    <img src="https://images.unsplash.com/photo-1531427186611-ecfd6d936c79?auto=format&fit=crop&w=300&q=80" alt="" class="teacher-img" loading="lazy" decoding="async" width="300" height="300">
-                                </button>
-                                <p class="teacher-name">Lilis Suryani, S.Pd., M.M.</p>
-                                <div class="teacher-card-detail" id="jurusan-mp-bio-2">
-                                    <div class="teacher-card-detail-inner">
-                                        <span class="teacher-role">Guru Produktif</span>
-                                        <p class="teacher-expertise"><strong>Keahlian:</strong> kearsipan digital, korespondensi, manajemen agenda.</p>
-                                        <p class="teacher-bio">Melatih administrasi perkantoran modern dan otomatisasi tata kelola dokumen.</p>
-                                    </div>
-                                </div>
-                            </article>
-                            <article class="teacher-card" data-pos="2">
-                                <button type="button" class="teacher-photo-btn" aria-expanded="false" aria-controls="jurusan-mp-bio-3">
-                                    <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=300&q=80" alt="" class="teacher-img" loading="lazy" decoding="async" width="300" height="300">
-                                </button>
-                                <p class="teacher-name">Taufik Hidayat, S.Kom.</p>
-                                <div class="teacher-card-detail" id="jurusan-mp-bio-3">
-                                    <div class="teacher-card-detail-inner">
-                                        <span class="teacher-role">Pembimbing Otomatisasi</span>
-                                        <p class="teacher-expertise"><strong>Keahlian:</strong> Microsoft Office, aplikasi perkantoran, pengolahan data.</p>
-                                        <p class="teacher-bio">Mendampingi praktik pengelolaan data dan administrasi berbasis teknologi.</p>
-                                    </div>
-                                </div>
-                            </article>
-                        </div>
-                        <div class="teacher-deck-controls">
-                            <button type="button" class="teacher-deck-arrow" data-deck-prev aria-label="Guru sebelumnya"><i aria-hidden="true" class="fa-solid fa-chevron-left"></i></button>
-                            <button type="button" class="teacher-deck-arrow" data-deck-next aria-label="Guru berikutnya"><i aria-hidden="true" class="fa-solid fa-chevron-right"></i></button>
-                        </div>
-                    </div>
-                </div>
-            </article>
+                </article>
+            @endforeach
 
         </div>
     </div>
@@ -828,30 +202,22 @@
                 <button type="button" aria-pressed="true" class="filter-chip active" data-subject="all">
                     <i aria-hidden="true" class="fa-solid fa-border-all"></i> Semua Guru
                 </button>
-                <button type="button" aria-pressed="false" class="filter-chip" data-subject="Bahasa Indonesia">
-                    <i aria-hidden="true" class="fa-solid fa-book"></i> Bahasa Indonesia
-                </button>
-                <button type="button" aria-pressed="false" class="filter-chip" data-subject="Bahasa Jawa">
-                    <i aria-hidden="true" class="fa-solid fa-scroll"></i> Bahasa Jawa
-                </button>
-                <button type="button" aria-pressed="false" class="filter-chip" data-subject="Bahasa Inggris">
-                    <i aria-hidden="true" class="fa-solid fa-language"></i> Bahasa Inggris
-                </button>
-                <button type="button" aria-pressed="false" class="filter-chip" data-subject="Matematika">
-                    <i aria-hidden="true" class="fa-solid fa-calculator"></i> Matematika
-                </button>
-                <button type="button" aria-pressed="false" class="filter-chip" data-subject="PJOK / Olahraga">
-                    <i aria-hidden="true" class="fa-solid fa-volleyball"></i> PJOK / Olahraga
-                </button>
-                <button type="button" aria-pressed="false" class="filter-chip" data-subject="Pendidikan Agama">
-                    <i aria-hidden="true" class="fa-solid fa-hands-praying"></i> Pendidikan Agama
-                </button>
-                <button type="button" aria-pressed="false" class="filter-chip" data-subject="PPKn & Sejarah">
-                    <i aria-hidden="true" class="fa-solid fa-landmark"></i> PPKn & Sejarah
-                </button>
-                <button type="button" aria-pressed="false" class="filter-chip" data-subject="IPAS & Seni Budaya">
-                    <i aria-hidden="true" class="fa-solid fa-palette"></i> IPAS & Seni
-                </button>
+
+                {{--
+                    Chip dibaca dari tabel subjects lewat SchoolContent::joinUsSubjects(),
+                    yang hanya menyertakan mapel yang punya guru normada aktif.
+                    Chip "Semua Guru" di atas sengaja tetap harfiah: ia bukan
+                    mata pelajaran, jadi tidak punya baris di tabel.
+
+                    data-subject memakai NAMA mapel, bukan teks pendeknya,
+                    karena join-us.js mencocokkannya dengan data-subject pada
+                    kartu guru — dan kartu memakai nama mapel.
+                --}}
+                @foreach ($subjectChips as $chip)
+                    <button type="button" aria-pressed="false" class="filter-chip" data-subject="{{ $chip['name'] }}">
+                        <i aria-hidden="true" class="fa-solid fa-{{ $chip['icon'] }}"></i> {{ $chip['label'] }}
+                    </button>
+                @endforeach
             </div>
 
             <div class="normada-result-meta">
@@ -909,9 +275,9 @@
         <!-- EMPTY STATE IF SEARCH NO MATCH -->
         <div id="normada-empty-state" class="normada-empty-box is-hidden">
             <i aria-hidden="true" class="fa-solid fa-user-slash empty-icon"></i>
-            <h3>Guru Tidak Ditemukan</h3>
+            <h3>{{ $content['teachers_empty_title'] }}</h3>
             <p>{{ $content['teachers_empty_message'] }}</p>
-            <button type="button" id="reset-filter-btn" class="join-btn join-btn-primary"><i aria-hidden="true" class="fa-solid fa-rotate-left"></i> Reset Filter</button>
+            <button type="button" id="reset-filter-btn" class="join-btn join-btn-primary"><i aria-hidden="true" class="fa-solid fa-rotate-left"></i> {{ $content['teachers_reset_label'] }}</button>
         </div>
     </div>
 </section>
@@ -938,7 +304,7 @@
                             </div>
                         </div>
                         <p class="org-desc">{{ $org['description'] }}</p>
-                        <div class="org-benefit-title"><i aria-hidden="true" class="fa-solid fa-check-circle"></i> Benefit Yang Didapat:</div>
+                        <div class="org-benefit-title"><i aria-hidden="true" class="fa-solid fa-check-circle"></i> {{ $content['organizations_benefit_label'] }}</div>
                         <ul class="org-benefit-list">
                             @foreach ($org['points'] as $point)
                                 <li>{{ $point }}</li>
@@ -955,7 +321,7 @@
                             </div>
                         </div>
                         <p class="org-desc">{{ $org['description'] }}</p>
-                        <div class="org-benefit-title"><i aria-hidden="true" class="fa-solid fa-check-circle"></i> Benefit Yang Didapat:</div>
+                        <div class="org-benefit-title"><i aria-hidden="true" class="fa-solid fa-check-circle"></i> {{ $content['organizations_benefit_label'] }}</div>
                         <ul class="org-benefit-list">
                             @foreach ($org['points'] as $point)
                                 <li>{{ $point }}</li>

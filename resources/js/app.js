@@ -14,11 +14,23 @@ let confirmDialogState = null;
 
 /**
  * Dialog konfirmasi hapus — state dibagikan ke seluruh halaman.
+ *
+ * State-nya dibungkus Alpine.reactive() dan yang disimpan adalah PROXY-nya,
+ * bukan objek mentah. Ini bukan hiasan: ask() dipanggil dari handler submit
+ * biasa (lihat initConfirm), di luar konteks Alpine. Kalau yang disimpan objek
+ * mentah, penulisan this.title di dalam ask() tidak melewati set-trap proxy,
+ * sehingga efek reaktif Alpine tidak pernah dijalankan — dialog tetap terbuka
+ * tetapi judul dan label tombolnya tetap nilai awal, dan staf melihat
+ * "Konfirmasi Penghapusan / Ya, Hapus" untuk setiap data yang dihapus.
+ *
+ * Alpine.reactive() mengembalikan proxy yang sama bila dipanggil ulang untuk
+ * objek yang sudah reaktif, jadi Alpine boleh tetap memanggilnya saat
+ * menginisialisasi komponen tanpa menghasilkan dua state terpisah.
  */
 function confirmDialog() {
     if (confirmDialogState) return confirmDialogState;
 
-    confirmDialogState = {
+    confirmDialogState = Alpine.reactive({
         open: false,
         title: 'Konfirmasi Penghapusan',
         message: 'Tindakan ini tidak dapat dibatalkan.',
@@ -44,7 +56,7 @@ function confirmDialog() {
             this.onConfirm = null;
             if (typeof callback === 'function') callback();
         },
-    };
+    });
 
     return confirmDialogState;
 }

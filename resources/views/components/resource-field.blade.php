@@ -3,7 +3,15 @@
 @php
     $value = old($field->name, $form[$field->name] ?? null);
     $id = 'field-'.$field->name;
-    $span = $field->width === 12 || in_array($field->type, ['textarea', 'richtext', 'multiselect', 'file', 'image'], true) ? 'lg:col-span-3' : 'lg:col-span-1';
+    // Grid formulir 12 kolom; lebar dinyatakan sebagai jumlah kolom yang
+    // ditempati (lihat ResourceField::columnSpan()). Di layar kecil selalu
+    // satu kolom penuh, dan 8/6/4 baru berlaku mulai breakpoint lg.
+    $span = match ($field->columnSpan()) {
+        12 => 'lg:col-span-12',
+        8 => 'lg:col-span-8',
+        6 => 'lg:col-span-6',
+        default => 'lg:col-span-4',
+    };
     $errorId = $id.'-error';
     $describedBy = $field->help !== '' || $errors->has($field->name) ? $errorId : null;
 @endphp
@@ -37,6 +45,17 @@
         @switch($field->type)
             @case('textarea')
                 <textarea id="{{ $id }}" name="{{ $field->name }}" rows="{{ $field->attributes['rows'] ?? 4 }}"
+                          @if ($field->required) required @endif
+                          @if ($describedBy) aria-describedby="{{ $describedBy }}" @endif
+                          @error($field->name) aria-invalid="true" @enderror
+                          class="form-textarea">{{ $value }}</textarea>
+                @break
+
+            @case('list')
+                {{-- Satu baris = satu item. Disimpan sebagai array di kolom
+                     JSON, tetapi disunting sebagai teks biasa supaya daftar
+                     bisa ditempel langsung dari dokumen lain. --}}
+                <textarea id="{{ $id }}" name="{{ $field->name }}" rows="{{ $field->attributes['rows'] ?? 6 }}"
                           @if ($field->required) required @endif
                           @if ($describedBy) aria-describedby="{{ $describedBy }}" @endif
                           @error($field->name) aria-invalid="true" @enderror
@@ -90,6 +109,44 @@
                 <p class="form-help">Tahan tombol Ctrl / Cmd untuk memilih lebih dari satu.</p>
                 @break
 
+            @case('checkbox-group')
+                {{-- Sekotak centang, satu per opsi. Nilainya dikirim sebagai
+                     array, sama seperti multiselect, sehingga controller
+                     memperlakukannya dengan aturan validasi yang sama. --}}
+                @php $terpilih = collect((array) old($field->name, $value))->map(fn ($v) => (string) $v); @endphp
+
+                <div class="space-y-2" @if ($describedBy) aria-describedby="{{ $describedBy }}" @endif>
+                    @forelse ($options as $key => $label)
+                        <label class="flex items-center gap-2 text-sm text-ink">
+                            <input type="checkbox" name="{{ $field->name }}[]" value="{{ $key }}"
+                                   @checked($terpilih->contains((string) $key))
+                                   class="form-checkbox">
+                            <span>{{ $label }}</span>
+                        </label>
+                    @empty
+                        <p class="form-help">Belum ada opsi yang bisa dipilih.</p>
+                    @endforelse
+                </div>
+                @break
+
+            @case('radio')
+                {{-- Satu pilihan dari beberapa opsi. Nilainya satu string,
+                     bukan array, jadi tidak perlu tanda [] pada name. --}}
+                <div class="space-y-2" role="radiogroup"
+                     @if ($describedBy) aria-describedby="{{ $describedBy }}" @endif>
+                    @forelse ($options as $key => $label)
+                        <label class="flex items-center gap-2 text-sm text-ink">
+                            <input type="radio" name="{{ $field->name }}" value="{{ $key }}"
+                                   @checked((string) old($field->name, $value) === (string) $key)
+                                   class="form-checkbox">
+                            <span>{{ $label }}</span>
+                        </label>
+                    @empty
+                        <p class="form-help">Belum ada opsi yang bisa dipilih.</p>
+                    @endforelse
+                </div>
+                @break
+
             @case('number')
                 <input id="{{ $id }}" type="number" name="{{ $field->name }}"
                        value="{{ old($field->name, $value) }}"
@@ -133,6 +190,33 @@
                            oninput="document.getElementById('{{ $id }}').value = this.value"
                            placeholder="#1d4ed8"
                            class="form-input font-mono text-sm">
+                </div>
+                @break
+
+            @case('icon')
+                {{-- Nilainya dirangkai langsung jadi kelas Font Awesome di
+                     halaman publik, jadi salah ketik berarti ikon hilang tanpa
+                     pesan. Staf memilih dari daftar, dan pratinjau di sebelah
+                     kiri memperlihatkan hasilnya sebelum disimpan.
+                     Stylesheet Font Awesome-nya di-push oleh create/edit.blade.php,
+                     dan hanya bila formulir ini memang punya field ikon. --}}
+                @php $currentIcon = old($field->name, $value); @endphp
+                <div class="flex items-center gap-2" x-data>
+                    <span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-slate-300 bg-slate-50 text-lg text-ink"
+                          title="Pratinjau ikon" aria-hidden="true">
+                        <i class="fa-solid fa-{{ $currentIcon ?: 'circle' }}" x-ref="preview"></i>
+                    </span>
+
+                    <select id="{{ $id }}" name="{{ $field->name }}"
+                            @if ($describedBy) aria-describedby="{{ $describedBy }}" @endif
+                            @error($field->name) aria-invalid="true" @enderror
+                            x-on:change="$refs.preview.className = 'fa-solid fa-' + ($event.target.value || 'circle')"
+                            class="form-select">
+                        <option value="">— Pilih ikon —</option>
+                        @foreach (\App\Support\Admin\IconSet::mergeExisting([$currentIcon]) as $iconName)
+                            <option value="{{ $iconName }}" @selected((string) $currentIcon === $iconName)>{{ $iconName }}</option>
+                        @endforeach
+                    </select>
                 </div>
                 @break
 

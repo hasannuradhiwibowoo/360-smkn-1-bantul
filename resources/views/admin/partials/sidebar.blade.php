@@ -15,16 +15,18 @@
             'icon' => 'user',
             'items' => [
                 ['label' => 'Konten Halaman', 'icon' => 'pencil', 'route' => 'admin.join-us.edit', 'params' => ['konten']],
-                ['label' => 'Organisasi', 'icon' => 'users', 'route' => 'admin.organizations.index'],
-                ['label' => 'Guru', 'icon' => 'academic-cap', 'route' => 'admin.teachers.index'],
+                ['label' => 'Jurusan', 'icon' => 'academic-cap', 'route' => 'admin.study-programs.index'],
+                ['label' => 'Mata Pelajaran', 'icon' => 'book', 'route' => 'admin.subjects.index'],
+                ['label' => 'Organisasi', 'icon' => 'building', 'route' => 'admin.organizations.index'],
+                ['label' => 'Guru', 'icon' => 'users', 'route' => 'admin.teachers.index'],
             ],
         ],
     ];
 @endphp
 
 <div class="fixed inset-y-0 left-0 z-50 w-72 border-r border-slate-200 bg-white transition-transform duration-300 ease-out-expo lg:translate-x-0"
-     :class="sidebar ? 'translate-x-0' : '-translate-x-full'"
-     x-show="sidebar || undefined"
+     :class="(sidebar || wide) ? 'translate-x-0' : '-translate-x-full'"
+     x-show="sidebar || wide"
      @keydown.escape.window="sidebar = false">
 
     {{-- Brand --}}
@@ -91,9 +93,14 @@
     </nav>
 </div>
 
-{{-- Overlay mobile --}}
+{{-- Overlay mobile — hanya untuk drawer di layar sempit.
+
+     `sidebar && !wide`, bukan `sidebar` saja: x-show menulis display:block
+     sebagai inline style, dan inline style mengalahkan kelas `lg:hidden`.
+     Tanpa penjaga `!wide`, membuka menu di layar sempit lalu melebarkan
+     jendela ke desktop akan meninggalkan lapisan gelap menutupi halaman. --}}
 <div class="fixed inset-0 z-40 bg-ink/50 backdrop-blur-sm lg:hidden"
-     x-show="sidebar"
+     x-show="sidebar && !wide"
      x-transition:enter="transition-opacity ease-out duration-300"
      x-transition:enter-start="opacity-0"
      x-transition:enter-end="opacity-100"

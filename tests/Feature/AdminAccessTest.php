@@ -80,16 +80,24 @@ class AdminAccessTest extends TestCase
         $this->actingAs($editor)->get(route('admin.downloads.index'))->assertOk();
     }
 
+    /**
+     * Rute admin untuk konten yang memang masih statis.
+     *
+     * 'admin.study-programs.index' dulu ada di daftar ini. Dikeluarkan karena
+     * isi kartu jurusan di halaman Join Us sekarang dikelola lewat admin —
+     * lihat test_join_us_admin_routes_are_available().
+     */
     public function test_static_content_admin_routes_are_removed(): void
     {
-        foreach (['admin.settings.index', 'admin.users.index', 'admin.study-programs.index', 'admin.partners.index'] as $route) {
+        foreach (['admin.settings.index', 'admin.users.index', 'admin.partners.index'] as $route) {
             $this->assertFalse(Route::has($route), "Route {$route} seharusnya tidak ada.");
         }
     }
 
     /**
-     * Route admin halaman Join Us (konten, organisasi, guru) memang disediakan
-     * karena informasi pada halaman publik Join Us harus bisa diubah dari CMS.
+     * Route admin halaman Join Us (konten, jurusan, mata pelajaran,
+     * organisasi, guru) memang disediakan karena informasi pada halaman publik
+     * Join Us harus bisa diubah dari CMS.
      */
     public function test_join_us_admin_routes_are_available(): void
     {
@@ -97,6 +105,8 @@ class AdminAccessTest extends TestCase
 
         $this->actingAs($editor)->get(route('admin.join-us.index'))->assertRedirect(route('admin.join-us.edit', 'konten'));
         $this->actingAs($editor)->get(route('admin.join-us.edit', 'konten'))->assertOk();
+        $this->actingAs($editor)->get(route('admin.study-programs.index'))->assertOk();
+        $this->actingAs($editor)->get(route('admin.subjects.index'))->assertOk();
         $this->actingAs($editor)->get(route('admin.organizations.index'))->assertOk();
         $this->actingAs($editor)->get(route('admin.teachers.index'))->assertOk();
     }
@@ -105,6 +115,7 @@ class AdminAccessTest extends TestCase
     {
         $this->get(route('admin.join-us.edit', 'konten'))->assertRedirect(route('admin.login'));
         $this->get(route('admin.organizations.index'))->assertRedirect(route('admin.login'));
+        $this->get(route('admin.subjects.index'))->assertRedirect(route('admin.login'));
         $this->get(route('admin.teachers.index'))->assertRedirect(route('admin.login'));
     }
 }

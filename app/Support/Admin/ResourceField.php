@@ -96,9 +96,38 @@ class ResourceField
             ->withAttributes(['rows' => (string) $rows]);
     }
 
+    /**
+     * Daftar teks bebas yang bisa ditambah dan dihapus admin.
+     *
+     * Dipakai untuk kolom yang menyimpan array di database, misalnya daftar
+     * poin benefit organisasi atau daftar mata pelajaran pada kartu jurusan.
+     * Ditampilkan sebagai textarea dengan satu baris per item, bukan sebagai
+     * input berulang: cara itu membuat menempel daftar dari dokumen lain
+     * langsung bekerja, dan tidak ada tombol tambah/hapus yang perlu ditulis
+     * ulang di JavaScript.
+     */
+    public static function list(string $name, string $label, int $rows = 6, string $help = ''): self
+    {
+        return self::make($name, $label, 'list', ['inTable' => false, 'help' => $help])
+            ->withAttributes(['rows' => (string) $rows]);
+    }
+
     public static function image(string $name, string $label, string $help = ''): self
     {
         return self::make($name, $label, 'image', ['inTable' => true, 'help' => $help]);
+    }
+
+    /**
+     * Nama ikon Font Awesome, dipilih dari daftar dan bukan diketik bebas.
+     *
+     * Nilainya dirangkai langsung menjadi kelas CSS di halaman publik
+     * (`fa-solid fa-{{ $icon }}`), jadi salah ketik tidak memunculkan error —
+     * ikonnya hanya hilang. Karena itu pilihannya dibatasi ke IconSet, dan
+     * dipakai sebagai aturan validasi di sisi server.
+     */
+    public static function icon(string $name, string $label, string $help = ''): self
+    {
+        return self::make($name, $label, 'icon', ['inTable' => true, 'help' => $help]);
     }
 
     public static function file(string $name, string $label, string $accept = '', string $help = ''): self
@@ -122,6 +151,42 @@ class ResourceField
         $this->help = $help;
 
         return $this;
+    }
+
+    /**
+     * Lebar field pada grid 12 kolom formulir admin.
+     *
+     * Formulir memakai grid 12 kolom, dan `width` di sini adalah jumlah kolom
+     * yang ditempati. Sebelumnya view hanya mengenal penuh (12) atau
+     * sepertiga (4), sehingga `width` 6 dan 8 yang dideklarasikan controller
+     * tidak berefek dan semua field tampil sama lebar.
+     *
+     * Field yang isinya panjang atau butuh ruang penuh selalu dibuat penuh,
+     * berapa pun `width` yang diminta, supaya tidak ada textarea sempit.
+     */
+    public function columnSpan(): int
+    {
+        if (in_array($this->type, ['textarea', 'richtext', 'multiselect', 'file', 'image'], true)) {
+            return 12;
+        }
+
+        // Field daftar (satu item per baris) butuh lebih lebar daripada input
+        // biasa karena isinya kalimat, bukan potongan pendek. Setengah lebar
+        // membuat dua daftar bisa berdampingan tanpa tiap baris membungkus.
+        if ($this->type === 'list' && $this->width === null) {
+            return 6;
+        }
+
+        if ($this->width === null || $this->width < 1 || $this->width > 12) {
+            return 4;
+        }
+
+        return match (true) {
+            $this->width >= 12 => 12,
+            $this->width >= 8 => 8,
+            $this->width >= 6 => 6,
+            default => 4,
+        };
     }
 
     /* ------------------------------------------------------------------ */
@@ -150,7 +215,12 @@ class ResourceField
 
     public function hasOptions(): bool
     {
-        return in_array($this->type, ['select', 'multiselect', 'checkbox-group', 'radio'], true);
+        return in_array($this->type, ['select', 'multiselect', 'checkbox-group', 'radio', 'icon'], true);
+    }
+
+    public function isIcon(): bool
+    {
+        return $this->type === 'icon';
     }
 
     public function isBoolean(): bool
@@ -237,7 +307,13 @@ class ResourceField
             'date' => [$required, 'date'],
             'richtext' => [$required, 'string', 'max:20000'],
             'textarea' => [$required, 'string', 'max:5000'],
+            'list' => [$required, 'string', 'max:5000'],
             'select' => array_filter([$required, $this->optionsRule()]),
+            'icon' => [$required, 'string', 'max:100', function (string $attribute, mixed $value, \Closure $fail): void {
+                if (! IconSet::isValid(is_string($value) ? $value : null)) {
+                    $fail('Pilih ikon dari daftar yang tersedia.');
+                }
+            }],
             'multiselect' => ['nullable', 'array'],
             'multiselect.*' => [$this->optionsRule()],
             default => [$required, 'string', 'max:255'],
@@ -276,6 +352,54 @@ class ResourceField
         }
 
         return filter_var($value, FILTER_VALIDATE_URL) !== false;
+    }
+
+    /**
+     * Isi textarea field `list` menjadi array teks.
+     *
+     * Satu baris = satu item. Baris kosong dibuang supaya menekan Enter dua
+     * kali tidak menghasilkan poin kosong di halaman publik, dan spasi di
+     * ujung tiap baris dipangkas karena biasanya ikut tersalin dari dokumen
+     * lain. Kalau nilainya sudah array (misalnya berasal dari cast model),
+     * dikembalikan apa adanya setelah dibersihkan.
+     *
+     * @return list<string>
+     */
+    public static function stringToList(mixed $value): array
+    {
+        if (is_array($value)) {
+            $lines = $value;
+        } elseif (is_string($value)) {
+            $lines = preg_split('/\r\n|\r|\n/', $value) ?: [];
+        } else {
+            return [];
+        }
+
+        $items = [];
+
+        foreach ($lines as $line) {
+            if (! is_scalar($line)) {
+                continue;
+            }
+
+            $line = trim((string) $line);
+
+            if ($line !== '') {
+                $items[] = $line;
+            }
+        }
+
+        return $items;
+    }
+
+    /**
+     * Array teks menjadi isi textarea, satu item per baris.
+     *
+     * @param  array<int, mixed>|string|null  $value
+     */
+    public static function listToString(array|string|null $value): string
+    {
+        return implode("\n", static::stringToList($value));
     }
 
     /**
@@ -344,6 +468,12 @@ class ResourceField
 
         if ($value instanceof \DateTimeInterface && in_array($this->type, ['date', 'datetime'], true)) {
             return $this->type === 'date' ? $value->format('Y-m-d') : $value->format('Y-m-d\TH:i');
+        }
+
+        // Kolom `list` disimpan sebagai array (JSON) tetapi disunting sebagai
+        // textarea, jadi isinya diubah dulu menjadi satu baris per item.
+        if ($this->type === 'list') {
+            return static::listToString(is_array($value) ? $value : (string) $value);
         }
 
         return $value;

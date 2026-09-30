@@ -6,9 +6,10 @@
     Tata letak, gaya, dan perilaku diambil apa adanya dari uji-coba.
     Teksnya (hero, statistik, alur, keunggulan, FAQ, ajakan) diambil dari
     setting grup "join_us" yang diubah lewat admin.join-us, dengan
-    config('school.join_us_*') sebagai nilai awal. Bagian organisasi
-    memakai tabel organizations, sedangkan kartu jurusan dan kartu guru
-    masih statis di partial-nya.
+    config('school.join_us_*') sebagai nilai awal. Kartu jurusan, guru
+    pengajarnya, dan kartu organisasi semuanya dibaca dari database
+    (study_programs, teachers, organizations) sehingga bisa diubah lewat
+    admin.study-programs, admin.teachers, dan admin.organizations.
 --}}
 
 @section('title', 'Join Us | SMK Negeri 1 Bantul')
@@ -72,46 +73,16 @@
     "@@context": "https://schema.org",
     "@type": "FAQPage",
     "mainEntity": [
-        {
-            "@type": "Question",
-            "name": "Apakah pendaftaran SPMB berbayar?",
-            "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Tidak. SPMB DIY tidak memungut biaya pendaftaran. Kalau ada pihak yang meminta uang untuk pendaftaran, laporkan ke sekolah."
-            }
-        },
-        {
-            "@type": "Question",
-            "name": "Apakah lulusan SMK bisa kuliah di PTN?",
-            "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Bisa. Lulusan SMK dapat masuk PTN lewat jalur SNBP dan SNBT, termasuk ke jurusan yang sejalan dengan jurusan SMK-nya. Sekolah menyediakan bimbingan khusus untuk siswa yang ingin lanjut kuliah."
-            }
-        },
-        {
-            "@type": "Question",
-            "name": "Bagaimana kalau saya masih bingung memilih jurusan?",
-            "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Lihat daftar mata pelajaran inti dan prospek karir tiap jurusan di halaman ini, lalu konsultasi lewat WhatsApp sekolah. Tim SPMB membantu mengarahkan sesuai minat dan nilai Anda."
-            }
-        },
-        {
-            "@type": "Question",
-            "name": "Apa bedanya SMK dengan SMA?",
-            "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "SMK langsung mengajarkan keahlian jurusan dan menjalani PKL di mitra industri, jadi lulusan lebih siap kerja. Tetap ada jalur kuliah bagi yang ingin melanjutkan studi."
-            }
-        },
-        {
-            "@type": "Question",
-            "name": "Kalau nilai rapor saya biasa saja, apa masih bisa masuk?",
-            "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "SPMB DIY punya beberapa jalur seleksi. Sebagian jalur berbasis jarak domisili (zonasi), bukan hanya nilai. Cek jalur yang tersedia di portal SPMB DIY dan pilih yang paling sesuai kondisi Anda."
-            }
-        }
+        @foreach ($faq as $index => $item)
+            {
+                "@type": "Question",
+                "name": @json($item['question']),
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": @json($item['answer'])
+                }
+            }@if (! $loop->last),@endif
+        @endforeach
     ]
 }
 </script>

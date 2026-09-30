@@ -342,8 +342,6 @@ return [
         'hero_cta_primary_url' => 'https://spmb.jogjaprov.go.id',
         'hero_cta_secondary_label' => 'Lihat 8 Jurusan',
         'hero_cta_secondary_url' => '#join-jurusan',
-        'hero_cta_tertiary_label' => '',
-        'hero_cta_tertiary_url' => '',
 
         /* --- STATISTIK HERO --- */
         'stat_programs_value' => '8',
@@ -365,15 +363,21 @@ return [
         'programs_eyebrow' => 'Program Keahlian',
         'programs_title' => '8 Jurusan, Satu untuk Masa Depan Anda',
         'programs_subtitle' => 'Setiap jurusan punya kurikulum praktik dan prospek karir yang jelas. Lihat mata pelajaran inti dan prospek kerjanya, lalu konsultasi kalau masih ragu.',
+        /* Label di dalam kartu jurusan. {kode} diganti kode singkat jurusan. */
+        'programs_learned_label' => 'Garis Besar Yang Dipelajari:',
+        'programs_career_label' => 'Prospek Profesi & Karir:',
+        'programs_teacher_label' => 'Guru Pengajar {kode}',
         'organizations_eyebrow' => 'Ekstrakurikuler & Organisasi',
         'organizations_title' => 'Berkembang Lewat Organisasi dan Ekskul',
         'organizations_subtitle' => 'Pelajaran di kelas hanya separuh cerita. Di sini siswa melatih kepemimpinan, kerja tim, dan keberanian lewat 17 ekstrakurikuler dan organisasi resmi.',
+        'organizations_benefit_label' => 'Benefit Yang Didapat:',
         'teachers_eyebrow' => 'Tenaga Pendidik',
         'teachers_title' => 'Kenali Guru Normatif & Adaptif',
         'teachers_subtitle' => 'Guru pengampu mata pelajaran umum dan karakter. Cari berdasarkan nama atau mata pelajaran untuk melihat latar belakang dan pengalamannya.',
         'teachers_search_placeholder' => 'Cari nama guru, mata pelajaran, atau gelar...',
+        'teachers_empty_title' => 'Guru Tidak Ditemukan',
         'teachers_empty_message' => 'Tidak ada guru yang cocok dengan pencarian atau filter kamu.',
-        'teachers_count_suffix' => 'Guru',
+        'teachers_reset_label' => 'Reset Filter',
         'faq_eyebrow' => 'Pertanyaan Umum',
         'faq_title' => 'Pertanyaan yang Sering Ditanyakan',
         'faq_subtitle' => 'Jawaban singkat untuk keraguan yang paling sering muncul sebelum mendaftar.',
@@ -429,6 +433,7 @@ return [
         [
             'name' => 'OSIS (Organisasi Siswa Intra Sekolah)',
             'slug' => 'osis',
+            'abbreviation' => 'OSIS',
             'badge' => 'Organisasi Induk',
             'icon' => 'sitemap',
             'description' => 'Wadah utama penggerak seluruh aktivitas kesiswaan, penyelenggara event sekolah, bakti sosial, dan pilar kepemimpinan siswa.',
@@ -441,6 +446,7 @@ return [
         [
             'name' => 'Pramuka (Gudep SMKN 1 Bantul)',
             'slug' => 'pramuka',
+            'abbreviation' => 'Pramuka',
             'badge' => 'Wajib & Unggulan',
             'icon' => 'campground',
             'description' => 'Pendidikan karakter kedisiplinan, perkemahan bakti, latihan keterampilan outdoor, survival skill, serta kegiatan kemanusiaan.',
@@ -453,6 +459,7 @@ return [
         [
             'name' => 'Rohis (Rohani Islam)',
             'slug' => 'rohis',
+            'abbreviation' => 'Rohis',
             'badge' => 'Kerohanian',
             'icon' => 'mosque',
             'description' => 'Kegiatan pembinaan mental spiritual, pendalaman kajian keislaman, mentoring akhlak, serta peringatan hari besar islam (PHBI).',
@@ -465,6 +472,7 @@ return [
         [
             'name' => 'PMR (Palang Merah Remaja)',
             'slug' => 'pmr',
+            'abbreviation' => 'PMR',
             'badge' => 'Kemanusiaan',
             'icon' => 'heart-pulse',
             'description' => 'Pelatihan pertolongan pertama pada kecelakaan (PPPK), donor darah berkala, edukasi kesehatan remaja, dan kesiapsiagaan bencana.',
@@ -477,6 +485,7 @@ return [
         [
             'name' => 'Paskibra (Pasukan Pengibar Bendera)',
             'slug' => 'paskibra',
+            'abbreviation' => 'Paskibra',
             'badge' => 'Kedisiplinan',
             'icon' => 'flag',
             'description' => 'Pelatihan ketahanan fisik, Peraturan Baris Berbaris (PBB) presisi, serta penugasan pengibaran bendera di upacara-upacara besar.',
@@ -489,6 +498,7 @@ return [
         [
             'name' => 'IT & Cyber Tech Club',
             'slug' => 'it-cyber-tech-club',
+            'abbreviation' => 'IT Club',
             'badge' => 'Teknologi',
             'icon' => 'microchip',
             'description' => 'Komunitas eksplorasi teknologi lanjutan: competitive programming, bug bounty, IoT project, dan persiapan khusus LKS bidang IT.',
@@ -501,6 +511,7 @@ return [
         [
             'name' => 'English Study Club (ESC)',
             'slug' => 'english-study-club',
+            'abbreviation' => 'ESC',
             'badge' => 'Bahasa Asing',
             'icon' => 'earth-americas',
             'description' => 'Latihan debat bahasa Inggris, speech contest, story telling, public speaking internasional, dan persiapan sertifikasi TOEIC.',

@@ -11,7 +11,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Str;
 
 #[Fillable([
-    'name', 'nip', 'photo', 'position', 'description',
+    'name', 'nip', 'photo', 'position', 'description', 'expertise',
     'study_program_id', 'subject_id', 'category', 'is_active', 'sort_order',
 ])]
 class Teacher extends Model
@@ -194,6 +194,12 @@ class Teacher extends Model
     protected function normada(Builder $query): Builder
     {
         return $query->where('category', self::CATEGORY_NORMADA);
+    }
+
+    #[Scope]
+    protected function kejuruan(Builder $query): Builder
+    {
+        return $query->where('category', self::CATEGORY_KEJURUAN);
     }
 
     #[Scope]

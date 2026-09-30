@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Models\Subject;
 use App\Models\Teacher;
 use App\Support\Admin\ResourceField;
 use Illuminate\Database\Eloquent\Builder;
@@ -37,7 +38,7 @@ class TeacherController extends ResourceController
 
     protected function indexRelations(): array
     {
-        return ['subject'];
+        return ['subject', 'studyProgram'];
     }
 
     protected function searchable(): array
@@ -48,6 +49,11 @@ class TeacherController extends ResourceController
     protected function sortable(): array
     {
         return ['sort_order', 'name', 'created_at'];
+    }
+
+    protected function defaultSortDirection(): string
+    {
+        return 'asc';
     }
 
     protected function applyFilters(Builder $query, Request $request): void
@@ -65,11 +71,19 @@ class TeacherController extends ResourceController
             ResourceField::make('name', 'Nama Lengkap & Gelar', 'text', ['required' => true, 'width' => 6]),
             ResourceField::make('nip', 'NIP', 'text', ['required' => false, 'width' => 6]),
             ResourceField::select('category', 'Kategori', self::CATEGORIES, null, true),
+
+            // Guru kejuruan tampil di dalam kartu jurusan; guru normada tampil
+            // di daftar guru tersendiri. Keduanya dibedakan oleh kolom ini,
+            // jadi satu guru kejuruan tanpa jurusan tidak akan muncul di kartu
+            // mana pun — karena itu pilihannya diberi keterangan.
+            ResourceField::select('study_program_id', 'Jurusan (untuk guru kejuruan)', [], 'studyProgram', false),
             ResourceField::select('subject_id', 'Mata Pelajaran', [], 'subject', false),
+
             ResourceField::make('position', 'Jabatan / Keterangan', 'text', ['required' => false, 'width' => 6]),
             ResourceField::make('sort_order', 'Urutan Tampil', 'integer', ['required' => false, 'width' => 6]),
             ResourceField::checkbox('is_active', 'Tampilkan di halaman publik', true),
             ResourceField::image('photo', 'Foto', 'Rasio 3:4, maksimal 2MB. Kosongkan untuk placeholder abu-abu.'),
+            ResourceField::textarea('expertise', 'Keahlian (khusus guru kejuruan)', false, 2),
             ResourceField::textarea('description', 'Deskripsi Singkat', false, 4),
         ];
     }
@@ -83,6 +97,25 @@ class TeacherController extends ResourceController
     public function options(): array
     {
         return ['category' => self::CATEGORIES];
+    }
+
+    /**
+     * Pilihan mata pelajaran mengikuti urutan chip di halaman Join Us.
+     *
+     * Bawaan ResourceController mengurutkan pilihan relasi berdasarkan nama,
+     * sehingga daftar di formulir ini tidak searah dengan urutan chip yang
+     * dilihat staf di halaman publik. Memakai scope ordered() milik Subject
+     * membuat keduanya membaca urutan yang sama (kolom sort_order).
+     *
+     * @return array<int|string, string>
+     */
+    public function optionsFor(ResourceField $field): array
+    {
+        if ($field->name === 'subject_id') {
+            return Subject::query()->ordered()->pluck('name', 'id')->all();
+        }
+
+        return parent::optionsFor($field);
     }
 
     protected function afterWrite(Model $record, Request $request): void

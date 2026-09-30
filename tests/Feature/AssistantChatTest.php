@@ -56,6 +56,43 @@ class AssistantChatTest extends TestCase
             ->assertDontSee('data-assistant', false);
     }
 
+    /**
+     * Panel asisten harus kecil di HP tanpa mengubah tampilan desktop.
+     *
+     * Dijaga di sini karena rusaknya tidak terlihat dari tes mana pun: kalau
+     * penimpa `sm:` ikut terhapus, panel jadi kecil juga di desktop — dan
+     * seluruh tes render tetap lolos, karena tes hanya memeriksa HTML, bukan
+     * CSS. Yang menangkap hanya pemeriksaan kelas seperti di bawah.
+     *
+     * Kelasnya dibaca dari tag pembuka panel, bukan dari seluruh halaman:
+     * `h-24` dan `w-24` juga dipakai elemen lain (avatar header memakai
+     * `h-10`, jadi substring polos pada seluruh HTML akan lolos palsu).
+     */
+    public function test_panel_asisten_kecil_di_hp_tapi_tetap_seperti_semula_di_desktop(): void
+    {
+        $this->seed();
+
+        $html = $this->get('/')->assertOk()->getContent();
+
+        $this->assertMatchesRegularExpression(
+            '/<section id="assistant-panel".*?>/s',
+            $html,
+            'Tag pembuka panel asisten tidak ditemukan.',
+        );
+
+        preg_match('/<section id="assistant-panel".*?>/s', $html, $cocok);
+        $panel = $cocok[0];
+
+        // Ukuran dasar = HP: lebih kecil dari sebelumnya.
+        $this->assertStringContainsString('max-w-[85vw]', $panel, 'Panel harus dibatasi 85% lebar layar di HP.');
+        $this->assertStringContainsString('calc(100dvh-9rem)', $panel, 'Panel harus ikut mengecil di HP pendek.');
+
+        // Penimpa desktop: harus ada, kalau tidak panel mengecil juga di desktop.
+        $this->assertStringContainsString('sm:h-[34rem]', $panel, 'Tinggi panel di desktop harus tetap 34rem.');
+        $this->assertStringContainsString('sm:w-[24rem]', $panel, 'Lebar panel di desktop harus tetap 24rem.');
+        $this->assertStringContainsString('sm:max-w-none', $panel, 'Batas 85vw harus dilepas di desktop.');
+    }
+
     public function test_pertanyaan_kosong_ditolak_validasi(): void
     {
         $this->postJson(route('asisten.chat'), ['message' => ''])

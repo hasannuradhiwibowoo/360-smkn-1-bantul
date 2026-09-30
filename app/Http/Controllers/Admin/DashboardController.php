@@ -15,6 +15,7 @@ class DashboardController extends Controller
     {
         return view('admin.dashboard', [
             'counts' => $this->counts(),
+            'joinUsShortcuts' => $this->joinUsShortcuts(),
             'latestNews' => $this->latestNews(),
             'latestAchievements' => $this->latestAchievements(),
             'latestDownloads' => $this->latestDownloads(),
@@ -31,6 +32,27 @@ class DashboardController extends Controller
             ['label' => 'Berita', 'icon' => 'document-text', 'value' => News::query()->count(), 'route' => 'admin.news.index', 'tone' => 'brand'],
             ['label' => 'Prestasi', 'icon' => 'trophy', 'value' => Achievement::query()->count(), 'route' => 'admin.achievements.index', 'tone' => 'amber'],
             ['label' => 'Berkas Download', 'icon' => 'download', 'value' => Download::query()->count(), 'route' => 'admin.downloads.index', 'tone' => 'emerald'],
+        ];
+    }
+
+    /**
+     * Pintasan ke seluruh isi halaman Join Us.
+     *
+     * Sengaja bukan kartu angka seperti counts(): isi halaman Join Us adalah
+     * 85 baris settings tanpa "jumlah" yang bermakna, jadi kartu berisi angka
+     * tidak akan berarti apa-apa bagi staf. Yang dibutuhkan di sini adalah
+     * jalan masuk, karena dashboard adalah halaman pertama yang dibuka.
+     *
+     * @return list<array{label: string, description: string, icon: string, route: string}>
+     */
+    private function joinUsShortcuts(): array
+    {
+        return [
+            ['label' => 'Konten Halaman', 'description' => 'Hero, statistik, alur, tanya jawab, ajakan', 'icon' => 'pencil', 'route' => 'admin.join-us.index'],
+            ['label' => 'Jurusan', 'description' => 'Kartu jurusan, materi, prospek karier', 'icon' => 'academic-cap', 'route' => 'admin.study-programs.index'],
+            ['label' => 'Mata Pelajaran', 'description' => 'Chip filter guru normada', 'icon' => 'book', 'route' => 'admin.subjects.index'],
+            ['label' => 'Guru', 'description' => 'Guru normada & guru kejuruan', 'icon' => 'users', 'route' => 'admin.teachers.index'],
+            ['label' => 'Organisasi', 'description' => 'Kartu organisasi siswa', 'icon' => 'building', 'route' => 'admin.organizations.index'],
         ];
     }
 
