@@ -224,7 +224,8 @@
             const scenesConfig = {
                 gerbang: {
                     title: 'Gerbang Utama',
-                    image: "{{ asset('panoramas/Gerbang.jpg') }}",
+                    image: "{{ asset('panoramas/optimized/gerbang.jpg') }}",
+                    preview: "{{ asset('panoramas/preview/gerbang.jpg') }}",
                     pitch: -2,
                     yaw: 0,
                     northOffset: 17,
@@ -243,7 +244,8 @@
                 },
                 'depan-lobby': {
                     title: 'Depan Lobby',
-                    image: "{{ asset('panoramas/Depan Lobby.jpg') }}",
+                    image: "{{ asset('panoramas/optimized/depan-lobby.jpg') }}",
+                    preview: "{{ asset('panoramas/preview/depan-lobby.jpg') }}",
                     pitch: -2,
                     yaw: 180,
                     northOffset: 185,
@@ -272,7 +274,8 @@
                 },
                 lobby: {
                     title: 'Lobby Utama',
-                    image: "{{ asset('panoramas/Lobby.jpg') }}",
+                    image: "{{ asset('panoramas/optimized/lobby.jpg') }}",
+                    preview: "{{ asset('panoramas/preview/lobby.jpg') }}",
                     pitch: -2,
                     yaw: 0,
                     northOffset: 176,
@@ -315,7 +318,8 @@
                 },
                 'belakang-lobby': {
                     title: 'Belakang Lobby',
-                    image: "{{ asset('panoramas/Belakang Lobby.jpg') }}",
+                    image: "{{ asset('panoramas/optimized/belakang-lobby.jpg') }}",
+                    preview: "{{ asset('panoramas/preview/belakang-lobby.jpg') }}",
                     pitch: -2,
                     yaw: 0,
                     northOffset: 186,
@@ -341,6 +345,8 @@
                 }
             };
 
+            const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+
             function initViewer() {
                 if (typeof pannellum === 'undefined') {
                     setTimeout(initViewer, 100);
@@ -353,6 +359,7 @@
                         title: item.title,
                         type: "equirectangular",
                         panorama: item.image,
+                        preview: item.preview,
                         pitch: item.pitch,
                         yaw: item.yaw,
                         northOffset: item.northOffset,
@@ -377,11 +384,36 @@
                         sceneFadeDuration: 800,
                         autoLoad: true,
                         showControls: false,
+                        mouseZoom: false,
                         compass: true,
                         northOffset: 0
                     },
                     scenes: scenes
                 });
+
+                // Pannellum 2.5 masih memakai event "mousewheel" lama untuk zoom,
+                // sehingga gestur dua jari di trackpad ikut jadi zoom. Kita matikan
+                // mouseZoom lalu tangani wheel-nya sendiri: geser + zoom cubit.
+                container.addEventListener(
+                    'wheel',
+                    function (event) {
+                        event.preventDefault();
+                        event.stopPropagation();
+
+                        const unit = event.deltaMode === 1 ? 16 : 1;
+                        const deltaX = event.deltaX * unit;
+                        const deltaY = event.deltaY * unit;
+
+                        if (event.ctrlKey || event.metaKey) {
+                            viewer.setHfov(clamp(viewer.getHfov() + deltaY * 0.05, 50, 120));
+                            return;
+                        }
+
+                        viewer.setYaw(viewer.getYaw() + deltaX * 0.2);
+                        viewer.setPitch(clamp(viewer.getPitch() - deltaY * 0.15, -85, 85));
+                    },
+                    { capture: true, passive: false }
+                );
 
                 // Panah navigasi dibuat rata lantai, lalu ikut diputar dan
                 // diperbesar mengikuti sudut pandang pengguna.
