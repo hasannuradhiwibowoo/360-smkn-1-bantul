@@ -22,6 +22,147 @@
             height: 100svh;
         }
 
+        #schoolmap-minimap {
+            position: fixed;
+            right: max(1rem, env(safe-area-inset-right));
+            bottom: max(1rem, env(safe-area-inset-bottom));
+            z-index: 55;
+            width: min(220px, 38vw);
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            border-radius: 0.75rem;
+            background: #fff;
+            box-shadow: 0 8px 28px rgba(15, 23, 42, 0.32);
+        }
+
+        #schoolmap-minimap-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.4rem;
+            min-height: 2.25rem;
+            padding: 0.3rem 0.4rem 0.3rem 0.6rem;
+            color: #172033;
+            font-size: 0.7rem;
+            font-weight: 700;
+        }
+
+        #schoolmap-minimap-controls { display: flex; align-items: center; gap: 0.25rem; }
+        .schoolmap-minimap-button {
+            display: inline-flex;
+            min-width: 1.8rem;
+            height: 1.8rem;
+            padding: 0 0.35rem;
+            align-items: center;
+            justify-content: center;
+            border: 0;
+            border-radius: 0.4rem;
+            background: #eff6ff;
+            color: #075985;
+            font-size: 1.1rem;
+            line-height: 1;
+            cursor: pointer;
+        }
+        .schoolmap-minimap-button:hover { background: #dbeafe; }
+        .schoolmap-minimap-button:focus-visible { outline: 2px solid #0284c7; outline-offset: 1px; }
+
+        #schoolmap-minimap-map {
+            position: relative;
+            width: 100%;
+            height: 250px;
+            overflow: hidden;
+            background: #f1f5f9;
+        }
+
+        #schoolmap-minimap-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            transform-origin: top left;
+            transition: top 0.45s ease, left 0.45s ease, width 0.25s ease, height 0.25s ease;
+        }
+
+        #schoolmap-minimap-canvas img { display: block; width: 100%; height: 100%; }
+        #schoolmap-minimap-marker {
+            position: absolute;
+            top: 94.8%;
+            left: 63.6%;
+            width: 13px;
+            height: 13px;
+            border: 2px solid #fff;
+            border-radius: 50%;
+            background: #168cff;
+            box-shadow: 0 0 0 3px rgba(22, 140, 255, 0.32), 0 0 12px 5px rgba(22, 140, 255, 0.9);
+            transform: translate(-50%, -50%);
+            transition: top 0.5s ease, left 0.5s ease;
+            animation: minimap-pulse 1.6s ease-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes minimap-pulse {
+            0%, 100% { box-shadow: 0 0 0 3px rgba(22, 140, 255, 0.32), 0 0 12px 5px rgba(22, 140, 255, 0.9); }
+            50% { box-shadow: 0 0 0 7px rgba(22, 140, 255, 0.12), 0 0 18px 8px rgba(22, 140, 255, 0.75); }
+        }
+
+        #schoolmap-minimap-caption {
+            margin: 0;
+            padding: 0.4rem 0.55rem;
+            background: rgba(255, 255, 255, 0.96);
+            color: #172033;
+            font-size: 0.68rem;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        #schoolmap-minimap.is-expanded {
+            top: 50%;
+            left: 50%;
+            right: auto;
+            bottom: auto;
+            display: flex;
+            width: min(86vw, 46vh, 46dvh, 980px);
+            height: auto;
+            flex-direction: column;
+            border: 1px solid rgba(255, 255, 255, 0.88);
+            border-radius: 1rem;
+            z-index: 120;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 18px 60px rgba(15, 23, 42, 0.42);
+        }
+
+        #schoolmap-minimap.is-expanded #schoolmap-minimap-toolbar {
+            min-height: 3rem;
+            padding: 0.55rem 0.75rem;
+            font-size: 0.9rem;
+        }
+
+        #schoolmap-minimap.is-expanded .schoolmap-minimap-button { min-width: 2.25rem; height: 2.25rem; }
+        #schoolmap-minimap.is-expanded #schoolmap-minimap-map {
+            height: auto;
+            min-height: 0;
+            flex: none;
+            aspect-ratio: 1087 / 1580;
+        }
+        #schoolmap-minimap.is-expanded #schoolmap-minimap-caption { padding: 0.7rem 0.85rem; font-size: 0.85rem; }
+
+        #schoolmap-minimap-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 110;
+            border: 0;
+            background: rgba(15, 23, 42, 0.22);
+            cursor: default;
+        }
+
+        @media (max-width: 640px) {
+            #schoolmap-minimap { width: min(150px, 38vw); }
+            #schoolmap-minimap-map { height: 205px; }
+            #schoolmap-minimap-marker { width: 11px; height: 11px; }
+            #schoolmap-minimap-toolbar { min-height: 1.9rem; padding: 0.2rem 0.3rem 0.2rem 0.45rem; font-size: 0.6rem; }
+            .schoolmap-minimap-button { width: 1.55rem; height: 1.55rem; }
+            #schoolmap-minimap-caption { padding: 0.32rem 0.4rem; font-size: 0.58rem; }
+        }
+
         /* Kompas Pannellum default di kanan bawah - bertabrakan dengan tombol
            asisten. Pindahkan ke kanan atas, turun sedikit agar tidak tertutup navbar. */
         #panorama-viewer .pnlm-compass {
@@ -131,6 +272,27 @@
 
 @section('content')
     <div id="panorama-viewer" class="w-full select-none"></div>
+
+    <aside id="schoolmap-minimap" aria-label="Minimap lokasi tur 360">
+        <div id="schoolmap-minimap-toolbar">
+            <span>Peta lokasi</span>
+            <div id="schoolmap-minimap-controls" aria-label="Kontrol minimap">
+                <button type="button" class="schoolmap-minimap-button" id="schoolmap-minimap-zoom-out" aria-label="Perkecil peta">−</button>
+                <button type="button" class="schoolmap-minimap-button" id="schoolmap-minimap-zoom-in" aria-label="Perbesar peta">+</button>
+                <button type="button" class="schoolmap-minimap-button" id="schoolmap-minimap-fit" aria-label="Tampilkan seluruh denah">▣</button>
+                <button type="button" class="schoolmap-minimap-button" id="schoolmap-minimap-follow" aria-label="Ikuti posisi pengguna">◎</button>
+                <button type="button" class="schoolmap-minimap-button" id="schoolmap-minimap-expand" aria-label="Perluas minimap" aria-expanded="false">⛶</button>
+            </div>
+        </div>
+        <div id="schoolmap-minimap-map" aria-label="Peta sekolah, terpusat pada posisi pengguna">
+            <div id="schoolmap-minimap-canvas">
+                <img src="{{ asset('images/denah-sekolah-smkn1-bantul.jpeg') }}" alt="Denah sekolah yang menjadi peta tur 360">
+                <span id="schoolmap-minimap-marker" aria-label="Posisi pengguna"></span>
+            </div>
+        </div>
+        <p id="schoolmap-minimap-caption" aria-live="polite">Gerbang Utama</p>
+    </aside>
+    <button type="button" id="schoolmap-minimap-backdrop" aria-label="Tutup minimap" style="display: none;"></button>
 
     {{-- Riwayat scene, dipakai tombol "Kembali" supaya pengunjung tidak tersesat
          saat sudah menjelajah area yang lebih jauh. --}}
@@ -425,6 +587,15 @@
 
             const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
             const firstScene = 'gerbang';
+            const minimapPositions = {
+                gerbang: [94.8, 63.6],
+                'depan-lobby': [84.6, 58.5],
+                lobby: [84.4, 57.5],
+                'belakang-lobby': [84.5, 52.0],
+                'kanan-belakang-lobby': [84.5, 68.0],
+                'kiri-belakang-lobby': [84.5, 49.0],
+                'kiri-belakang-lobby-jauh': [84.5, 43.0]
+            };
 
             function initViewer() {
                 if (typeof pannellum === 'undefined') {
@@ -512,6 +683,126 @@
 
                 let currentSceneId = firstScene;
                 const sceneHistory = [];
+                const minimapMarker = document.getElementById('schoolmap-minimap-marker');
+                const minimapCaption = document.getElementById('schoolmap-minimap-caption');
+                const minimap = document.getElementById('schoolmap-minimap');
+                const minimapViewport = document.getElementById('schoolmap-minimap-map');
+                const minimapCanvas = document.getElementById('schoolmap-minimap-canvas');
+                const minimapImage = minimapCanvas.querySelector('img');
+                const expandMinimapButton = document.getElementById('schoolmap-minimap-expand');
+                const minimapBackdrop = document.getElementById('schoolmap-minimap-backdrop');
+                let minimapPosition = minimapPositions[firstScene];
+                let minimapZoom = 1.8;
+                let minimapFocus = [minimapPosition[1], minimapPosition[0]];
+                let isFollowingUser = true;
+
+                const drawMinimap = function () {
+                    if (! minimapImage.naturalWidth || ! minimapViewport.clientWidth || ! minimapViewport.clientHeight) {
+                        return;
+                    }
+
+                    const viewportWidth = minimapViewport.clientWidth;
+                    const viewportHeight = minimapViewport.clientHeight;
+                    const fitScale = Math.min(viewportWidth / minimapImage.naturalWidth, viewportHeight / minimapImage.naturalHeight);
+                    const mapWidth = minimapImage.naturalWidth * fitScale * minimapZoom;
+                    const mapHeight = minimapImage.naturalHeight * fitScale * minimapZoom;
+                    const focusX = minimapFocus[0] / 100;
+                    const focusY = minimapFocus[1] / 100;
+                    const centeredLeft = viewportWidth / 2 - focusX * mapWidth;
+                    const centeredTop = viewportHeight / 2 - focusY * mapHeight;
+                    const mapLeft = mapWidth > viewportWidth
+                        ? clamp(centeredLeft, viewportWidth - mapWidth, 0)
+                        : (viewportWidth - mapWidth) / 2;
+                    const mapTop = mapHeight > viewportHeight
+                        ? clamp(centeredTop, viewportHeight - mapHeight, 0)
+                        : (viewportHeight - mapHeight) / 2;
+
+                    minimapCanvas.style.width = mapWidth + 'px';
+                    minimapCanvas.style.height = mapHeight + 'px';
+                    minimapCanvas.style.left = mapLeft + 'px';
+                    minimapCanvas.style.top = mapTop + 'px';
+                };
+
+                const setMinimapZoom = function (zoom) {
+                    isFollowingUser = false;
+                    minimapZoom = clamp(zoom, 1, 4);
+                    drawMinimap();
+                };
+
+                const fitWholeMap = function () {
+                    isFollowingUser = false;
+                    minimapZoom = 1;
+                    minimapFocus = [50, 50];
+                    drawMinimap();
+                };
+
+                const followUser = function () {
+                    isFollowingUser = true;
+                    minimapZoom = 1.8;
+                    minimapFocus = [minimapPosition[1], minimapPosition[0]];
+                    drawMinimap();
+                };
+
+                document.getElementById('schoolmap-minimap-zoom-in').addEventListener('click', function () {
+                    setMinimapZoom(minimapZoom + 0.25);
+                });
+
+                document.getElementById('schoolmap-minimap-zoom-out').addEventListener('click', function () {
+                    setMinimapZoom(minimapZoom - 0.25);
+                });
+
+                document.getElementById('schoolmap-minimap-fit').addEventListener('click', fitWholeMap);
+                document.getElementById('schoolmap-minimap-follow').addEventListener('click', followUser);
+
+                expandMinimapButton.addEventListener('click', function () {
+                    const isExpanded = minimap.classList.toggle('is-expanded');
+
+                    expandMinimapButton.setAttribute('aria-expanded', String(isExpanded));
+                    expandMinimapButton.setAttribute('aria-label', isExpanded ? 'Kecilkan minimap' : 'Perluas minimap');
+                    expandMinimapButton.textContent = isExpanded ? '×' : '⛶';
+                    minimapBackdrop.style.display = isExpanded ? 'block' : 'none';
+
+                    if (isExpanded) {
+                        fitWholeMap();
+                    } else {
+                        followUser();
+                    }
+
+                    requestAnimationFrame(drawMinimap);
+                });
+
+                minimapBackdrop.addEventListener('click', function () {
+                    expandMinimapButton.click();
+                });
+
+                document.addEventListener('keydown', function (event) {
+                    if (event.key === 'Escape' && minimap.classList.contains('is-expanded')) {
+                        expandMinimapButton.click();
+                    }
+                });
+
+                minimapImage.addEventListener('load', drawMinimap, { once: true });
+                window.addEventListener('resize', drawMinimap);
+
+                const renderMinimap = function (sceneId) {
+                    const position = minimapPositions[sceneId];
+
+                    if (position && minimapMarker) {
+                        minimapPosition = position;
+                        minimapMarker.style.top = position[0] + '%';
+                        minimapMarker.style.left = position[1] + '%';
+
+                        if (isFollowingUser) {
+                            minimapFocus = [position[1], position[0]];
+                        }
+
+                        drawMinimap();
+                    }
+
+                    if (minimapCaption && scenesConfig[sceneId]) {
+                        minimapCaption.textContent = scenesConfig[sceneId].title;
+                    }
+                };
 
                 const backButton = document.getElementById('schoolmap-back');
                 const backTitle = document.getElementById('schoolmap-back-title');
@@ -535,6 +826,7 @@
 
                 viewer.on('load', function () {
                     renderBackButton();
+                    renderMinimap(currentSceneId);
                     onIdle(function () {
                         queueNeighbourScenes(currentSceneId);
                     });
@@ -547,6 +839,7 @@
                     }
 
                     renderBackButton();
+                    renderMinimap(sceneId);
                     onIdle(function () {
                         queueNeighbourScenes(sceneId);
                     });
@@ -561,6 +854,7 @@
                         }
 
                         currentSceneId = previousSceneId;
+                        renderMinimap(previousSceneId);
 
                         // Pannellum memakai `undefined` sebagai penanda "tidak diubah",
                         // jadi pitch dan yaw harus selalu dikirim lengkap agar kamera
