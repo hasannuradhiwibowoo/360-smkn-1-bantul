@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Public;
 
 use App\Http\Controllers\Controller;
+use App\Models\DistinguishedAlumni;
 use App\Models\News;
 use App\Support\SchoolContent;
 
@@ -21,6 +22,7 @@ class SitemapController extends Controller
             route('profil.teaching-factory'),
             route('informasi.index'),
             route('informasi.prestasi'),
+            route('informasi.lulusan-terbaik'),
             route('informasi.download'),
             route('informasi.spmb'),
             route('program-keahlian.index'),
@@ -35,6 +37,8 @@ class SitemapController extends Controller
                 ->map(fn (array $program): string => route('program-keahlian.show', $program['slug']))
                 ->all(),
             'news' => News::query()->terbaru()->take(500)->get()->map(fn ($n) => route('informasi.show', $n))->all(),
+            'alumni' => DistinguishedAlumni::query()->published()->ordered()->get()
+                ->map(fn ($a) => route('informasi.lulusan-terbaik.show', $a))->all(),
             'organizations' => [],
         ])->header('Content-Type', 'application/xml; charset=UTF-8');
     }

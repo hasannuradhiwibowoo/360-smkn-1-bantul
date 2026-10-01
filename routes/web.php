@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Public\AchievementController;
 use App\Http\Controllers\Public\AssistantController;
+use App\Http\Controllers\Public\DistinguishedAlumniController;
 use App\Http\Controllers\Public\DownloadController;
 use App\Http\Controllers\Public\ExtracurricularController;
 use App\Http\Controllers\Public\HomeController;
@@ -44,6 +45,8 @@ Route::prefix('informasi')->name('informasi.')->group(function () {
     Route::get('/download/{download}/file', [DownloadController::class, 'download'])->name('download.file');
     Route::get('/prestasi', [AchievementController::class, 'index'])->name('prestasi');
     Route::get('/prestasi/{achievement}', [AchievementController::class, 'show'])->name('prestasi.show');
+    Route::get('/lulusan-terbaik', [DistinguishedAlumniController::class, 'index'])->name('lulusan-terbaik');
+    Route::get('/lulusan-terbaik/{alumni:slug}', [DistinguishedAlumniController::class, 'show'])->name('lulusan-terbaik.show');
     Route::get('/{news:slug}', [NewsController::class, 'show'])->name('show');
 });
 

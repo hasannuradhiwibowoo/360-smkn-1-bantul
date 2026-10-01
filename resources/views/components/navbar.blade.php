@@ -10,6 +10,7 @@
     /* Halaman detail ikut menandai menu Berita/Prestasi tetap aktif. */
     $isBerita = in_array($routeName, ['informasi.index', 'informasi.show'], true);
     $isPrestasi = in_array($routeName, ['informasi.prestasi', 'informasi.prestasi.show'], true);
+    $isLulusan = str_starts_with($routeName, 'informasi.lulusan-terbaik');
 
     /* Transparan hanya bila halaman memiliki hero gelap di belakang navbar. */
     $solid = ! $alwaysTransparent && (! $transparent || ! $hasHero);
@@ -56,6 +57,8 @@
                                         :active="$isBerita" />
                         <x-dropdown-item label="Prestasi" href="{{ route('informasi.prestasi') }}" icon="trophy"
                                         :active="$isPrestasi" />
+                        <x-dropdown-item label="Lulusan Terbaik" href="{{ route('informasi.lulusan-terbaik') }}" icon="award"
+                                        :active="$isLulusan" />
                         <x-dropdown-item label="Download" href="{{ route('informasi.download') }}" icon="download"
                                         :active="$routeName === 'informasi.download'" />
                         <x-dropdown-item label="Berkas SPMB" href="{{ route('informasi.spmb') }}" icon="upload"
@@ -142,6 +145,7 @@
                 <ul class="mt-0.5 hidden space-y-0.5 pl-2">
                     <x-dropdown-item label="Berita" href="{{ route('informasi.index') }}" icon="document-text" />
                     <x-dropdown-item label="Prestasi" href="{{ route('informasi.prestasi') }}" icon="trophy" />
+                    <x-dropdown-item label="Lulusan Terbaik" href="{{ route('informasi.lulusan-terbaik') }}" icon="award" />
                     <x-dropdown-item label="Download" href="{{ route('informasi.download') }}" icon="download" />
                     <x-dropdown-item label="Berkas SPMB" href="{{ route('informasi.spmb') }}" icon="upload" />
                 </ul>

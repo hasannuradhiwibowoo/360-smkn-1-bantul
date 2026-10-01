@@ -15,6 +15,8 @@ class DatabaseSeeder extends Seeder
             // seeder ini tinggal mengisi isi kartunya dan guru pengajarnya.
             JoinUsProgramSeeder::class,
             JoinUsSeeder::class,
+            // Data contoh Lulusan Terbaik (placeholder, bukan data sebenarnya).
+            DistinguishedAlumniSeeder::class,
         ]);
     }
 }

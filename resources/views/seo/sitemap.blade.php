@@ -3,6 +3,7 @@
         ->merge($programs)
         ->merge($news)
         ->merge($organizations)
+        ->merge($alumni ?? [])
         ->filter()
         ->unique()
         ->values();
