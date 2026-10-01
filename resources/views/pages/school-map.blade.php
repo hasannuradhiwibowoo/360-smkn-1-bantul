@@ -371,11 +371,21 @@
                         },
                         {
                             pitch: -25.0,
-                            yaw: 90.0,
+                            yaw: 270.0,
                             type: "scene",
                             text: "Lanjut ke Area Lebih Jauh",
                             sceneId: "kiri-belakang-lobby-jauh",
                             targetYaw: 0,
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            pitch: -25.0,
+                            yaw: 90.0,
+                            type: "scene",
+                            text: "Kembali ke Belakang Lobby",
+                            sceneId: "belakang-lobby",
+                            targetYaw: 180,
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
                         }
