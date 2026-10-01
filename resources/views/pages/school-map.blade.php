@@ -24,7 +24,7 @@
 
         #schoolmap-minimap {
             position: fixed;
-            right: max(1rem, env(safe-area-inset-right));
+            left: max(1rem, env(safe-area-inset-left));
             /* Naik ke atas tombol AI mengambang (h-14 + pb-4/sm:pb-6 = ±80px). */
             bottom: calc(max(1rem, env(safe-area-inset-bottom)) + 5.5rem);
             z-index: 55;
