@@ -30,7 +30,7 @@ class AdminJoinUsEditableTest extends TestCase
     }
 
     /* ------------------------------------------------------------------ */
-    /* Organisasi                                                          */
+    /* Organisasi */
     /* ------------------------------------------------------------------ */
 
     public function test_perubahan_organisasi_dari_admin_tampil_di_kartu_publik(): void
@@ -159,7 +159,7 @@ class AdminJoinUsEditableTest extends TestCase
     }
 
     /* ------------------------------------------------------------------ */
-    /* Jurusan                                                             */
+    /* Jurusan */
     /* ------------------------------------------------------------------ */
 
     public function test_perubahan_jurusan_dari_admin_tampil_di_kartu_publik(): void
@@ -255,7 +255,7 @@ class AdminJoinUsEditableTest extends TestCase
     }
 
     /* ------------------------------------------------------------------ */
-    /* Guru kejuruan                                                       */
+    /* Guru kejuruan */
     /* ------------------------------------------------------------------ */
 
     public function test_guru_kejuruan_dari_admin_tampil_di_dalam_kartu_jurusan(): void
@@ -306,7 +306,7 @@ class AdminJoinUsEditableTest extends TestCase
     }
 
     /* ------------------------------------------------------------------ */
-    /* Struktur kartu                                                      */
+    /* Struktur kartu */
     /* ------------------------------------------------------------------ */
 
     /**
@@ -344,7 +344,7 @@ class AdminJoinUsEditableTest extends TestCase
     }
 
     /* ------------------------------------------------------------------ */
-    /* Konversi daftar                                                     */
+    /* Konversi daftar */
     /* ------------------------------------------------------------------ */
 
     public function test_konversi_teks_ke_daftar_membuang_baris_kosong(): void

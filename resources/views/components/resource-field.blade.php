@@ -98,6 +98,69 @@
                 </select>
                 @break
 
+            @case('combobox')
+                {{-- Select yang boleh diisi nilai baru. Nilai "add" hanya
+                     penanda untuk membuka input teks; ia tidak pernah ikut
+                     terkirim karena select-nya di-disable saat input tampil.
+                     Yang terkirim tetap satu nilai `category`, jadi controller
+                     tidak perlu tahu apakah staf memilih atau mengetik. --}}
+                @php
+                    $addValue = \App\Support\Admin\ResourceField::ADD_OPTION_VALUE;
+                    $currentCombo = old($field->name, $value);
+                    // Nilai di luar daftar dianggap hasil ketikan staf, supaya
+                    // form edit langsung membuka input teksnya. Tanpa ini,
+                    // kategori yang dulu diketik tidak akan Selected di select
+                    // dan tampak hilang padahal tersimpan di database.
+                    $isCustomCombo = filled($currentCombo) && ! array_key_exists((string) $currentCombo, $options);
+                @endphp
+
+                <div x-data="{ custom: @js($isCustomCombo) }">
+                    <select id="{{ $id }}" name="{{ $field->name }}"
+                            x-show="! custom"
+                            x-bind:disabled="custom"
+                            x-on:change="if ($event.target.value === @js($addValue)) { custom = true; $nextTick(() => $refs.input.focus()) }"
+                            @if ($field->required) required @endif
+                            @if ($describedBy) aria-describedby="{{ $describedBy }}" @endif
+                            @error($field->name) aria-invalid="true" @enderror
+                            class="form-select">
+                        <option value="">— Pilih {{ strtolower($field->label) }} —</option>
+                        @foreach ($options as $key => $label)
+                            <option value="{{ $key }}" @selected(! $isCustomCombo && (string) $currentCombo === (string) $key)>{{ $label }}</option>
+                        @endforeach
+                        <option value="{{ $addValue }}" @selected($isCustomCombo)>＋ {{ $field->addOptionLabel() }}</option>
+                    </select>
+
+                    {{-- Input teks punya id sendiri karena <label for> di atas
+                         menunjuk ke select. Saat mode custom aktif select-nya
+                         disembunyikan, sehingga tanpa nama aksesibel sendiri
+                         pembaca layar hanya akan membaca kotak teks tanpa
+                         tahu kolom apa yang sedang diisi. --}}
+                    <input type="text" id="{{ $id }}-input" name="{{ $field->name }}"
+                           aria-label="{{ $field->label }}"
+                           x-show="custom"
+                           x-bind:disabled="! custom"
+                           x-ref="input"
+                           value="{{ $isCustomCombo ? $currentCombo : '' }}"
+                           maxlength="255"
+                           placeholder="Ketik {{ strtolower($field->label) }} baru"
+                           @if ($field->required) required @endif
+                           @if ($describedBy) aria-describedby="{{ $describedBy }}" @endif
+                           @error($field->name) aria-invalid="true" @enderror
+                           class="form-input">
+
+                    {{-- Tombol ini mengikuti state Alpine (x-show), bukan
+                         nilai awal server: kalau hanya dirender saat kategori
+                         sudah tersimpan sebagai nilai custom, tombolnya tidak
+                         akan muncul ketika staf baru saja memilih "Tambah
+                         kategori lain" dan menyesal. --}}
+                    <button type="button" x-show="custom"
+                            class="mt-1.5 text-xs font-medium text-brand-700 hover:underline"
+                            x-on:click="custom = false; $refs.input.value = ''; $nextTick(() => document.getElementById(@js($id)).focus())">
+                        Kembali ke daftar
+                    </button>
+                </div>
+                @break
+
             @case('multiselect')
                 <select id="{{ $id }}" name="{{ $field->name }}[]" multiple size="6"
                         @if ($describedBy) aria-describedby="{{ $describedBy }}" @endif

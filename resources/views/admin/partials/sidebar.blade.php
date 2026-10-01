@@ -8,6 +8,21 @@
                 ['label' => 'Berita', 'icon' => 'document-text', 'route' => 'admin.news.index'],
                 ['label' => 'Prestasi', 'icon' => 'trophy', 'route' => 'admin.achievements.index'],
                 ['label' => 'Download', 'icon' => 'download', 'route' => 'admin.downloads.index'],
+                [
+                    'label' => 'Lulusan Terbaik',
+                    'icon' => 'award',
+                    'route' => 'admin.distinguished-alumni.index',
+                    // Pencapaian hidup di dalam satu alumni, jadi keduanya harus
+                    // menyorot menu yang sama.
+                    'active' => ['admin.distinguished-alumni.index', 'admin.distinguished-alumni.achievements.*'],
+                ],
+            ],
+        ],
+        [
+            'label' => 'Profil Sekolah',
+            'icon' => 'building',
+            'items' => [
+                ['label' => 'Sarana Prasarana', 'icon' => 'cube', 'route' => 'admin.facilities.index'],
             ],
         ],
         [
@@ -61,7 +76,15 @@
                         </a>
                     </li>
                 @else
-                    <li x-data="{ open: {{ request()->routeIs(collect($item['items'])->pluck('route')->all()) ? 'true' : 'false' }} }">
+                    @php
+                        // Kelompok ikut terbuka bila salah satu turunannya yang
+                        // sedang aktif. 'active' ikut ikutannya supaya route
+                        // bersarang (pencapaian alumni) tetap membuka grupnya.
+                        $childPatterns = collect($item['items'])
+                            ->flatMap(fn (array $child) => (array) ($child['active'] ?? $child['route']))
+                            ->all();
+                    @endphp
+                    <li x-data="{ open: {{ request()->routeIs($childPatterns) ? 'true' : 'false' }} }">
                         <button type="button" @click="open = !open"
                                 class="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-slate-50">
                             <x-icon :name="$item['icon']" class="h-4.5 w-4.5 shrink-0 text-ink-subtle" />
@@ -72,14 +95,19 @@
 
                         <ul class="mt-1 space-y-0.5 pl-4" x-show="open" x-collapse>
                             @foreach ($item['items'] as $child)
+                                @php
+                                    // routeIs() menerima array pola, jadi 'active'
+                                    // boleh berupa satu nama atau beberapa.
+                                    $isActive = request()->routeIs($child['active'] ?? $child['route']);
+                                @endphp
                                 <li>
                                     <a href="{{ route($child['route'], $child['params'] ?? []) }}"
                                        @class([
                                            'flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm transition-colors',
-                                           'bg-brand-50 font-semibold text-brand-800' => request()->routeIs($child['route']),
-                                           'text-ink-muted hover:bg-slate-50 hover:text-ink' => ! request()->routeIs($child['route']),
+                                           'bg-brand-50 font-semibold text-brand-800' => $isActive,
+                                           'text-ink-muted hover:bg-slate-50 hover:text-ink' => ! $isActive,
                                        ])
-                                       @if (request()->routeIs($child['route'])) aria-current="page" @endif>
+                                       @if ($isActive) aria-current="page" @endif>
                                         <x-icon :name="$child['icon']" class="h-4 w-4 shrink-0" />
                                         <span>{{ $child['label'] }}</span>
                                     </a>

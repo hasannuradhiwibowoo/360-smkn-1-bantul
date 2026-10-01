@@ -7,7 +7,7 @@
 @section('content')
 
     <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
-        <form method="GET" action="{{ route($controller->indexRoute().'.index') }}" class="flex flex-1 items-center gap-2 sm:max-w-md">
+        <form method="GET" action="{{ route($controller->indexRoute().'.index', $controller->extraRouteParameters()) }}" class="flex flex-1 items-center gap-2 sm:max-w-md">
             @if ($sort)
                 <input type="hidden" name="sort" value="{{ $sort }}">
                 <input type="hidden" name="dir" value="{{ $direction }}">
@@ -25,11 +25,11 @@
             <button type="submit" class="btn btn-outline btn-sm">Cari</button>
 
             @if ($search)
-                <a href="{{ route($controller->indexRoute().'.index') }}" class="btn btn-ghost btn-sm">Reset</a>
+                <a href="{{ route($controller->indexRoute().'.index', $controller->extraRouteParameters()) }}" class="btn btn-ghost btn-sm">Reset</a>
             @endif
         </form>
 
-        <a href="{{ route($controller->indexRoute().'.create') }}" class="btn btn-primary btn-sm">
+        <a href="{{ route($controller->indexRoute().'.create', $controller->extraRouteParameters()) }}" class="btn btn-primary btn-sm">
             <x-icon name="plus" class="h-4 w-4" />
             <span>Tambah {{ $controller->singular() }}</span>
         </a>
@@ -49,7 +49,7 @@
                     {{ $search ? 'Coba kata kunci lain atau reset pencarian.' : 'Mulai dengan menambahkan '.strtolower($controller->singular()).' pertama Anda.' }}
                 </p>
                 @unless ($search)
-                    <a href="{{ route($controller->indexRoute().'.create') }}" class="btn btn-primary btn-sm mt-5">
+                    <a href="{{ route($controller->indexRoute().'.create', $controller->extraRouteParameters()) }}" class="btn btn-primary btn-sm mt-5">
                         <x-icon name="plus" class="h-4 w-4" />
                         <span>Tambah {{ $controller->singular() }}</span>
                     </a>
@@ -94,14 +94,14 @@
                                             </a>
                                         @endforeach
 
-                                        <a href="{{ route($controller->indexRoute().'.edit', $item->getRouteKey()) }}"
+                                        <a href="{{ route($controller->indexRoute().'.edit', [$item->getRouteKey(), ...$controller->extraRouteParameters()]) }}"
                                            class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-brand-50 text-brand-700 transition-colors hover:bg-brand-100"
                                            title="Ubah">
                                             <x-icon name="pencil" class="h-4 w-4" />
                                         </a>
 
                                         <form method="POST" class="inline"
-                                              action="{{ route($controller->indexRoute().'.destroy', $item->getRouteKey()) }}"
+                                              action="{{ route($controller->indexRoute().'.destroy', [$item->getRouteKey(), ...$controller->extraRouteParameters()]) }}"
                                               data-confirm
                                               data-confirm-title="Hapus {{ $controller->singular() }}?"
                                               data-confirm-message="Data yang dihapus tidak dapat dikembalikan. Anda tetap bisa membatalkan sebelum konfirmasi."

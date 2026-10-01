@@ -15,7 +15,7 @@
         @endpush
     @endif
 
-    <form method="POST" action="{{ route($controller->indexRoute().'.update', $record->getRouteKey()) }}" enctype="multipart/form-data" class="space-y-6">
+    <form method="POST" action="{{ route($controller->indexRoute().'.update', [$record->getRouteKey(), ...$controller->extraRouteParameters()]) }}" enctype="multipart/form-data" class="space-y-6">
         @csrf
         @method('PUT')
 
@@ -35,7 +35,7 @@
         </div>
 
         <x-form-actions
-            :back-url="route($controller->indexRoute().'.index')"
+            :back-url="route($controller->indexRoute().'.index', $controller->extraRouteParameters())"
             submit-label="Perbarui {{ $controller->singular() }}"
             :options="$controller->submitOptions()" />
     </form>

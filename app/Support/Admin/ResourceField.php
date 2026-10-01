@@ -85,6 +85,35 @@ class ResourceField
         ]);
     }
 
+    /**
+     * Select yang boleh diisi nilai baru di luar daftarnya.
+     *
+     * Dipakai untuk kolom yang jadi filter di halaman publik, misalnya
+     * kategori sarana: daftar kategori terus bertambah seiring kebutuhan
+     * sekolah, tetapi memaksa staf memilih dari daftar tetap membuat mereka
+     * salah pilih (atau asal tambah barang) hanya demi kategori bisa terisi.
+     *
+     * Bentuknya select biasa dengan satu opsi terakhir "Tambah kategori
+     * lain"; memilih opsi itu menyembunyikan select dan menampilkan input teks
+     * dengan nama yang sama, jadi controller tetap menerima satu nilai
+     * `category` tanpa perlu tahu asal-usulnya.
+     *
+     * Berbeda dengan `select`, nilai ini TIDAK divalidasi dengan `Rule::in`,
+     * karena justru nilai baru yang diizinkan. Yang dijaga hanya panjang
+     * maksimum dan prohibition nilai kosong.
+     *
+     * @param  array<string, string>  $options
+     */
+    public static function combobox(string $name, string $label, array $options, bool $required = false, bool $inTable = true, string $addLabel = 'Tambah kategori lain'): self
+    {
+        return self::make($name, $label, 'combobox', [
+            'options' => $options,
+            'required' => $required,
+            'inTable' => $inTable,
+            'attributes' => ['add_label' => $addLabel],
+        ]);
+    }
+
     public static function checkbox(string $name, string $label, bool $default = true): self
     {
         return self::make($name, $label, 'checkbox', ['inTable' => false]);
@@ -215,12 +244,20 @@ class ResourceField
 
     public function hasOptions(): bool
     {
-        return in_array($this->type, ['select', 'multiselect', 'checkbox-group', 'radio', 'icon'], true);
+        return in_array($this->type, ['select', 'combobox', 'multiselect', 'checkbox-group', 'radio', 'icon'], true);
     }
 
     public function isIcon(): bool
     {
         return $this->type === 'icon';
+    }
+
+    /**
+     * Label opsi yang memunculkan input teks baru.
+     */
+    public function addOptionLabel(): string
+    {
+        return (string) ($this->attributes['add_label'] ?? 'Tambah pilihan lain');
     }
 
     public function isBoolean(): bool
@@ -309,6 +346,14 @@ class ResourceField
             'textarea' => [$required, 'string', 'max:5000'],
             'list' => [$required, 'string', 'max:5000'],
             'select' => array_filter([$required, $this->optionsRule()]),
+            // Sengaja TIDAK memakai optionsRule() (Rule::in) seperti `select`:
+            // nilai baru di luar daftar justru yang diizinkan. Yang dijaga
+            // hanya panjang maksimum kolom.
+            'combobox' => [$required, 'string', 'max:255', function (string $attribute, mixed $value, \Closure $fail): void {
+                if ($this->isAddOptionValue($value)) {
+                    $fail('Ketik kategori baru pada kolom yang muncul, atau pilih dari daftar.');
+                }
+            }],
             'icon' => [$required, 'string', 'max:100', function (string $attribute, mixed $value, \Closure $fail): void {
                 if (! IconSet::isValid(is_string($value) ? $value : null)) {
                     $fail('Pilih ikon dari daftar yang tersedia.');
@@ -419,6 +464,58 @@ class ResourceField
         }
 
         return 'string';
+    }
+
+    /**
+     * Nilai penanda yang dipakai opsi "tambah pilihan lain".
+     *
+     * Hanya untuk sisi form: select memakai nilai ini untuk memberi tahu
+     * Alpine agar menyembunyikan diri dan menampilkan input teks. Nilainya
+     * tidak boleh sampai ke database, jadi `normalizeLooseValue()` membuangnya.
+     */
+    public const ADD_OPTION_VALUE = '__tambah__';
+
+    /**
+     * Ratakan teks yang diketik bebas pada field `combobox`.
+     *
+     * Karena kategori jadi bahan filter di halaman publik, nilai yang berbeda
+     * hanya karena spasi atau huruf besar akan tampil sebagai dua filter
+     * terpisah. "  Perpustakaan  Digital " dan "Perpustakaan Digital" terlihat
+     * sama di daftar tetapi tidak akan saling memfilter, sehingga staf
+     * mengira filternya rusak.
+     *
+     * `blank()` sengaja mengembalikan null, bukan string kosong: kolomnya
+     * nullable dan halaman publik memfilter dengan `whereNotNull('category')`,
+     * jadi kategori kosong tidak boleh menjadi chip tersendiri.
+     *
+     * Nilai penanda `ADD_OPTION_VALUE` juga dibuang sebagai pengaman terakhir.
+     * Nilai itu hanya untuk membuka input teks di browser; kalau JavaScript
+     * gagal dimuat atau select terkirim tanpa input teks, nilainya akan
+     * tersimpan utuh dan muncul sebagai kategori "__tambah__" yang tidak masuk
+     * akal di halaman publik. Aturan validasi sudah menolak nilai ini lebih
+     * dulu, jadi jalur ini hanya terpakai bila field tidak wajib.
+     */
+    public static function normalizeLooseValue(mixed $value): ?string
+    {
+        if (! is_string($value)) {
+            return null;
+        }
+
+        $collapsed = preg_replace('/\s+/u', ' ', trim($value)) ?? '';
+
+        if ($collapsed === '' || self::isAddOptionValue($collapsed)) {
+            return null;
+        }
+
+        return $collapsed;
+    }
+
+    /**
+     * Apakah nilai ini adalah penanda "tambah opsi baru", bukan isi sebenarnya.
+     */
+    public static function isAddOptionValue(mixed $value): bool
+    {
+        return is_string($value) && trim($value) === self::ADD_OPTION_VALUE;
     }
 
     /**

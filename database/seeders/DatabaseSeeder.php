@@ -17,6 +17,9 @@ class DatabaseSeeder extends Seeder
             JoinUsSeeder::class,
             // Data contoh Lulusan Terbaik (placeholder, bukan data sebenarnya).
             DistinguishedAlumniSeeder::class,
+            // Sarana Prasarana: butuh StudyProgramSeeder supaya pivot
+            // program keahlian bisa diisi. Idempoten, jadi aman dijalankan ulang.
+            FacilitySeeder::class,
         ]);
     }
 }

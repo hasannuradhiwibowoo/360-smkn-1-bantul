@@ -1,8 +1,11 @@
 <?php
 
 use App\Http\Controllers\Admin\AchievementController;
+use App\Http\Controllers\Admin\AlumniAchievementController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\DistinguishedAlumniController;
 use App\Http\Controllers\Admin\DownloadController;
+use App\Http\Controllers\Admin\FacilityController;
 use App\Http\Controllers\Admin\JoinUsController;
 use App\Http\Controllers\Admin\NewsController;
 use App\Http\Controllers\Admin\OrganizationController;
@@ -17,10 +20,11 @@ use Illuminate\Support\Facades\Route;
 |--------------------------------------------------------------------------
 |
 | Konten yang dikelola melalui admin: Berita, Prestasi, Berkas Download,
-| dan seluruh isi halaman Join Us (teks, organisasi, jurusan, guru).
+| Lulusan Terbaik, Sarana Prasarana, dan seluruh isi halaman Join Us
+| (teks, organisasi, jurusan, guru).
 |
-| Halaman publik lain (profil, sarana, kontak) masih statis dan ditentukan
-| langsung melalui config/school.php.
+| Halaman publik lain (profil, kontak) masih statis dan ditentukan langsung
+| melalui config/school.php.
 |
 */
 
@@ -30,6 +34,19 @@ Route::get('/', DashboardController::class)->name('dashboard');
 Route::resource('news', NewsController::class)->except('show');
 Route::resource('achievements', AchievementController::class)->except('show');
 Route::resource('downloads', DownloadController::class)->except('show');
+Route::resource('distinguished-alumni', DistinguishedAlumniController::class)->except('show');
+
+/* ----------------------------- Profil Sekolah ---------------------------- */
+Route::resource('facilities', FacilityController::class)->except('show');
+
+/*
+ * Pencapaian hidup di dalam satu alumni, jadi route-nya bersarang. Penatagan
+ * memakai id alumni yang sama dengan alumni induk, sehingga URL-nya berbentuk
+ * /admin/distinguished-alumni/12/achievements/7.
+ */
+Route::resource('distinguished-alumni.achievements', AlumniAchievementController::class)
+    ->except('show')
+    ->parameters(['distinguished-alumni' => 'alumni']);
 
 /* -------------------------------- Join Us -------------------------------- */
 Route::get('join-us', [JoinUsController::class, 'index'])->name('join-us.index');

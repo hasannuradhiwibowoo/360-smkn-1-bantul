@@ -3,7 +3,9 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Models\Achievement;
+use App\Models\DistinguishedAlumni;
 use App\Models\Download;
+use App\Models\Facility;
 use App\Models\News;
 use App\Models\User;
 use Illuminate\Contracts\View\View;
@@ -32,6 +34,8 @@ class DashboardController extends Controller
             ['label' => 'Berita', 'icon' => 'document-text', 'value' => News::query()->count(), 'route' => 'admin.news.index', 'tone' => 'brand'],
             ['label' => 'Prestasi', 'icon' => 'trophy', 'value' => Achievement::query()->count(), 'route' => 'admin.achievements.index', 'tone' => 'amber'],
             ['label' => 'Berkas Download', 'icon' => 'download', 'value' => Download::query()->count(), 'route' => 'admin.downloads.index', 'tone' => 'emerald'],
+            ['label' => 'Lulusan Terbaik', 'icon' => 'award', 'value' => DistinguishedAlumni::query()->count(), 'route' => 'admin.distinguished-alumni.index', 'tone' => 'violet'],
+            ['label' => 'Sarana Prasarana', 'icon' => 'cube', 'value' => Facility::query()->count(), 'route' => 'admin.facilities.index', 'tone' => 'sky'],
         ];
     }
 

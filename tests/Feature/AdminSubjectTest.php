@@ -64,7 +64,7 @@ class AdminSubjectTest extends TestCase
     }
 
     /* ------------------------------------------------------------------ */
-    /* Paritas chip dengan data                                            */
+    /* Paritas chip dengan data */
     /* ------------------------------------------------------------------ */
 
     /**
@@ -229,7 +229,7 @@ class AdminSubjectTest extends TestCase
     }
 
     /* ------------------------------------------------------------------ */
-    /* CRUD admin                                                          */
+    /* CRUD admin */
     /* ------------------------------------------------------------------ */
 
     public function test_admin_dapat_menambah_mata_pelajaran(): void
@@ -297,7 +297,7 @@ class AdminSubjectTest extends TestCase
     }
 
     /* ------------------------------------------------------------------ */
-    /* Penjaga hapus                                                       */
+    /* Penjaga hapus */
     /* ------------------------------------------------------------------ */
 
     /**
@@ -340,7 +340,7 @@ class AdminSubjectTest extends TestCase
     }
 
     /* ------------------------------------------------------------------ */
-    /* Formulir guru                                                       */
+    /* Formulir guru */
     /* ------------------------------------------------------------------ */
 
     /**

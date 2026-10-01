@@ -18,6 +18,7 @@
                                      'amber' => 'bg-amber-50 text-amber-600',
                                      'emerald' => 'bg-emerald-50 text-emerald-600',
                                      'violet' => 'bg-violet-50 text-violet-600',
+                                     'sky' => 'bg-sky-50 text-sky-600',
                                      default => 'bg-slate-100 text-slate-600',
                                  } }}">
                         <x-icon :name="$stat['icon']" class="h-5 w-5" />

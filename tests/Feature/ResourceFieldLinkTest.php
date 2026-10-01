@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\News;
 use App\Support\Admin\ResourceField;
 use Illuminate\Support\Facades\Validator;
 use Tests\TestCase;
@@ -20,7 +21,7 @@ class ResourceFieldLinkTest extends TestCase
     private function rules(bool $required = false): array
     {
         return ResourceField::make('tautan', 'Tautan', 'url', ['required' => $required])
-            ->rules(null, \App\Models\News::class);
+            ->rules(null, News::class);
     }
 
     public function test_url_lengkap_diterima(): void

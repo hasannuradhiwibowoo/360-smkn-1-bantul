@@ -36,7 +36,7 @@ class AdminNavigationTest extends TestCase
     }
 
     /* ------------------------------------------------------------------ */
-    /* Sidebar                                                             */
+    /* Sidebar */
     /* ------------------------------------------------------------------ */
 
     /**
@@ -88,7 +88,7 @@ class AdminNavigationTest extends TestCase
     }
 
     /* ------------------------------------------------------------------ */
-    /* Bilah lompatan di formulir Konten Join Us                           */
+    /* Bilah lompatan di formulir Konten Join Us */
     /* ------------------------------------------------------------------ */
 
     /**
@@ -152,7 +152,7 @@ class AdminNavigationTest extends TestCase
     }
 
     /* ------------------------------------------------------------------ */
-    /* Pintasan Join Us di dashboard                                       */
+    /* Pintasan Join Us di dashboard */
     /* ------------------------------------------------------------------ */
 
     /**
@@ -196,7 +196,7 @@ class AdminNavigationTest extends TestCase
      */
     private function alamatPintasan(string $html): array
     {
-        $dom = new DOMDocument();
+        $dom = new DOMDocument;
         // Pesan parser dimatikan: markup Blade memuat entitas dan atribut
         // yang bukan urusan tes ini.
         @$dom->loadHTML('<?xml encoding="UTF-8">'.$html);

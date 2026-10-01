@@ -291,6 +291,14 @@ abstract class ResourceController extends Controller
                 $data[$field->name] = RichTextSanitizer::clean($data[$field->name]);
             }
 
+            // Field `combobox` menerima teks bebas dari staf, jadi spasi ganda
+            // dan spasi di ujung harus diratakan lebih dulu. Tanpa ini kategori
+            // "  Ruang  kelas " tersimpan apa adanya dan tidak akan cocok dengan
+            // filter "Ruang kelas" yang sudah ada.
+            if ($field->type === 'combobox') {
+                $data[$field->name] = ResourceField::normalizeLooseValue($data[$field->name] ?? null);
+            }
+
             // Field `list` disunting sebagai textarea (satu baris per item)
             // tetapi kolomnya menyimpan array. Diubah di sini supaya model
             // cukup memberi cast 'array' dan view tinggal meloopnya.
@@ -503,6 +511,20 @@ abstract class ResourceController extends Controller
     }
 
     /**
+     * Parameter route tambahan untuk semua URL resource ini.
+     *
+     * Hanya dibutuhkan resource yang bersarang, misalnya Pencapaian yang URL-nya
+     * harus selalu menyebut alumni induknya. Resource biasa membiarkan kosong,
+     * sehingga view admin tetap bisa memakai route() tanpa parameter tambahan.
+     *
+     * @return array<string, mixed>
+     */
+    public function extraRouteParameters(): array
+    {
+        return [];
+    }
+
+    /**
      * Deskripsi singkat record untuk subtitle halaman edit.
      */
     public function describe(Model $record): string
@@ -587,6 +609,10 @@ abstract class ResourceController extends Controller
 
     /**
      * Sinkronkan input "name[]" (multi-select) ke relasi many-to-many.
+     *
+     * Relasi harus diambil dari $record, bukan dari instance baru. Instance baru
+     * belum punya primary key, jadi sync() menulis foreign key null dan gagal
+     * dengan NOT NULL constraint instead of menyimpan pilihan staf.
      */
     protected function syncManyToMany(Model $record, Request $request): void
     {
@@ -595,8 +621,7 @@ abstract class ResourceController extends Controller
                 continue;
             }
 
-            $instance = new ($this->model());
-            $related = $instance->{$field->relation}();
+            $related = $record->{$field->relation}();
 
             if ($related instanceof BelongsToMany) {
                 $related->sync($request->input($field->name, []));

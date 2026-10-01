@@ -4,11 +4,13 @@ namespace App\Http\Controllers\Public;
 
 use App\Http\Controllers\Controller;
 use App\Models\Achievement;
+use App\Models\Facility;
 use App\Models\News;
 use App\Models\StudyProgram;
 use App\Models\Teacher;
 use App\Support\SchoolContent;
 use Illuminate\Contracts\View\View;
+use Illuminate\Http\Request;
 
 class HomeController extends Controller
 {
@@ -105,9 +107,34 @@ class HomeController extends Controller
         return view('pages.profil.struktur-organisasi');
     }
 
-    public function saranaPrasarana(): View
+    public function saranaPrasarana(Request $request): View
     {
-        return view('pages.profil.sarana-prasarana');
+        $search = trim((string) $request->query('search', ''));
+        $category = trim((string) $request->query('category', ''));
+        $programId = $request->query('program');
+
+        // Cast ke ?int supaya query parameter "abc" tidak jadi error SQL di
+        // klausa whereHas.
+        $programId = is_numeric($programId) ? (int) $programId : null;
+
+        $facilities = Facility::query()
+            ->available()
+            ->with('studyPrograms')
+            ->filtered($search, $category, $programId)
+            ->ordered()
+            ->paginate(9)
+            ->withQueryString();
+
+        return view('pages.profil.sarana-prasarana', [
+            'facilities' => $facilities,
+            'categories' => Facility::categoryList(),
+            'programs' => StudyProgram::query()->active()->ordered()->get(['id', 'name', 'short_name']),
+            'filters' => [
+                'search' => $search,
+                'category' => $category,
+                'program' => $programId,
+            ],
+        ]);
     }
 
     public function teachingFactory(): View

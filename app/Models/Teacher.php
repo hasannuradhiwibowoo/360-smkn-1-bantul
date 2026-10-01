@@ -17,6 +17,7 @@ use Illuminate\Support\Str;
 class Teacher extends Model
 {
     use HasImage;
+
     public const CATEGORY_KEJURUAN = 'kejuruan';
 
     public const CATEGORY_NORMADA = 'normada';
