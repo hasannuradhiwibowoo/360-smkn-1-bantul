@@ -24,7 +24,7 @@
 
         #schoolmap-minimap {
             position: fixed;
-            left: max(1rem, env(safe-area-inset-left));
+            right: max(1rem, env(safe-area-inset-right));
             /* Naik ke atas tombol AI mengambang (h-14 + pb-4/sm:pb-6 = ±80px). */
             bottom: calc(max(1rem, env(safe-area-inset-bottom)) + 5.5rem);
             z-index: 55;
@@ -164,17 +164,12 @@
             #schoolmap-minimap-caption { padding: 0.32rem 0.4rem; font-size: 0.58rem; }
         }
 
-        /* Kompas Pannellum default di kanan bawah - bertabrakan dengan tombol
-           asisten. Pindahkan ke kanan atas, turun sedikit agar tidak tertutup navbar. */
-        #panorama-viewer .pnlm-compass {
-            top: 4.75rem;
-            right: 4px;
-            bottom: auto;
-        }
-
-        @media (min-width: 64rem) {
-            #panorama-viewer .pnlm-compass {
-                top: 5.25rem;
+        /* Di layar kecil minimap kanan bisa bertabrakan dengan tombol asisten;
+           kecilkan dan naikkan lebih jauh dari tinggi tombol asisten. */
+        @media (max-width: 400px) {
+            #schoolmap-minimap {
+                width: min(140px, 36vw);
+                bottom: calc(max(1rem, env(safe-area-inset-bottom)) + 6.25rem);
             }
         }
 
@@ -635,7 +630,7 @@
                         autoLoad: true,
                         showControls: false,
                         mouseZoom: false,
-                        compass: true,
+                        compass: false,
                         northOffset: 0
                     },
                     scenes: scenes
@@ -965,6 +960,22 @@
                     if (e.key === 'Escape') {
                         closeWarning();
                     }
+                });
+            }
+
+            // Minimap (z-55) berada di atas panel asisten (z-50), jadi saat
+            // percakapan dibuka minimap disembunyikan agar tidak menutupi panel.
+            const assistantPanel = document.getElementById('assistant-panel');
+            const minimapAside = document.getElementById('schoolmap-minimap');
+            if (assistantPanel && minimapAside) {
+                const syncMinimap = () => {
+                    minimapAside.style.display = assistantPanel.hidden ? '' : 'none';
+                };
+
+                syncMinimap();
+                new MutationObserver(syncMinimap).observe(assistantPanel, {
+                    attributes: true,
+                    attributeFilter: ['hidden']
                 });
             }
         })();
