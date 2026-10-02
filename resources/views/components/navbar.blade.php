@@ -38,6 +38,7 @@
                     <x-nav-link label="Beranda" href="{{ route('beranda') }}" :active="$routeName === 'beranda'" />
                     <x-nav-link label="Join Us" href="{{ route('join-us') }}" :active="$routeName === 'join-us'" />
                     <x-nav-link label="School Map" href="{{ route('school-map') }}" :active="$routeName === 'school-map'" />
+                    <x-nav-link label="BLUD" href="{{ route('blud') }}" :active="$routeName === 'blud'" />
 
                     <x-dropdown label="Profil Sekolah" :active="$isProfile">
                         <x-dropdown-item label="Sejarah" href="{{ route('profil.sejarah') }}" icon="book"
@@ -120,6 +121,7 @@
             <x-nav-link label="Beranda" href="{{ route('beranda') }}" :active="$routeName === 'beranda'" class="w-full justify-start" />
             <x-nav-link label="Join Us" href="{{ route('join-us') }}" :active="$routeName === 'join-us'" class="w-full justify-start" />
             <x-nav-link label="School Map" href="{{ route('school-map') }}" :active="$routeName === 'school-map'" class="w-full justify-start" />
+            <x-nav-link label="BLUD" href="{{ route('blud') }}" :active="$routeName === 'blud'" class="w-full justify-start" />
 
             <li class="pt-1">
                 <button type="button" data-accordion-trigger aria-expanded="false"

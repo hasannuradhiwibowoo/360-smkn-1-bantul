@@ -371,21 +371,6 @@ body {
     position: relative;
 }
 
-.join-hero .join-container::before {
-    content: "";
-    position: absolute;
-    right: calc(-1 * var(--space-9));
-    top: 55px;
-    width: 280px;
-    height: 280px;
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255,255,255,0.14);
-    border-radius: var(--space-6);
-    transform: rotate(16deg);
-    backdrop-filter: blur(2px);
-    pointer-events: none;
-}
-
 /* Foto suasana sekolah sebagai latar hero. z-index -2 menaruhnya di atas
    warna --blue-950 tapi di bawah scrim ::after (z-index -1), supaya
    kontras teks tetap lolos WCAG AA. */

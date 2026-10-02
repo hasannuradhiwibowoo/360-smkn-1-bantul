@@ -87,6 +87,56 @@ class HomeController extends Controller
         return view('pages.school-map');
     }
 
+    public function blud(): View
+    {
+        return view('pages.blud', [
+            'businessUnits' => [
+                [
+                    'name' => 'Skansaba IT Solution',
+                    'program' => 'Teknik Komputer & Jaringan (TKJ)',
+                    'description' => 'Layanan teknisi dan servis komputer yang menerima pesanan perbaikan laptop/PC, instalasi jaringan Wi-Fi, perawatan perangkat keras, hingga konfigurasi server.',
+                    'image' => 'panoramas/optimized/tefatkj.jpg',
+                    'image_alt' => 'Ruang teaching factory Teknik Komputer dan Jaringan',
+                ],
+                [
+                    'name' => 'Solusi Sistem Digital (SSD)',
+                    'program' => 'Rekayasa Perangkat Lunak (RPL)',
+                    'description' => 'Layanan pembuatan software dan website, termasuk aplikasi web, aplikasi Android/mobile, serta sistem data untuk klien luar.',
+                    'image' => 'panoramas/optimized/lab13.jpg',
+                    'image_alt' => 'Laboratorium komputer SMK Negeri 1 Bantul',
+                ],
+                [
+                    'name' => 'K-Tuba Digital Printing',
+                    'program' => 'Desain Komunikasi Visual (DKV)',
+                    'description' => 'Usaha percetakan digital yang menerima pesanan desain grafis, banner/spanduk, brosur, stiker, hingga sablon.',
+                    'image' => 'panoramas/optimized/lab17.jpg',
+                    'image_alt' => 'Ruang praktik SMK Negeri 1 Bantul',
+                ],
+                [
+                    'name' => 'Skansaba Store',
+                    'program' => 'Bisnis Ritel & Digital Marketing',
+                    'description' => 'Toko ritel dan e-commerce sekolah yang menjual kebutuhan sekolah, Alat Tulis Kantor (ATK), serta produk wirausaha karya siswa.',
+                    'image' => 'panoramas/optimized/kopsis.jpg',
+                    'image_alt' => 'Koperasi sekolah SMK Negeri 1 Bantul',
+                ],
+                [
+                    'name' => 'LKM Mitra Siswa Abadi / Bank Mini',
+                    'program' => 'Akuntansi & Perbankan Syariah',
+                    'description' => 'Bank mini atau lembaga keuangan mikro sekolah sebagai tempat praktik transaksi keuangan, tabungan siswa, dan pengelolaan uang berbasis syariah.',
+                    'image' => 'panoramas/optimized/ruangbankmini.jpg',
+                    'image_alt' => 'Ruang Bank Mini SMK Negeri 1 Bantul',
+                ],
+                [
+                    'name' => 'Cafetaria / Kantin Sekolah',
+                    'program' => null,
+                    'description' => 'Unit bisnis yang mengelola penyediaan makanan dan minuman, serta tata kelola kantin sehat di lingkungan sekolah.',
+                    'image' => 'panoramas/optimized/ruangdak-kafetaria-tanggaruang16.jpg',
+                    'image_alt' => 'Area kafetaria SMK Negeri 1 Bantul',
+                ],
+            ],
+        ]);
+    }
+
     public function sejarah(): View
     {
         return view('pages.profil.sejarah', [

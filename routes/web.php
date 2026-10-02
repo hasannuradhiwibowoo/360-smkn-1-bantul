@@ -28,6 +28,8 @@ Route::get('/join-us', [HomeController::class, 'joinUs'])->name('join-us');
 
 Route::get('/school-map', [HomeController::class, 'schoolMap'])->name('school-map');
 
+Route::get('/blud', [HomeController::class, 'blud'])->name('blud');
+
 /* ------------------------------ Profil Sekolah ----------------------------- */
 Route::prefix('profil')->name('profil.')->group(function () {
     Route::get('/sejarah', [HomeController::class, 'sejarah'])->name('sejarah');

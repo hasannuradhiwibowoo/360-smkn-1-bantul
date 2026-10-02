@@ -15,6 +15,7 @@ class SitemapController extends Controller
             route('beranda'),
             route('join-us'),
             route('school-map'),
+            route('blud'),
             route('profil.sejarah'),
             route('profil.visi-misi'),
             route('profil.struktur-organisasi'),
