@@ -16,6 +16,7 @@ return [
     */
 
     'enabled' => env('ASSISTANT_ENABLED', true),
+    'hotline' => '+62815-4282-0604',
 
     'api' => [
         'base_url' => env('KENARI_BASE_URL', 'https://kenari.id/v1'),

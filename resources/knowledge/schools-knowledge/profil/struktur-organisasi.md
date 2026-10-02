@@ -46,4 +46,4 @@ maupun daftar karyawan/staf secara lengkap. Yang tersedia hanya struktur
 pimpinan dan ketua kompetensi keahlian di atas.
 
 Untuk informasi mengenai guru atau staf tertentu, hubungi hotline sekolah:
-**+62 851-2260-3820**.
+**+62815-4282-0604**.

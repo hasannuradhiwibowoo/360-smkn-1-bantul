@@ -179,7 +179,7 @@ class ChatService
     {
         $tokens = [
             '{-school-}' => (string) config('school.identity.name'),
-            '{-hotline-}' => (string) config('school.contact.phone'),
+            '{-hotline-}' => (string) config('assistant.hotline'),
             '{-profile-}' => $this->replaceProfileTokens((string) config('assistant.profile')),
         ] + $extra;
 
@@ -189,7 +189,7 @@ class ChatService
     private function replaceProfileTokens(string $profile): string
     {
         return strtr($profile, [
-            '{-hotline-}' => (string) config('school.contact.phone'),
+            '{-hotline-}' => (string) config('assistant.hotline'),
             '{-school-}' => (string) config('school.identity.name'),
         ]);
     }

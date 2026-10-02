@@ -21,7 +21,7 @@ asisten website sekolah. Seluruh isi bersumber dari website resmi
 3. **Kategori** — filter dengan `category`: `profil`, `akademik`, `informasi`,
    `faq`.
 4. **Fallback** — jika pertanyaan tidak ada di knowledge base (mis. jam buka,
-   nama guru tertentu), arahkan ke hotline `+62 851-2260-3820`.
+   nama guru tertentu), arahkan ke hotline `+62815-4282-0604`.
 
 ## Struktur
 

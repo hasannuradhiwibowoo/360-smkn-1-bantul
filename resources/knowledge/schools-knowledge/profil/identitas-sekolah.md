@@ -22,8 +22,8 @@ Daerah Istimewa Yogyakarta 55715.
 
 | Jenis | Detail |
 |---|---|
-| Hotline / Telepon | +62 851-2260-3820 |
-| WhatsApp | +62 851-2260-3820 (wa.me/6285122603820) |
+| Hotline / Telepon | +62815-4282-0604 |
+| WhatsApp | +62815-4282-0604 (wa.me/6281542820604) |
 
 ## Media Sosial Resmi
 

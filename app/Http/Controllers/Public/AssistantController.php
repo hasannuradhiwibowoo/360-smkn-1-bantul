@@ -95,7 +95,7 @@ class AssistantController extends Controller
     {
         return strtr((string) config("assistant.messages.{$key}"), [
             '{-school-}' => (string) config('school.identity.name'),
-            '{-hotline-}' => (string) config('school.contact.phone'),
+            '{-hotline-}' => (string) config('assistant.hotline'),
             '{-profile-}' => '',
         ]);
     }

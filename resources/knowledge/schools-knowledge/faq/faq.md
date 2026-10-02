@@ -20,7 +20,7 @@ Daerah Istimewa Yogyakarta 55715.
 
 ### Bagaimana cara menghubungi sekolah?
 
-Hotline/WhatsApp: **+62 851-2260-3820**.
+Hotline/WhatsApp: **+62815-4282-0604**.
 
 ### Apa nama lain SMKN 1 Bantul?
 
@@ -29,7 +29,7 @@ Sekolah dikenal dengan sebutan **SKANSABA**.
 ### Jam berapa sekolah buka?
 
 Informasi jam operasional sekolah **tidak dipublikasikan di website**. Silakan
-hubungi hotline **+62 851-2260-3820** untuk menanyakan jam buka.
+hubungi hotline **+62815-4282-0604** untuk menanyakan jam buka.
 
 ## Pimpinan dan Struktur
 
@@ -64,7 +64,7 @@ hubungi hotline **+62 851-2260-3820** untuk menanyakan jam buka.
 Website sekolah **tidak mempublikasikan** direktori guru per mata pelajaran
 maupun daftar karyawan. Yang tersedia hanya struktur pimpinan dan ketua
 kompetensi keahlian. Untuk informasi guru/staf tertentu, hubungi hotline
-**+62 851-2260-3820**.
+**+62815-4282-0604**.
 
 ### Apakah ada Komite Sekolah?
 
@@ -159,7 +159,7 @@ Ya, **Robotik** termasuk dalam 17 ekstrakurikuler yang tersedia.
 ### Bagaimana cara mendaftar ekstrakurikuler?
 
 Informasi pendaftaran tidak dipublikasikan di website. Hubungi hotline
-**+62 851-2260-3820**.
+**+62815-4282-0604**.
 
 ## SPMB / Pendaftaran Murid Baru
 
@@ -244,7 +244,7 @@ Honours (Business Mathematics).
 
 ## Informasi yang Tidak Tersedia
 
-Chatbot harus menjawab jujur dan mengarahkan ke hotline **+62 851-2260-3820**
+Chatbot harus menjawab jujur dan mengarahkan ke hotline **+62815-4282-0604**
 untuk:
 
 - Jam buka / jam operasional sekolah
@@ -263,4 +263,4 @@ untuk:
 | Instagram | @smkn1bantul |
 | X (Twitter) | @skansaba_id |
 | TikTok | @skansaba.id |
-| WhatsApp | +62 851-2260-3820 |
+| WhatsApp | +62815-4282-0604 |
