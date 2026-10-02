@@ -99,7 +99,7 @@ class HomeController extends Controller
                     'image_alt' => 'Ruang teaching factory Teknik Komputer dan Jaringan',
                 ],
                 [
-                    'name' => 'Solusi Sistem Digital (SSD)',
+                    'name' => 'Skansaba.DEV',
                     'program' => 'Rekayasa Perangkat Lunak (RPL)',
                     'description' => 'Layanan pembuatan software dan website, termasuk aplikasi web, aplikasi Android/mobile, serta sistem data untuk klien luar.',
                     'image' => 'panoramas/optimized/lab13.jpg',
@@ -120,6 +120,13 @@ class HomeController extends Controller
                     'image_alt' => 'Koperasi sekolah SMK Negeri 1 Bantul',
                 ],
                 [
+                    'name' => 'SPOIN',
+                    'program' => 'Manajemen Perkantoran dan Layanan Bisnis (MPLB)',
+                    'description' => 'Unit layanan praktik perkantoran yang membantu kebutuhan administrasi, penataan dokumen, pengarsipan, dan layanan perkantoran lainnya.',
+                    'image' => 'panoramas/optimized/ruangarsip.jpg',
+                    'image_alt' => 'Ruang arsip SMK Negeri 1 Bantul',
+                ],
+                [
                     'name' => 'LKM Mitra Siswa Abadi / Bank Mini',
                     'program' => 'Akuntansi & Perbankan Syariah',
                     'description' => 'Bank mini atau lembaga keuangan mikro sekolah sebagai tempat praktik transaksi keuangan, tabungan siswa, dan pengelolaan uang berbasis syariah.',
@@ -127,11 +134,25 @@ class HomeController extends Controller
                     'image_alt' => 'Ruang Bank Mini SMK Negeri 1 Bantul',
                 ],
                 [
+                    'name' => 'Bank BPD',
+                    'program' => 'Akuntansi (AKL)',
+                    'description' => 'Layanan perbankan untuk berbagai kebutuhan transaksi, pembayaran, simpan pinjam, dan layanan bank lainnya.',
+                    'image' => 'panoramas/optimized/bankbantul.jpg',
+                    'image_alt' => 'Layanan Bank BPD',
+                ],
+                [
                     'name' => 'Cafetaria / Kantin Sekolah',
                     'program' => null,
                     'description' => 'Unit bisnis yang mengelola penyediaan makanan dan minuman, serta tata kelola kantin sehat di lingkungan sekolah.',
-                    'image' => 'panoramas/optimized/ruangdak-kafetaria-tanggaruang16.jpg',
+                    'image' => 'panoramas/optimized/lobby.jpg',
                     'image_alt' => 'Area kafetaria SMK Negeri 1 Bantul',
+                ],
+                [
+                    'name' => 'Remen Coffee',
+                    'program' => 'siswa-siswi SMK Negeri 1 Bantul',
+                    'description' => 'Kedai kopi milik sekolah yang terbuka untuk umum, sebagai tempat menikmati minuman kopi dan berkumpul.',
+                    'image' => 'panoramas/optimized/ruangdak-kafetaria-tanggaruang16.jpg',
+                    'image_alt' => 'Area Remen Coffee di SMK Negeri 1 Bantul',
                 ],
             ],
         ]);
