@@ -7,19 +7,14 @@
 
     <x-page-hero title="BLUD"
                  eyebrow="Informasi"
+                 subtitle="BLUD (Badan Layanan Umum Daerah) adalah pola pengelolaan layanan pemerintah daerah yang memberi fleksibilitas agar pelayanan kepada masyarakat dapat berjalan lebih baik. Di SMKN 1 Bantul, rencana ini menjadi wadah pengelolaan unit usaha dan layanan produktif sekolah, sekaligus ruang praktik nyata bagi siswa dan layanan bagi masyarakat. BLUD direncanakan mulai berjalan pada 2028."
                  :items="['BLUD' => null]" />
 
     <section class="bg-white py-10 lg:py-14">
         <div class="container-page">
             <div class="max-w-3xl">
                 <h2 class="text-xl font-bold tracking-tight text-ink">Unit BLUD yang Diajukan</h2>
-                <p class="mt-2 text-sm leading-relaxed text-ink-muted">
-                    BLUD (Badan Layanan Umum Daerah) adalah pola pengelolaan layanan milik pemerintah daerah yang memberi fleksibilitas agar pelayanan kepada masyarakat dapat berjalan lebih baik, dengan pengelolaan yang sehat dan berorientasi pada peningkatan layanan.
-                </p>
-                <p class="mt-3 text-sm leading-relaxed text-ink-muted">
-                    Di sekolah, pola ini dapat mendukung pengelolaan unit usaha dan layanan produktif sebagai ruang praktik nyata bagi siswa sekaligus layanan bagi masyarakat. BLUD SMKN 1 Bantul direncanakan mulai berjalan pada 2028.
-                </p>
-                <p class="mt-4 rounded-lg border border-brand-200 bg-brand-50 p-4 text-sm leading-relaxed text-ink">
+                <p class="mt-4 rounded-lg border border-slate-200 bg-white p-4 text-sm leading-relaxed text-ink">
                     <strong>Catatan:</strong> Unit-unit di bawah ini merupakan usulan yang diajukan untuk BLUD SMKN 1 Bantul, bukan daftar unit BLUD yang sudah berjalan.
                 </p>
             </div>

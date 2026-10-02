@@ -69,6 +69,7 @@ Route::prefix('program-keahlian')->name('program-keahlian.')->group(function () 
 Route::prefix('lainnya')->name('lainnya.')->group(function () {
     Route::get('/ekstrakurikuler', [ExtracurricularController::class, 'index'])->name('ekstrakurikuler');
     Route::get('/organisasi', [OrganizationController::class, 'index'])->name('organisasi');
+    Route::get('/pkl-terpercaya', [HomeController::class, 'pklTerpercaya'])->name('pkl-terpercaya');
 });
 
 /* --------------------------------- Kontak --------------------------------- */

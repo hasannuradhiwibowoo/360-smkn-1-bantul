@@ -79,6 +79,8 @@
                                         :active="$routeName === 'lainnya.ekstrakurikuler'" />
                         <x-dropdown-item label="Organisasi Siswa" href="{{ route('lainnya.organisasi') }}" icon="users"
                                         :active="$routeName === 'lainnya.organisasi'" />
+                        <x-dropdown-item label="PKL Terpercaya" href="{{ route('lainnya.pkl-terpercaya') }}" icon="briefcase"
+                                        :active="$routeName === 'lainnya.pkl-terpercaya'" />
                     </x-dropdown>
                 </ul>
             </nav>
@@ -178,6 +180,7 @@
                 <ul class="mt-0.5 hidden space-y-0.5 pl-2">
                     <x-dropdown-item label="Ekstrakurikuler" href="{{ route('lainnya.ekstrakurikuler') }}" icon="sparkles" />
                     <x-dropdown-item label="Organisasi Siswa" href="{{ route('lainnya.organisasi') }}" icon="users" />
+                    <x-dropdown-item label="PKL Terpercaya" href="{{ route('lainnya.pkl-terpercaya') }}" icon="briefcase" />
                 </ul>
             </li>
         </ul>

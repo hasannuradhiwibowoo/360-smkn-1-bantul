@@ -30,6 +30,7 @@ class SitemapController extends Controller
             route('program-keahlian.index'),
             route('lainnya.ekstrakurikuler'),
             route('lainnya.organisasi'),
+            route('lainnya.pkl-terpercaya'),
             route('kontak'),
         ];
 

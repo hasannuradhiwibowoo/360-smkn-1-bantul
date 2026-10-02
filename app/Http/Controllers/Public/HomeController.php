@@ -95,7 +95,7 @@ class HomeController extends Controller
                     'name' => 'Skansaba IT Solution',
                     'program' => 'Teknik Komputer & Jaringan (TKJ)',
                     'description' => 'Layanan teknisi dan servis komputer yang menerima pesanan perbaikan laptop/PC, instalasi jaringan Wi-Fi, perawatan perangkat keras, hingga konfigurasi server.',
-                    'image' => 'panoramas/optimized/tefatkj.jpg',
+                    'image' => 'foto-blud/skansaba_it_sol.jpeg',
                     'image_alt' => 'Ruang teaching factory Teknik Komputer dan Jaringan',
                 ],
                 [
@@ -109,8 +109,8 @@ class HomeController extends Controller
                     'name' => 'K-Tuba Digital Printing',
                     'program' => 'Desain Komunikasi Visual (DKV)',
                     'description' => 'Usaha percetakan digital yang menerima pesanan desain grafis, banner/spanduk, brosur, stiker, hingga sablon.',
-                    'image' => 'panoramas/optimized/lab17.jpg',
-                    'image_alt' => 'Ruang praktik SMK Negeri 1 Bantul',
+                    'image' => 'foto-blud/foto-ktuba.jpeg',
+                    'image_alt' => 'Layanan K-Tuba Digital Printing',
                 ],
                 [
                     'name' => 'Skansaba Store',
@@ -144,7 +144,7 @@ class HomeController extends Controller
                     'name' => 'Cafetaria / Kantin Sekolah',
                     'program' => null,
                     'description' => 'Unit bisnis yang mengelola penyediaan makanan dan minuman, serta tata kelola kantin sehat di lingkungan sekolah.',
-                    'image' => 'panoramas/optimized/lobby.jpg',
+                    'image' => 'foto-blud/foto-cafet.jpeg',
                     'image_alt' => 'Area kafetaria SMK Negeri 1 Bantul',
                 ],
                 [
@@ -156,6 +156,11 @@ class HomeController extends Controller
                 ],
             ],
         ]);
+    }
+
+    public function pklTerpercaya(): View
+    {
+        return view('pages.lainnya.pkl-terpercaya');
     }
 
     public function sejarah(): View
