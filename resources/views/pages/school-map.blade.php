@@ -373,8 +373,8 @@
                     <p class="mt-1.5 text-sm leading-relaxed text-ink-muted">
                         Tur 360&deg; School Map ini masih dalam tahap pengembangan. Saat ini baru tersedia area
                         Gerbang, Depan Lobby, Lobby, Belakang Lobby, Kanan Belakang Lobby, Kiri Belakang Lobby,
-                        Kiri Belakang Lobby (Jauh), dan Taman Selatan; ruangan lain akan menyusul. Titik hotspot
-                        masih bisa berubah sewaktu-waktu.
+                        Kiri Belakang Lobby (Jauh), Depan Lab 16, Lab 16, dan Taman Selatan; ruangan lain akan menyusul.
+                        Titik hotspot masih bisa berubah sewaktu-waktu.
                     </p>
                 </div>
             </div>
@@ -431,7 +431,7 @@
                             pitch: -25.0,
                             yaw: 0.0,
                             type: "scene",
-                            text: "Menuju Depan Lobby",
+                            text: "Depan Lobby",
                             sceneId: "depan-lobby",
                             targetYaw: 180,
                             targetPitch: -2,
@@ -451,7 +451,7 @@
                             pitch: -25.0,
                             yaw: 0.0,
                             type: "scene",
-                            text: "Menuju Gerbang",
+                            text: "Gerbang",
                             sceneId: "gerbang",
                             targetYaw: 180,
                             targetPitch: -2,
@@ -461,7 +461,7 @@
                             pitch: -25.0,
                             yaw: 180.0,
                             type: "scene",
-                            text: "Masuk ke Lobby",
+                            text: "Lobby",
                             sceneId: "lobby",
                             targetYaw: 180,
                             targetPitch: -2,
@@ -481,7 +481,7 @@
                             pitch: -25.0,
                             yaw: 0.0,
                             type: "scene",
-                            text: "Keluar ke Depan Lobby",
+                            text: "Depan Lobby",
                             sceneId: "depan-lobby",
                             targetYaw: 0,
                             targetPitch: -2,
@@ -491,7 +491,7 @@
                             pitch: -25.0,
                             yaw: 180.0,
                             type: "scene",
-                            text: "Menuju Belakang Lobby",
+                            text: "Belakang Lobby",
                             sceneId: "belakang-lobby",
                             targetYaw: 180,
                             targetPitch: -2,
@@ -511,7 +511,7 @@
                             pitch: -25.0,
                             yaw: 0.0,
                             type: "scene",
-                            text: "Kembali ke Lobby",
+                            text: "Lobby",
                             sceneId: "lobby",
                             targetYaw: 0,
                             targetPitch: -2,
@@ -521,7 +521,7 @@
                             pitch: -25.0,
                             yaw: 90.0,
                             type: "scene",
-                            text: "Menuju Kiri Belakang Lobby",
+                            text: "Kiri Belakang Lobby",
                             sceneId: "kiri-belakang-lobby",
                             targetYaw: 0,
                             targetPitch: -2,
@@ -531,7 +531,7 @@
                             pitch: -25.0,
                             yaw: 270.0,
                             type: "scene",
-                            text: "Menuju Kanan Belakang Lobby",
+                            text: "Kanan Belakang Lobby",
                             sceneId: "kanan-belakang-lobby",
                             targetYaw: 0,
                             targetPitch: -2,
@@ -541,7 +541,7 @@
                             pitch: -25.0,
                             yaw: 180.0,
                             type: "scene",
-                            text: "Menuju Taman Selatan",
+                            text: "Taman Selatan",
                             sceneId: "taman-selatan",
                             targetYaw: 0,
                             targetPitch: -2,
@@ -561,7 +561,7 @@
                             pitch: -25.0,
                             yaw: 270.0,
                             type: "scene",
-                            text: "Kembali ke Belakang Lobby",
+                            text: "Belakang Lobby",
                             sceneId: "belakang-lobby",
                             targetYaw: 180,
                             targetPitch: -2,
@@ -581,7 +581,7 @@
                             pitch: -25.0,
                             yaw: 180.0,
                             type: "scene",
-                            text: "Kembali ke Belakang Lobby",
+                            text: "Belakang Lobby",
                             sceneId: "belakang-lobby",
                             targetYaw: 180,
                             targetPitch: -2,
@@ -591,9 +591,9 @@
                             pitch: -25.0,
                             yaw: 270.0,
                             type: "scene",
-                            text: "Lanjut ke Area Lebih Jauh",
+                            text: "Area Lebih Jauh",
                             sceneId: "kiri-belakang-lobby-jauh",
-                            targetYaw: 0,
+                            targetYaw: 90,
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
                         },
@@ -601,8 +601,58 @@
                             pitch: -25.0,
                             yaw: 90.0,
                             type: "scene",
-                            text: "Kembali ke Belakang Lobby",
+                            text: "Belakang Lobby",
                             sceneId: "belakang-lobby",
+                            targetYaw: 180,
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        }
+                    ]
+                },
+                'depan-lab-16': {
+                    title: 'Depan Lab 16',
+                    image: "{{ asset('panoramas/optimized/lab14-lab16.jpg') }}",
+                    preview: "{{ asset('panoramas/preview/lab14-lab16.jpg') }}",
+                    pitch: -2,
+                    yaw: 180,
+                    northOffset: 186,
+                    hotSpots: [
+                        {
+                            pitch: -25.0,
+                            yaw: 270.0,
+                            type: "scene",
+                            text: "Kiri Belakang Lobby (Jauh)",
+                            sceneId: "kiri-belakang-lobby-jauh",
+                            targetYaw: 0,
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            pitch: -25.0,
+                            yaw: 180.0,
+                            type: "scene",
+                            text: "Lab 16",
+                            sceneId: "lab-16",
+                            targetYaw: 0,
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        }
+                    ]
+                },
+                'lab-16': {
+                    title: 'Lab 16',
+                    image: "{{ asset('panoramas/optimized/lab13.jpg') }}",
+                    preview: "{{ asset('panoramas/preview/lab13.jpg') }}",
+                    pitch: -2,
+                    yaw: 0,
+                    northOffset: 186,
+                    hotSpots: [
+                        {
+                            pitch: -25.0,
+                            yaw: 0.0,
+                            type: "scene",
+                            text: "Depan Lab 16",
+                            sceneId: "depan-lab-16",
                             targetYaw: 180,
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
@@ -614,16 +664,26 @@
                     image: "{{ asset('panoramas/optimized/kiri-belakang-lobby-jauh.jpg') }}",
                     preview: "{{ asset('panoramas/preview/kiri-belakang-lobby-jauh.jpg') }}",
                     pitch: -2,
-                    yaw: 0,
+                    yaw: 90,
                     northOffset: 186,
                     hotSpots: [
                         {
                             pitch: -25.0,
                             yaw: 270.0,
                             type: "scene",
-                            text: "Kembali ke Kiri Belakang Lobby",
+                            text: "Kiri Belakang Lobby",
                             sceneId: "kiri-belakang-lobby",
                             targetYaw: 0,
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            pitch: -25.0,
+                            yaw: 90.0,
+                            type: "scene",
+                            text: "Depan Lab 16",
+                            sceneId: "depan-lab-16",
+                            targetYaw: 180,
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
                         }
@@ -641,7 +701,7 @@
                             pitch: -25.0,
                             yaw: 180.0,
                             type: "scene",
-                            text: "Kembali ke Belakang Lobby",
+                            text: "Belakang Lobby",
                             sceneId: "belakang-lobby",
                             targetYaw: 180,
                             targetPitch: -2,
@@ -661,6 +721,8 @@
                 'kanan-belakang-lobby': [84.5, 68.0],
                 'kiri-belakang-lobby': [84.5, 49.0],
                 'kiri-belakang-lobby-jauh': [84.5, 43.0],
+                'depan-lab-16': [84.5, 37.0],
+                'lab-16': [79.0, 37.0],
                 'taman-selatan': [75.0, 52.5]
             };
 
