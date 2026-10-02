@@ -51,6 +51,8 @@
                                         :active="$routeName === 'profil.sarana-prasarana'" />
                         <x-dropdown-item label="Teaching Factory" href="{{ route('profil.teaching-factory') }}" icon="sparkles"
                                         :active="$routeName === 'profil.teaching-factory'" />
+                        <x-dropdown-item label="Kerjasama" href="{{ route('profil.kerja-sama') }}" icon="building"
+                                        :active="in_array($routeName, ['profil.kerja-sama', 'profil.kerja-sama.show'], true)" />
                     </x-dropdown>
 
                     <x-dropdown label="Informasi" :active="$isInfo">
@@ -135,6 +137,7 @@
                     <x-dropdown-item label="Struktur Organisasi" href="{{ route('profil.struktur-organisasi') }}" icon="users" />
                     <x-dropdown-item label="Sarana Prasarana" href="{{ route('profil.sarana-prasarana') }}" icon="building" />
                     <x-dropdown-item label="Teaching Factory" href="{{ route('profil.teaching-factory') }}" icon="sparkles" />
+                    <x-dropdown-item label="Kerjasama" href="{{ route('profil.kerja-sama') }}" icon="building" />
                 </ul>
             </li>
 

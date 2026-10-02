@@ -21,6 +21,7 @@ class SitemapController extends Controller
             route('profil.struktur-organisasi'),
             route('profil.sarana-prasarana'),
             route('profil.teaching-factory'),
+            route('profil.kerja-sama'),
             route('informasi.index'),
             route('informasi.prestasi'),
             route('informasi.lulusan-terbaik'),
@@ -41,6 +42,9 @@ class SitemapController extends Controller
             'alumni' => DistinguishedAlumni::query()->published()->ordered()->get()
                 ->map(fn ($a) => route('informasi.lulusan-terbaik.show', $a))->all(),
             'organizations' => [],
+            'partners' => collect(SchoolContent::partnerDirectory())
+                ->map(fn (array $partner): string => route('profil.kerja-sama.show', $partner['slug']))
+                ->all(),
         ])->header('Content-Type', 'application/xml; charset=UTF-8');
     }
 

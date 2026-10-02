@@ -11,6 +11,7 @@ use App\Http\Controllers\Public\ExtracurricularController;
 use App\Http\Controllers\Public\HomeController;
 use App\Http\Controllers\Public\NewsController;
 use App\Http\Controllers\Public\OrganizationController;
+use App\Http\Controllers\Public\PartnerController;
 use App\Http\Controllers\Public\SitemapController;
 use App\Http\Controllers\Public\SpmbController;
 use App\Http\Controllers\Public\StudyProgramController;
@@ -38,6 +39,12 @@ Route::prefix('profil')->name('profil.')->group(function () {
     Route::get('/sarana-prasarana', [HomeController::class, 'saranaPrasarana'])->name('sarana-prasarana');
     Route::get('/teaching-factory', [HomeController::class, 'teachingFactory'])->name('teaching-factory');
 });
+
+/* Kerja sama: URL di luar prefix profil sesuai spesifikasi (/kerja-sama),
+   tetapi nama route memakai prefix profil. agar menu "Profil Sekolah"
+   tetap termarka aktif di navbar. */
+Route::get('/kerja-sama', [PartnerController::class, 'index'])->name('profil.kerja-sama');
+Route::get('/kerja-sama/{slug}', [PartnerController::class, 'show'])->name('profil.kerja-sama.show');
 
 /* -------------------------------- Informasi -------------------------------- */
 Route::prefix('informasi')->name('informasi.')->group(function () {

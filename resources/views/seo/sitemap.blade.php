@@ -4,6 +4,7 @@
         ->merge($news)
         ->merge($organizations)
         ->merge($alumni ?? [])
+        ->merge($partners ?? [])
         ->filter()
         ->unique()
         ->values();

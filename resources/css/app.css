@@ -288,7 +288,7 @@
     .site-navbar .nav-link-active {
         color: var(--color-white);
     }
-    .site-navbar .nav-link-active::after { background-color: var(--color-accent-400); }
+    .site-navbar .nav-link-active::after { background-color: var(--color-brand-600); }
     .site-navbar .nav-toggle {
         color: var(--color-white);
         border-color: color-mix(in oklab, var(--color-white) 30%, transparent);
@@ -325,7 +325,7 @@
     .site-navbar.is-always-transparent .nav-link { color: color-mix(in oklab, var(--color-white) 88%, transparent); }
     .site-navbar.is-always-transparent .nav-link:hover { color: var(--color-white); }
     .site-navbar.is-always-transparent .nav-link-active { color: var(--color-white); }
-    .site-navbar.is-always-transparent .nav-link-active::after { background-color: var(--color-accent-400); }
+    .site-navbar.is-always-transparent .nav-link-active::after { background-color: var(--color-brand-600); }
     .site-navbar.is-always-transparent .nav-toggle {
         color: var(--color-white);
         border-color: color-mix(in oklab, var(--color-white) 30%, transparent);

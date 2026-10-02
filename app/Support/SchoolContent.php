@@ -29,6 +29,12 @@ class SchoolContent
     }
 
     /**
+     * Logo mitra untuk strip beranda.
+     *
+     * Sumbernya entri config('school.partners') yang sama dengan
+     * partnerDirectory(); key gambar sekarang `image` mengikuti struktur
+     * direktori mitra, jadi dua konsumen tidak mungkin kehilangan sinkron.
+     *
      * @return list<array{name: string, logo: string, url: string}>
      */
     public static function partners(): array
@@ -36,8 +42,8 @@ class SchoolContent
         return array_map(
             fn (array $partner): array => [
                 'name' => $partner['name'],
-                'logo' => $partner['logo'],
-                'url' => asset('gambar/kerjasama/'.$partner['logo']),
+                'logo' => $partner['image'],
+                'url' => asset('gambar/kerjasama/'.$partner['image']),
             ],
             config('school.partners', []),
         );
@@ -49,6 +55,64 @@ class SchoolContent
     public static function socials(): array
     {
         return config('school.socials', []);
+    }
+
+    /**
+     * Direktori mitra kerja sama untuk halaman /kerja-sama dan detailnya.
+     *
+     * Sumber datanya satu: config('school.partners'). Semua konsumen
+     * (grid beranda, halaman daftar, filter kategori, pencarian, halaman
+     * detail) memakai method ini, sehingga ketika nanti diganti menjadi
+     * Laravel REST API cukup method ini yang dialihkan ke HTTP client.
+     *
+     * Bentuknya mengikuti struktur yang nanti dikirim oleh
+     * `GET /api/partners` (id, slug, name, fullName, image, category,
+     * shortDescription, mainService, partnershipDescription, note, website).
+     *
+     * @return list<array<string, mixed>>
+     */
+    public static function partnerDirectory(): array
+    {
+        return array_values(array_map(
+            fn (array $partner): array => [
+                'id' => $partner['id'],
+                'slug' => $partner['slug'],
+                'name' => $partner['name'],
+                'fullName' => $partner['fullName'],
+                'image' => asset('gambar/kerjasama/'.$partner['image']),
+                'category' => $partner['category'],
+                'shortDescription' => $partner['shortDescription'],
+                'mainService' => $partner['mainService'],
+                'partnershipDescription' => $partner['partnershipDescription'],
+                'note' => $partner['note'],
+                'website' => $partner['website'],
+            ],
+            config('school.partners', []),
+        ));
+    }
+
+    /**
+     * Satu mitra berdasarkan slug, atau null bila tidak ditemukan.
+     */
+    public static function partner(string $slug): ?array
+    {
+        return Arr::first(
+            static::partnerDirectory(),
+            fn (array $partner): bool => $partner['slug'] === $slug,
+        );
+    }
+
+    /**
+     * Daftar kategori mitra yang benar-benar terpakai, urut abjad —
+     * dipakai untuk chip filter agar tidak ada kategori tanpa kartu.
+     *
+     * @return list<string>
+     */
+    public static function partnerCategories(): array
+    {
+        $categories = array_column(static::partnerDirectory(), 'category');
+
+        return array_values(array_unique(array_filter($categories)));
     }
 
     /**

@@ -36,6 +36,7 @@
         ['label' => 'Visi & Misi', 'href' => route('profil.visi-misi')],
         ['label' => 'Struktur Organisasi', 'href' => route('profil.struktur-organisasi')],
         ['label' => 'Teaching Factory', 'href' => route('profil.teaching-factory')],
+        ['label' => 'Kerjasama', 'href' => route('profil.kerja-sama')],
     ];
 @endphp
 
