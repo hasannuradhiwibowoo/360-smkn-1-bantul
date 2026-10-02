@@ -373,8 +373,9 @@
                     <p class="mt-1.5 text-sm leading-relaxed text-ink-muted">
                         Tur 360&deg; School Map ini masih dalam tahap pengembangan. Saat ini baru tersedia area
                         Gerbang, Depan Lobby, Lobby, Belakang Lobby, Kanan Belakang Lobby, Kiri Belakang Lobby,
-Kiri Belakang Lobby (Jauh), Depan Lab 16, Lab 16, Taman Selatan, Taman Barat, Taman Timur,
-                        dan Taman Utara; ruangan lain akan menyusul. Titik hotspot masih bisa berubah sewaktu-waktu.
+Kiri Belakang Lobby (Jauh), Depan Lab 16, Lab 16, Lab 17, Tefat KJ, Taman Selatan, Taman Barat,
+                        Taman Timur, dan Taman Utara; ruangan lain akan menyusul. Titik hotspot masih bisa berubah
+                        sewaktu-waktu.
                     </p>
                 </div>
             </div>
@@ -606,6 +607,16 @@ Kiri Belakang Lobby (Jauh), Depan Lab 16, Lab 16, Taman Selatan, Taman Barat, Ta
                             targetYaw: 180,
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            pitch: -25.0,
+                            yaw: 0.0,
+                            type: "scene",
+                            text: "Lab 17",
+                            sceneId: "lab-17",
+                            targetYaw: 0,
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
                         }
                     ]
                 },
@@ -654,6 +665,66 @@ Kiri Belakang Lobby (Jauh), Depan Lab 16, Lab 16, Taman Selatan, Taman Barat, Ta
                             text: "Depan Lab 16",
                             sceneId: "depan-lab-16",
                             targetYaw: 180,
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            pitch: -25.0,
+                            yaw: -150.0,
+                            type: "scene",
+                            text: "Tefat KJ",
+                            sceneId: "tefatkj",
+                            targetYaw: 0,
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        }
+                    ]
+                },
+                tefatkj: {
+                    title: 'Tefat KJ',
+                    image: "{{ asset('panoramas/optimized/tefatkj.jpg') }}",
+                    preview: "{{ asset('panoramas/preview/tefatkj.jpg') }}",
+                    pitch: -2,
+                    yaw: 0,
+                    northOffset: 186,
+                    hotSpots: [
+                        {
+                            pitch: -25.0,
+                            yaw: 0.0,
+                            type: "scene",
+                            text: "Lab 16",
+                            sceneId: "lab-16",
+                            targetYaw: 0,
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        }
+                    ]
+                },
+                'lab-17': {
+                    title: 'Lab 17',
+                    image: "{{ asset('panoramas/optimized/lab17.jpg') }}",
+                    preview: "{{ asset('panoramas/preview/lab17.jpg') }}",
+                    pitch: -2,
+                    yaw: 0,
+                    northOffset: 186,
+                    hotSpots: [
+                        {
+                            pitch: -25.0,
+                            yaw: 0.0,
+                            type: "scene",
+                            text: "Kiri Belakang Lobby",
+                            sceneId: "kiri-belakang-lobby",
+                            targetYaw: 0,
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            pitch: -25.0,
+                            yaw: 270.0,
+                            type: "scene",
+                            text: "Taman Barat",
+                            sceneId: "taman-barat",
+                            targetYaw: 0,
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
                         }
@@ -831,8 +902,10 @@ Kiri Belakang Lobby (Jauh), Depan Lab 16, Lab 16, Taman Selatan, Taman Barat, Ta
                 'kanan-belakang-lobby': [84.5, 68.0],
                 'kiri-belakang-lobby': [84.5, 49.0],
                 'kiri-belakang-lobby-jauh': [84.5, 43.0],
-'depan-lab-16': [84.5, 37.0],
+                'depan-lab-16': [84.5, 37.0],
                 'lab-16': [79.0, 37.0],
+                'lab-17': [79.0, 32.0],
+                tefatkj: [82.0, 38.0],
                 'taman-selatan': [75.0, 52.5],
                 'taman-barat': [74.0, 47.0],
                 'taman-timur': [74.0, 58.0],
