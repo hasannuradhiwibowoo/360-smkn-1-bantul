@@ -892,7 +892,7 @@
                     hotSpots: [
                         {
                             pitch: -25.0,
-                            yaw: -10.0,
+                            yaw: -20.0,
                             type: "scene",
                             text: "Taman Utara",
                             sceneId: "taman-utara",
