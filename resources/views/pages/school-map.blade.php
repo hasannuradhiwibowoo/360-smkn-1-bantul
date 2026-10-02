@@ -373,8 +373,13 @@
                     <p class="mt-1.5 text-sm leading-relaxed text-ink-muted">
                         Tur 360&deg; School Map ini masih dalam tahap pengembangan. Saat ini baru tersedia area
                         Gerbang, Depan Lobby, Lobby, Belakang Lobby, Kanan Belakang Lobby, Kiri Belakang Lobby,
+<<<<<<< HEAD
                         Kiri Belakang Lobby (Jauh), Depan Lab 16, Lab 16, dan Taman Selatan; ruangan lain akan menyusul.
                         Titik hotspot masih bisa berubah sewaktu-waktu.
+=======
+                        Kiri Belakang Lobby (Jauh), Taman Selatan, Taman Barat, Taman Timur, dan Taman Utara;
+                        ruangan lain akan menyusul. Titik hotspot masih bisa berubah sewaktu-waktu.
+>>>>>>> a9e27c288c9d19f42f371887fe472f152db2d659
                     </p>
                 </div>
             </div>
@@ -706,6 +711,116 @@
                             targetYaw: 180,
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            pitch: -25.0,
+                            yaw: 280.0,
+                            type: "scene",
+                            text: "Menuju Taman Barat",
+                            sceneId: "taman-barat",
+                            targetYaw: 0,
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            pitch: -25.0,
+                            yaw: 70.0,
+                            type: "scene",
+                            text: "Menuju Taman Timur",
+                            sceneId: "taman-timur",
+                            targetYaw: 0,
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        }
+                    ]
+                },
+                'taman-barat': {
+                    title: 'Taman Barat',
+                    image: "{{ asset('panoramas/optimized/tamanbarat.jpg') }}",
+                    preview: "{{ asset('panoramas/preview/tamanbarat.jpg') }}",
+                    pitch: -2,
+                    yaw: 0,
+                    northOffset: 186,
+                    hotSpots: [
+                        {
+                            pitch: -25.0,
+                            yaw: 330.0,
+                            type: "scene",
+                            text: "Kembali ke Taman Selatan",
+                            sceneId: "taman-selatan",
+                            targetYaw: 0,
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            pitch: -25.0,
+                            yaw: 210.0,
+                            type: "scene",
+                            text: "Menuju Taman Timur",
+                            sceneId: "taman-timur",
+                            targetYaw: 0,
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        }
+                    ]
+                },
+                'taman-timur': {
+                    title: 'Taman Timur',
+                    image: "{{ asset('panoramas/optimized/tamantimur.jpg') }}",
+                    preview: "{{ asset('panoramas/preview/tamantimur.jpg') }}",
+                    pitch: -2,
+                    yaw: 0,
+                    northOffset: 186,
+                    hotSpots: [
+                        {
+                            pitch: -25.0,
+                            yaw: 300.0,
+                            type: "scene",
+                            text: "Kembali ke Taman Selatan",
+                            sceneId: "taman-selatan",
+                            targetYaw: 0,
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            pitch: -25.0,
+                            yaw: 60.0,
+                            type: "scene",
+                            text: "Menuju Taman Utara",
+                            sceneId: "taman-utara",
+                            targetYaw: 0,
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        }
+                    ]
+                },
+                'taman-utara': {
+                    title: 'Taman Utara',
+                    image: "{{ asset('panoramas/optimized/tamanutara.jpg') }}",
+                    preview: "{{ asset('panoramas/preview/tamanutara.jpg') }}",
+                    pitch: -2,
+                    yaw: 0,
+                    northOffset: 186,
+                    hotSpots: [
+                        {
+                            pitch: -25.0,
+                            yaw: 310.0,
+                            type: "scene",
+                            text: "Menuju Taman Timur",
+                            sceneId: "taman-timur",
+                            targetYaw: 0,
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            pitch: -25.0,
+                            yaw: 70.0,
+                            type: "scene",
+                            text: "Menuju Taman Barat",
+                            sceneId: "taman-barat",
+                            targetYaw: 0,
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
                         }
                     ]
                 }
@@ -721,9 +836,16 @@
                 'kanan-belakang-lobby': [84.5, 68.0],
                 'kiri-belakang-lobby': [84.5, 49.0],
                 'kiri-belakang-lobby-jauh': [84.5, 43.0],
+<<<<<<< HEAD
                 'depan-lab-16': [84.5, 37.0],
                 'lab-16': [79.0, 37.0],
                 'taman-selatan': [75.0, 52.5]
+=======
+                'taman-selatan': [75.0, 52.5],
+                'taman-barat': [74.0, 47.0],
+                'taman-timur': [74.0, 58.0],
+                'taman-utara': [68.0, 52.5]
+>>>>>>> a9e27c288c9d19f42f371887fe472f152db2d659
             };
 
             function initViewer() {
