@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 780" role="img" aria-labelledby="title description">
+  <title id="title">Denah lantai 2 SMK Negeri 1 Bantul</title>
+  <desc id="description">Denah lantai 2 berisi ruang kelas, laboratorium, aula atas, ruang guru, serta koridor.</desc>
+  <rect width="520" height="760" fill="#fff"/>
+  <g fill="none" stroke="#111827" stroke-width="2.5">
+    <path d="M155 10h43v40h-43z M198 10h58v40h-58z M256 10h52v40h-52z M308 10h59v40h-59z M399 12h75v39h-75z"/>
+    <path d="M155 94h48v43h-48z M203 94h50v43h-50z M253 94h52v43h-52z M305 94h52v43h-52z M357 94h22v43h-22z"/>
+    <path d="M88 166h46v46H88z M88 212h46v45H88z M88 257h46v38H88z M87 320h49v26H87z"/>
+    <path d="M423 95h55v49h-55z M423 144h55v55h-55z M423 199h55v55h-55z M423 254h55v59h-55z M423 313h55v45h-55z"/>
+    <path d="M379 374h81v101h-81z M460 374h43v55h-43z M460 429h43v46h-43z"/>
+    <path d="M415 510h66v26h-66z M415 536h66v48h-66z M415 584h66v48h-66z M415 632h66v49h-66z"/>
+    <path d="M15 362h41v20H15z M15 392h42v46H15z M15 438h42v47H15z M80 460h46v40H80z M80 500h46v38H80z"/>
+    <path d="M104 734h17v39h-17z M140 734h45v39h-45z M185 734h54v39h-54z M239 734h76v39h-76z M315 734h73v39h-73z M388 734h70v39h-70z"/>
+  </g>
+  <g fill="none" stroke="#20a9d6" stroke-width="3" stroke-linecap="square" stroke-linejoin="round">
+    <path d="M143 56h326 M388 38v69l12 24v577 M143 144h258 M143 144v196 M115 143h20v-20 M15 382h49v73 M126 448v91 M102 724h354"/>
+  </g>
+  <g fill="#111827" font-family="Arial, sans-serif" font-size="10" text-anchor="middle">
+    <text x="176" y="34">34</text><text x="227" y="29">Perpus 2</text><text x="282" y="34">Lab 22</text><text x="338" y="34">Lab 21</text><text x="437" y="35">Lab 20</text>
+    <text x="179" y="120">16</text><text x="228" y="120">17</text><text x="279" y="120">18</text><text x="331" y="120">19</text><text x="368" y="120">KM</text>
+    <text x="111" y="191">15</text><text x="111" y="239">14</text><text x="111" y="282">13</text><text x="111" y="337">bank</text><text x="111" y="348" font-size="8">mini</text>
+    <text x="450" y="123">20</text><text x="450" y="176">21</text><text x="450" y="231">22</text><text x="450" y="287">23</text><text x="450" y="340">24</text>
+    <text x="418" y="416">Aula</text><text x="418" y="430">Atas</text><text x="481" y="405">25</text><text x="481" y="455">26</text>
+    <text x="448" y="528">KM</text><text x="448" y="565">Lab 4</text><text x="448" y="603" font-size="8">ruang Podcast</text><text x="448" y="615" font-size="8">ruang siniar</text><text x="448" y="660">Lab 3</text>
+    <text x="35" y="376">KM</text><text x="36" y="420">29</text><text x="36" y="467">30</text><text x="103" y="485">31</text><text x="103" y="524">32</text>
+    <text x="112" y="758" font-size="8">KM</text><text x="162" y="758">Lab 1</text><text x="212" y="758">F.O</text><text x="277" y="758">Ruang Arsip</text>
+    <text x="351" y="751" font-size="8">R. Guru</text><text x="351" y="762" font-size="8">Pemasaran</text><text x="423" y="751" font-size="8">R. Guru AKL</text>
+  </g>
+</svg>
