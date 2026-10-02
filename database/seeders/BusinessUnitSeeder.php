@@ -126,9 +126,20 @@ class BusinessUnitSeeder extends Seeder
     /**
      * Salin satu foto dari public/ ke disk publik, lalu kembalikan path-nya.
      *
-     * Salinan yang sudah ada tidak ditulis ulang, sehingga menjalankan seeder
-     * berkali-kali tidak menimpa foto yang mungkin sudah diganti staf lewat
-     * admin.
+     * Salinan lama ditulis ulang kalau berkas aslinya sudah berubah, contoh
+     * setelah foto ditekan ulang di repository. Tanpa ini, salinan pertama
+     * yang pernah dibuat akan selamanya dipakai: folder storage tidak ikut
+     * di-version-control (storage/app/public/.gitignore mengabaikan
+     * semuanya), jadi './storage' yang sudah ada di tiap server tidak pernah
+     * ikut berubah saat repo diperbarui, dan pengoptimalan di public/ tidak
+     * akan sampai ke sana.
+     *
+     * Aman ditimpa: nama berkas di sini tetap, sedangkan foto yang diunggah
+     * staf lewat admin selalu bernama acak — `UploadedFile::store()` memberi
+     * nama hash, bukan nama asli berkas. Jadi nama tetap di bawah tidak
+     * pernah menabrak unggahan admin, dan menyegarkan salinannya tidak pernah
+     * membuang pilihan staf. Baris datanya sendiri tetap dijaga
+     * firstOrCreate(), jadi deskripsi hasil editan admin tidak tertimpa.
      *
      * Berkas aslinya yang hilang menghasilkan null, bukan path yang menebak
      * nama: kolom image yang menunjuk berkas tak ada akan membuat halaman
@@ -136,18 +147,21 @@ class BusinessUnitSeeder extends Seeder
      */
     private function importImage(string $source, string $filename): ?string
     {
-        $disk = Storage::disk('public');
-
-        $path = self::IMAGE_DIRECTORY.'/'.$filename;
-
-        if ($disk->exists($path)) {
-            return $path;
-        }
-
         $origin = public_path($source);
 
         if (! is_file($origin)) {
             return null;
+        }
+
+        $disk = Storage::disk('public');
+
+        $path = self::IMAGE_DIRECTORY.'/'.$filename;
+
+        // Bandingkan ukuran, bukan isi. Hashing berarti membaca ulang file
+        // multi-megabyte hanya untuk memutuskan hal yang sudah jelas dari
+        // panjangnya.
+        if ($disk->exists($path) && $disk->size($path) === (int) filesize($origin)) {
+            return $path;
         }
 
         $disk->put($path, File::get($origin));

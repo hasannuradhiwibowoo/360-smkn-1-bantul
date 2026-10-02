@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\BusinessUnit;
 use App\Models\User;
+use Database\Seeders\BusinessUnitSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
@@ -257,6 +258,77 @@ class AdminBusinessUnitCrudTest extends TestCase
             ->assertRedirect();
 
         Storage::disk('public')->assertMissing('blud/contoh.png');
+    }
+
+    /* ------------------------------------------------------------------ */
+    /* Seeder */
+    /* ------------------------------------------------------------------ */
+
+    /**
+     * Salinan foto harus mengikuti berkas terbaru di public/.
+     *
+     * storage/app/public diabaikan git, jadi folder itu tidak pernah ikut
+     * berubah saat repo diperbarui. Kalau seeder memakai nama tetap dan
+     * asal skip kalau berkasnya sudah ada, kompresi foto di main — atau
+     * penggantian foto ini lagi nanti — tidak akan pernah sampai ke server
+     * yang storage-nya sudah terisi. Situsnya tetap jalan, fotonya cuma
+     * diam-diam tetap versi lama selamanya.
+     */
+    public function test_seeder_menyegarkan_salinan_foto_yang_basi(): void
+    {
+        Storage::fake('public');
+
+        $path = 'blud/foto-ktuba.jpeg';
+
+        // Salinan lama: isi dummy dengan panjang berbeda dari aslinya,
+        // persis keadaan setelah foto ditekan ulang di repository.
+        Storage::disk('public')->put($path, 'isi lama');
+
+        $this->seed(BusinessUnitSeeder::class);
+
+        Storage::disk('public')->assertExists($path);
+
+        $this->assertSame(
+            (int) filesize(public_path('foto-blud/foto-ktuba.jpeg')),
+            Storage::disk('public')->size($path),
+            'Salinan foto harus disegarkan dari berkas terbaru di public/.',
+        );
+    }
+
+    /**
+     * Menjalankan `db:seed` ulang tidak boleh membuang editan staf.
+     *
+     * Berbeda dengan FacilitySeeder yang isinya data contoh, data BLUD ini
+     * asli dan akan disunting admin — jadi seeder hanya boleh mengisi baris
+     * yang belum ada.
+     */
+    public function test_seeder_ulang_tidak_menimpa_editan_admin(): void
+    {
+        BusinessUnit::factory()->create([
+            'name' => 'SPOIN',
+            'description' => 'Deskripsi hasil editan staf.',
+            'sort_order' => 99,
+        ]);
+
+        $this->seed(BusinessUnitSeeder::class);
+
+        $unit = BusinessUnit::query()->where('name', 'SPOIN')->firstOrFail();
+
+        $this->assertSame('Deskripsi hasil editan staf.', $unit->description);
+        $this->assertSame(99, $unit->sort_order);
+    }
+
+    public function test_seeder_mengisi_semua_unit_blud_yang_hilang(): void
+    {
+        $this->seed(BusinessUnitSeeder::class);
+
+        $this->assertSame(9, BusinessUnit::query()->count());
+
+        // Kafetaria sengaja tanpa program, jadi baris "Dikelola oleh"
+        // tidak muncul di kartu.
+        $this->assertNull(
+            BusinessUnit::query()->where('name', 'Cafetaria / Kantin Sekolah')->firstOrFail()->program,
+        );
     }
 
     /* ------------------------------------------------------------------ */
