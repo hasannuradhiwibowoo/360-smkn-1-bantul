@@ -102,8 +102,8 @@ class HomeController extends Controller
                     'name' => 'Skansaba.DEV',
                     'program' => 'Rekayasa Perangkat Lunak (RPL)',
                     'description' => 'Layanan pembuatan software dan website, termasuk aplikasi web, aplikasi Android/mobile, serta sistem data untuk klien luar.',
-                    'image' => 'panoramas/optimized/lab13.jpg',
-                    'image_alt' => 'Laboratorium komputer SMK Negeri 1 Bantul',
+                    'image' => 'foto-blud/Skansaba.dev.jpeg',
+                    'image_alt' => 'Ruang kerja Skansaba.DEV dengan komputer dan perangkat jaringan',
                 ],
                 [
                     'name' => 'K-Tuba Digital Printing',
