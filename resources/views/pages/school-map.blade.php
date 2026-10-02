@@ -179,7 +179,7 @@
             height: auto;
             min-height: 0;
             flex: none;
-            aspect-ratio: 1087 / 1580;
+            aspect-ratio: 1086 / 1600;
         }
         #schoolmap-minimap.is-expanded #schoolmap-minimap-caption { padding: 0.7rem 0.85rem; font-size: 0.85rem; }
 
@@ -326,8 +326,8 @@
         </div>
         <div id="schoolmap-minimap-map" aria-label="Peta sekolah, terpusat pada posisi pengguna">
             <div id="schoolmap-minimap-canvas">
-                <img src="{{ asset('images/denah-sekolah-smkn1-bantul.jpeg') }}"
-                     data-floor-one-src="{{ asset('images/denah-sekolah-smkn1-bantul.jpeg') }}"
+                <img src="{{ asset('images/denah-lantai-1-360.png') }}"
+                     data-floor-one-src="{{ asset('images/denah-lantai-1-360.png') }}"
                      data-floor-two-src="{{ asset('images/denah-lantai-2.svg') }}"
                      alt="Denah sekolah lantai 1 yang menjadi peta tur 360">
                 <span id="schoolmap-minimap-marker" aria-label="Posisi pengguna"></span>
@@ -373,8 +373,11 @@
                     <p class="mt-1.5 text-sm leading-relaxed text-ink-muted">
                         Tur 360&deg; School Map ini masih dalam tahap pengembangan. Saat ini baru tersedia area
                         Gerbang, Depan Lobby, Lobby, Belakang Lobby, Kanan Belakang Lobby, Kiri Belakang Lobby,
-Kiri Belakang Lobby (Jauh), Depan Lab 16, Lab 16, Taman Selatan, Taman Barat, Taman Timur,
-                        dan Taman Utara; ruangan lain akan menyusul. Titik hotspot masih bisa berubah sewaktu-waktu.
+                        Kiri Belakang Lobby (Jauh), KMcewcow, Pertigaan Lab IPA, Lab IPA, Ruang Jahit, Bank Bantul,
+                        KOPSIS, Depan KOPSIS, Lorong Timur Taman, Ruang Wijaya Kusuma, Depan Lab 16, Lab 16,
+                        Taman Selatan, Taman Barat, Taman Timur,
+                        dan Taman Utara;
+                        ruangan lain akan menyusul. Titik hotspot masih bisa berubah sewaktu-waktu.
                     </p>
                 </div>
             </div>
@@ -566,6 +569,546 @@ Kiri Belakang Lobby (Jauh), Depan Lab 16, Lab 16, Taman Selatan, Taman Barat, Ta
                             targetYaw: 180,
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            pitch: -25.0,
+                            yaw: 90.0,
+                            type: "scene",
+                            text: "KMcewcow",
+                            sceneId: "kmcewcow",
+                            targetYaw: 270,
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            pitch: -25.0,
+                            yaw: 355.0,
+                            type: "scene",
+                            text: "Lorong Timur Taman",
+                            sceneId: "lorongtimurtaman",
+                            targetYaw: 180,
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        }
+                    ]
+                },
+                kmcewcow: {
+                    title: 'KMcewcow',
+                    image: "{{ asset('panoramas/optimized/kmcwecwo.jpg') }}",
+                    preview: "{{ asset('panoramas/preview/kmcwecwo.jpg') }}",
+                    pitch: -2,
+                    yaw: 0,
+                    northOffset: 186,
+                    hotSpots: [
+                        {
+                            pitch: -25.0,
+                            yaw: 70.0,
+                            type: "scene",
+                            text: "Kanan Belakang Lobby",
+                            sceneId: "kanan-belakang-lobby",
+                            targetYaw: 264,
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            pitch: -25.0,
+                            yaw: 28.0,
+                            type: "scene",
+                            text: "Pertigaan Lab IPA",
+                            sceneId: "pertigaanlabipa",
+                            targetYaw: 18,
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        }
+                    ]
+                },
+                pertigaanlabipa: {
+                    title: 'Pertigaan Lab IPA',
+                    image: "{{ asset('panoramas/optimized/pertigaanlabipa.jpg') }}",
+                    preview: "{{ asset('panoramas/preview/pertigaanlabipa.jpg') }}",
+                    pitch: -2,
+                    yaw: 0,
+                    northOffset: 186,
+                    hotSpots: [
+                        {
+                            pitch: -25.0,
+                            yaw: 18.0,
+                            type: "scene",
+                            text: "KMcewcow",
+                            sceneId: "kmcewcow",
+                            targetYaw: 31,
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            pitch: -25.0,
+                            yaw: 186.0,
+                            type: "scene",
+                            text: "Lab IPA",
+                            sceneId: "labipa",
+                            targetYaw: 170,
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            pitch: -25.0,
+                            yaw: -70.0,
+                            type: "scene",
+                            text: "Kanan Belakang Lobby",
+                            sceneId: "kanan-belakang-lobby",
+                            targetYaw: 330,
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        }
+                    ]
+                },
+                labipa: {
+                    title: 'Lab IPA',
+                    image: "{{ asset('panoramas/optimized/labipa.jpg') }}",
+                    preview: "{{ asset('panoramas/preview/labipa.jpg') }}",
+                    pitch: -2,
+                    yaw: 0,
+                    northOffset: 186,
+                    hotSpots: [
+                        {
+                            pitch: -25.0,
+                            yaw: 170.0,
+                            type: "scene",
+                            text: "Pertigaan Lab IPA",
+                            sceneId: "pertigaanlabipa",
+                            targetYaw: 186,
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            pitch: -25.0,
+                            yaw: 350.0,
+                            type: "scene",
+                            text: "Ruang Jahit",
+                            sceneId: "ruangjahit",
+                            targetYaw: 6,
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        }
+                    ]
+                },
+                ruangjahit: {
+                    title: 'Ruang Jahit',
+                    image: "{{ asset('panoramas/optimized/ruangjahit.jpg') }}",
+                    preview: "{{ asset('panoramas/preview/ruangjahit.jpg') }}",
+                    pitch: -2,
+                    yaw: 0,
+                    northOffset: 186,
+                    hotSpots: [
+                        {
+                            pitch: -25.0,
+                            yaw: 6.0,
+                            type: "scene",
+                            text: "Lab IPA",
+                            sceneId: "labipa",
+                            targetYaw: 350,
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            pitch: -25.0,
+                            yaw: 186.0,
+                            type: "scene",
+                            text: "Bank Bantul",
+                            sceneId: "bankbantul",
+                            targetYaw: 186,
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        }
+                    ]
+                },
+                bankbantul: {
+                    title: 'Bank Bantul',
+                    image: "{{ asset('panoramas/optimized/bankbantul.jpg') }}",
+                    preview: "{{ asset('panoramas/preview/bankbantul.jpg') }}",
+                    pitch: -2,
+                    yaw: 0,
+                    northOffset: 186,
+                    hotSpots: [
+                        {
+                            pitch: -25.0,
+                            yaw: 0.0,
+                            type: "scene",
+                            text: "Ruang Jahit",
+                            sceneId: "ruangjahit",
+                            targetYaw: 186,
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            pitch: -25.0,
+                            yaw: 186.0,
+                            type: "scene",
+                            text: "Depan KOPSIS",
+                            sceneId: "depankopsis",
+                            targetYaw: 270,
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        }
+                    ]
+                },
+                depankopsis: {
+                    title: 'Depan KOPSIS',
+                    image: "{{ asset('panoramas/optimized/depankopsis.jpg') }}",
+                    preview: "{{ asset('panoramas/preview/depankopsis.jpg') }}",
+                    pitch: -2,
+                    yaw: 0,
+                    northOffset: 186,
+                    hotSpots: [
+                        {
+                            pitch: -25.0,
+                            yaw: 75.0,
+                            type: "scene",
+                            text: "Masuk KOPSIS",
+                            sceneId: "kopsis",
+                            targetYaw: 180,
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            pitch: -25.0,
+                            yaw: 355.0,
+                            type: "scene",
+                            text: "Bank Mini",
+                            sceneId: "bankbantul",
+                            targetYaw: 186,
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        }
+                    ]
+                },
+                kopsis: {
+                    title: 'KOPSIS',
+                    image: "{{ asset('panoramas/optimized/kopsis.jpg') }}",
+                    preview: "{{ asset('panoramas/preview/kopsis.jpg') }}",
+                    pitch: -2,
+                    yaw: 0,
+                    northOffset: 186,
+                    hotSpots: [
+                        {
+                            pitch: -25.0,
+                            yaw: 50.0,
+                            type: "scene",
+                            text: "Depan KOPSIS",
+                            sceneId: "depankopsis",
+                            targetYaw: 90,
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        }
+                    ]
+                },
+                lorongtimurtaman: {
+                    title: 'Lorong Timur Taman',
+                    image: "{{ asset('panoramas/optimized/lorongtimurtaman.jpg') }}",
+                    preview: "{{ asset('panoramas/preview/lorongtimurtaman.jpg') }}",
+                    pitch: -2,
+                    yaw: 0,
+                    northOffset: 186,
+                    hotSpots: [
+                        {
+                            pitch: -25.0,
+                            yaw: 270.0,
+                            type: "scene",
+                            text: "Taman Timur",
+                            sceneId: "taman-timur",
+                            targetYaw: 150,
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            pitch: -25.0,
+                            yaw: 180.0,
+                            type: "scene",
+                            text: "Kanan Belakang Lobby",
+                            sceneId: "kanan-belakang-lobby",
+                            targetYaw: 355,
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            pitch: -25.0,
+                            yaw: 5.0,
+                            type: "scene",
+                            text: "Ruang Wijaya Kusuma",
+                            sceneId: "ruangwijayakusuma",
+                            targetYaw: 90,
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        }
+                    ]
+                },
+                ruangwijayakusuma: {
+                    title: 'Ruang Wijaya Kusuma',
+                    image: "{{ asset('panoramas/optimized/ruangwijayakusuma.jpg') }}",
+                    preview: "{{ asset('panoramas/preview/ruangwijayakusuma.jpg') }}",
+                    pitch: -2,
+                    yaw: 0,
+                    northOffset: 186,
+                    hotSpots: [
+                        {
+                            pitch: -25.0,
+                            yaw: 90.0,
+                            type: "scene",
+                            text: "Perpus 1",
+                            sceneId: "perpus1",
+                            targetYaw: 270,
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            pitch: -25.0,
+                            yaw: -1.0,
+                            type: "scene",
+                            text: "Lorong Timur Taman",
+                            sceneId: "lorongtimurtaman",
+                            targetYaw: 90,
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            pitch: -25.0,
+                            yaw: 180.0,
+                            type: "scene",
+                            text: "Aula Bawah",
+                            sceneId: "aulabawah",
+                            targetYaw: 0,
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        }
+                    ]
+                },
+                perpus1: {
+                    title: 'Perpus 1',
+                    image: "{{ asset('panoramas/optimized/perpus1.jpg') }}",
+                    preview: "{{ asset('panoramas/preview/perpus1.jpg') }}",
+                    pitch: -2,
+                    yaw: 0,
+                    northOffset: 186,
+                    hotSpots: [
+                        {
+                            pitch: -25.0,
+                            yaw: -10.0,
+                            type: "scene",
+                            text: "Taman Utara",
+                            sceneId: "taman-utara",
+                            targetYaw: 0,
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            pitch: -25.0,
+                            yaw: -90.0,
+                            type: "scene",
+                            text: "Ruang Wijaya Kusuma",
+                            sceneId: "ruangwijayakusuma",
+                            targetYaw: 225,
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            pitch: -25.0,
+                            yaw: 90.0,
+                            type: "scene",
+                            text: "Lorong UKS",
+                            sceneId: "loronguks",
+                            targetYaw: 90,
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        }
+                    ]
+                },
+                loronguks: {
+                    title: 'Lorong UKS',
+                    image: "{{ asset('panoramas/loronguks.jpg') }}",
+                    preview: "{{ asset('panoramas/loronguks.jpg') }}",
+                    pitch: -2,
+                    yaw: 0,
+                    northOffset: 186,
+                    hotSpots: [
+                        {
+                            pitch: -25.0,
+                            yaw: -90.0,
+                            type: "scene",
+                            text: "Lab 17",
+                            sceneId: "lab17",
+                            targetYaw: 0,
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            pitch: -25.0,
+                            yaw: -110.0,
+                            type: "scene",
+                            text: "Perpus 1",
+                            sceneId: "perpus1",
+                            targetYaw: 270,
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            pitch: -25.0,
+                            yaw: 85.0,
+                            type: "scene",
+                            text: "Lab 9",
+                            sceneId: "lab9",
+                            targetYaw: 180,
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        }
+                    ]
+                },
+                lab9: {
+                    title: 'Lab 9',
+                    image: "{{ asset('panoramas/optimized/lab9.jpg') }}",
+                    preview: "{{ asset('panoramas/preview/lab9.jpg') }}",
+                    pitch: -2,
+                    yaw: 0,
+                    northOffset: 186,
+                    hotSpots: [
+                        {
+                            pitch: -25.0,
+                            yaw: 180.0,
+                            type: "scene",
+                            text: "Lorong UKS",
+                            sceneId: "loronguks",
+                            targetYaw: 0,
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            pitch: -25.0,
+                            yaw: 270.0,
+                            type: "scene",
+                            text: "Lab 10 Belokan",
+                            sceneId: "lab10-belokan",
+                            targetYaw: 90,
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            pitch: -25.0,
+                            yaw: 90.0,
+                            type: "scene",
+                            text: "Lab 7-8",
+                            sceneId: "lab7_8",
+                            targetYaw: 270,
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        }
+                    ]
+                },
+                lab7_8: {
+                    title: 'Lab 7-8',
+                    image: "{{ asset('panoramas/lab7_8.jpg') }}",
+                    preview: "{{ asset('panoramas/lab7_8.jpg') }}",
+                    pitch: -2,
+                    yaw: 0,
+                    northOffset: 186,
+                    hotSpots: [
+                        {
+                            pitch: -25.0,
+                            yaw: -270.0,
+                            type: "scene",
+                            text: "Lab 9",
+                            sceneId: "lab9",
+                            targetYaw: 90,
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            pitch: -25.0,
+                            yaw: 270.0,
+                            type: "scene",
+                            text: "Lab 6-7",
+                            sceneId: "lab6_7",
+                            targetYaw: 180,
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        }
+                    ]
+                },
+                lab6_7: {
+                    title: 'Lab 6-7',
+                    image: "{{ asset('panoramas/lab6_7.jpg') }}",
+                    preview: "{{ asset('panoramas/lab6_7.jpg') }}",
+                    pitch: -2,
+                    yaw: 0,
+                    northOffset: 186,
+                    hotSpots: [
+                        {
+                            pitch: -25.0,
+                            yaw: 80.0,
+                            type: "scene",
+                            text: "Lab 7-8",
+                            sceneId: "lab7_8",
+                            targetYaw: 0,
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            pitch: -25.0,
+                            yaw: -100.0,
+                            type: "scene",
+                            text: "Aula Bawah",
+                            sceneId: "aulabawah",
+                            targetYaw: 90,
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        }
+                    ]
+                },
+                aulabawah: {
+                    title: 'Aula Bawah',
+                    image: "{{ asset('panoramas/aulabawah.jpg') }}",
+                    preview: "{{ asset('panoramas/aulabawah.jpg') }}",
+                    pitch: -2,
+                    yaw: 0,
+                    northOffset: 186,
+                    hotSpots: [
+                        {
+                            pitch: -25.0,
+                            yaw: 320.0,
+                            type: "scene",
+                            text: "Lab 6-7",
+                            sceneId: "lab6_7",
+                            targetYaw: 90,
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            pitch: -25.0,
+                            yaw: 290.0,
+                            type: "scene",
+                            text: "Ruang Wijaya Kusuma",
+                            sceneId: "ruangwijayakusuma",
+                            targetYaw: 0,
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        }
+                    ]
+                },
+                'lab10-belokan': {
+                    title: 'Lab 10 Belokan',
+                    image: "{{ asset('panoramas/lab10_belokan.jpg') }}",
+                    preview: "{{ asset('panoramas/lab10_belokan.jpg') }}",
+                    pitch: -2,
+                    yaw: 0,
+                    northOffset: 186,
+                    hotSpots: [
+                        {
+                            pitch: -25.0,
+                            yaw: 90.0,
+                            type: "scene",
+                            text: "Lab 9",
+                            sceneId: "lab9",
+                            targetYaw: 270,
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
                         }
                     ]
                 },
@@ -604,6 +1147,16 @@ Kiri Belakang Lobby (Jauh), Depan Lab 16, Lab 16, Taman Selatan, Taman Barat, Ta
                             text: "Belakang Lobby",
                             sceneId: "belakang-lobby",
                             targetYaw: 180,
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            pitch: -25.0,
+                            yaw: 0.0,
+                            type: "scene",
+                            text: "Lab 17",
+                            sceneId: "lab17",
+                            targetYaw: 300,
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
                         }
@@ -751,9 +1304,59 @@ Kiri Belakang Lobby (Jauh), Depan Lab 16, Lab 16, Taman Selatan, Taman Barat, Ta
                             pitch: -25.0,
                             yaw: 210.0,
                             type: "scene",
-                            text: "Menuju Taman Timur",
-                            sceneId: "taman-timur",
+                            text: "Menuju Taman Utara",
+                            sceneId: "taman-utara",
                             targetYaw: 0,
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            pitch: -25.0,
+                            yaw: -270.0,
+                            type: "scene",
+                            text: "Lab 17",
+                            sceneId: "lab17",
+                            targetYaw: 90,
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        }
+                    ]
+                },
+                lab17: {
+                    title: 'Lab 17',
+                    image: "{{ asset('panoramas/optimized/lab17.jpg') }}",
+                    preview: "{{ asset('panoramas/preview/lab17.jpg') }}",
+                    pitch: -2,
+                    yaw: 0,
+                    northOffset: 186,
+                    hotSpots: [
+                        {
+                            pitch: -25.0,
+                            yaw: -90.0,
+                            type: "scene",
+                            text: "Taman Barat",
+                            sceneId: "taman-barat",
+                            targetYaw: 270,
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            pitch: -25.0,
+                            yaw: 0.0,
+                            type: "scene",
+                            text: "Kiri Belakang Lobby",
+                            sceneId: "kiri-belakang-lobby",
+                            targetYaw: 0,
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            pitch: -25.0,
+                            yaw: 180.0,
+                            type: "scene",
+                            text: "Lorong UKS",
+                            sceneId: "loronguks",
+                            targetYaw: 180,
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
                         }
@@ -786,6 +1389,16 @@ Kiri Belakang Lobby (Jauh), Depan Lab 16, Lab 16, Taman Selatan, Taman Barat, Ta
                             targetYaw: 0,
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            pitch: -25.0,
+                            yaw: 175.0,
+                            type: "scene",
+                            text: "Lorong Timur Taman",
+                            sceneId: "lorongtimurtaman",
+                            targetYaw: 270,
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
                         }
                     ]
                 },
@@ -797,6 +1410,16 @@ Kiri Belakang Lobby (Jauh), Depan Lab 16, Lab 16, Taman Selatan, Taman Barat, Ta
                     yaw: 0,
                     northOffset: 186,
                     hotSpots: [
+                        {
+                            pitch: -25.0,
+                            yaw: 180.0,
+                            type: "scene",
+                            text: "Perpus 1",
+                            sceneId: "perpus1",
+                            targetYaw: 180,
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
                         {
                             pitch: -25.0,
                             yaw: 310.0,
@@ -824,19 +1447,36 @@ Kiri Belakang Lobby (Jauh), Depan Lab 16, Lab 16, Taman Selatan, Taman Barat, Ta
             const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
             const firstScene = 'gerbang';
             const minimapPositions = {
-                gerbang: [94.8, 63.6],
-                'depan-lobby': [84.6, 58.5],
-                lobby: [84.4, 57.5],
-                'belakang-lobby': [84.5, 52.0],
-                'kanan-belakang-lobby': [84.5, 68.0],
-                'kiri-belakang-lobby': [84.5, 49.0],
-                'kiri-belakang-lobby-jauh': [84.5, 43.0],
-'depan-lab-16': [84.5, 37.0],
-                'lab-16': [79.0, 37.0],
-                'taman-selatan': [75.0, 52.5],
-                'taman-barat': [74.0, 47.0],
-                'taman-timur': [74.0, 58.0],
-                'taman-utara': [68.0, 52.5]
+                gerbang: [94.8, 60.0],
+                'depan-lobby': [86.3, 60.0],
+                lobby: [83.4, 60.0],
+                'belakang-lobby': [81.3, 60.0],
+                'kanan-belakang-lobby': [80.5, 80.0],
+                kmcewcow: [80.5, 90.5],
+                pertigaanlabipa: [82.5, 89.0],
+                labipa: [86.0, 88.5],
+                ruangjahit: [88.5, 88.5],
+                bankbantul: [92.5, 88.5],
+                depankopsis: [94.0, 88.5],
+                kopsis: [95.0, 92.5],
+                lorongtimurtaman: [72.0, 82.5],
+                ruangwijayakusuma: [58.1, 82.8],
+                aulabawah: [52.8, 82.8],
+                perpus1: [61.2, 60.4],
+                loronguks: [61.5, 35.1],
+                lab9: [52.6, 33.6],
+                lab7_8: [55.0, 58.5],
+                lab6_7: [55.0, 68.5],
+                'lab10-belokan': [54.5, 24.3],
+                lab17: [70.6, 35.1],
+                'kiri-belakang-lobby': [80.5, 40.5],
+                'kiri-belakang-lobby-jauh': [80.5, 37.0],
+                'depan-lab-16': [80.5, 18.0],
+                'lab-16': [72.8, 17.7],
+                'taman-selatan': [79.9, 60.0],
+                'taman-barat': [73.0, 41.7],
+                'taman-timur': [73.0, 78.6],
+                'taman-utara': [66.0, 60.0]
             };
 
             function initViewer() {
@@ -1008,7 +1648,7 @@ Kiri Belakang Lobby (Jauh), Depan Lab 16, Lab 16, Taman Selatan, Taman Barat, Ta
                     minimapImage.src = isFloorOne ? minimapImage.dataset.floorOneSrc : minimapImage.dataset.floorTwoSrc;
                     minimapMarker.style.display = isFloorOne ? '' : 'none';
                     floorNotice.style.display = isFloorOne ? 'none' : 'block';
-                    minimapViewport.style.aspectRatio = isFloorOne ? '1087 / 1580' : '520 / 780';
+                    minimapViewport.style.aspectRatio = isFloorOne ? '1086 / 1600' : '520 / 780';
                     minimapViewport.setAttribute(
                         'aria-label',
                         isFloorOne ? 'Peta lantai 1, terpusat pada posisi pengguna' : 'Denah lantai 2'
