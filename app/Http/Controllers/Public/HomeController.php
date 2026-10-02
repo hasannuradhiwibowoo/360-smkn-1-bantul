@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Public;
 
 use App\Http\Controllers\Controller;
 use App\Models\Achievement;
+use App\Models\BusinessUnit;
 use App\Models\Facility;
 use App\Models\News;
 use App\Models\StudyProgram;
@@ -89,72 +90,12 @@ class HomeController extends Controller
 
     public function blud(): View
     {
+        // Kartu unit BLUD dibaca dari tabel business_units supaya bisa diubah
+        // lewat admin.business-units. Sebelumnya dikunci di sini sebagai
+        // array PHP, sehingga satu-satunya cara mengubahnya adalah menyentuh
+        // kode dan deploy ulang.
         return view('pages.blud', [
-            'businessUnits' => [
-                [
-                    'name' => 'Skansaba IT Solution',
-                    'program' => 'Teknik Komputer & Jaringan (TKJ)',
-                    'description' => 'Layanan teknisi dan servis komputer yang menerima pesanan perbaikan laptop/PC, instalasi jaringan Wi-Fi, perawatan perangkat keras, hingga konfigurasi server.',
-                    'image' => 'foto-blud/skansaba_it_sol.jpeg',
-                    'image_alt' => 'Ruang teaching factory Teknik Komputer dan Jaringan',
-                ],
-                [
-                    'name' => 'Skansaba.DEV',
-                    'program' => 'Rekayasa Perangkat Lunak (RPL)',
-                    'description' => 'Layanan pembuatan software dan website, termasuk aplikasi web, aplikasi Android/mobile, serta sistem data untuk klien luar.',
-                    'image' => 'foto-blud/Skansaba.dev.jpeg',
-                    'image_alt' => 'Ruang kerja Skansaba.DEV dengan komputer dan perangkat jaringan',
-                ],
-                [
-                    'name' => 'K-Tuba Digital Printing',
-                    'program' => 'Desain Komunikasi Visual (DKV)',
-                    'description' => 'Usaha percetakan digital yang menerima pesanan desain grafis, banner/spanduk, brosur, stiker, hingga sablon.',
-                    'image' => 'foto-blud/foto-ktuba.jpeg',
-                    'image_alt' => 'Layanan K-Tuba Digital Printing',
-                ],
-                [
-                    'name' => 'Skansaba Store',
-                    'program' => 'Bisnis Ritel & Digital Marketing',
-                    'description' => 'Toko ritel dan e-commerce sekolah yang menjual kebutuhan sekolah, Alat Tulis Kantor (ATK), serta produk wirausaha karya siswa.',
-                    'image' => 'panoramas/optimized/kopsis.jpg',
-                    'image_alt' => 'Koperasi sekolah SMK Negeri 1 Bantul',
-                ],
-                [
-                    'name' => 'SPOIN',
-                    'program' => 'Manajemen Perkantoran dan Layanan Bisnis (MPLB)',
-                    'description' => 'Unit layanan praktik perkantoran yang membantu kebutuhan administrasi, penataan dokumen, pengarsipan, dan layanan perkantoran lainnya.',
-                    'image' => 'panoramas/optimized/ruangarsip.jpg',
-                    'image_alt' => 'Ruang arsip SMK Negeri 1 Bantul',
-                ],
-                [
-                    'name' => 'LKM Mitra Siswa Abadi / Bank Mini',
-                    'program' => 'Akuntansi & Perbankan Syariah',
-                    'description' => 'Bank mini atau lembaga keuangan mikro sekolah sebagai tempat praktik transaksi keuangan, tabungan siswa, dan pengelolaan uang berbasis syariah.',
-                    'image' => 'panoramas/optimized/ruangbankmini.jpg',
-                    'image_alt' => 'Ruang Bank Mini SMK Negeri 1 Bantul',
-                ],
-                [
-                    'name' => 'Bank BPD',
-                    'program' => 'Akuntansi (AKL)',
-                    'description' => 'Layanan perbankan untuk berbagai kebutuhan transaksi, pembayaran, simpan pinjam, dan layanan bank lainnya.',
-                    'image' => 'panoramas/optimized/bankbantul.jpg',
-                    'image_alt' => 'Layanan Bank BPD',
-                ],
-                [
-                    'name' => 'Cafetaria / Kantin Sekolah',
-                    'program' => null,
-                    'description' => 'Unit bisnis yang mengelola penyediaan makanan dan minuman, serta tata kelola kantin sehat di lingkungan sekolah.',
-                    'image' => 'foto-blud/foto-cafet.jpeg',
-                    'image_alt' => 'Area kafetaria SMK Negeri 1 Bantul',
-                ],
-                [
-                    'name' => 'Remen Coffee',
-                    'program' => 'siswa-siswi SMK Negeri 1 Bantul',
-                    'description' => 'Kedai kopi milik sekolah yang terbuka untuk umum, sebagai tempat menikmati minuman kopi dan berkumpul.',
-                    'image' => 'panoramas/optimized/ruangdak-kafetaria-tanggaruang16.jpg',
-                    'image_alt' => 'Area Remen Coffee di SMK Negeri 1 Bantul',
-                ],
-            ],
+            'businessUnits' => BusinessUnit::query()->ordered()->get(),
         ]);
     }
 

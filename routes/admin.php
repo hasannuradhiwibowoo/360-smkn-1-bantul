@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\AchievementController;
 use App\Http\Controllers\Admin\AlumniAchievementController;
+use App\Http\Controllers\Admin\BusinessUnitController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\DistinguishedAlumniController;
 use App\Http\Controllers\Admin\DownloadController;
@@ -20,8 +21,8 @@ use Illuminate\Support\Facades\Route;
 |--------------------------------------------------------------------------
 |
 | Konten yang dikelola melalui admin: Berita, Prestasi, Berkas Download,
-| Lulusan Terbaik, Sarana Prasarana, dan seluruh isi halaman Join Us
-| (teks, organisasi, jurusan, guru).
+| Lulusan Terbaik, Unit BLUD, Sarana Prasarana, dan seluruh isi halaman
+| Join Us (teks, organisasi, jurusan, guru).
 |
 | Halaman publik lain (profil, kontak) masih statis dan ditentukan langsung
 | melalui config/school.php.
@@ -35,6 +36,7 @@ Route::resource('news', NewsController::class)->except('show');
 Route::resource('achievements', AchievementController::class)->except('show');
 Route::resource('downloads', DownloadController::class)->except('show');
 Route::resource('distinguished-alumni', DistinguishedAlumniController::class)->except('show');
+Route::resource('business-units', BusinessUnitController::class)->except('show');
 
 /* ----------------------------- Profil Sekolah ---------------------------- */
 Route::resource('facilities', FacilityController::class)->except('show');

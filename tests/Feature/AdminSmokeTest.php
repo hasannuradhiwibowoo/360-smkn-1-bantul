@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Achievement;
+use App\Models\BusinessUnit;
 use App\Models\Download;
 use App\Models\News;
 use App\Models\Organization;
@@ -41,6 +42,8 @@ class AdminSmokeTest extends TestCase
             'dashboard' => ['admin.dashboard', []],
             'achievements.index' => ['admin.achievements.index', []],
             'achievements.create' => ['admin.achievements.create', []],
+            'business-units.index' => ['admin.business-units.index', []],
+            'business-units.create' => ['admin.business-units.create', []],
             'downloads.index' => ['admin.downloads.index', []],
             'downloads.create' => ['admin.downloads.create', []],
             'news.index' => ['admin.news.index', []],
@@ -74,6 +77,7 @@ class AdminSmokeTest extends TestCase
     {
         return [
             'achievements.edit' => ['admin.achievements.edit', Achievement::class],
+            'business-units.edit' => ['admin.business-units.edit', BusinessUnit::class],
             'downloads.edit' => ['admin.downloads.edit', Download::class],
             'news.edit' => ['admin.news.edit', News::class],
             'organizations.edit' => ['admin.organizations.edit', Organization::class],
@@ -106,6 +110,7 @@ class AdminSmokeTest extends TestCase
     private function makeRecord(string $model): Model
     {
         $attributes = match ($model) {
+            BusinessUnit::class => ['name' => 'Unit BLUD Contoh'],
             Download::class => ['title' => 'Formulir Pendaftaran'],
             Achievement::class => ['student_name' => 'Siswa Contoh', 'competition_name' => 'Lomba Contoh'],
             News::class => ['title' => 'Berita Contoh'],

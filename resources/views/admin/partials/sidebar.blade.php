@@ -8,6 +8,7 @@
                 ['label' => 'Berita', 'icon' => 'document-text', 'route' => 'admin.news.index'],
                 ['label' => 'Prestasi', 'icon' => 'trophy', 'route' => 'admin.achievements.index'],
                 ['label' => 'Download', 'icon' => 'download', 'route' => 'admin.downloads.index'],
+                ['label' => 'BLUD', 'icon' => 'briefcase', 'route' => 'admin.business-units.index'],
                 [
                     'label' => 'Lulusan Terbaik',
                     'icon' => 'award',

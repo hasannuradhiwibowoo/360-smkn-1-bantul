@@ -20,6 +20,9 @@ class DatabaseSeeder extends Seeder
             // Sarana Prasarana: butuh StudyProgramSeeder supaya pivot
             // program keahlian bisa diisi. Idempoten, jadi aman dijalankan ulang.
             FacilitySeeder::class,
+            // Unit BLUD. Menyalin foto halaman /blud dari public/ ke disk
+            // publik sekaligus mengisi tabelnya.
+            BusinessUnitSeeder::class,
         ]);
     }
 }
