@@ -58,7 +58,7 @@ index.html, pages/, admin/, css/, js/, services/, data/, assets/
 
 - Navbar sticky, dropdown hover+klik+keyboard, hamburger mobile, indikator aktif
 - Hero video (autoplay/muted/loop/playsinline) + overlay + fallback image
-- Sambutan kepala sekolah (Raharjo, M.Pd.)
+- Sambutan kepala sekolah (Raharjo, S.IP, M.Pd.)
 - Berita: layout 1 besar + 4 kecil, relative time JS, Show More → Informasi
 - Prestasi: 3 kartu + overlay hover, tap-friendly di mobile, Show More → Prestasi
 - Partner: grid 6/4/2 kolom, object-fit, hover
