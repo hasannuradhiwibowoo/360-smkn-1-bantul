@@ -1156,7 +1156,7 @@
                             type: "scene",
                             text: "Lab 17",
                             sceneId: "lab17",
-                            targetYaw: 300,
+                            targetYaw: 0,
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
                         }
