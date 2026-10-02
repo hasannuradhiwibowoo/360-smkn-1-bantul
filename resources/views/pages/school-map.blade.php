@@ -375,7 +375,7 @@
                         Gerbang, Depan Lobby, Lobby, Belakang Lobby, Kanan Belakang Lobby, Kiri Belakang Lobby,
                         Kiri Belakang Lobby (Jauh), KMcewcow, Pertigaan Lab IPA, Lab IPA, Ruang Jahit, Bank Bantul,
                         KOPSIS, Depan KOPSIS, Lorong Timur Taman, Ruang Wijaya Kusuma, Depan Lab 16, Lab 16,
-                        Taman Selatan, Taman Barat, Taman Timur,
+                        Lab 17, Tefat KJ, Taman Selatan, Taman Barat, Taman Timur,
                         dan Taman Utara;
                         ruangan lain akan menyusul. Titik hotspot masih bisa berubah sewaktu-waktu.
                     </p>
@@ -1209,6 +1209,66 @@
                             targetYaw: 180,
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            pitch: -25.0,
+                            yaw: -150.0,
+                            type: "scene",
+                            text: "Tefat KJ",
+                            sceneId: "tefatkj",
+                            targetYaw: 0,
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        }
+                    ]
+                },
+                tefatkj: {
+                    title: 'Tefat KJ',
+                    image: "{{ asset('panoramas/optimized/tefatkj.jpg') }}",
+                    preview: "{{ asset('panoramas/preview/tefatkj.jpg') }}",
+                    pitch: -2,
+                    yaw: 0,
+                    northOffset: 186,
+                    hotSpots: [
+                        {
+                            pitch: -25.0,
+                            yaw: 0.0,
+                            type: "scene",
+                            text: "Lab 16",
+                            sceneId: "lab-16",
+                            targetYaw: 0,
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        }
+                    ]
+                },
+                'lab-17': {
+                    title: 'Lab 17',
+                    image: "{{ asset('panoramas/optimized/lab17.jpg') }}",
+                    preview: "{{ asset('panoramas/preview/lab17.jpg') }}",
+                    pitch: -2,
+                    yaw: 0,
+                    northOffset: 186,
+                    hotSpots: [
+                        {
+                            pitch: -25.0,
+                            yaw: 0.0,
+                            type: "scene",
+                            text: "Kiri Belakang Lobby",
+                            sceneId: "kiri-belakang-lobby",
+                            targetYaw: 0,
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            pitch: -25.0,
+                            yaw: 270.0,
+                            type: "scene",
+                            text: "Taman Barat",
+                            sceneId: "taman-barat",
+                            targetYaw: 0,
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
                         }
                     ]
                 },
@@ -1476,7 +1536,8 @@
                 'taman-selatan': [79.9, 60.0],
                 'taman-barat': [73.0, 41.7],
                 'taman-timur': [73.0, 78.6],
-                'taman-utara': [66.0, 60.0]
+                'taman-utara': [66.0, 60.0],
+                tefatkj: [82.0, 38.0],
             };
 
             function initViewer() {
