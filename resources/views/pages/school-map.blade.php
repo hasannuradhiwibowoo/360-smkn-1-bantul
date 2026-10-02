@@ -38,6 +38,7 @@
 
         #schoolmap-minimap-toolbar {
             display: flex;
+            flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
             gap: 0.4rem;
@@ -48,7 +49,21 @@
             font-weight: 700;
         }
 
-        #schoolmap-minimap-controls { display: flex; align-items: center; gap: 0.25rem; }
+        #schoolmap-minimap-controls { display: flex; width: 100%; align-items: center; justify-content: flex-end; gap: 0.25rem; }
+        #schoolmap-minimap-floors { display: flex; align-items: center; gap: 0.2rem; }
+        .schoolmap-minimap-floor {
+            min-height: 1.8rem;
+            padding: 0 0.45rem;
+            border: 0;
+            border-radius: 0.4rem;
+            background: #f1f5f9;
+            color: #475569;
+            font-size: 0.62rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .schoolmap-minimap-floor[aria-pressed="true"] { background: #0284c7; color: #fff; }
+        .schoolmap-minimap-floor:focus-visible { outline: 2px solid #0284c7; outline-offset: 1px; }
         .schoolmap-minimap-button {
             display: inline-flex;
             min-width: 1.8rem;
@@ -73,6 +88,28 @@
             height: 250px;
             overflow: hidden;
             background: #f1f5f9;
+        }
+
+        #schoolmap-floor-notice {
+            display: none;
+            position: fixed;
+            top: max(5rem, calc(env(safe-area-inset-top) + 4rem));
+            left: 50%;
+            z-index: 58;
+            width: max-content;
+            max-width: min(90vw, 28rem);
+            padding: 0.75rem 1rem;
+            transform: translateX(-50%);
+            border: 1px solid rgba(255, 255, 255, 0.72);
+            border-radius: 0.75rem;
+            background: rgba(15, 23, 42, 0.88);
+            color: #fff;
+            font-size: 0.8rem;
+            font-weight: 600;
+            line-height: 1.45;
+            text-align: center;
+            box-shadow: 0 8px 28px rgba(15, 23, 42, 0.32);
+            backdrop-filter: blur(10px);
         }
 
         #schoolmap-minimap-canvas {
@@ -160,7 +197,9 @@
             #schoolmap-minimap-map { height: 205px; }
             #schoolmap-minimap-marker { width: 11px; height: 11px; }
             #schoolmap-minimap-toolbar { min-height: 1.9rem; padding: 0.2rem 0.3rem 0.2rem 0.45rem; font-size: 0.6rem; }
-            .schoolmap-minimap-button { width: 1.55rem; height: 1.55rem; }
+            .schoolmap-minimap-button { min-width: 1.35rem; width: 1.35rem; height: 1.55rem; padding: 0 0.2rem; }
+            #schoolmap-minimap-controls { gap: 0.12rem; }
+            .schoolmap-minimap-floor { min-height: 1.55rem; padding: 0 0.3rem; font-size: 0.56rem; }
             #schoolmap-minimap-caption { padding: 0.32rem 0.4rem; font-size: 0.58rem; }
         }
 
@@ -171,6 +210,7 @@
                 width: min(140px, 36vw);
                 bottom: calc(max(1rem, env(safe-area-inset-bottom)) + 6.25rem);
             }
+            #schoolmap-floor-notice { top: max(4.5rem, calc(env(safe-area-inset-top) + 3.75rem)); font-size: 0.72rem; }
         }
 
         /* Hotspot ala Google Maps: panah navigasi rata lantai. */
@@ -272,6 +312,10 @@
     <aside id="schoolmap-minimap" aria-label="Minimap lokasi tur 360">
         <div id="schoolmap-minimap-toolbar">
             <span>Peta lokasi</span>
+            <div id="schoolmap-minimap-floors" role="group" aria-label="Pilih lantai">
+                <button type="button" class="schoolmap-minimap-floor" data-schoolmap-floor="1" aria-pressed="true">Lt. 1</button>
+                <button type="button" class="schoolmap-minimap-floor" data-schoolmap-floor="2" aria-pressed="false">Lt. 2</button>
+            </div>
             <div id="schoolmap-minimap-controls" aria-label="Kontrol minimap">
                 <button type="button" class="schoolmap-minimap-button" id="schoolmap-minimap-zoom-out" aria-label="Perkecil peta">−</button>
                 <button type="button" class="schoolmap-minimap-button" id="schoolmap-minimap-zoom-in" aria-label="Perbesar peta">+</button>
@@ -282,12 +326,18 @@
         </div>
         <div id="schoolmap-minimap-map" aria-label="Peta sekolah, terpusat pada posisi pengguna">
             <div id="schoolmap-minimap-canvas">
-                <img src="{{ asset('images/denah-sekolah-smkn1-bantul.jpeg') }}" alt="Denah sekolah yang menjadi peta tur 360">
+                <img src="{{ asset('images/denah-sekolah-smkn1-bantul.jpeg') }}"
+                     data-floor-one-src="{{ asset('images/denah-sekolah-smkn1-bantul.jpeg') }}"
+                     data-floor-two-src="{{ asset('images/denah-lantai-2.svg') }}"
+                     alt="Denah sekolah lantai 1 yang menjadi peta tur 360">
                 <span id="schoolmap-minimap-marker" aria-label="Posisi pengguna"></span>
             </div>
         </div>
         <p id="schoolmap-minimap-caption" aria-live="polite">Gerbang Utama</p>
     </aside>
+    <div id="schoolmap-floor-notice" role="status" aria-live="polite">
+        Tampilan 360&deg; lantai 2 belum tersedia saat ini.
+    </div>
     <button type="button" id="schoolmap-minimap-backdrop" aria-label="Tutup minimap" style="display: none;"></button>
 
     {{-- Riwayat scene, dipakai tombol "Kembali" supaya pengunjung tidak tersesat
@@ -706,6 +756,9 @@
                 const minimapViewport = document.getElementById('schoolmap-minimap-map');
                 const minimapCanvas = document.getElementById('schoolmap-minimap-canvas');
                 const minimapImage = minimapCanvas.querySelector('img');
+                const floorButtons = document.querySelectorAll('[data-schoolmap-floor]');
+                const floorNotice = document.getElementById('schoolmap-floor-notice');
+                let selectedFloor = '1';
                 const expandMinimapButton = document.getElementById('schoolmap-minimap-expand');
                 const minimapBackdrop = document.getElementById('schoolmap-minimap-backdrop');
                 let minimapPosition = minimapPositions[firstScene];
@@ -754,11 +807,56 @@
                 };
 
                 const followUser = function () {
+                    if (selectedFloor === '2') {
+                        isFollowingUser = false;
+                        minimapZoom = 1;
+                        minimapFocus = [50, 50];
+                        drawMinimap();
+
+                        return;
+                    }
+
                     isFollowingUser = true;
                     minimapZoom = 1.8;
                     minimapFocus = [minimapPosition[1], minimapPosition[0]];
                     drawMinimap();
                 };
+
+                const selectFloor = function (floor) {
+                    selectedFloor = floor;
+                    const isFloorOne = floor === '1';
+
+                    floorButtons.forEach((button) => {
+                        button.setAttribute('aria-pressed', String(button.dataset.schoolmapFloor === floor));
+                    });
+
+                    minimapImage.src = isFloorOne ? minimapImage.dataset.floorOneSrc : minimapImage.dataset.floorTwoSrc;
+                    minimapMarker.style.display = isFloorOne ? '' : 'none';
+                    floorNotice.style.display = isFloorOne ? 'none' : 'block';
+                    minimapViewport.style.aspectRatio = isFloorOne ? '1087 / 1580' : '520 / 780';
+                    minimapViewport.setAttribute(
+                        'aria-label',
+                        isFloorOne ? 'Peta lantai 1, terpusat pada posisi pengguna' : 'Denah lantai 2'
+                    );
+                    minimapCaption.textContent = isFloorOne
+                        ? (scenesConfig[currentSceneId]?.title || 'Lantai 1')
+                        : 'Denah Lantai 2';
+
+                    if (isFloorOne) {
+                        followUser();
+                    } else {
+                        isFollowingUser = false;
+                        minimapZoom = 1;
+                        minimapFocus = [50, 50];
+                        requestAnimationFrame(drawMinimap);
+                    }
+                };
+
+                floorButtons.forEach((button) => {
+                    button.addEventListener('click', function () {
+                        selectFloor(button.dataset.schoolmapFloor);
+                    });
+                });
 
                 document.getElementById('schoolmap-minimap-zoom-in').addEventListener('click', function () {
                     setMinimapZoom(minimapZoom + 0.25);
@@ -798,7 +896,7 @@
                     }
                 });
 
-                minimapImage.addEventListener('load', drawMinimap, { once: true });
+                minimapImage.addEventListener('load', drawMinimap);
                 window.addEventListener('resize', drawMinimap);
 
                 const renderMinimap = function (sceneId) {
@@ -816,7 +914,7 @@
                         drawMinimap();
                     }
 
-                    if (minimapCaption && scenesConfig[sceneId]) {
+                    if (selectedFloor === '1' && minimapCaption && scenesConfig[sceneId]) {
                         minimapCaption.textContent = scenesConfig[sceneId].title;
                     }
                 };
