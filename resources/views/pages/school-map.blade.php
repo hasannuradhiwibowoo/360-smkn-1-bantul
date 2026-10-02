@@ -726,16 +726,6 @@
                             targetYaw: 0,
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
-                        },
-                        {
-                            pitch: -25.0,
-                            yaw: 30.0,
-                            type: "scene",
-                            text: "Menuju Taman Barat",
-                            sceneId: "taman-barat",
-                            targetYaw: 0,
-                            targetPitch: -2,
-                            cssClass: "tour-hotspot tour-hotspot--nav"
                         }
                     ]
                 },
