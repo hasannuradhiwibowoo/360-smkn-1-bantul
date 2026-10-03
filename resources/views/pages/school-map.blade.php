@@ -317,11 +317,22 @@
                 <button type="button" class="schoolmap-minimap-floor" data-schoolmap-floor="2" aria-pressed="false">Lt. 2</button>
             </div>
             <div id="schoolmap-minimap-controls" aria-label="Kontrol minimap">
-                <button type="button" class="schoolmap-minimap-button" id="schoolmap-minimap-zoom-out" aria-label="Perkecil peta">âˆ’</button>
-                <button type="button" class="schoolmap-minimap-button" id="schoolmap-minimap-zoom-in" aria-label="Perbesar peta">+</button>
-                <button type="button" class="schoolmap-minimap-button" id="schoolmap-minimap-fit" aria-label="Tampilkan seluruh denah">â–£</button>
-                <button type="button" class="schoolmap-minimap-button" id="schoolmap-minimap-follow" aria-label="Ikuti posisi pengguna">â—Ž</button>
-                <button type="button" class="schoolmap-minimap-button" id="schoolmap-minimap-expand" aria-label="Perluas minimap" aria-expanded="false">â›¶</button>
+                <button type="button" class="schoolmap-minimap-button" id="schoolmap-minimap-zoom-out" aria-label="Perkecil peta">
+                    <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14" /></svg>
+                </button>
+                <button type="button" class="schoolmap-minimap-button" id="schoolmap-minimap-zoom-in" aria-label="Perbesar peta">
+                    <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5v14" /></svg>
+                </button>
+                <button type="button" class="schoolmap-minimap-button" id="schoolmap-minimap-fit" aria-label="Tampilkan seluruh denah">
+                    <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m13-5v3a2 2 0 0 1-2 2h-3" /></svg>
+                </button>
+                <button type="button" class="schoolmap-minimap-button" id="schoolmap-minimap-follow" aria-label="Ikuti posisi pengguna">
+                    <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3" /><path d="M12 2v3m0 14v3M2 12h3m14 0h3" /></svg>
+                </button>
+                <button type="button" class="schoolmap-minimap-button" id="schoolmap-minimap-expand" aria-label="Perluas minimap" aria-expanded="false">
+                    <svg data-minimap-icon="expand" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m13-5v3a2 2 0 0 1-2 2h-3" /></svg>
+                    <svg data-minimap-icon="close" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" hidden><path d="M18 6 6 18M6 6l12 12" /></svg>
+                </button>
             </div>
         </div>
         <div id="schoolmap-minimap-map" aria-label="Peta sekolah, terpusat pada posisi pengguna">
@@ -575,8 +586,8 @@
                             pitch: -25.0,
                             yaw: 90.0,
                             type: "scene",
-                            text: "KMcewcow",
-                            sceneId: "kmcewcow",
+                            text: "Pertigaan Lab IPA",
+                            sceneId: "pertigaanlabipa",
                             targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
@@ -601,16 +612,6 @@
                     yaw: 0,
                     northOffset: 217,
                     hotSpots: [
-                        {
-                            pitch: -25.0,
-                            yaw: 70.0,
-                            type: "scene",
-                            text: "Kanan Belakang Lobby",
-                            sceneId: "kanan-belakang-lobby",
-                            targetYaw: "sameAzimuth",
-                            targetPitch: -2,
-                            cssClass: "tour-hotspot tour-hotspot--nav"
-                        },
                         {
                             pitch: -25.0,
                             yaw: 28.0,
@@ -873,10 +874,10 @@
                         },
                         {
                             pitch: -25.0,
-                            yaw: 180.0,
+                            yaw: 190.0,
                             type: "scene",
-                            text: "Aula Bawah",
-                            sceneId: "aulabawah",
+                            text: "Tangga Aula",
+                            sceneId: "tanggaaula",
                             targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
@@ -1055,6 +1056,46 @@
                             pitch: -25.0,
                             yaw: -100.0,
                             type: "scene",
+                            text: "Tangga Aula",
+                            sceneId: "tanggaaula",
+                            targetYaw: "sameAzimuth",
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        }
+                    ]
+                },
+                tanggaaula: {
+                    title: 'Tangga Aula',
+                    image: "{{ asset('panoramas/tanggaaula_lab6.jpg') }}",
+                    preview: "{{ asset('panoramas/tanggaaula_lab6.jpg') }}",
+                    pitch: -2,
+                    yaw: 0,
+                    northOffset: 186,
+                    hotSpots: [
+                        {
+                            pitch: -25.0,
+                            yaw: 270.0,
+                            type: "scene",
+                            text: "Lab 6-7",
+                            sceneId: "lab6_7",
+                            targetYaw: "sameAzimuth",
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            pitch: -25.0,
+                            yaw: 190.0,
+                            type: "scene",
+                            text: "Ruang Wijaya Kusuma",
+                            sceneId: "ruangwijayakusuma",
+                            targetYaw: "sameAzimuth",
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            pitch: -25.0,
+                            yaw: 380.0,
+                            type: "scene",
                             text: "Aula Bawah",
                             sceneId: "aulabawah",
                             targetYaw: "sameAzimuth",
@@ -1073,20 +1114,40 @@
                     hotSpots: [
                         {
                             pitch: -25.0,
-                            yaw: 320.0,
+                            yaw: 300.0,
                             type: "scene",
-                            text: "Lab 6-7",
-                            sceneId: "lab6_7",
+                            text: "Tangga Aula",
+                            sceneId: "tanggaaula",
                             targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
                         },
                         {
                             pitch: -25.0,
-                            yaw: 290.0,
+                            yaw: 80.0,
                             type: "scene",
-                            text: "Ruang Wijaya Kusuma",
-                            sceneId: "ruangwijayakusuma",
+                            text: "Tangga Ruang 1",
+                            sceneId: "tanggaruang1",
+                            targetYaw: "sameAzimuth",
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        }
+                    ]
+                },
+                tanggaruang1: {
+                    title: 'Tangga Ruang 1',
+                    image: "{{ asset('panoramas/tanggaruang1.jpg') }}",
+                    preview: "{{ asset('panoramas/tanggaruang1.jpg') }}",
+                    pitch: -2,
+                    yaw: 0,
+                    northOffset: 186,
+                    hotSpots: [
+                        {
+                            pitch: -25.0,
+                            yaw: 170.0,
+                            type: "scene",
+                            text: "Aula Bawah",
+                            sceneId: "aulabawah",
                             targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
@@ -1107,6 +1168,36 @@
                             type: "scene",
                             text: "Lab 9",
                             sceneId: "lab9",
+                            targetYaw: "sameAzimuth",
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            pitch: -25.0,
+                            yaw: 360.0,
+                            type: "scene",
+                            text: "Pertigaan Lab 18",
+                            sceneId: "pertigaanlab18",
+                            targetYaw: "sameAzimuth",
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        }
+                    ]
+                },
+                pertigaanlab18: {
+                    title: 'Pertigaan Lab 18',
+                    image: "{{ asset('panoramas/optimized/pertigaanlab18.jpg') }}",
+                    preview: "{{ asset('panoramas/preview/pertigaanlab18.jpg') }}",
+                    pitch: -2,
+                    yaw: 0,
+                    northOffset: 186,
+                    hotSpots: [
+                        {
+                            pitch: -25.0,
+                            yaw: 100.0,
+                            type: "scene",
+                            text: "Lab 10 Belokan",
+                            sceneId: "lab10-belokan",
                             targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
@@ -1491,12 +1582,15 @@
                 kopsis: [95.0, 92.5],
                 lorongtimurtaman: [72.0, 82.5],
                 ruangwijayakusuma: [58.1, 82.8],
-                aulabawah: [52.8, 82.8],
+                aulabawah: [52.8, 86.5],
+                tanggaruang1: [50.2, 82.8],
+                tanggaaula: [55.5, 82.8],
                 perpus1: [61.2, 60.4],
                 loronguks: [61.5, 35.1],
                 lab9: [52.6, 33.6],
                 lab7_8: [55.0, 58.5],
                 lab6_7: [55.0, 68.5],
+                pertigaanlab18: [50.7, 24.3],
                 'lab10-belokan': [54.5, 24.3],
                 lab17: [70.6, 35.1],
                 'kiri-belakang-lobby': [80.5, 40.5],
@@ -1727,7 +1821,8 @@
 
                     expandMinimapButton.setAttribute('aria-expanded', String(isExpanded));
                     expandMinimapButton.setAttribute('aria-label', isExpanded ? 'Kecilkan minimap' : 'Perluas minimap');
-                    expandMinimapButton.textContent = isExpanded ? 'Ã—' : 'â›¶';
+                    expandMinimapButton.querySelector('[data-minimap-icon="expand"]').hidden = isExpanded;
+                    expandMinimapButton.querySelector('[data-minimap-icon="close"]').hidden = !isExpanded;
                     minimapBackdrop.style.display = isExpanded ? 'block' : 'none';
 
                     if (isExpanded) {
