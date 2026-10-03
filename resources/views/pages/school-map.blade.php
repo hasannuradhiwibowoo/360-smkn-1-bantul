@@ -1221,8 +1221,8 @@
                 },
                 loronguks: {
                     title: 'Lorong UKS',
-                    image: "{{ asset('panoramas/loronguks.jpg') }}",
-                    preview: "{{ asset('panoramas/loronguks.jpg') }}",
+                    image: "{{ asset('panoramas/optimized/loronguks.jpg') }}",
+                    preview: "{{ asset('panoramas/preview/loronguks.jpg') }}",
                     pitch: -2,
                     yaw: 0,
                     northOffset: 287,
@@ -1301,8 +1301,8 @@
                 },
                 lab7_8: {
                     title: 'Lab 7-8',
-                    image: "{{ asset('panoramas/lab7_8.jpg') }}",
-                    preview: "{{ asset('panoramas/lab7_8.jpg') }}",
+                    image: "{{ asset('panoramas/optimized/lab7_8.jpg') }}",
+                    preview: "{{ asset('panoramas/preview/lab7_8.jpg') }}",
                     pitch: -2,
                     yaw: 0,
                     northOffset: 192,
@@ -1331,8 +1331,8 @@
                 },
                 lab6_7: {
                     title: 'Lab 6-7',
-                    image: "{{ asset('panoramas/lab6_7.jpg') }}",
-                    preview: "{{ asset('panoramas/lab6_7.jpg') }}",
+                    image: "{{ asset('panoramas/optimized/lab6_7.jpg') }}",
+                    preview: "{{ asset('panoramas/preview/lab6_7.jpg') }}",
                     pitch: -2,
                     yaw: 0,
                     northOffset: 148,
@@ -1361,8 +1361,8 @@
                 },
                 tanggaaula: {
                     title: 'Tangga Aula',
-                    image: "{{ asset('panoramas/tanggaaula_lab6.jpg') }}",
-                    preview: "{{ asset('panoramas/tanggaaula_lab6.jpg') }}",
+                    image: "{{ asset('panoramas/optimized/tanggaaula_lab6.jpg') }}",
+                    preview: "{{ asset('panoramas/preview/tanggaaula_lab6.jpg') }}",
                     pitch: -2,
                     yaw: 0,
                     northOffset: 186,
@@ -1401,8 +1401,8 @@
                 },
                 aulabawah: {
                     title: 'Aula Bawah',
-                    image: "{{ asset('panoramas/aulabawah.jpg') }}",
-                    preview: "{{ asset('panoramas/aulabawah.jpg') }}",
+                    image: "{{ asset('panoramas/optimized/aulabawah.jpg') }}",
+                    preview: "{{ asset('panoramas/preview/aulabawah.jpg') }}",
                     pitch: -2,
                     yaw: 0,
                     northOffset: 268,
@@ -1431,8 +1431,8 @@
                 },
                 tanggaruang1: {
                     title: 'Tangga Ruang 1',
-                    image: "{{ asset('panoramas/tanggaruang1.jpg') }}",
-                    preview: "{{ asset('panoramas/tanggaruang1.jpg') }}",
+                    image: "{{ asset('panoramas/optimized/tanggaruang1.jpg') }}",
+                    preview: "{{ asset('panoramas/preview/tanggaruang1.jpg') }}",
                     pitch: -2,
                     yaw: 0,
                     northOffset: 186,
@@ -1451,8 +1451,8 @@
                 },
                 'lab10-belokan': {
                     title: 'Lab 10 Belokan',
-                    image: "{{ asset('panoramas/lab10_belokan.jpg') }}",
-                    preview: "{{ asset('panoramas/lab10_belokan.jpg') }}",
+                    image: "{{ asset('panoramas/optimized/lab10_belokan.jpg') }}",
+                    preview: "{{ asset('panoramas/preview/lab10_belokan.jpg') }}",
                     pitch: -2,
                     yaw: 0,
                     northOffset: 12,
@@ -2092,7 +2092,9 @@
 
                     routeStartSelect.innerHTML = options;
                     routeTargetSelect.innerHTML = options;
-                    routeStartSelect.value = routeStartScene;
+                    // Scene saat ini belum tentu punya posisi di minimap; jika
+                    // tidak ada, fallback ke titik awal bawaan agar select valid.
+                    routeStartSelect.value = minimapPositions[routeStartScene] ? routeStartScene : firstScene;
                 };
 
                 const clearRoute = function (keepPanel) {
@@ -2101,9 +2103,9 @@
                     minimapCanvas.querySelectorAll('.schoolmap-route-pin').forEach((pin) => pin.remove());
                     routeResult.hidden = true;
                     routeSteps.innerHTML = '';
-                    routeNote.hidden = !keepPanel;
 
                     if (! keepPanel) {
+                        routeNote.hidden = true;
                         routePanel.hidden = true;
                         routeOpenButton.setAttribute('aria-pressed', 'false');
                     }
@@ -2152,6 +2154,15 @@
                         return;
                     }
 
+                    if (startId === targetId) {
+                        routeSummary.textContent = 'Titik awal dan tujuan sama.';
+                        routeSteps.innerHTML = '';
+                        routeResult.hidden = false;
+                        routeNote.hidden = true;
+
+                        return;
+                    }
+
                     const path = findRoute(startId, targetId);
 
                     if (! path) {
@@ -2187,7 +2198,7 @@
 
                     if (minimap.classList.contains('is-expanded')) {
                         fitWholeMap();
-                    } else if (isFollowingUser) {
+                    } else if (isFollowingUser && minimapPositions[targetId]) {
                         minimapFocus = [minimapPositions[targetId][1], minimapPositions[targetId][0]];
                         drawMinimap();
                     }
@@ -2219,6 +2230,7 @@
                     viewer.loadScene(startId, target.pitch, target.yaw, viewer.getHfov());
                     renderMinimap(startId);
                     renderBackButton();
+                    syncRouteStep(startId);
                 };
 
                 routeOpenButton.addEventListener('click', function () {
@@ -2247,14 +2259,25 @@
                 });
                 document.getElementById('schoolmap-route-teleport').addEventListener('click', teleportToRouteStart);
 
-                routeTargetSelect.addEventListener('change', function () {
+                const updateRouteHint = function () {
+                    const startId = routeStartSelect.value;
                     const targetId = routeTargetSelect.value;
-                    const path = findRoute(routeStartSelect.value, targetId);
+
+                    if (startId === targetId) {
+                        routeStartHint.textContent = 'Titik awal dan tujuan sama — pilih tujuan yang berbeda.';
+
+                        return;
+                    }
+
+                    const path = findRoute(startId, targetId);
 
                     routeStartHint.textContent = path && path.length > 1
                         ? 'Perkiraan ' + (path.length - 1) + ' langkah lewat ' + (path.length - 2) + ' titik perantara.'
                         : '';
-                });
+                };
+
+                routeTargetSelect.addEventListener('change', updateRouteHint);
+                routeStartSelect.addEventListener('change', updateRouteHint);
 
                 // === Pemilih titik awal (starting point) ===
                 const startpointWrap = document.getElementById('schoolmap-startpoint-wrap');
@@ -2302,12 +2325,14 @@
                     viewer.loadScene(sceneId, target.pitch, target.yaw, viewer.getHfov());
                     renderMinimap(sceneId);
                     renderBackButton();
+                    syncRouteStep(sceneId);
                     closeStartpointMenu();
                 });
 
                 document.addEventListener('keydown', function (event) {
                     if (event.key === 'Escape' && ! startpointMenu.hidden) {
                         closeStartpointMenu();
+                        event.stopImmediatePropagation();
                     }
                 });
 
@@ -2379,6 +2404,13 @@
 
                     floorButtons.forEach((button) => {
                         button.setAttribute('aria-pressed', String(button.dataset.schoolmapFloor === floor));
+                    });
+
+                    // Rute hanya berlaku untuk denah lantai 1; sembunyikan saat
+                    // pindah ke denah lantai 2 supaya koordinatnya tidak salah.
+                    routeSvg.style.display = isFloorOne ? '' : 'none';
+                    minimapCanvas.querySelectorAll('.schoolmap-route-pin').forEach((pin) => {
+                        pin.style.display = isFloorOne ? '' : 'none';
                     });
 
                     minimapImage.src = isFloorOne ? minimapImage.dataset.floorOneSrc : minimapImage.dataset.floorTwoSrc;
@@ -2534,6 +2566,8 @@
 
                         viewer.loadScene(previousSceneId, target.pitch, target.yaw, viewer.getHfov());
                         renderBackButton();
+                        syncRouteStep(previousSceneId);
+                        routeStartScene = previousSceneId;
                     });
                 }
 
