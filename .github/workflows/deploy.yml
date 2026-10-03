@@ -45,25 +45,24 @@ jobs:
           key: ${{ secrets.SSH_KEY }}
           port: ${{ secrets.PORT }}
           script: |
+            export PATH=$PATH:/usr/local/bin:/usr/bin:/bin
             cd ${{ secrets.TARGET_DIR }}
 
-            # Mode maintenance
             php artisan down || true
-
-            # Tarik kode terbaru
             git pull origin main
 
-            # Install dependensi produksi tanpa dev-tools
-            composer install --no-dev --optimize-autoloader --no-interaction
+            # Panggil composer dengan PATH yang sudah diperbarui
+            if command -v composer &> /dev/null; then
+                composer install --no-dev --optimize-autoloader --no-interaction
+            elif [ -f "composer.phar" ]; then
+                php composer.phar install --no-dev --optimize-autoloader --no-interaction
+            else
+                /usr/local/bin/composer install --no-dev --optimize-autoloader --no-interaction
+            fi
 
-            # Jalankan migrasi database
             php artisan migrate --force
-
-            # Optimalkan cache Laravel
             php artisan config:cache
             php artisan route:cache
             php artisan view:cache
             php artisan event:cache
-
-            # Matikan mode maintenance
             php artisan up
