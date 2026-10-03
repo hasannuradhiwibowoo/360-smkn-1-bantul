@@ -108,6 +108,56 @@ class AdminJoinUsEditableTest extends TestCase
     }
 
     /**
+     * Halaman /lainnya/organisasi memakai sumber data yang sama dengan kartu
+     * organisasi di Join Us. Editan admin harus tampil di kedua halaman.
+     */
+    public function test_perubahan_organisasi_dari_admin_tampil_di_halaman_organisasi(): void
+    {
+        $this->seed();
+
+        $organization = Organization::query()->active()->ordered()->firstOrFail();
+
+        $this->actingAs($this->admin())
+            ->put(route('admin.organizations.update', $organization), [
+                'name' => 'Organisasi Halaman Sendiri',
+                'abbreviation' => 'OHS',
+                'badge' => 'Label Halaman',
+                'icon' => 'rocket',
+                'description' => 'Deskripsi untuk halaman organisasi.',
+                'points' => "Poin halaman satu\nPoin halaman dua",
+                'status' => Organization::STATUS_ACTIVE,
+                'sort_order' => 1,
+            ])
+            ->assertRedirect(route('admin.organizations.index'));
+
+        $this->get(route('lainnya.organisasi'))
+            ->assertOk()
+            ->assertSee('Organisasi Halaman Sendiri')
+            ->assertSee('Label Halaman')
+            ->assertSee('Deskripsi untuk halaman organisasi.')
+            ->assertSee('Poin halaman satu')
+            ->assertSee('Poin halaman dua');
+    }
+
+    public function test_halaman_organisasi_menyembunyikan_organisasi_nonaktif(): void
+    {
+        $this->seed();
+
+        $organization = Organization::query()->active()->ordered()->firstOrFail();
+
+        $this->actingAs($this->admin())
+            ->put(route('admin.organizations.update', $organization), [
+                'name' => $organization->name,
+                'status' => Organization::STATUS_INACTIVE,
+            ])
+            ->assertRedirect(route('admin.organizations.index'));
+
+        $this->get(route('lainnya.organisasi'))
+            ->assertOk()
+            ->assertDontSee($organization->name);
+    }
+
+    /**
      * Database kosong tidak boleh membuat bagian organisasi hilang.
      *
      * Nilai config dipakai sebagai cadangan, jadi halaman tetap tampil seperti

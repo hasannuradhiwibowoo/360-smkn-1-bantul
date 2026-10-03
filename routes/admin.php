@@ -14,6 +14,7 @@ use App\Http\Controllers\Admin\PklPartnerController;
 use App\Http\Controllers\Admin\StudyProgramController;
 use App\Http\Controllers\Admin\SubjectController;
 use App\Http\Controllers\Admin\TeacherController;
+use App\Http\Controllers\Admin\TeachingFactoryController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -42,6 +43,7 @@ Route::resource('pkl-partners', PklPartnerController::class)->except('show');
 
 /* ----------------------------- Profil Sekolah ---------------------------- */
 Route::resource('facilities', FacilityController::class)->except('show');
+Route::resource('teaching-factories', TeachingFactoryController::class)->except('show');
 
 /*
  * Pencapaian hidup di dalam satu alumni, jadi route-nya bersarang. Penatagan
