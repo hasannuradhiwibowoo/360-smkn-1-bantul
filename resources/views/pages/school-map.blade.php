@@ -123,6 +123,7 @@
         #schoolmap-minimap-canvas img { display: block; width: 100%; height: 100%; }
         #schoolmap-minimap-marker {
             position: absolute;
+            z-index: 2;
             top: 94.8%;
             left: 63.6%;
             width: 13px;
@@ -140,6 +141,244 @@
         @keyframes minimap-pulse {
             0%, 100% { box-shadow: 0 0 0 3px rgba(22, 140, 255, 0.32), 0 0 12px 5px rgba(22, 140, 255, 0.9); }
             50% { box-shadow: 0 0 0 7px rgba(22, 140, 255, 0.12), 0 0 18px 8px rgba(22, 140, 255, 0.75); }
+        }
+
+        #schoolmap-minimap-route {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        #schoolmap-minimap-route polyline {
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            /* Lebar garis tetap dalam piksel layar walau viewBox minimap melar. */
+            vector-effect: non-scaling-stroke;
+        }
+
+        #schoolmap-minimap-route .schoolmap-route-casing { stroke: rgba(255, 255, 255, 0.92); stroke-width: 7px; }
+        #schoolmap-minimap-route .schoolmap-route-line { stroke: #1a73e8; stroke-width: 3.5px; }
+
+        .schoolmap-route-pin {
+            position: absolute;
+            z-index: 1;
+            width: 12px;
+            height: 12px;
+            border: 2px solid #fff;
+            border-radius: 50%;
+            background: #16a34a;
+            box-shadow: 0 1px 4px rgba(15, 23, 42, 0.4);
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+        }
+
+        .schoolmap-route-pin--target {
+            background: #dc2626;
+            animation: route-target-pulse 1.6s ease-out infinite;
+        }
+
+        @keyframes route-target-pulse {
+            0%, 100% { box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.30), 0 1px 4px rgba(15, 23, 42, 0.4); }
+            50% { box-shadow: 0 0 0 7px rgba(220, 38, 38, 0.10), 0 1px 4px rgba(15, 23, 42, 0.4); }
+        }
+
+        /* Pemilih titik awal tur (starting point). */
+        #schoolmap-startpoint-wrap {
+            position: fixed;
+            top: max(5.5rem, calc(env(safe-area-inset-top) + 5rem));
+            left: max(1rem, env(safe-area-inset-left));
+            z-index: 58;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 0.5rem;
+        }
+
+        #schoolmap-startpoint-toggle {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.55rem 1.1rem;
+            border: 1px solid rgba(255, 255, 255, 0.55);
+            border-radius: 9999px;
+            background: rgba(15, 23, 42, 0.35);
+            color: rgba(255, 255, 255, 0.92);
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.01em;
+            white-space: nowrap;
+            cursor: pointer;
+            backdrop-filter: blur(8px);
+            box-shadow: none;
+            transition: background 0.15s ease, transform 0.15s ease;
+        }
+
+        #schoolmap-startpoint-toggle:hover { background: rgba(15, 23, 42, 0.55); }
+        #schoolmap-startpoint-toggle:active { transform: scale(0.97); }
+        #schoolmap-startpoint-toggle:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.8); outline-offset: 2px; }
+
+        #schoolmap-startpoint-menu {
+            width: min(250px, calc(100vw - 2rem));
+            max-height: min(26rem, calc(100dvh - 13rem));
+            overflow-y: auto;
+            padding: 0.45rem;
+            border-radius: 1rem;
+            background: rgba(255, 255, 255, 0.97);
+            box-shadow: 0 14px 44px rgba(15, 23, 42, 0.35);
+            backdrop-filter: blur(8px);
+        }
+
+        .schoolmap-startpoint-item {
+            display: block;
+            width: 100%;
+            padding: 0.6rem 0.65rem;
+            border: 0;
+            border-radius: 0.6rem;
+            background: transparent;
+            color: #172033;
+            font-size: 0.82rem;
+            font-weight: 600;
+            line-height: 1.35;
+            text-align: left;
+            cursor: pointer;
+            transition: background 0.12s ease, color 0.12s ease;
+        }
+
+        .schoolmap-startpoint-item:hover { background: #eff6ff; color: #075985; }
+        .schoolmap-startpoint-item:focus-visible { outline: 2px solid #0284c7; outline-offset: -2px; }
+        .schoolmap-startpoint-item[aria-current="true"] { background: #0284c7; color: #fff; }
+
+        #schoolmap-route-panel {
+            position: fixed;
+            top: max(9rem, calc(env(safe-area-inset-top) + 8.5rem));
+            left: max(1rem, env(safe-area-inset-left));
+            z-index: 58;
+            display: flex;
+            width: min(320px, calc(100vw - 2rem));
+            max-height: calc(100dvh - 14rem);
+            flex-direction: column;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            border-radius: 1rem;
+            background: rgba(255, 255, 255, 0.97);
+            box-shadow: 0 14px 44px rgba(15, 23, 42, 0.32);
+            backdrop-filter: blur(10px);
+        }
+
+        #schoolmap-route-panel[hidden],
+        #schoolmap-route-panel [hidden] { display: none !important; }
+
+        #schoolmap-route-header {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.7rem 0.75rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .schoolmap-route-badge {
+            display: flex;
+            width: 2rem;
+            height: 2rem;
+            flex: none;
+            align-items: center;
+            justify-content: center;
+            border-radius: 9999px;
+            background: #0284c7;
+            color: #fff;
+        }
+
+        .schoolmap-route-heading { min-width: 0; flex: 1; }
+        .schoolmap-route-heading p { margin: 0; font-size: 0.82rem; font-weight: 700; color: #172033; }
+        .schoolmap-route-heading small { display: block; font-size: 0.66rem; line-height: 1.35; color: #64748b; }
+
+        #schoolmap-route-body { padding: 0.75rem; overflow-y: auto; }
+
+        .schoolmap-route-field {
+            display: block;
+            margin-bottom: 0.6rem;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: #334155;
+        }
+
+        .schoolmap-route-field select {
+            width: 100%;
+            margin-top: 0.25rem;
+            padding: 0.45rem 0.5rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 0.5rem;
+            background: #fff;
+            color: #172033;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .schoolmap-route-field select:focus-visible { outline: 2px solid #0284c7; outline-offset: 1px; }
+
+        .schoolmap-route-actions { display: flex; gap: 0.5rem; margin-top: 0.25rem; }
+
+        #schoolmap-route-note {
+            margin: 0.6rem 0 0;
+            padding: 0.5rem 0.6rem;
+            border-radius: 0.5rem;
+            background: #fef9c3;
+            color: #854d0e;
+            font-size: 0.72rem;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        #schoolmap-route-result { margin-top: 0.75rem; padding-top: 0.7rem; border-top: 1px solid #e2e8f0; }
+
+        #schoolmap-route-summary { margin: 0 0 0.5rem; font-size: 0.74rem; font-weight: 700; color: #075985; }
+
+        #schoolmap-route-steps { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.25rem; }
+
+        .schoolmap-route-step {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+            padding: 0.35rem 0.45rem;
+            border-radius: 0.5rem;
+            font-size: 0.74rem;
+            line-height: 1.35;
+            color: #334155;
+        }
+
+        .schoolmap-route-step-index {
+            display: flex;
+            width: 1.3rem;
+            height: 1.3rem;
+            flex: none;
+            align-items: center;
+            justify-content: center;
+            border-radius: 9999px;
+            background: #e2e8f0;
+            color: #475569;
+            font-size: 0.62rem;
+            font-weight: 700;
+        }
+
+        .schoolmap-route-step p { margin: 0.05rem 0 0; }
+        .schoolmap-route-step small { display: block; color: #64748b; font-size: 0.66rem; }
+        .schoolmap-route-step strong { color: #172033; }
+        .schoolmap-route-step.is-active { background: #eff6ff; }
+        .schoolmap-route-step.is-active strong { color: #075985; }
+        .schoolmap-route-step.is-active .schoolmap-route-step-index { background: #0284c7; color: #fff; }
+        .schoolmap-route-step.is-done { opacity: 0.55; }
+        .schoolmap-route-step.is-done .schoolmap-route-step-index { background: #16a34a; color: #fff; }
+
+        .schoolmap-route-go { width: 100%; margin-top: 0.75rem; justify-content: center; }
+
+        @media (max-width: 640px) {
+            #schoolmap-startpoint-wrap { top: max(4.75rem, calc(env(safe-area-inset-top) + 4.25rem)); }
+            #schoolmap-startpoint-toggle { padding: 0.45rem 0.9rem; font-size: 0.72rem; }
+            #schoolmap-startpoint-menu { width: min(230px, calc(100vw - 2rem)); }
+            #schoolmap-route-panel { top: max(8.25rem, calc(env(safe-area-inset-top) + 7.75rem)); width: min(300px, calc(100vw - 2rem)); }
         }
 
         #schoolmap-minimap-caption {
@@ -317,6 +556,9 @@
                 <button type="button" class="schoolmap-minimap-floor" data-schoolmap-floor="2" aria-pressed="false">Lt. 2</button>
             </div>
             <div id="schoolmap-minimap-controls" aria-label="Kontrol minimap">
+                <button type="button" class="schoolmap-minimap-button" id="schoolmap-route-open" aria-label="Panduan arah (rute)">
+                    <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Zm-10 10 10 5 10-5" /><path d="M2 17l10 5 10-5" /></svg>
+                </button>
                 <button type="button" class="schoolmap-minimap-button" id="schoolmap-minimap-zoom-out" aria-label="Perkecil peta">
                     <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14" /></svg>
                 </button>
@@ -341,11 +583,64 @@
                      data-floor-one-src="{{ asset('images/denah-lantai-1-360.png') }}"
                      data-floor-two-src="{{ asset('images/denah-lantai-2.svg') }}"
                      alt="Denah sekolah lantai 1 yang menjadi peta tur 360">
+                <svg id="schoolmap-minimap-route" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
                 <span id="schoolmap-minimap-marker" aria-label="Posisi pengguna"></span>
             </div>
         </div>
         <p id="schoolmap-minimap-caption" aria-live="polite">Gerbang Utama</p>
     </aside>
+
+    <div id="schoolmap-startpoint-wrap">
+        <button type="button" id="schoolmap-startpoint-toggle" aria-expanded="false" aria-controls="schoolmap-startpoint-menu">
+            Pilih Starting Point
+        </button>
+        <div id="schoolmap-startpoint-menu" role="listbox" aria-label="Daftar titik awal tur 360" hidden></div>
+    </div>
+
+    <section id="schoolmap-route-panel" aria-label="Panduan arah tur 360" hidden>
+        <header id="schoolmap-route-header">
+            <span class="schoolmap-route-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20m0-20 5 5-5 5" transform="rotate(-90 12 12)" /><circle cx="12" cy="12" r="10" /></svg>
+            </span>
+            <div class="schoolmap-route-heading">
+                <p>Panduan Arah</p>
+                <small>Pilih titik awal &amp; tujuan, garis biru muncul di minimap</small>
+            </div>
+            <button type="button" class="schoolmap-minimap-button" id="schoolmap-route-close" aria-label="Tutup panduan arah">
+                <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12" /></svg>
+            </button>
+        </header>
+
+        <div id="schoolmap-route-body">
+            <label class="schoolmap-route-field">
+                Titik awal
+                <select id="schoolmap-route-start"></select>
+                <small id="schoolmap-route-start-hint" style="display: block; margin-top: 0.25rem; font-size: 0.64rem; font-weight: 500; color: #64748b;"></small>
+            </label>
+
+            <label class="schoolmap-route-field">
+                Tujuan
+                <select id="schoolmap-route-target"></select>
+            </label>
+
+            <div class="schoolmap-route-actions">
+                <button type="button" id="schoolmap-route-go" class="btn btn-primary btn-sm" style="flex: 1; justify-content: center;">Tampilkan Rute</button>
+                <button type="button" id="schoolmap-route-clear" class="btn btn-outline btn-sm">Hapus</button>
+            </div>
+
+            <p id="schoolmap-route-note" hidden>
+                Rute digambar di minimap. Buka minimap lebih besar
+                (tombol perluas) untuk melihat garis dengan jelas.
+            </p>
+
+            <div id="schoolmap-route-result" hidden>
+                <p id="schoolmap-route-summary"></p>
+                <ol id="schoolmap-route-steps"></ol>
+                <button type="button" id="schoolmap-route-teleport" class="btn btn-primary btn-sm schoolmap-route-go">Mulai dari Titik Awal</button>
+            </div>
+        </div>
+    </section>
+
     <div id="schoolmap-floor-notice" role="status" aria-live="polite">
         Tampilan 360&deg; lantai 2 belum tersedia saat ini.
     </div>
@@ -1604,6 +1899,69 @@
                 tefatkj: [82.0, 38.0],
             };
 
+            /**
+             * Graf konektivitas antar scene, dibangun otomatis dari scenesConfig
+             * supaya rute selalu konsisten dengan hotspot navigasi yang ada.
+             */
+            const buildSceneGraph = function () {
+                const graph = {};
+
+                Object.keys(scenesConfig).forEach((sceneId) => {
+                    graph[sceneId] = [];
+                });
+
+                Object.entries(scenesConfig).forEach(([sceneId, scene]) => {
+                    scene.hotSpots.forEach((hotspot) => {
+                        if (hotspot.type !== 'scene' || ! graph[hotspot.sceneId]) {
+                            return;
+                        }
+
+                        if (! graph[sceneId].includes(hotspot.sceneId)) {
+                            graph[sceneId].push(hotspot.sceneId);
+                        }
+                    });
+                });
+
+                return graph;
+            };
+
+            const sceneGraph = buildSceneGraph();
+
+            /** BFS: rute dengan langkah paling sedikit dari start ke target. */
+            const findRoute = function (startId, targetId) {
+                if (startId === targetId) {
+                    return [startId];
+                }
+
+                const queue = [[startId]];
+                const visited = new Set([startId]);
+
+                while (queue.length) {
+                    const path = queue.shift();
+                    const last = path[path.length - 1];
+
+                    for (const neighbour of sceneGraph[last] || []) {
+                        if (neighbour === targetId) {
+                            return path.concat(neighbour);
+                        }
+
+                        if (! visited.has(neighbour)) {
+                            visited.add(neighbour);
+                            queue.push(path.concat(neighbour));
+                        }
+                    }
+                }
+
+                return null;
+            };
+
+            /** Ambil daftar scene yang punya posisi di minimap, urut abjad. */
+            const getRoutableScenes = function () {
+                return Object.keys(scenesConfig)
+                    .filter((sceneId) => Array.isArray(minimapPositions[sceneId]))
+                    .sort((a, b) => scenesConfig[a].title.localeCompare(scenesConfig[b].title, 'id'));
+            };
+
             function initViewer() {
                 if (typeof pannellum === 'undefined') {
                     setTimeout(initViewer, 100);
@@ -1712,6 +2070,252 @@
                 let minimapZoom = 1.8;
                 let minimapFocus = [minimapPosition[1], minimapPosition[0]];
                 let isFollowingUser = true;
+
+                // === Panduan arah (rute) ===
+                const routePanel = document.getElementById('schoolmap-route-panel');
+                const routeSvg = document.getElementById('schoolmap-minimap-route');
+                const routeStartSelect = document.getElementById('schoolmap-route-start');
+                const routeTargetSelect = document.getElementById('schoolmap-route-target');
+                const routeStartHint = document.getElementById('schoolmap-route-start-hint');
+                const routeNote = document.getElementById('schoolmap-route-note');
+                const routeResult = document.getElementById('schoolmap-route-result');
+                const routeSummary = document.getElementById('schoolmap-route-summary');
+                const routeSteps = document.getElementById('schoolmap-route-steps');
+                const routeOpenButton = document.getElementById('schoolmap-route-open');
+                let activeRoute = null;
+                let routeStartScene = firstScene;
+
+                const fillRouteSelects = function () {
+                    const options = getRoutableScenes().map((sceneId) =>
+                        '<option value="' + sceneId + '">' + scenesConfig[sceneId].title + '</option>'
+                    ).join('');
+
+                    routeStartSelect.innerHTML = options;
+                    routeTargetSelect.innerHTML = options;
+                    routeStartSelect.value = routeStartScene;
+                };
+
+                const clearRoute = function (keepPanel) {
+                    activeRoute = null;
+                    routeSvg.innerHTML = '';
+                    minimapCanvas.querySelectorAll('.schoolmap-route-pin').forEach((pin) => pin.remove());
+                    routeResult.hidden = true;
+                    routeSteps.innerHTML = '';
+                    routeNote.hidden = !keepPanel;
+
+                    if (! keepPanel) {
+                        routePanel.hidden = true;
+                        routeOpenButton.setAttribute('aria-pressed', 'false');
+                    }
+                };
+
+                /**
+                 * Gambar rute di minimap: garis biru (dengan casing putih agar
+                 * terbaca), pin hijau di titik awal, pin merah berdenyut di tujuan.
+                 */
+                const drawRouteOnMinimap = function (path) {
+                    const points = path
+                        .map((sceneId) => minimapPositions[sceneId])
+                        .filter(Array.isArray)
+                        .map((position) => position[1] + ',' + position[0]);
+
+                    routeSvg.innerHTML = '';
+                    minimapCanvas.querySelectorAll('.schoolmap-route-pin').forEach((pin) => pin.remove());
+
+                    if (points.length < 2) {
+                        return;
+                    }
+
+                    const origin = minimapPositions[path[0]];
+                    const destination = minimapPositions[path[path.length - 1]];
+                    const makePin = function (position, isTarget) {
+                        const pin = document.createElement('span');
+
+                        pin.className = 'schoolmap-route-pin' + (isTarget ? ' schoolmap-route-pin--target' : '');
+                        pin.style.top = position[0] + '%';
+                        pin.style.left = position[1] + '%';
+                        minimapCanvas.appendChild(pin);
+                    };
+
+                    routeSvg.innerHTML =
+                        '<polyline class="schoolmap-route-casing" points="' + points.join(' ') + '" />' +
+                        '<polyline class="schoolmap-route-line" points="' + points.join(' ') + '" />';
+                    makePin(origin, false);
+                    makePin(destination, true);
+                };
+
+                const showRoute = function () {
+                    const startId = routeStartSelect.value;
+                    const targetId = routeTargetSelect.value;
+
+                    if (! startId || ! targetId) {
+                        return;
+                    }
+
+                    const path = findRoute(startId, targetId);
+
+                    if (! path) {
+                        routeSummary.textContent = 'Rute tidak ditemukan.';
+                        routeSteps.innerHTML = '';
+                        routeResult.hidden = false;
+                        routeNote.hidden = true;
+
+                        return;
+                    }
+
+                    activeRoute = path;
+                    routeNote.hidden = false;
+                    routeResult.hidden = false;
+                    routeSummary.textContent = 'Rute: ' + scenesConfig[startId].title + ' \u2192 ' +
+                        scenesConfig[targetId].title + ' (' + (path.length - 1) + ' langkah)';
+                    routeSteps.innerHTML = path.map((sceneId, index) => {
+                        const isLast = index === path.length - 1;
+                        const label = isLast ? 'Sampai di tujuan' : 'Menuju';
+
+                        return '<li class="schoolmap-route-step" data-route-scene="' + sceneId + '">' +
+                            '<span class="schoolmap-route-step-index">' + (index + 1) + '</span>' +
+                            '<p><strong>' + (isLast ? '' : label + ' ') + scenesConfig[sceneId].title + '</strong>' +
+                            (isLast ? '' : '<small>lewat hotspot ke ' + scenesConfig[sceneId].title + '</small>') +
+                            '</p></li>';
+                    }).join('');
+
+                    drawRouteOnMinimap(path);
+
+                    if (selectedFloor === '2') {
+                        selectFloor('1');
+                    }
+
+                    if (minimap.classList.contains('is-expanded')) {
+                        fitWholeMap();
+                    } else if (isFollowingUser) {
+                        minimapFocus = [minimapPositions[targetId][1], minimapPositions[targetId][0]];
+                        drawMinimap();
+                    }
+                };
+
+                const syncRouteStep = function (sceneId) {
+                    if (! activeRoute) {
+                        return;
+                    }
+
+                    const index = activeRoute.indexOf(sceneId);
+
+                    routeSteps.querySelectorAll('.schoolmap-route-step').forEach((node, stepIndex) => {
+                        node.classList.toggle('is-done', index > -1 && stepIndex < index);
+                        node.classList.toggle('is-active', index > -1 && stepIndex === index);
+                    });
+                };
+
+                const teleportToRouteStart = function () {
+                    if (! activeRoute || ! activeRoute.length) {
+                        return;
+                    }
+
+                    const startId = activeRoute[0];
+                    const target = scenesConfig[startId];
+
+                    sceneHistory.length = 0;
+                    currentSceneId = startId;
+                    viewer.loadScene(startId, target.pitch, target.yaw, viewer.getHfov());
+                    renderMinimap(startId);
+                    renderBackButton();
+                };
+
+                routeOpenButton.addEventListener('click', function () {
+                    const willShow = routePanel.hidden;
+
+                    if (willShow) {
+                        fillRouteSelects();
+                        routePanel.hidden = false;
+                        routeNote.hidden = activeRoute !== null;
+                        routeOpenButton.setAttribute('aria-pressed', 'true');
+                    } else {
+                        routePanel.hidden = true;
+                        routeOpenButton.setAttribute('aria-pressed', 'false');
+                    }
+                });
+
+                document.getElementById('schoolmap-route-close').addEventListener('click', function () {
+                    routePanel.hidden = true;
+                    routeOpenButton.setAttribute('aria-pressed', 'false');
+                });
+
+                document.getElementById('schoolmap-route-go').addEventListener('click', showRoute);
+                document.getElementById('schoolmap-route-clear').addEventListener('click', function () {
+                    clearRoute(true);
+                    fillRouteSelects();
+                });
+                document.getElementById('schoolmap-route-teleport').addEventListener('click', teleportToRouteStart);
+
+                routeTargetSelect.addEventListener('change', function () {
+                    const targetId = routeTargetSelect.value;
+                    const path = findRoute(routeStartSelect.value, targetId);
+
+                    routeStartHint.textContent = path && path.length > 1
+                        ? 'Perkiraan ' + (path.length - 1) + ' langkah lewat ' + (path.length - 2) + ' titik perantara.'
+                        : '';
+                });
+
+                // === Pemilih titik awal (starting point) ===
+                const startpointWrap = document.getElementById('schoolmap-startpoint-wrap');
+                const startpointToggle = document.getElementById('schoolmap-startpoint-toggle');
+                const startpointMenu = document.getElementById('schoolmap-startpoint-menu');
+
+                const renderStartpointMenu = function () {
+                    startpointMenu.innerHTML = getRoutableScenes().map((sceneId) =>
+                        '<button type="button" class="schoolmap-startpoint-item" role="option" ' +
+                        'data-startpoint="' + sceneId + '" aria-current="' + (sceneId === routeStartScene) + '">' +
+                        scenesConfig[sceneId].title + '</button>'
+                    ).join('');
+                };
+
+                const closeStartpointMenu = function () {
+                    startpointMenu.hidden = true;
+                    startpointToggle.setAttribute('aria-expanded', 'false');
+                };
+
+                startpointToggle.addEventListener('click', function () {
+                    const willShow = startpointMenu.hidden;
+
+                    if (willShow) {
+                        renderStartpointMenu();
+                        startpointMenu.hidden = false;
+                        startpointToggle.setAttribute('aria-expanded', 'true');
+                    } else {
+                        closeStartpointMenu();
+                    }
+                });
+
+                startpointMenu.addEventListener('click', function (event) {
+                    const item = event.target.closest('[data-startpoint]');
+
+                    if (! item) {
+                        return;
+                    }
+
+                    const sceneId = item.dataset.startpoint;
+                    const target = scenesConfig[sceneId];
+
+                    routeStartScene = sceneId;
+                    currentSceneId = sceneId;
+                    sceneHistory.length = 0;
+                    viewer.loadScene(sceneId, target.pitch, target.yaw, viewer.getHfov());
+                    renderMinimap(sceneId);
+                    renderBackButton();
+                    closeStartpointMenu();
+                });
+
+                document.addEventListener('keydown', function (event) {
+                    if (event.key === 'Escape' && ! startpointMenu.hidden) {
+                        closeStartpointMenu();
+                    }
+                });
+
+                document.addEventListener('click', function (event) {
+                    if (! startpointMenu.hidden && ! startpointWrap.contains(event.target)) {
+                        closeStartpointMenu();
+                    }
+                });
 
                 const drawMinimap = function () {
                     if (! minimapImage.naturalWidth || ! minimapViewport.clientWidth || ! minimapViewport.clientHeight) {
@@ -1890,6 +2494,8 @@
                 viewer.on('load', function () {
                     renderBackButton();
                     renderMinimap(currentSceneId);
+                    syncRouteStep(currentSceneId);
+                    routeStartScene = currentSceneId;
                     onIdle(function () {
                         queueNeighbourScenes(currentSceneId);
                     });
@@ -1903,6 +2509,8 @@
 
                     renderBackButton();
                     renderMinimap(sceneId);
+                    syncRouteStep(sceneId);
+                    routeStartScene = sceneId;
                     onIdle(function () {
                         queueNeighbourScenes(sceneId);
                     });
