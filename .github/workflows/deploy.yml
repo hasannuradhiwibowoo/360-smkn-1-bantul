@@ -45,24 +45,28 @@ jobs:
           key: ${{ secrets.SSH_KEY }}
           port: ${{ secrets.PORT }}
           script: |
-            export PATH=$PATH:/usr/local/bin:/usr/bin:/bin
             cd ${{ secrets.TARGET_DIR }}
 
+            # Mode maintenance
             php artisan down || true
+
+            # Tarik kode terbaru dari GitHub
             git pull origin main
 
-            # Panggil composer dengan PATH yang sudah diperbarui
-            if command -v composer &> /dev/null; then
-                composer install --no-dev --optimize-autoloader --no-interaction
-            elif [ -f "composer.phar" ]; then
-                php composer.phar install --no-dev --optimize-autoloader --no-interaction
-            else
-                /usr/local/bin/composer install --no-dev --optimize-autoloader --no-interaction
+            # Unduh composer.phar otomatis jika belum ada di server
+            if [ ! -f "composer.phar" ]; then
+                curl -sS https://getcomposer.org/installer | php
             fi
 
+            # Eksekusi composer install via composer.phar
+            php composer.phar install --no-dev --optimize-autoloader --no-interaction
+
+            # Migrasi database & optimasi cache
             php artisan migrate --force
             php artisan config:cache
             php artisan route:cache
             php artisan view:cache
             php artisan event:cache
+
+            # Matikan mode maintenance
             php artisan up
