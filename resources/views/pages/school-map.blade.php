@@ -1,4 +1,4 @@
-@extends('layouts.app')
+﻿@extends('layouts.app')
 
 @section('title', 'School Map & 360 Virtual Tour | SMK Negeri 1 Bantul')
 @section('meta_description', 'Jelajahi denah dan ruang SMK Negeri 1 Bantul secara virtual dengan panorama 360 derajat interaktif.')
@@ -25,7 +25,7 @@
         #schoolmap-minimap {
             position: fixed;
             right: max(1rem, env(safe-area-inset-right));
-            /* Naik ke atas tombol AI mengambang (h-14 + pb-4/sm:pb-6 = ±80px). */
+            /* Naik ke atas tombol AI mengambang (h-14 + pb-4/sm:pb-6 = Â±80px). */
             bottom: calc(max(1rem, env(safe-area-inset-bottom)) + 5.5rem);
             z-index: 55;
             width: min(220px, 38vw);
@@ -317,11 +317,11 @@
                 <button type="button" class="schoolmap-minimap-floor" data-schoolmap-floor="2" aria-pressed="false">Lt. 2</button>
             </div>
             <div id="schoolmap-minimap-controls" aria-label="Kontrol minimap">
-                <button type="button" class="schoolmap-minimap-button" id="schoolmap-minimap-zoom-out" aria-label="Perkecil peta">−</button>
+                <button type="button" class="schoolmap-minimap-button" id="schoolmap-minimap-zoom-out" aria-label="Perkecil peta">âˆ’</button>
                 <button type="button" class="schoolmap-minimap-button" id="schoolmap-minimap-zoom-in" aria-label="Perbesar peta">+</button>
-                <button type="button" class="schoolmap-minimap-button" id="schoolmap-minimap-fit" aria-label="Tampilkan seluruh denah">▣</button>
-                <button type="button" class="schoolmap-minimap-button" id="schoolmap-minimap-follow" aria-label="Ikuti posisi pengguna">◎</button>
-                <button type="button" class="schoolmap-minimap-button" id="schoolmap-minimap-expand" aria-label="Perluas minimap" aria-expanded="false">⛶</button>
+                <button type="button" class="schoolmap-minimap-button" id="schoolmap-minimap-fit" aria-label="Tampilkan seluruh denah">â–£</button>
+                <button type="button" class="schoolmap-minimap-button" id="schoolmap-minimap-follow" aria-label="Ikuti posisi pengguna">â—Ž</button>
+                <button type="button" class="schoolmap-minimap-button" id="schoolmap-minimap-expand" aria-label="Perluas minimap" aria-expanded="false">â›¶</button>
             </div>
         </div>
         <div id="schoolmap-minimap-map" aria-label="Peta sekolah, terpusat pada posisi pengguna">
@@ -402,7 +402,8 @@
 
             /**
              * Ganti tampilan bawaan Pannellum: panah rata lantai untuk navigasi
-             * antar scene, dengan chip label yang muncul saat hover.
+             * antar scene, dengan chip label yang muncul saat hover. Scene tujuan
+             * ditandai di dataset untuk dipakai intersep klik di initViewer().
              */
             function createNavHotspot(hotSpotDiv, args) {
                 const arrow = document.createElement('span');
@@ -436,7 +437,7 @@
                             type: "scene",
                             text: "Depan Lobby",
                             sceneId: "depan-lobby",
-                            targetYaw: 180,
+                            targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
                         }
@@ -448,7 +449,7 @@
                     preview: "{{ asset('panoramas/preview/depan-lobby.jpg') }}",
                     pitch: -2,
                     yaw: 180,
-                    northOffset: 185,
+                    northOffset: 197,
                     hotSpots: [
                         {
                             pitch: -25.0,
@@ -456,7 +457,7 @@
                             type: "scene",
                             text: "Gerbang",
                             sceneId: "gerbang",
-                            targetYaw: 180,
+                            targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
                         },
@@ -466,7 +467,7 @@
                             type: "scene",
                             text: "Lobby",
                             sceneId: "lobby",
-                            targetYaw: 180,
+                            targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
                         }
@@ -478,7 +479,7 @@
                     preview: "{{ asset('panoramas/preview/lobby.jpg') }}",
                     pitch: -2,
                     yaw: 0,
-                    northOffset: 176,
+                    northOffset: 197,
                     hotSpots: [
                         {
                             pitch: -25.0,
@@ -486,7 +487,7 @@
                             type: "scene",
                             text: "Depan Lobby",
                             sceneId: "depan-lobby",
-                            targetYaw: 0,
+                            targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
                         },
@@ -496,7 +497,7 @@
                             type: "scene",
                             text: "Belakang Lobby",
                             sceneId: "belakang-lobby",
-                            targetYaw: 180,
+                            targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
                         }
@@ -508,7 +509,7 @@
                     preview: "{{ asset('panoramas/preview/belakang-lobby.jpg') }}",
                     pitch: -2,
                     yaw: 180,
-                    northOffset: 186,
+                    northOffset: 197,
                     hotSpots: [
                         {
                             pitch: -25.0,
@@ -516,7 +517,7 @@
                             type: "scene",
                             text: "Lobby",
                             sceneId: "lobby",
-                            targetYaw: 0,
+                            targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
                         },
@@ -526,7 +527,7 @@
                             type: "scene",
                             text: "Kiri Belakang Lobby",
                             sceneId: "kiri-belakang-lobby",
-                            targetYaw: 0,
+                            targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
                         },
@@ -536,7 +537,7 @@
                             type: "scene",
                             text: "Kanan Belakang Lobby",
                             sceneId: "kanan-belakang-lobby",
-                            targetYaw: 0,
+                            targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
                         },
@@ -546,7 +547,7 @@
                             type: "scene",
                             text: "Taman Selatan",
                             sceneId: "taman-selatan",
-                            targetYaw: 0,
+                            targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
                         }
@@ -558,7 +559,7 @@
                     preview: "{{ asset('panoramas/preview/kanan-belakang-lobby.jpg') }}",
                     pitch: -2,
                     yaw: 0,
-                    northOffset: 186,
+                    northOffset: 17,
                     hotSpots: [
                         {
                             pitch: -25.0,
@@ -566,7 +567,7 @@
                             type: "scene",
                             text: "Belakang Lobby",
                             sceneId: "belakang-lobby",
-                            targetYaw: 180,
+                            targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
                         },
@@ -576,7 +577,7 @@
                             type: "scene",
                             text: "KMcewcow",
                             sceneId: "kmcewcow",
-                            targetYaw: 270,
+                            targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
                         },
@@ -586,7 +587,7 @@
                             type: "scene",
                             text: "Lorong Timur Taman",
                             sceneId: "lorongtimurtaman",
-                            targetYaw: 180,
+                            targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
                         }
@@ -598,7 +599,7 @@
                     preview: "{{ asset('panoramas/preview/kmcwecwo.jpg') }}",
                     pitch: -2,
                     yaw: 0,
-                    northOffset: 186,
+                    northOffset: 217,
                     hotSpots: [
                         {
                             pitch: -25.0,
@@ -606,7 +607,7 @@
                             type: "scene",
                             text: "Kanan Belakang Lobby",
                             sceneId: "kanan-belakang-lobby",
-                            targetYaw: 264,
+                            targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
                         },
@@ -616,7 +617,7 @@
                             type: "scene",
                             text: "Pertigaan Lab IPA",
                             sceneId: "pertigaanlabipa",
-                            targetYaw: 18,
+                            targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
                         }
@@ -628,7 +629,7 @@
                     preview: "{{ asset('panoramas/preview/pertigaanlabipa.jpg') }}",
                     pitch: -2,
                     yaw: 0,
-                    northOffset: 186,
+                    northOffset: 47,
                     hotSpots: [
                         {
                             pitch: -25.0,
@@ -636,7 +637,7 @@
                             type: "scene",
                             text: "KMcewcow",
                             sceneId: "kmcewcow",
-                            targetYaw: 31,
+                            targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
                         },
@@ -646,7 +647,7 @@
                             type: "scene",
                             text: "Lab IPA",
                             sceneId: "labipa",
-                            targetYaw: 170,
+                            targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
                         },
@@ -656,7 +657,7 @@
                             type: "scene",
                             text: "Kanan Belakang Lobby",
                             sceneId: "kanan-belakang-lobby",
-                            targetYaw: 330,
+                            targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
                         }
@@ -668,7 +669,7 @@
                     preview: "{{ asset('panoramas/preview/labipa.jpg') }}",
                     pitch: -2,
                     yaw: 0,
-                    northOffset: 186,
+                    northOffset: 243,
                     hotSpots: [
                         {
                             pitch: -25.0,
@@ -676,7 +677,7 @@
                             type: "scene",
                             text: "Pertigaan Lab IPA",
                             sceneId: "pertigaanlabipa",
-                            targetYaw: 186,
+                            targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
                         },
@@ -686,7 +687,7 @@
                             type: "scene",
                             text: "Ruang Jahit",
                             sceneId: "ruangjahit",
-                            targetYaw: 6,
+                            targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
                         }
@@ -698,7 +699,7 @@
                     preview: "{{ asset('panoramas/preview/ruangjahit.jpg') }}",
                     pitch: -2,
                     yaw: 0,
-                    northOffset: 186,
+                    northOffset: 47,
                     hotSpots: [
                         {
                             pitch: -25.0,
@@ -706,7 +707,7 @@
                             type: "scene",
                             text: "Lab IPA",
                             sceneId: "labipa",
-                            targetYaw: 350,
+                            targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
                         },
@@ -716,7 +717,7 @@
                             type: "scene",
                             text: "Bank Bantul",
                             sceneId: "bankbantul",
-                            targetYaw: 186,
+                            targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
                         }
@@ -728,7 +729,7 @@
                     preview: "{{ asset('panoramas/preview/bankbantul.jpg') }}",
                     pitch: -2,
                     yaw: 0,
-                    northOffset: 186,
+                    northOffset: 53,
                     hotSpots: [
                         {
                             pitch: -25.0,
@@ -736,7 +737,7 @@
                             type: "scene",
                             text: "Ruang Jahit",
                             sceneId: "ruangjahit",
-                            targetYaw: 186,
+                            targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
                         },
@@ -746,7 +747,7 @@
                             type: "scene",
                             text: "Depan KOPSIS",
                             sceneId: "depankopsis",
-                            targetYaw: 270,
+                            targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
                         }
@@ -758,7 +759,7 @@
                     preview: "{{ asset('panoramas/preview/depankopsis.jpg') }}",
                     pitch: -2,
                     yaw: 0,
-                    northOffset: 186,
+                    northOffset: 64,
                     hotSpots: [
                         {
                             pitch: -25.0,
@@ -766,7 +767,7 @@
                             type: "scene",
                             text: "Masuk KOPSIS",
                             sceneId: "kopsis",
-                            targetYaw: 180,
+                            targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
                         },
@@ -776,7 +777,7 @@
                             type: "scene",
                             text: "Bank Mini",
                             sceneId: "bankbantul",
-                            targetYaw: 186,
+                            targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
                         }
@@ -788,7 +789,7 @@
                     preview: "{{ asset('panoramas/preview/kopsis.jpg') }}",
                     pitch: -2,
                     yaw: 0,
-                    northOffset: 186,
+                    northOffset: 269,
                     hotSpots: [
                         {
                             pitch: -25.0,
@@ -796,7 +797,7 @@
                             type: "scene",
                             text: "Depan KOPSIS",
                             sceneId: "depankopsis",
-                            targetYaw: 90,
+                            targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
                         }
@@ -808,7 +809,7 @@
                     preview: "{{ asset('panoramas/preview/lorongtimurtaman.jpg') }}",
                     pitch: -2,
                     yaw: 0,
-                    northOffset: 186,
+                    northOffset: 12,
                     hotSpots: [
                         {
                             pitch: -25.0,
@@ -816,7 +817,7 @@
                             type: "scene",
                             text: "Taman Timur",
                             sceneId: "taman-timur",
-                            targetYaw: 150,
+                            targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
                         },
@@ -826,7 +827,7 @@
                             type: "scene",
                             text: "Kanan Belakang Lobby",
                             sceneId: "kanan-belakang-lobby",
-                            targetYaw: 355,
+                            targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
                         },
@@ -836,7 +837,7 @@
                             type: "scene",
                             text: "Ruang Wijaya Kusuma",
                             sceneId: "ruangwijayakusuma",
-                            targetYaw: 90,
+                            targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
                         }
@@ -848,7 +849,7 @@
                     preview: "{{ asset('panoramas/preview/ruangwijayakusuma.jpg') }}",
                     pitch: -2,
                     yaw: 0,
-                    northOffset: 186,
+                    northOffset: 198,
                     hotSpots: [
                         {
                             pitch: -25.0,
@@ -856,7 +857,7 @@
                             type: "scene",
                             text: "Perpus 1",
                             sceneId: "perpus1",
-                            targetYaw: 270,
+                            targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
                         },
@@ -866,7 +867,7 @@
                             type: "scene",
                             text: "Lorong Timur Taman",
                             sceneId: "lorongtimurtaman",
-                            targetYaw: 90,
+                            targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
                         },
@@ -876,7 +877,7 @@
                             type: "scene",
                             text: "Aula Bawah",
                             sceneId: "aulabawah",
-                            targetYaw: 0,
+                            targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
                         }
@@ -888,7 +889,7 @@
                     preview: "{{ asset('panoramas/preview/perpus1.jpg') }}",
                     pitch: -2,
                     yaw: 0,
-                    northOffset: 186,
+                    northOffset: 198,
                     hotSpots: [
                         {
                             pitch: -25.0,
@@ -896,7 +897,7 @@
                             type: "scene",
                             text: "Taman Utara",
                             sceneId: "taman-utara",
-                            targetYaw: 0,
+                            targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
                         },
@@ -906,7 +907,7 @@
                             type: "scene",
                             text: "Ruang Wijaya Kusuma",
                             sceneId: "ruangwijayakusuma",
-                            targetYaw: 225,
+                            targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
                         },
@@ -916,7 +917,7 @@
                             type: "scene",
                             text: "Lorong UKS",
                             sceneId: "loronguks",
-                            targetYaw: 90,
+                            targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
                         }
@@ -928,7 +929,7 @@
                     preview: "{{ asset('panoramas/loronguks.jpg') }}",
                     pitch: -2,
                     yaw: 0,
-                    northOffset: 186,
+                    northOffset: 287,
                     hotSpots: [
                         {
                             pitch: -25.0,
@@ -936,7 +937,7 @@
                             type: "scene",
                             text: "Lab 17",
                             sceneId: "lab17",
-                            targetYaw: 0,
+                            targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
                         },
@@ -946,7 +947,7 @@
                             type: "scene",
                             text: "Perpus 1",
                             sceneId: "perpus1",
-                            targetYaw: 270,
+                            targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
                         },
@@ -956,7 +957,7 @@
                             type: "scene",
                             text: "Lab 9",
                             sceneId: "lab9",
-                            targetYaw: 180,
+                            targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
                         }
@@ -968,7 +969,7 @@
                     preview: "{{ asset('panoramas/preview/lab9.jpg') }}",
                     pitch: -2,
                     yaw: 0,
-                    northOffset: 186,
+                    northOffset: 12,
                     hotSpots: [
                         {
                             pitch: -25.0,
@@ -976,7 +977,7 @@
                             type: "scene",
                             text: "Lorong UKS",
                             sceneId: "loronguks",
-                            targetYaw: 0,
+                            targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
                         },
@@ -986,7 +987,7 @@
                             type: "scene",
                             text: "Lab 10 Belokan",
                             sceneId: "lab10-belokan",
-                            targetYaw: 90,
+                            targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
                         },
@@ -996,7 +997,7 @@
                             type: "scene",
                             text: "Lab 7-8",
                             sceneId: "lab7_8",
-                            targetYaw: 270,
+                            targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
                         }
@@ -1008,7 +1009,7 @@
                     preview: "{{ asset('panoramas/lab7_8.jpg') }}",
                     pitch: -2,
                     yaw: 0,
-                    northOffset: 186,
+                    northOffset: 192,
                     hotSpots: [
                         {
                             pitch: -25.0,
@@ -1016,7 +1017,7 @@
                             type: "scene",
                             text: "Lab 9",
                             sceneId: "lab9",
-                            targetYaw: 90,
+                            targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
                         },
@@ -1026,7 +1027,7 @@
                             type: "scene",
                             text: "Lab 6-7",
                             sceneId: "lab6_7",
-                            targetYaw: 180,
+                            targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
                         }
@@ -1038,7 +1039,7 @@
                     preview: "{{ asset('panoramas/lab6_7.jpg') }}",
                     pitch: -2,
                     yaw: 0,
-                    northOffset: 186,
+                    northOffset: 148,
                     hotSpots: [
                         {
                             pitch: -25.0,
@@ -1046,7 +1047,7 @@
                             type: "scene",
                             text: "Lab 7-8",
                             sceneId: "lab7_8",
-                            targetYaw: 0,
+                            targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
                         },
@@ -1056,7 +1057,7 @@
                             type: "scene",
                             text: "Aula Bawah",
                             sceneId: "aulabawah",
-                            targetYaw: 90,
+                            targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
                         }
@@ -1068,7 +1069,7 @@
                     preview: "{{ asset('panoramas/aulabawah.jpg') }}",
                     pitch: -2,
                     yaw: 0,
-                    northOffset: 186,
+                    northOffset: 268,
                     hotSpots: [
                         {
                             pitch: -25.0,
@@ -1076,7 +1077,7 @@
                             type: "scene",
                             text: "Lab 6-7",
                             sceneId: "lab6_7",
-                            targetYaw: 90,
+                            targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
                         },
@@ -1086,7 +1087,7 @@
                             type: "scene",
                             text: "Ruang Wijaya Kusuma",
                             sceneId: "ruangwijayakusuma",
-                            targetYaw: 0,
+                            targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
                         }
@@ -1098,7 +1099,7 @@
                     preview: "{{ asset('panoramas/lab10_belokan.jpg') }}",
                     pitch: -2,
                     yaw: 0,
-                    northOffset: 186,
+                    northOffset: 12,
                     hotSpots: [
                         {
                             pitch: -25.0,
@@ -1106,7 +1107,7 @@
                             type: "scene",
                             text: "Lab 9",
                             sceneId: "lab9",
-                            targetYaw: 270,
+                            targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
                         }
@@ -1118,7 +1119,7 @@
                     preview: "{{ asset('panoramas/preview/kiri-belakang-lobby.jpg') }}",
                     pitch: -2,
                     yaw: 0,
-                    northOffset: 186,
+                    northOffset: 17,
                     hotSpots: [
                         {
                             pitch: -25.0,
@@ -1126,7 +1127,7 @@
                             type: "scene",
                             text: "Belakang Lobby",
                             sceneId: "belakang-lobby",
-                            targetYaw: 180,
+                            targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
                         },
@@ -1136,7 +1137,7 @@
                             type: "scene",
                             text: "Area Lebih Jauh",
                             sceneId: "kiri-belakang-lobby-jauh",
-                            targetYaw: 90,
+                            targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
                         },
@@ -1146,7 +1147,7 @@
                             type: "scene",
                             text: "Belakang Lobby",
                             sceneId: "belakang-lobby",
-                            targetYaw: 180,
+                            targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
                         },
@@ -1156,7 +1157,7 @@
                             type: "scene",
                             text: "Lab 17",
                             sceneId: "lab17",
-                            targetYaw: 0,
+                            targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
                         }
@@ -1168,7 +1169,7 @@
                     preview: "{{ asset('panoramas/preview/lab14-lab16.jpg') }}",
                     pitch: -2,
                     yaw: 180,
-                    northOffset: 186,
+                    northOffset: 197,
                     hotSpots: [
                         {
                             pitch: -25.0,
@@ -1176,7 +1177,7 @@
                             type: "scene",
                             text: "Kiri Belakang Lobby (Jauh)",
                             sceneId: "kiri-belakang-lobby-jauh",
-                            targetYaw: 0,
+                            targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
                         },
@@ -1186,19 +1187,18 @@
                             type: "scene",
                             text: "Lab 16",
                             sceneId: "lab-16",
-                            targetYaw: 0,
+                            targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
                         }
                     ]
                 },
                 'lab-16': {
-                    title: 'Lab 16',
-                    image: "{{ asset('panoramas/optimized/lab13.jpg') }}",
+                    title: 'Lab 16',                    image: "{{ asset('panoramas/optimized/lab13.jpg') }}",
                     preview: "{{ asset('panoramas/preview/lab13.jpg') }}",
                     pitch: -2,
                     yaw: 0,
-                    northOffset: 186,
+                    northOffset: 197,
                     hotSpots: [
                         {
                             pitch: -25.0,
@@ -1206,7 +1206,7 @@
                             type: "scene",
                             text: "Depan Lab 16",
                             sceneId: "depan-lab-16",
-                            targetYaw: 180,
+                            targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
                         },
@@ -1216,7 +1216,7 @@
                             type: "scene",
                             text: "Tefat KJ",
                             sceneId: "tefatkj",
-                            targetYaw: 0,
+                            targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
                         }
@@ -1228,7 +1228,7 @@
                     preview: "{{ asset('panoramas/preview/tefatkj.jpg') }}",
                     pitch: -2,
                     yaw: 0,
-                    northOffset: 186,
+                    northOffset: 227,
                     hotSpots: [
                         {
                             pitch: -25.0,
@@ -1236,37 +1236,7 @@
                             type: "scene",
                             text: "Lab 16",
                             sceneId: "lab-16",
-                            targetYaw: 0,
-                            targetPitch: -2,
-                            cssClass: "tour-hotspot tour-hotspot--nav"
-                        }
-                    ]
-                },
-                'lab-17': {
-                    title: 'Lab 17',
-                    image: "{{ asset('panoramas/optimized/lab17.jpg') }}",
-                    preview: "{{ asset('panoramas/preview/lab17.jpg') }}",
-                    pitch: -2,
-                    yaw: 0,
-                    northOffset: 186,
-                    hotSpots: [
-                        {
-                            pitch: -25.0,
-                            yaw: 0.0,
-                            type: "scene",
-                            text: "Kiri Belakang Lobby",
-                            sceneId: "kiri-belakang-lobby",
-                            targetYaw: 0,
-                            targetPitch: -2,
-                            cssClass: "tour-hotspot tour-hotspot--nav"
-                        },
-                        {
-                            pitch: -25.0,
-                            yaw: 270.0,
-                            type: "scene",
-                            text: "Taman Barat",
-                            sceneId: "taman-barat",
-                            targetYaw: 0,
+                            targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
                         }
@@ -1278,7 +1248,7 @@
                     preview: "{{ asset('panoramas/preview/kiri-belakang-lobby-jauh.jpg') }}",
                     pitch: -2,
                     yaw: 90,
-                    northOffset: 186,
+                    northOffset: 197,
                     hotSpots: [
                         {
                             pitch: -25.0,
@@ -1286,7 +1256,7 @@
                             type: "scene",
                             text: "Kiri Belakang Lobby",
                             sceneId: "kiri-belakang-lobby",
-                            targetYaw: 0,
+                            targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
                         },
@@ -1296,7 +1266,7 @@
                             type: "scene",
                             text: "Depan Lab 16",
                             sceneId: "depan-lab-16",
-                            targetYaw: 180,
+                            targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
                         }
@@ -1308,7 +1278,7 @@
                     preview: "{{ asset('panoramas/preview/tamanselatan.jpg') }}",
                     pitch: -2,
                     yaw: 0,
-                    northOffset: 186,
+                    northOffset: 17,
                     hotSpots: [
                         {
                             pitch: -25.0,
@@ -1316,7 +1286,7 @@
                             type: "scene",
                             text: "Belakang Lobby",
                             sceneId: "belakang-lobby",
-                            targetYaw: 180,
+                            targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
                         },
@@ -1326,7 +1296,7 @@
                             type: "scene",
                             text: "Menuju Taman Barat",
                             sceneId: "taman-barat",
-                            targetYaw: 0,
+                            targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
                         },
@@ -1336,7 +1306,7 @@
                             type: "scene",
                             text: "Menuju Taman Timur",
                             sceneId: "taman-timur",
-                            targetYaw: 0,
+                            targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
                         }
@@ -1348,7 +1318,7 @@
                     preview: "{{ asset('panoramas/preview/tamanbarat.jpg') }}",
                     pitch: -2,
                     yaw: 0,
-                    northOffset: 186,
+                    northOffset: 147,
                     hotSpots: [
                         {
                             pitch: -25.0,
@@ -1356,7 +1326,7 @@
                             type: "scene",
                             text: "Kembali ke Taman Selatan",
                             sceneId: "taman-selatan",
-                            targetYaw: 0,
+                            targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
                         },
@@ -1366,7 +1336,7 @@
                             type: "scene",
                             text: "Menuju Taman Utara",
                             sceneId: "taman-utara",
-                            targetYaw: 0,
+                            targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
                         },
@@ -1376,7 +1346,7 @@
                             type: "scene",
                             text: "Lab 17",
                             sceneId: "lab17",
-                            targetYaw: 90,
+                            targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
                         }
@@ -1388,7 +1358,7 @@
                     preview: "{{ asset('panoramas/preview/lab17.jpg') }}",
                     pitch: -2,
                     yaw: 0,
-                    northOffset: 186,
+                    northOffset: 197,
                     hotSpots: [
                         {
                             pitch: -25.0,
@@ -1396,7 +1366,7 @@
                             type: "scene",
                             text: "Taman Barat",
                             sceneId: "taman-barat",
-                            targetYaw: 270,
+                            targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
                         },
@@ -1406,7 +1376,7 @@
                             type: "scene",
                             text: "Kiri Belakang Lobby",
                             sceneId: "kiri-belakang-lobby",
-                            targetYaw: 0,
+                            targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
                         },
@@ -1416,7 +1386,7 @@
                             type: "scene",
                             text: "Lorong UKS",
                             sceneId: "loronguks",
-                            targetYaw: 180,
+                            targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
                         }
@@ -1428,7 +1398,7 @@
                     preview: "{{ asset('panoramas/preview/tamantimur.jpg') }}",
                     pitch: -2,
                     yaw: 0,
-                    northOffset: 186,
+                    northOffset: 327,
                     hotSpots: [
                         {
                             pitch: -25.0,
@@ -1436,7 +1406,7 @@
                             type: "scene",
                             text: "Kembali ke Taman Selatan",
                             sceneId: "taman-selatan",
-                            targetYaw: 0,
+                            targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
                         },
@@ -1446,7 +1416,7 @@
                             type: "scene",
                             text: "Menuju Taman Utara",
                             sceneId: "taman-utara",
-                            targetYaw: 0,
+                            targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
                         },
@@ -1456,7 +1426,7 @@
                             type: "scene",
                             text: "Lorong Timur Taman",
                             sceneId: "lorongtimurtaman",
-                            targetYaw: 270,
+                            targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
                         }
@@ -1468,7 +1438,7 @@
                     preview: "{{ asset('panoramas/preview/tamanutara.jpg') }}",
                     pitch: -2,
                     yaw: 0,
-                    northOffset: 186,
+                    northOffset: 107,
                     hotSpots: [
                         {
                             pitch: -25.0,
@@ -1476,7 +1446,7 @@
                             type: "scene",
                             text: "Perpus 1",
                             sceneId: "perpus1",
-                            targetYaw: 180,
+                            targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
                         },
@@ -1486,7 +1456,7 @@
                             type: "scene",
                             text: "Menuju Taman Timur",
                             sceneId: "taman-timur",
-                            targetYaw: 0,
+                            targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
                         },
@@ -1496,7 +1466,7 @@
                             type: "scene",
                             text: "Menuju Taman Barat",
                             sceneId: "taman-barat",
-                            targetYaw: 0,
+                            targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
                         }
@@ -1563,7 +1533,8 @@
                             createTooltipFunc: createNavHotspot,
                             createTooltipArgs: {
                                 text: hotspot.text,
-                                yaw: hotspot.yaw
+                                yaw: hotspot.yaw,
+                                sceneId: hotspot.sceneId
                             }
                         }))
                     };
@@ -1578,10 +1549,16 @@
                         showControls: false,
                         mouseZoom: false,
                         compass: false,
-                        northOffset: 0
+                        northOffset: 107
                     },
                     scenes: scenes
                 });
+
+                // Arah hadap saat pindah scene dipertahankan lewat
+                // targetYaw: "sameAzimuth" pada tiap hotspot navigasi --
+                // fitur bawaan Pannellum yang memakai ulang heading kompas
+                // (yaw + northOffset scene asal - northOffset scene tujuan),
+                // jadi pengguna tidak perlu memutar ulang pano.
 
                 // Supaya perpindahan scene terasa instan, panorama scene tujuan
                 // dimuat diam-diam sebelum hotspot diklik, sehingga klik berikutnya
@@ -1750,7 +1727,7 @@
 
                     expandMinimapButton.setAttribute('aria-expanded', String(isExpanded));
                     expandMinimapButton.setAttribute('aria-label', isExpanded ? 'Kecilkan minimap' : 'Perluas minimap');
-                    expandMinimapButton.textContent = isExpanded ? '×' : '⛶';
+                    expandMinimapButton.textContent = isExpanded ? 'Ã—' : 'â›¶';
                     minimapBackdrop.style.display = isExpanded ? 'block' : 'none';
 
                     if (isExpanded) {
