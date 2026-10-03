@@ -99,11 +99,6 @@ class HomeController extends Controller
         ]);
     }
 
-    public function pklTerpercaya(): View
-    {
-        return view('pages.lainnya.pkl-terpercaya');
-    }
-
     public function sejarah(): View
     {
         return view('pages.profil.sejarah', [

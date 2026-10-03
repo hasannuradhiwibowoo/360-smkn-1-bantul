@@ -9,6 +9,7 @@
                 ['label' => 'Prestasi', 'icon' => 'trophy', 'route' => 'admin.achievements.index'],
                 ['label' => 'Download', 'icon' => 'download', 'route' => 'admin.downloads.index'],
                 ['label' => 'BLUD', 'icon' => 'briefcase', 'route' => 'admin.business-units.index'],
+                ['label' => 'PKL', 'icon' => 'briefcase', 'route' => 'admin.pkl-partners.index'],
                 [
                     'label' => 'Lulusan Terbaik',
                     'icon' => 'award',
