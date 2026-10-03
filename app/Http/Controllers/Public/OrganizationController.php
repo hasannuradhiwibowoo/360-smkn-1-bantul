@@ -10,8 +10,10 @@ class OrganizationController extends Controller
 {
     public function index(): View
     {
+        // Sumber yang sama dengan kartu organisasi di halaman Join Us, supaya
+        // editan dari admin.organizations langsung tampil di kedua tempat.
         return view('pages.lainnya.organisasi', [
-            'organizations' => SchoolContent::organizations(),
+            'organizations' => SchoolContent::joinUsOrganizations(),
         ]);
     }
 }

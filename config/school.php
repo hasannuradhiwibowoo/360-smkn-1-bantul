@@ -590,16 +590,6 @@ return [
         'Renang',
     ],
 
-    'organizations' => [
-        'MPK',
-        'Osis',
-        'Rohis',
-        'PKS',
-        'Dewan Tonti',
-        'Dewan Ambalan',
-        'PMR',
-    ],
-
     'join_us' => [
         'title' => 'Bergabung Bersama SKANSABA',
         'subtitle' => 'Informasi penerimaan peserta didik baru, persyaratan, dan alur pendaftaran SMK Negeri 1 Bantul.',

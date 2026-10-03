@@ -14,6 +14,11 @@
     };
     $errorId = $id.'-error';
     $describedBy = $field->help !== '' || $errors->has($field->name) ? $errorId : null;
+    // Beberapa jenis field berisi sekumpulan kontrol (checkbox/radio) yang
+    // tidak punya satu input pokok untuk ditunjuk `for`. Labelnya jadi span
+    // dan tiap kelompok diberi aria-labelledby, supaya tidak menunjuk id
+    // yang tidak pernah ada di halaman.
+    $isChoiceGroup = in_array($field->type, ['multiselect', 'checkbox-group', 'radio'], true);
 @endphp
 
 <div class="{{ $span }} {{ $field->type === 'checkbox' ? 'flex items-start gap-3' : '' }}">
@@ -35,12 +40,21 @@
             @enderror
         </div>
     @else
-        <label for="{{ $id }}" class="form-label">
-            {{ $field->label }}
-            @if ($field->required)
-                <span class="text-red-500" aria-hidden="true">*</span>
-            @endif
-        </label>
+        @if ($isChoiceGroup)
+            <span id="{{ $id }}-label" class="form-label">
+                {{ $field->label }}
+                @if ($field->required)
+                    <span class="text-red-500" aria-hidden="true">*</span>
+                @endif
+            </span>
+        @else
+            <label for="{{ $id }}" class="form-label">
+                {{ $field->label }}
+                @if ($field->required)
+                    <span class="text-red-500" aria-hidden="true">*</span>
+                @endif
+            </label>
+        @endif
 
         @switch($field->type)
             @case('textarea')
@@ -162,14 +176,36 @@
                 @break
 
             @case('multiselect')
-                <select id="{{ $id }}" name="{{ $field->name }}[]" multiple size="6"
-                        @if ($describedBy) aria-describedby="{{ $describedBy }}" @endif
-                        class="form-select">
-                    @foreach ($options as $key => $label)
-                        <option value="{{ $key }}" @selected(collect((array) old($field->name, $value))->contains((string) $key))>{{ $label }}</option>
-                    @endforeach
-                </select>
-                <p class="form-help">Tahan tombol Ctrl / Cmd untuk memilih lebih dari satu.</p>
+                {{-- Pilihan jamak dirender sebagai tombol yang bisa dinyalakan
+                     (chip), bukan <select multiple>. Memilih dengan Ctrl/Cmd
+                     praktis tidak bisa dilakukan lewat layar sentuh, dan
+                     daftar panjang di layar kecil mudah salah pilih. Nilainya
+                     tetap dikirim sebagai array "name[]", jadi validasi dan
+                     penyimpanan relasinya tidak berubah. --}}
+                @php
+                    $terpilih = collect((array) old($field->name, $value))
+                        ->map(fn ($item) => (string) $item);
+                @endphp
+
+                <div class="flex flex-wrap gap-2" role="group"
+                     aria-labelledby="{{ $id }}-label"
+                     @if ($describedBy) aria-describedby="{{ $describedBy }}" @endif>
+                    @forelse ($options as $key => $label)
+                        <label class="cursor-pointer">
+                            <input type="checkbox" name="{{ $field->name }}[]" value="{{ $key }}"
+                                   @checked($terpilih->contains((string) $key))
+                                   class="peer sr-only">
+                            <span class="inline-flex items-center rounded-full border border-slate-300 bg-white px-3.5 py-2 text-sm font-medium text-ink-muted transition-colors
+                                         hover:border-brand-300 hover:text-ink
+                                         peer-checked:border-brand-600 peer-checked:bg-brand-50 peer-checked:font-semibold peer-checked:text-brand-700
+                                         peer-focus-visible:ring-2 peer-focus-visible:ring-brand-600/40 peer-focus-visible:ring-offset-1">
+                                {{ $label }}
+                            </span>
+                        </label>
+                    @empty
+                        <p class="form-help">Belum ada opsi yang bisa dipilih.</p>
+                    @endforelse
+                </div>
                 @break
 
             @case('checkbox-group')
@@ -178,7 +214,8 @@
                      memperlakukannya dengan aturan validasi yang sama. --}}
                 @php $terpilih = collect((array) old($field->name, $value))->map(fn ($v) => (string) $v); @endphp
 
-                <div class="space-y-2" @if ($describedBy) aria-describedby="{{ $describedBy }}" @endif>
+                <div class="space-y-2" role="group" aria-labelledby="{{ $id }}-label"
+                     @if ($describedBy) aria-describedby="{{ $describedBy }}" @endif>
                     @forelse ($options as $key => $label)
                         <label class="flex items-center gap-2 text-sm text-ink">
                             <input type="checkbox" name="{{ $field->name }}[]" value="{{ $key }}"
@@ -195,7 +232,7 @@
             @case('radio')
                 {{-- Satu pilihan dari beberapa opsi. Nilainya satu string,
                      bukan array, jadi tidak perlu tanda [] pada name. --}}
-                <div class="space-y-2" role="radiogroup"
+                <div class="space-y-2" role="radiogroup" aria-labelledby="{{ $id }}-label"
                      @if ($describedBy) aria-describedby="{{ $describedBy }}" @endif>
                     @forelse ($options as $key => $label)
                         <label class="flex items-center gap-2 text-sm text-ink">

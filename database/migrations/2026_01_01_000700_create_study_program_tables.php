@@ -34,24 +34,10 @@ return new class extends Migration
             $table->unsignedSmallInteger('sort_order')->default(0);
             $table->timestamps();
         });
-
-        Schema::create('teaching_factories', function (Blueprint $table) {
-            $table->id();
-            $table->foreignId('study_program_id')->constrained()->cascadeOnDelete();
-            $table->string('partner_name');
-            $table->string('partner_logo')->nullable();
-            $table->text('description')->nullable();
-            $table->string('cooperation_type')->nullable();
-            $table->year('year')->nullable();
-            $table->string('website')->nullable();
-            $table->string('image')->nullable();
-            $table->timestamps();
-        });
     }
 
     public function down(): void
     {
-        Schema::dropIfExists('teaching_factories');
         Schema::dropIfExists('study_program_materials');
         Schema::dropIfExists('study_programs');
     }

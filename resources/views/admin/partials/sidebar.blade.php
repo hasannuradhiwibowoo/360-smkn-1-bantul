@@ -25,6 +25,7 @@
             'icon' => 'building',
             'items' => [
                 ['label' => 'Sarana Prasarana', 'icon' => 'cube', 'route' => 'admin.facilities.index'],
+                ['label' => 'Teaching Factory', 'icon' => 'sparkles', 'route' => 'admin.teaching-factories.index'],
             ],
         ],
         [

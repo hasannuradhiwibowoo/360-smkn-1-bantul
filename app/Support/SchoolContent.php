@@ -124,14 +124,6 @@ class SchoolContent
     }
 
     /**
-     * @return list<string>
-     */
-    public static function organizations(): array
-    {
-        return config('school.organizations', []);
-    }
-
-    /**
      * @return array<string, mixed>
      */
     public static function contact(): array
