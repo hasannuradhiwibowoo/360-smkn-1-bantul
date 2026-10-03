@@ -22,10 +22,11 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Install & Build Frontend Assets
-        run: |
-          npm ci
-          npm run build
+      - name: Install Frontend Dependencies
+        run: npm install
+
+      - name: Build Frontend Assets
+        run: npm run build
 
       - name: Install Composer Dependencies
         run: composer install --prefer-dist --no-progress --no-interaction --prefer-stable
@@ -43,24 +44,12 @@ jobs:
           port: ${{ secrets.PORT }}
           script: |
             cd ${{ secrets.TARGET_DIR }}
-
-            # Mode Maintenance
             php artisan down || true
-
-            # Pull update kode terbaru dari GitHub
             git pull origin main
-
-            # Install dependensi produksi Composer
             composer install --no-dev --optimize-autoloader --no-interaction
-
-            # Jalankan migrasi database
             php artisan migrate --force
-
-            # Optimalkan cache Laravel 13
             php artisan config:cache
             php artisan route:cache
             php artisan view:cache
             php artisan event:cache
-
-            # Matikan mode maintenance
             php artisan up
