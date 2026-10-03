@@ -10,8 +10,6 @@ jobs:
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
-        with:
-          submodules: false
 
       - name: Setup PHP 8.3
         uses: shivammathur/setup-php@v2
@@ -33,10 +31,32 @@ jobs:
       - name: Install Composer Dependencies
         run: composer install --prefer-dist --no-progress --no-interaction
 
+      - name: Upload Build Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: vite-build
+          path: public/build
+
   deploy:
     needs: build-and-test
     runs-on: ubuntu-latest
     steps:
+      - name: Download Build Artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: vite-build
+          path: public/build
+
+      - name: Transfer Build Assets to Webuzo
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.HOST }}
+          username: ${{ secrets.USERNAME }}
+          key: ${{ secrets.SSH_KEY }}
+          port: ${{ secrets.PORT }}
+          source: "public/build/*"
+          target: "${{ secrets.TARGET_DIR }}"
+
       - name: Deploy via SSH ke Server Webuzo
         uses: appleboy/ssh-action@v1.0.3
         with:
@@ -58,10 +78,10 @@ jobs:
                 curl -sS https://getcomposer.org/installer | php
             fi
 
-            # Eksekusi composer install via composer.phar
+            # Jalankan composer install
             php composer.phar install --no-dev --optimize-autoloader --no-interaction
 
-            # Migrasi database & optimasi cache
+            # Migrasi database & optimasi cache Laravel
             php artisan migrate --force
             php artisan config:cache
             php artisan route:cache
