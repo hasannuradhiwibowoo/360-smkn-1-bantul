@@ -58,6 +58,13 @@ class JoinUsProgramSeeder extends Seeder
                 $program->image = $data['image'];
             }
 
+            // Dokumentasi foto pakai perlakuan sama seperti `image`: hanya
+            // diisi kalau masih kosong, supaya foto yang diganti admin tidak
+            // tertimpa saat seeder dijalankan ulang.
+            if (blank($program->gallery) && filled($data['gallery'] ?? null)) {
+                $program->gallery = $data['gallery'];
+            }
+
             $program->save();
 
             $this->seedTeachers($program, $data['teachers']);
@@ -103,6 +110,13 @@ class JoinUsProgramSeeder extends Seeder
                 'name' => 'Rekayasa Perangkat Lunak',
                 'icon' => 'code',
                 'image' => 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=70',
+                // Pilot dokumentasi foto halaman jurusan (baru untuk RPL).
+                'gallery' => [
+                    'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=70',
+                    'https://images.unsplash.com/photo-1517180102446-f3ece451e9d8?auto=format&fit=crop&w=1200&q=70',
+                    'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=70',
+                    'https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1200&q=70',
+                ],
                 'description' => 'Fokus pada pembuatan software, aplikasi web, mobile app, UI/UX design, dan basis data modern.',
                 'what_is_learned' => [
                     'Pemrograman Web (HTML, CSS, JavaScript, Framework React/Laravel)',

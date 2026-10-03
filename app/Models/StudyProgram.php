@@ -8,11 +8,12 @@ use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 #[Fillable([
     'name', 'slug', 'short_name', 'description', 'what_is_learned',
-    'competencies', 'career_prospects', 'image', 'icon',
+    'competencies', 'career_prospects', 'image', 'gallery', 'icon',
     'accent_color', 'sort_order', 'is_active',
 ])]
 class StudyProgram extends Model
@@ -27,6 +28,7 @@ class StudyProgram extends Model
         'what_is_learned' => 'array',
         'competencies' => 'array',
         'career_prospects' => 'array',
+        'gallery' => 'array',
     ];
 
     public function getRouteKeyName(): string
@@ -76,6 +78,26 @@ class StudyProgram extends Model
     public function getLabelAttribute(): string
     {
         return $this->short_name ?: $this->name;
+    }
+
+    /**
+     * URL publik setiap foto dokumentasi halaman jurusan.
+     *
+     * Isi kolom `gallery` boleh berupa URL eksternal (http/https) atau path
+     * di disk `public`; keduanya dinormalkan di sini supaya view tidak perlu
+     * menyelesaikan URL sendiri.
+     *
+     * @return list<string>
+     */
+    public function galleryUrls(): array
+    {
+        return collect($this->gallery ?? [])
+            ->filter(fn ($path) => filled($path))
+            ->map(fn (string $path) => Str::startsWith($path, ['http://', 'https://', '//'])
+                ? $path
+                : Storage::disk('public')->url($path))
+            ->values()
+            ->all();
     }
 
     #[Scope]
