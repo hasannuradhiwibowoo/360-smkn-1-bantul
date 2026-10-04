@@ -681,7 +681,7 @@
                         Gerbang, Depan Lobby, Lobby, Belakang Lobby, Kanan Belakang Lobby, Kiri Belakang Lobby,
                         Kiri Belakang Lobby (Jauh), KMcewcow, Pertigaan Lab IPA, Lab IPA, Ruang Jahit, Bank Bantul,
                         KOPSIS, Depan KOPSIS, Lorong Timur Taman, Ruang Wijaya Kusuma, Depan Lab 16, Lab 16,
-                        Lab 17, Tefat KJ, Taman Selatan, Taman Barat, Taman Timur,
+                        Lab 17, TEFA TKJ, Ruang 28, Taman Selatan, Taman Barat, Taman Timur,
                         dan Taman Utara;
                         ruangan lain akan menyusul. Titik hotspot masih bisa berubah sewaktu-waktu.
                     </p>
@@ -1600,7 +1600,7 @@
                             pitch: -25.0,
                             yaw: -150.0,
                             type: "scene",
-                            text: "Tefat KJ",
+                            text: "TEFA TKJ",
                             sceneId: "tefatkj",
                             targetYaw: "sameAzimuth",
                             targetPitch: -2,
@@ -1609,7 +1609,7 @@
                     ]
                 },
                 tefatkj: {
-                    title: 'Tefat KJ',
+                    title: 'TEFA TKJ',
                     image: "{{ asset('panoramas/optimized/tefatkj.jpg') }}",
                     preview: "{{ asset('panoramas/preview/tefatkj.jpg') }}",
                     pitch: -2,
@@ -1622,6 +1622,36 @@
                             type: "scene",
                             text: "Lab 16",
                             sceneId: "lab-16",
+                            targetYaw: "sameAzimuth",
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            pitch: -25.0,
+                            yaw: 180.0,
+                            type: "scene",
+                            text: "Ruang 28",
+                            sceneId: "ruang28",
+                            targetYaw: "sameAzimuth",
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        }
+                    ]
+                },
+                ruang28: {
+                    title: 'Ruang 28',
+                    image: "{{ asset('panoramas/optimized/ruang28.jpg') }}",
+                    preview: "{{ asset('panoramas/preview/ruang28.jpg') }}",
+                    pitch: -2,
+                    yaw: 0,
+                    northOffset: 227,
+                    hotSpots: [
+                        {
+                            pitch: -25.0,
+                            yaw: 0.0,
+                            type: "scene",
+                            text: "TEFA TKJ",
+                            sceneId: "tefatkj",
                             targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
