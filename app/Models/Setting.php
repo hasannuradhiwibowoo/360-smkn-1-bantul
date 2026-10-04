@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\SettingGroupCache;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 
@@ -13,6 +14,21 @@ class Setting extends Model
     protected $casts = [
         'value' => 'string',
     ];
+
+    /**
+     * Setiap perubahan membatalkan memo grup supaya pembaca berikutnya
+     * (Setting::group) melihat nilai terbaru pada request yang sama.
+     */
+    protected static function booted(): void
+    {
+        static::saved(function (): void {
+            app(SettingGroupCache::class)->forget();
+        });
+
+        static::deleted(function (): void {
+            app(SettingGroupCache::class)->forget();
+        });
+    }
 
     /**
      * Ambil nilai setting, kembalikan null bila tidak ada.
@@ -38,14 +54,20 @@ class Setting extends Model
     /**
      * Semua setting pada satu grup, dikembalikan sebagai map key => value.
      *
+     * Hasilnya dimemoikan per request oleh SettingGroupCache: satu halaman
+     * publik sering membaca grup yang sama berkali-kali.
+     *
      * @return array<string, string|null>
      */
     public static function group(string $group): array
     {
-        return static::query()
-            ->where('group', $group)
-            ->pluck('value', 'key')
-            ->all();
+        return app(SettingGroupCache::class)->remember(
+            $group,
+            fn (): array => static::query()
+                ->where('group', $group)
+                ->pluck('value', 'key')
+                ->all(),
+        );
     }
 
     /**
@@ -59,5 +81,9 @@ class Setting extends Model
     public static function forget(string $key): void
     {
         static::query()->where('key', $key)->delete();
+
+        // delete() massal tidak memicu event model, jadi memo grup dibatalkan
+        // manual di sini.
+        app(SettingGroupCache::class)->forget();
     }
 }
