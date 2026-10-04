@@ -101,6 +101,7 @@ export function initAssistant() {
         input.style.height = 'auto';
         input.style.height = `${Math.min(input.scrollHeight, 112)}px`;
         input.style.overflowY = input.scrollHeight > 112 ? 'auto' : 'hidden';
+        input.style.paddingTop = input.scrollHeight > 112 ? '' : '0.375rem';
     };
 
     const appendUser = (text) => {
