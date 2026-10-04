@@ -29,7 +29,7 @@ class StudyProgramPageTest extends TestCase
             ->assertSee('Tentang Jurusan')
             ->assertSee('Materi yang Dipelajari')
             ->assertSee('Prospek Kerja')
-            ->assertSee('photo-1555066931-4365d14bab8c');
+            ->assertSee('jurusan/rekayasaperangkatlunak.jpg');
     }
 
     public function test_semua_jurusan_memakai_tampilan_baru(): void

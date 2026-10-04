@@ -20,6 +20,12 @@ class StudyProgram extends Model
 {
     use HasImage;
 
+    /**
+     * Folder foto jurusan langsung di dalam public/ (bukan disk `public`).
+     * Berkas di sini disajikan lewat asset() dan tidak disalin ke storage.
+     */
+    public const PUBLIC_PHOTO_DIRECTORY = 'jurusan';
+
     protected $casts = [
         'is_active' => 'boolean',
         'sort_order' => 'integer',
@@ -81,11 +87,29 @@ class StudyProgram extends Model
     }
 
     /**
+     * URL foto utama jurusan (kartu Join Us dan hero halaman jurusan).
+     *
+     * Foto jurusan disimpan langsung di public/jurusan dengan path `jurusan/…`,
+     * jadi di-resolve lewat asset() alih-alih disk `public`. URL eksternal dan
+     * path disk lain (mis. hasil unggahan admin) tetap mengikuti perilaku trait.
+     */
+    public function imageUrl(?string $column = 'image', ?string $fallback = null): string
+    {
+        $path = $column ? $this->getAttribute($column) : null;
+
+        if (! $path) {
+            return $this->fallbackImageUrl($fallback);
+        }
+
+        return $this->resolvePhotoUrl($path);
+    }
+
+    /**
      * URL publik setiap foto dokumentasi halaman jurusan.
      *
-     * Isi kolom `gallery` boleh berupa URL eksternal (http/https) atau path
-     * di disk `public`; keduanya dinormalkan di sini supaya view tidak perlu
-     * menyelesaikan URL sendiri.
+     * Isi kolom `gallery` boleh berupa URL eksternal (http/https), path di
+     * public/jurusan, atau path di disk `public`; semuanya dinormalkan di sini
+     * supaya view tidak perlu menyelesaikan URL sendiri.
      *
      * @return list<string>
      */
@@ -93,11 +117,25 @@ class StudyProgram extends Model
     {
         return collect($this->gallery ?? [])
             ->filter(fn ($path) => filled($path))
-            ->map(fn (string $path) => Str::startsWith($path, ['http://', 'https://', '//'])
-                ? $path
-                : Storage::disk('public')->url($path))
+            ->map(fn (string $path) => $this->resolvePhotoUrl($path))
             ->values()
             ->all();
+    }
+
+    /**
+     * Selesaikan satu nilai kolom foto menjadi URL yang bisa dipakai view.
+     */
+    private function resolvePhotoUrl(string $path): string
+    {
+        if (Str::startsWith($path, ['http://', 'https://', '//'])) {
+            return $path;
+        }
+
+        if (Str::startsWith($path, self::PUBLIC_PHOTO_DIRECTORY.'/')) {
+            return asset($path);
+        }
+
+        return Storage::disk('public')->url($path);
     }
 
     #[Scope]
