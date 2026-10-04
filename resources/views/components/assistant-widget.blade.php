@@ -136,7 +136,7 @@
 
             {{-- Kolom ketik --}}
             <form data-assistant-form class="shrink-0 border-t border-slate-200 bg-white px-3 py-3">
-                <div class="flex items-end gap-2 rounded-xl border border-slate-200 bg-surface-muted px-3 py-2 transition-colors focus-within:border-brand-500 focus-within:bg-white">
+                <div class="flex items-center gap-2 rounded-xl border border-slate-200 bg-surface-muted px-3 py-2 transition-colors focus-within:border-brand-500 focus-within:bg-white">
                     <label for="assistant-input" class="sr-only">Tulis pertanyaan</label>
                     <textarea id="assistant-input"
                               data-assistant-input
@@ -144,7 +144,7 @@
                               maxlength="{{ (int) config('assistant.limits.max_input_chars') }}"
                               placeholder="Tulis pertanyaanmu..."
                               autocomplete="off"
-                              class="max-h-28 min-h-6 flex-1 resize-none border-0 bg-transparent p-0 text-sm leading-6 text-ink placeholder:text-ink-subtle focus:outline-none"></textarea>
+                              class="max-h-28 min-h-9 flex-1 resize-none border-0 bg-transparent px-0 py-1.5 text-sm leading-6 text-ink placeholder:text-ink-subtle focus:outline-none"></textarea>
 
                     <button type="submit"
                             data-assistant-send
