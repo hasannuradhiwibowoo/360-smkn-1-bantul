@@ -662,38 +662,7 @@
         </div>
     </div>
 
-    {{-- Peringatan: halaman belum selesai --}}
-    <div id="schoolmap-warning"
-         class="fixed inset-0 z-[70] items-center justify-center p-4"
-         style="display: none;"
-         role="dialog" aria-modal="true" aria-labelledby="schoolmap-warning-title">
-        <div class="absolute inset-0 bg-ink/70 backdrop-blur-sm" data-warning-dismiss></div>
-
-        <div class="relative w-full max-w-md rounded-2xl bg-white p-6 shadow-card-hover">
-            <div class="flex items-start gap-4">
-                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-amber-100">
-                    <x-icon name="alert-triangle" class="h-6 w-6 text-amber-600" />
-                </span>
-                <div class="min-w-0">
-                    <h2 id="schoolmap-warning-title" class="text-base font-bold text-ink">Halaman Belum Selesai</h2>
-                    <p class="mt-1.5 text-sm leading-relaxed text-ink-muted">
-                        Tur 360&deg; School Map ini masih dalam tahap pengembangan. Saat ini baru tersedia area
-                        Gerbang, Depan Lobby, Lobby, Belakang Lobby, Kanan Belakang Lobby, Kiri Belakang Lobby,
-                        Kiri Belakang Lobby (Jauh), KMcewcow, Pertigaan Lab IPA, Lab IPA, Ruang Jahit, Bank Bantul,
-                        KOPSIS, Depan KOPSIS, Lorong Timur Taman, Ruang Wijaya Kusuma, Depan Lab 16, Lab 16,
-                        Lab 17, TEFA TKJ, Ruang 28, Taman Selatan, Taman Barat, Taman Timur,
-                        dan Taman Utara;
-                        ruangan lain akan menyusul. Titik hotspot masih bisa berubah sewaktu-waktu.
-                    </p>
-                </div>
-            </div>
-
-            <div class="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end sm:gap-3">
-                <a href="{{ route('beranda') }}" class="btn btn-outline btn-sm justify-center">Kembali ke Beranda</a>
-                <button type="button" data-warning-dismiss class="btn btn-primary btn-sm justify-center">Tetap Jelajahi</button>
-            </div>
-        </div>
-    </div>
+    {{-- Peringatan: halaman belum selesai (dihapus) --}}
 @endsection
 
 @push('scripts')
@@ -2681,25 +2650,7 @@
 
             const warning = document.getElementById('schoolmap-warning');
             if (warning) {
-                const openWarning = () => {
-                    warning.style.display = 'flex';
-                };
-
-                const closeWarning = () => {
-                    warning.style.display = 'none';
-                };
-
-                openWarning();
-
-                warning.querySelectorAll('[data-warning-dismiss]').forEach((el) => {
-                    el.addEventListener('click', closeWarning);
-                });
-
-                document.addEventListener('keydown', (e) => {
-                    if (e.key === 'Escape') {
-                        closeWarning();
-                    }
-                });
+                warning.remove();
             }
 
             // Minimap (z-55) berada di atas panel asisten (z-50), jadi saat
