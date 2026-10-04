@@ -7,8 +7,8 @@ use App\Models\Achievement;
 use App\Models\BusinessUnit;
 use App\Models\Facility;
 use App\Models\News;
-use App\Models\Subject;
 use App\Models\StudyProgram;
+use App\Models\Subject;
 use App\Models\Teacher;
 use App\Models\TeachingFactory;
 use App\Support\SchoolContent;
@@ -190,33 +190,16 @@ class HomeController extends Controller
         return view('pages.profil.struktur-organisasi');
     }
 
-    public function saranaPrasarana(Request $request): View
+    public function saranaPrasarana(): View
     {
-        $search = trim((string) $request->query('search', ''));
-        $category = trim((string) $request->query('category', ''));
-        $programId = $request->query('program');
-
-        // Cast ke ?int supaya query parameter "abc" tidak jadi error SQL di
-        // klausa whereHas.
-        $programId = is_numeric($programId) ? (int) $programId : null;
-
         $facilities = Facility::query()
             ->available()
             ->with('studyPrograms')
-            ->filtered($search, $category, $programId)
             ->ordered()
-            ->paginate(9)
-            ->withQueryString();
+            ->get();
 
         return view('pages.profil.sarana-prasarana', [
             'facilities' => $facilities,
-            'categories' => Facility::categoryList(),
-            'programs' => StudyProgram::query()->active()->ordered()->get(['id', 'name', 'short_name']),
-            'filters' => [
-                'search' => $search,
-                'category' => $category,
-                'program' => $programId,
-            ],
         ]);
     }
 
