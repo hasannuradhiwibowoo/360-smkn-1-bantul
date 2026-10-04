@@ -681,7 +681,7 @@
                         Gerbang, Depan Lobby, Lobby, Belakang Lobby, Kanan Belakang Lobby, Kiri Belakang Lobby,
                         Kiri Belakang Lobby (Jauh), KMcewcow, Pertigaan Lab IPA, Lab IPA, Ruang Jahit, Bank Bantul,
                         KOPSIS, Depan KOPSIS, Lorong Timur Taman, Ruang Wijaya Kusuma, Depan Lab 16, Lab 16,
-                        Lab 17, TEFA TKJ, Ruang 28, Taman Selatan, Taman Barat, Taman Timur,
+                        Lab 17, Lorong UKS, Perempatan UKS, TEFA TKJ, Ruang 28, Taman Selatan, Taman Barat, Taman Timur,
                         dan Taman Utara;
                         ruangan lain akan menyusul. Titik hotspot masih bisa berubah sewaktu-waktu.
                     </p>
@@ -1231,18 +1231,8 @@
                             pitch: -25.0,
                             yaw: -90.0,
                             type: "scene",
-                            text: "Lab 17",
-                            sceneId: "lab17",
-                            targetYaw: "sameAzimuth",
-                            targetPitch: -2,
-                            cssClass: "tour-hotspot tour-hotspot--nav"
-                        },
-                        {
-                            pitch: -25.0,
-                            yaw: -110.0,
-                            type: "scene",
-                            text: "Perpus 1",
-                            sceneId: "perpus1",
+                            text: "Perempatan UKS",
+                            sceneId: "perempatandepanuks",
                             targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
@@ -1253,6 +1243,46 @@
                             type: "scene",
                             text: "Lab 9",
                             sceneId: "lab9",
+                            targetYaw: "sameAzimuth",
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        }
+                    ]
+                },
+                perempatandepanuks: {
+                    title: 'Perempatan UKS',
+                    image: "{{ asset('panoramas/optimized/perempatandepanuks.jpg') }}",
+                    preview: "{{ asset('panoramas/preview/perempatandepanuks.jpg') }}",
+                    pitch: -2,
+                    yaw: 0,
+                    northOffset: 197,
+                    hotSpots: [
+                        {
+                            pitch: -25.0,
+                            yaw: 340.0,
+                            type: "scene",
+                            text: "Lorong UKS",
+                            sceneId: "loronguks",
+                            targetYaw: "sameAzimuth",
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            pitch: -25.0,
+                            yaw: 235.0,
+                            type: "scene",
+                            text: "Tefa TKJ",
+                            sceneId: "tefatkj",
+                            targetYaw: "sameAzimuth",
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            pitch: -25.0,
+                            yaw: 185.0,
+                            type: "scene",
+                            text: "Lab 17",
+                            sceneId: "lab17",
                             targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
@@ -1635,6 +1665,16 @@
                             targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            pitch: -25.0,
+                            yaw: 270.0,
+                            type: "scene",
+                            text: "Perempatan UKS",
+                            sceneId: "perempatandepanuks",
+                            targetYaw: "sameAzimuth",
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
                         }
                     ]
                 },
@@ -1648,7 +1688,7 @@
                     hotSpots: [
                         {
                             pitch: -25.0,
-                            yaw: 0.0,
+                            yaw: 180.0,
                             type: "scene",
                             text: "TEFA TKJ",
                             sceneId: "tefatkj",
@@ -1800,8 +1840,8 @@
                             pitch: -25.0,
                             yaw: 180.0,
                             type: "scene",
-                            text: "Lorong UKS",
-                            sceneId: "loronguks",
+                            text: "Perempatan UKS",
+                            sceneId: "perempatandepanuks",
                             targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
@@ -1912,6 +1952,7 @@
                 tanggaaula: [55.5, 82.8],
                 perpus1: [61.2, 60.4],
                 loronguks: [61.5, 35.1],
+                perempatandepanuks: [66.0, 35.1],
                 lab9: [52.6, 33.6],
                 lab7_8: [55.0, 58.5],
                 lab6_7: [55.0, 68.5],
