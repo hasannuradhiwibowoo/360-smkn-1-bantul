@@ -7,6 +7,7 @@ use App\Models\Achievement;
 use App\Models\BusinessUnit;
 use App\Models\Facility;
 use App\Models\News;
+use App\Models\Subject;
 use App\Models\StudyProgram;
 use App\Models\Teacher;
 use App\Models\TeachingFactory;
@@ -56,6 +57,75 @@ class HomeController extends Controller
             ->with('subject:id,name')
             ->get();
 
+        if ($teachers->isEmpty()) {
+            $teachers = collect([
+                [
+                    'name' => 'Murdiasih',
+                    'subject' => 'Bahasa Indonesia',
+                    'icon' => 'book',
+                    'photo' => 'guru-normada/Murdiasih_B.Indo.JPG',
+                    'position' => 'Guru Bahasa Indonesia',
+                    'description' => 'Mengampu mata pelajaran Bahasa Indonesia di SMK Negeri 1 Bantul.',
+                ],
+                [
+                    'name' => 'Tatik Wardayati, S.Pd.',
+                    'subject' => 'PJOK / Olahraga',
+                    'icon' => 'volleyball',
+                    'photo' => 'guru-normada/Tatik-Wardayati_PJOK.JPG',
+                    'position' => 'Guru PJOK',
+                    'description' => 'Mengampu mata pelajaran Pendidikan Jasmani, Olahraga, dan Kesehatan di SMK Negeri 1 Bantul.',
+                ],
+                [
+                    'name' => 'Wahyuni',
+                    'subject' => 'PPKn & Sejarah',
+                    'icon' => 'landmark',
+                    'photo' => 'guru-normada/Wahyuni_Sejarah.JPG',
+                    'position' => 'Guru Sejarah',
+                    'description' => 'Mengampu mata pelajaran Sejarah di SMK Negeri 1 Bantul.',
+                ],
+                [
+                    'name' => 'Widodo',
+                    'subject' => 'PPKn & Sejarah',
+                    'icon' => 'landmark',
+                    'photo' => 'guru-normada/Widodo_Pkn.JPG',
+                    'position' => 'Guru PPKn',
+                    'description' => 'Mengampu mata pelajaran Pendidikan Pancasila dan Kewarganegaraan di SMK Negeri 1 Bantul.',
+                ],
+                [
+                    'name' => 'Yanu Iswantara',
+                    'subject' => 'PJOK / Olahraga',
+                    'icon' => 'volleyball',
+                    'photo' => 'guru-normada/Yanu-Iswantara_PJOK.JPG',
+                    'position' => 'Guru PJOK',
+                    'description' => 'Mengampu mata pelajaran Pendidikan Jasmani, Olahraga, dan Kesehatan di SMK Negeri 1 Bantul.',
+                ],
+            ])->map(function (array $teacher): Teacher {
+                $model = Teacher::make($teacher);
+                $model->setRelation('subject', Subject::make([
+                    'name' => $teacher['subject'],
+                ]));
+
+                return $model;
+            });
+        }
+
+        $subjectChips = SchoolContent::joinUsSubjects($teachers);
+        if ($subjectChips === []) {
+            $subjectChips = $teachers
+                ->map(fn (Teacher $teacher): array => [
+                    'name' => $teacher->subject->name,
+                    'label' => $teacher->subject->name,
+                    'icon' => match ($teacher->subject->name) {
+                        'PJOK / Olahraga' => 'volleyball',
+                        'PPKn & Sejarah' => 'landmark',
+                        default => 'book',
+                    },
+                ])
+                ->unique('name')
+                ->values()
+                ->all();
+        }
+
         return view('pages.join-us', [
             'joinUs' => config('school.join_us'),
             'content' => $content,
@@ -80,7 +150,7 @@ class HomeController extends Controller
             // Chip filter mata pelajaran, dibaca dari tabel subjects. Dihitung
             // dari koleksi guru di atas supaya chip dan kartu tidak mungkin
             // berbeda sumber.
-            'subjectChips' => SchoolContent::joinUsSubjects($teachers),
+            'subjectChips' => $subjectChips,
         ]);
     }
 

@@ -11,8 +11,8 @@ use Illuminate\Database\Seeder;
 use Illuminate\Support\Str;
 
 /**
- * Mengisi data halaman Join Us dari hasil migrasi situs statis:
- * benefit, 7 organisasi siswa, dan 10 guru normada.
+ * Mengisi data halaman Join Us:
+ * benefit, 7 organisasi siswa, dan guru normada.
  *
  * Data jurusan dan guru kejuruan di-seed oleh JoinUsProgramSeeder, bukan di
  * sini, karena keduanya terikat pada baris study_programs yang sudah ada.
@@ -165,6 +165,19 @@ class JoinUsSeeder extends Seeder
     {
         $urutanMapel = array_keys(self::SUBJECT_CHIPS);
 
+        $namaGuruNormada = array_column($this->teachers(), 'name');
+        Teacher::query()
+            ->normada()
+            ->whereNotIn('name', $namaGuruNormada)
+            ->whereIn('name', [
+                'Drs. Suparman, M.Pd.', 'Sri Rahayu, S.Pd.',
+                'Hendra Kurniawan, S.Pd., M.Hum.', 'Dra. Tri Wahyuni, M.Pd.',
+                'Agus Setiawan, S.Pd.', 'H. Muhammad Arifin, S.Ag., M.Pd.I.',
+                'Drs. Bambang Sutrisno, M.Si.', 'Dewi Kartika, S.Pd., M.Sn.',
+                'Anisa Nurhayati, S.Pd.', 'David Pratama, S.Pd., M.Ed.',
+            ])
+            ->update(['is_active' => false]);
+
         foreach ($this->teachers() as $index => $teacher) {
             $subject = Subject::firstOrCreate(
                 ['slug' => Str::slug($teacher['subject'])],
@@ -232,74 +245,39 @@ class JoinUsSeeder extends Seeder
     {
         return [
             [
-                'photo' => 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=350&q=80',
+                'photo' => 'guru-normada/Murdiasih_B.Indo.JPG',
                 'subject' => 'Bahasa Indonesia',
-                'name' => 'Drs. Suparman, M.Pd.',
-                'position' => 'Guru Bahasa Indonesia — S2 Pendidikan Bahasa Indonesia, UNY',
-                'description' => 'Pengajar senior Bahasa Indonesia berdedikasi tinggi dengan fokus pada literasi, tata bahasa jurnalistik, dan apresiasi sastra Indonesia. Pengalaman mengajar 18 tahun.',
+                'name' => 'Murdiasih',
+                'position' => 'Guru Bahasa Indonesia',
+                'description' => 'Mengampu mata pelajaran Bahasa Indonesia di SMK Negeri 1 Bantul.',
             ],
             [
-                'photo' => 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=350&q=80',
-                'subject' => 'Bahasa Jawa',
-                'name' => 'Sri Rahayu, S.Pd.',
-                'position' => 'Guru Bahasa Jawa — S1 Pendidikan Bahasa Jawa, UNY',
-                'description' => 'Pengampu mata pelajaran Bahasa Jawa yang aktif melestarikan budaya lokal melalui pembelajaran sastra, tembang, dan pewayangan. Pengalaman mengajar 10 tahun.',
-            ],
-            [
-                'photo' => 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=350&q=80',
-                'subject' => 'Bahasa Inggris',
-                'name' => 'Hendra Kurniawan, S.Pd., M.Hum.',
-                'position' => 'Guru Bahasa Inggris — S2 Sastra Inggris, UGM',
-                'description' => 'Pengajar Bahasa Inggris dengan spesialisasi academic writing dan persiapan tes kemampuan bahasa untuk studi lanjut. Pengalaman mengajar 12 tahun.',
-            ],
-            [
-                'photo' => 'https://images.unsplash.com/photo-1531427186611-ecfd6d936c79?auto=format&fit=crop&w=350&q=80',
-                'subject' => 'Matematika',
-                'name' => 'Dra. Tri Wahyuni, M.Pd.',
-                'position' => 'Guru Matematika — S2 Pendidikan Matematika, UNY',
-                'description' => 'Pembimbing olimpiade matematika tingkat kabupaten dan provinsi dengan pendekatan pembelajaran logika terapan. Pengalaman mengajar 15 tahun.',
-            ],
-            [
-                'photo' => 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=350&q=80',
-                'subject' => 'PJOK / Olahraga',
-                'name' => 'Agus Setiawan, S.Pd.',
-                'position' => 'Guru PJOK — S1 Pendidikan Jasmani & Kesehatan, UNY',
-                'description' => 'Pelatih kegiatan olahraga sekolah dan pembina ekstrakurikuler yang mendorong gaya hidup sehat serta sportivitas siswa. Pengalaman mengajar 9 tahun.',
-            ],
-            [
-                'photo' => 'https://images.unsplash.com/photo-1552058544-f2b08422138a?auto=format&fit=crop&w=350&q=80',
-                'subject' => 'Pendidikan Agama',
-                'name' => 'H. Muhammad Arifin, S.Ag., M.Pd.I.',
-                'position' => 'Guru Pendidikan Agama Islam — S2 Pendidikan Islam, UIN Sunan Kalijaga',
-                'description' => 'Pembina kegiatan keagamaan sekolah dan pembimbing rohis dengan fokus pembinaan akhlak serta toleransi beragama. Pengalaman mengajar 14 tahun.',
-            ],
-            [
-                'photo' => 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=350&q=80',
+                'photo' => 'guru-normada/Wahyuni_Sejarah.JPG',
                 'subject' => 'PPKn & Sejarah',
-                'name' => 'Drs. Bambang Sutrisno, M.Si.',
-                'position' => 'Guru PPKn & Sejarah — S2 Ketahanan Nasional, UGM',
-                'description' => 'Pengajar PPKn dan Sejarah yang menekankan wawasan kebangsaan, berpikir kritis, serta pemahaman nilai-nilai Pancasila. Pengalaman mengajar 20 tahun.',
+                'name' => 'Wahyuni',
+                'position' => 'Guru Sejarah',
+                'description' => 'Mengampu mata pelajaran Sejarah di SMK Negeri 1 Bantul.',
             ],
             [
-                'photo' => 'https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=350&q=80',
-                'subject' => 'IPAS & Seni Budaya',
-                'name' => 'Dewi Kartika, S.Pd., M.Sn.',
-                'position' => 'Guru IPAS & Seni Budaya — S2 Seni Pertunjukan, ISI Yogyakarta',
-                'description' => 'Pengampu IPAS dan Seni Budaya yang aktif membina kegiatan seni pertunjukan dan pameran karya siswa. Pengalaman mengajar 11 tahun.',
+                'photo' => 'guru-normada/Tatik-Wardayati_PJOK.JPG',
+                'subject' => 'PJOK / Olahraga',
+                'name' => 'Tatik Wardayati, S.Pd.',
+                'position' => 'Guru PJOK',
+                'description' => 'Mengampu mata pelajaran Pendidikan Jasmani, Olahraga, dan Kesehatan di SMK Negeri 1 Bantul.',
             ],
             [
-                'photo' => 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=350&q=80',
-                'subject' => 'Bahasa Indonesia',
-                'name' => 'Anisa Nurhayati, S.Pd.',
-                'position' => 'Guru Bahasa Indonesia — S1 Pendidikan Bahasa & Sastra, UNY',
-                'description' => 'Pengajar Bahasa Indonesia dengan pendekatan kreatif melalui jurnalistik sekolah dan lomba menulis siswa. Pengalaman mengajar 7 tahun.',
+                'photo' => 'guru-normada/Yanu-Iswantara_PJOK.JPG',
+                'subject' => 'PJOK / Olahraga',
+                'name' => 'Yanu Iswantara',
+                'position' => 'Guru PJOK',
+                'description' => 'Mengampu mata pelajaran Pendidikan Jasmani, Olahraga, dan Kesehatan di SMK Negeri 1 Bantul.',
             ],
             [
-                'photo' => 'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=350&q=80',
-                'subject' => 'Bahasa Inggris',
-                'name' => 'David Pratama, S.Pd., M.Ed.',
-                'position' => 'Guru Bahasa Inggris — S2 TESOL, Monash University',
-                'description' => 'Pengajar Bahasa Inggris berlatar pendidikan internasional dengan fokus communicative English dan persiapan karier global. Pengalaman mengajar 8 tahun.',
+                'photo' => 'guru-normada/Widodo_Pkn.JPG',
+                'subject' => 'PPKn & Sejarah',
+                'name' => 'Widodo',
+                'position' => 'Guru PPKn',
+                'description' => 'Mengampu mata pelajaran Pendidikan Pancasila dan Kewarganegaraan di SMK Negeri 1 Bantul.',
             ],
         ];
     }

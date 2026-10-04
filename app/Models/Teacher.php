@@ -119,6 +119,10 @@ class Teacher extends Model
      */
     public function photoUrl(?string $fallback = null): string
     {
+        if (Str::startsWith((string) $this->photo, 'guru-normada/')) {
+            return asset($this->photo);
+        }
+
         return $this->imageUrl('photo', $fallback);
     }
 
