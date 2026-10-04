@@ -292,6 +292,18 @@ function initHeroVideo() {
 
     const poster = video.dataset.poster;
 
+    /* Lewati video bila user minta hemat data atau koneksinya lambat —
+       fallback image di belakangnya sudah cukup sebagai hero. */
+    const connection = navigator.connection ?? navigator.mozConnection ?? navigator.webkitConnection;
+    const slowConnection =
+        connection?.saveData === true ||
+        ['slow-2g', '2g'].includes(connection?.effectiveType ?? '');
+
+    if (slowConnection) {
+        video.remove();
+        return;
+    }
+
     /* Lazy load sumber video lewat IntersectionObserver */
     if (video.dataset.src && 'IntersectionObserver' in window) {
         const io = new IntersectionObserver(
