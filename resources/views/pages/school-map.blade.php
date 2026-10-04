@@ -1446,6 +1446,66 @@
                             targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            pitch: -25.0,
+                            yaw: 10.0,
+                            type: "scene",
+                            text: "Ruang 1",
+                            sceneId: "ruang1",
+                            targetYaw: "sameAzimuth",
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        }
+                    ]
+                },
+                ruang1: {
+                    title: 'Ruang 1',
+                    image: "{{ asset('panoramas/preview/ruang1.jpg') }}",
+                    preview: "{{ asset('panoramas/preview/ruang1.jpg') }}",
+                    pitch: -2,
+                    yaw: 0,
+                    northOffset: 186,
+                    hotSpots: [
+                        {
+                            pitch: -25.0,
+                            yaw: 180.0,
+                            type: "scene",
+                            text: "Tangga Ruang 1",
+                            sceneId: "tanggaruang1",
+                            targetYaw: "sameAzimuth",
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            pitch: -25.0,
+                            yaw: 0.0,
+                            type: "scene",
+                            text: "Ruang 2",
+                            sceneId: "ruang2",
+                            targetYaw: "sameAzimuth",
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        }
+                    ]
+                },
+                ruang2: {
+                    title: 'Ruang 2',
+                    image: "{{ asset('panoramas/preview/ruang2.jpg') }}",
+                    preview: "{{ asset('panoramas/preview/ruang2.jpg') }}",
+                    pitch: -2,
+                    yaw: 0,
+                    northOffset: 186,
+                    hotSpots: [
+                        {
+                            pitch: -25.0,
+                            yaw: 180.0,
+                            type: "scene",
+                            text: "Ruang 1",
+                            sceneId: "ruang1",
+                            targetYaw: "sameAzimuth",
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
                         }
                     ]
                 },
@@ -1909,6 +1969,8 @@
                 ruangwijayakusuma: [58.1, 82.8],
                 aulabawah: [52.8, 86.5],
                 tanggaruang1: [50.2, 82.8],
+                ruang1: [39.1, 82.8],
+                ruang2: [35.4, 82.8],
                 tanggaaula: [55.5, 82.8],
                 perpus1: [61.2, 60.4],
                 loronguks: [61.5, 35.1],

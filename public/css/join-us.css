@@ -1512,42 +1512,36 @@ body {
     transform: rotate(180deg);
 }
 
-/* Tinggi dianimasikan tanpa mengukur apa pun di JavaScript: baris grid
-   bergerak dari 0fr (tinggi nol) ke 1fr (tinggi alami).
-
-   Dua hal yang wajib ada, dan keduanya mudah terlewat:
-   1. `overflow: hidden` harus ada di ITEM grid (.normada-card-detail-inner),
-      bukan hanya di kontainernya. Overflow hidden membuat item jadi scroll
-      container, dan otomatis-minimum sebuah scroll container bernilai 0 —
-      itulah yang membuat baris 0fr benar-benar rata nol.
-   2. Item itu TIDAK BOLEH punya padding vertikal. Padding tidak bisa
-      dimampatkan, jadi padding-bottom 20px akan menahan baris di 20px
-      walaupun isinya sudah nol. Padding horizontal aman karena tidak
-      memengaruhi tinggi. Jarak bawah karena itu dipindah ke anak terakhir.
-
-   Di browser lama transisinya diabaikan, tapi 0fr tetap berarti tinggi nol —
-   jadi kartu tetap bisa dibuka, hanya tanpa animasi. */
+/* Panel mengambil tinggi akhirnya sekali saat dibuka; animasi hanya memakai
+   opacity dan transform agar tidak menghitung ulang layout tiap frame. */
 .normada-card-detail {
-    display: grid;
-    grid-template-rows: 0fr;
-    overflow: hidden;
-    transition: grid-template-rows 0.32s ease;
+    display: none;
 }
 
 .normada-card-detail-inner {
-    overflow: hidden;
-    min-height: 0;
     padding: 0 var(--space-5);
 }
 
-/* Jarak bawah detail. Ditaruh sebagai padding anak, bukan padding pembungkus,
-   supaya tidak menahan baris grid di atas nol. */
+/* Jarak bawah detail agar teks tetap punya ruang dari tepi kartu. */
 .normada-card-detail-inner > :last-child {
     padding-bottom: var(--space-5);
 }
 
 .normada-card.is-open .normada-card-detail {
-    grid-template-rows: 1fr;
+    display: block;
+    animation: normada-detail-enter 0.18s ease-out both;
+}
+
+@keyframes normada-detail-enter {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .normada-card-toggle:focus-visible,
