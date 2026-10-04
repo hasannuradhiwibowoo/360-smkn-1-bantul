@@ -49,7 +49,13 @@
             font-weight: 700;
         }
 
-        #schoolmap-minimap-controls { display: flex; width: 100%; align-items: center; justify-content: flex-end; gap: 0.25rem; }
+        #schoolmap-minimap-controls {
+            display: flex;
+            width: 100%;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.3rem;
+        }
         #schoolmap-minimap-floors { display: flex; align-items: center; gap: 0.2rem; }
         .schoolmap-minimap-floor {
             min-height: 1.8rem;
@@ -66,8 +72,8 @@
         .schoolmap-minimap-floor:focus-visible { outline: 2px solid #0284c7; outline-offset: 1px; }
         .schoolmap-minimap-button {
             display: inline-flex;
-            min-width: 1.8rem;
-            height: 1.8rem;
+            min-width: 1.95rem;
+            height: 1.95rem;
             padding: 0 0.35rem;
             align-items: center;
             justify-content: center;
@@ -290,27 +296,27 @@
             right: max(1rem, env(safe-area-inset-right));
             z-index: 58;
             display: inline-flex;
-            width: 3rem;
-            height: 3rem;
             align-items: center;
-            justify-content: center;
-            border: 1px solid rgba(255, 255, 255, 0.75);
+            gap: 0.4rem;
+            padding: 0.55rem 1.1rem;
+            border: 1px solid rgba(255, 255, 255, 0.55);
             border-radius: 9999px;
-            background: #fff;
-            color: #075985;
+            background: rgba(15, 23, 42, 0.35);
+            color: rgba(255, 255, 255, 0.92);
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.01em;
+            white-space: nowrap;
             cursor: pointer;
-            box-shadow: 0 10px 26px rgba(15, 23, 42, 0.35), 0 2px 6px rgba(15, 23, 42, 0.18);
-            transition: background 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+            backdrop-filter: blur(8px);
+            box-shadow: none;
+            transition: background 0.15s ease, transform 0.15s ease;
         }
 
-        #schoolmap-search-button:hover {
-            background: #eff6ff;
-            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.42), 0 2px 6px rgba(15, 23, 42, 0.2);
-        }
-
-        #schoolmap-search-button:active { transform: scale(0.95); }
-        #schoolmap-search-button:focus-visible { outline: 2px solid #0284c7; outline-offset: 2px; }
-        #schoolmap-search-button[aria-expanded="true"] { background: #0284c7; color: #fff; }
+        #schoolmap-search-button:hover { background: rgba(15, 23, 42, 0.55); }
+        #schoolmap-search-button:active { transform: scale(0.97); }
+        #schoolmap-search-button:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.8); outline-offset: 2px; }
+        #schoolmap-search-button[aria-expanded="true"] { background: rgba(2, 132, 199, 0.9); color: #fff; }
 
         #schoolmap-route-panel {
             position: fixed;
@@ -440,7 +446,7 @@
             #schoolmap-startpoint-wrap { top: max(4.75rem, calc(env(safe-area-inset-top) + 4.25rem)); }
             #schoolmap-startpoint-toggle { padding: 0.45rem 0.9rem; font-size: 0.72rem; }
             #schoolmap-startpoint-menu { width: min(230px, calc(100vw - 2rem)); }
-            #schoolmap-search-button { top: max(4.75rem, calc(env(safe-area-inset-top) + 4.25rem)); width: 2.75rem; height: 2.75rem; }
+            #schoolmap-search-button { top: max(4.75rem, calc(env(safe-area-inset-top) + 4.25rem)); padding: 0.45rem 0.9rem; font-size: 0.72rem; }
             #schoolmap-route-panel { top: max(8.25rem, calc(env(safe-area-inset-top) + 7.75rem)); width: min(300px, calc(100vw - 2rem)); }
         }
 
@@ -667,7 +673,8 @@
 
     <button type="button" id="schoolmap-search-button" aria-label="Cari rute lokasi"
             aria-controls="schoolmap-route-panel" aria-expanded="false" aria-pressed="false">
-        <x-icon name="search" class="h-5 w-5" />
+        <x-icon name="search" class="h-4 w-4" />
+        <span>Cari Rute</span>
     </button>
 
     <section id="schoolmap-route-panel" aria-label="Panduan arah tur 360" hidden>
@@ -735,38 +742,7 @@
         </div>
     </div>
 
-    {{-- Peringatan: halaman belum selesai --}}
-    <div id="schoolmap-warning"
-         class="fixed inset-0 z-[70] items-center justify-center p-4"
-         style="display: none;"
-         role="dialog" aria-modal="true" aria-labelledby="schoolmap-warning-title">
-        <div class="absolute inset-0 bg-ink/70 backdrop-blur-sm" data-warning-dismiss></div>
-
-        <div class="relative w-full max-w-md rounded-2xl bg-white p-6 shadow-card-hover">
-            <div class="flex items-start gap-4">
-                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-amber-100">
-                    <x-icon name="alert-triangle" class="h-6 w-6 text-amber-600" />
-                </span>
-                <div class="min-w-0">
-                    <h2 id="schoolmap-warning-title" class="text-base font-bold text-ink">Halaman Belum Selesai</h2>
-                    <p class="mt-1.5 text-sm leading-relaxed text-ink-muted">
-                        Tur 360&deg; School Map ini masih dalam tahap pengembangan. Saat ini baru tersedia area
-                        Gerbang, Depan Lobby, Lobby, Belakang Lobby, Kanan Belakang Lobby, Kiri Belakang Lobby,
-                        Kiri Belakang Lobby (Jauh), Kamar Mandi Cewe Cowo, Pertigaan Lab IPA, Lab IPA, Ruang Jahit, Bank Bantul,
-                        KOPSIS, Depan KOPSIS, Lorong Timur Taman, Ruang Wijaya Kusuma, Depan Lab 16, Lab 16,
-                        Lab 17, Lorong UKS, Perempatan UKS, TEFA TKJ, Ruang 28, Taman Selatan, Taman Barat, Taman Timur,
-                        dan Taman Utara;
-                        ruangan lain akan menyusul. Titik hotspot masih bisa berubah sewaktu-waktu.
-                    </p>
-                </div>
-            </div>
-
-            <div class="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end sm:gap-3">
-                <a href="{{ route('beranda') }}" class="btn btn-outline btn-sm justify-center">Kembali ke Beranda</a>
-                <button type="button" data-warning-dismiss class="btn btn-primary btn-sm justify-center">Tetap Jelajahi</button>
-            </div>
-        </div>
-    </div>
+    {{-- Peringatan: halaman belum selesai (dihapus) --}}
 @endsection
 
 @push('scripts')
@@ -2875,25 +2851,7 @@
 
             const warning = document.getElementById('schoolmap-warning');
             if (warning) {
-                const openWarning = () => {
-                    warning.style.display = 'flex';
-                };
-
-                const closeWarning = () => {
-                    warning.style.display = 'none';
-                };
-
-                openWarning();
-
-                warning.querySelectorAll('[data-warning-dismiss]').forEach((el) => {
-                    el.addEventListener('click', closeWarning);
-                });
-
-                document.addEventListener('keydown', (e) => {
-                    if (e.key === 'Escape') {
-                        closeWarning();
-                    }
-                });
+                warning.remove();
             }
 
             // Minimap (z-55) berada di atas panel asisten (z-50), jadi saat
