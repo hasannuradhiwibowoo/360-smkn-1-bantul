@@ -76,21 +76,6 @@ class SaranaPrasaranaTest extends TestCase
             ->assertSee('Data sarana dan prasarana belum tersedia.');
     }
 
-    /**
-     * Hasil filter yang kosong harus Distinguished dari "belum ada data" —
-     * keduanya menampilkan pesan berbeda supaya pengunjung tahu filternya
-     * yang perlu di-reset, bukan situsnya yang belum diisi.
-     */
-    public function test_filter_yang_tidak_kecocokan_punya_pesan_berbeda(): void
-    {
-        $this->facility(['name' => 'Lab Komputer']);
-
-        $this->get(route('profil.sarana-prasarana', ['search' => 'tidak ada yang seperti ini']))
-            ->assertOk()
-            ->assertSee('Tidak ditemukan fasilitas yang sesuai.')
-            ->assertDontSee('Data sarana dan prasarana belum tersedia.');
-    }
-
     public function test_fasilitas_tersedia_muncul_di_halaman_publik(): void
     {
         $this->facility(['name' => 'Lab Komputer']);
@@ -134,74 +119,6 @@ class SaranaPrasaranaTest extends TestCase
             ->get(route('admin.facilities.index'))
             ->assertOk()
             ->assertSee('Lapangan Basket');
-    }
-
-    public function test_pencarian_publik_menyaring_fasilitas(): void
-    {
-        $this->facility(['name' => 'Lab Komputer']);
-        $this->facility(['name' => 'Perpustakaan Sekolah', 'category' => 'Perpustakaan']);
-
-        $this->get(route('profil.sarana-prasarana', ['search' => 'Perpustakaan']))
-            ->assertOk()
-            ->assertSee('Perpustakaan Sekolah')
-            ->assertDontSee('Lab Komputer');
-    }
-
-    public function test_filter_kategori_publik_menyaring_fasilitas(): void
-    {
-        $this->facility(['name' => 'Lab Komputer', 'category' => 'Laboratorium']);
-        $this->facility(['name' => 'Perpustakaan Sekolah', 'category' => 'Perpustakaan']);
-
-        $this->get(route('profil.sarana-prasarana', ['category' => 'Perpustakaan']))
-            ->assertOk()
-            ->assertSee('Perpustakaan Sekolah')
-            ->assertDontSee('Lab Komputer');
-    }
-
-    /**
-     * Program keahlian menyaring lewat pivot, bukan lewat kolom teks.
-     *
-     * Satu laboratorium dipakai lebih dari satu jurusan, jadi filter inilah
-     * yang membuat prodi RPL bisa melihat lab yang dipakainya tanpa menyalin
-     * data facility per jurusan.
-     */
-    public function test_filter_program_keahlian_menyaring_lewat_pivot(): void
-    {
-        $rpl = $this->studyProgram('RPL');
-        $tkj = StudyProgram::query()->create([
-            'name' => 'Teknik Komputer dan Jaringan',
-            'short_name' => 'TKJ',
-        ]);
-
-        $shared = $this->facility(['name' => 'Lab Jaringan Bersama']);
-        $shared->studyPrograms()->sync([$rpl->id, $tkj->id]);
-
-        $rplOnly = $this->facility(['name' => 'Studio Animasi RPL']);
-        $rplOnly->studyPrograms()->sync([$rpl->id]);
-
-        $this->facility(['name' => 'Ruang Musik']);
-        $this->facility(['name' => 'Lapangan Utama']);
-
-        $this->get(route('profil.sarana-prasarana', ['program' => $rpl->id]))
-            ->assertOk()
-            ->assertSee('Lab Jaringan Bersama')
-            ->assertSee('Studio Animasi RPL')
-            ->assertDontSee('Lapangan Utama');
-    }
-
-    /**
-     * Program keahlian yang tidak dipakai fasilitas mana pun tidak boleh
-     * membuat halaman error — hanya boleh mengembalikan daftar kosong.
-     */
-    public function test_program_keahlian_tidak_dipakai_tidak_membuat_error(): void
-    {
-        $program = $this->studyProgram('DKV');
-
-        $this->facility(['name' => 'Lab Komputer']);
-
-        $this->get(route('profil.sarana-prasarana', ['program' => $program->id]))
-            ->assertOk()
-            ->assertDontSee('Lab Komputer');
     }
 
     /* ------------------------------------------------------------------ */

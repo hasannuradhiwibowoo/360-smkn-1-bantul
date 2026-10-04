@@ -49,7 +49,13 @@
             font-weight: 700;
         }
 
-        #schoolmap-minimap-controls { display: flex; width: 100%; align-items: center; justify-content: flex-end; gap: 0.25rem; }
+        #schoolmap-minimap-controls {
+            display: flex;
+            width: 100%;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.3rem;
+        }
         #schoolmap-minimap-floors { display: flex; align-items: center; gap: 0.2rem; }
         .schoolmap-minimap-floor {
             min-height: 1.8rem;
@@ -66,8 +72,8 @@
         .schoolmap-minimap-floor:focus-visible { outline: 2px solid #0284c7; outline-offset: 1px; }
         .schoolmap-minimap-button {
             display: inline-flex;
-            min-width: 1.8rem;
-            height: 1.8rem;
+            min-width: 1.95rem;
+            height: 1.95rem;
             padding: 0 0.35rem;
             align-items: center;
             justify-content: center;
@@ -231,6 +237,38 @@
             backdrop-filter: blur(8px);
         }
 
+        .schoolmap-startpoint-search {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.15rem 0.2rem 0.45rem;
+            color: #64748b;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        #schoolmap-startpoint-search-input {
+            width: 100%;
+            min-width: 0;
+            padding: 0.35rem 0.15rem;
+            border: 0;
+            background: transparent;
+            color: #172033;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        #schoolmap-startpoint-search-input:focus { outline: none; }
+        #schoolmap-startpoint-search-input:focus-visible { outline: 2px solid #0284c7; outline-offset: 2px; }
+        #schoolmap-startpoint-search-input::placeholder { color: #94a3b8; font-weight: 500; }
+
+        #schoolmap-startpoint-empty {
+            margin: 0;
+            padding: 0.6rem 0.65rem;
+            color: #64748b;
+            font-size: 0.76rem;
+            font-weight: 600;
+        }
+
         .schoolmap-startpoint-item {
             display: block;
             width: 100%;
@@ -251,10 +289,40 @@
         .schoolmap-startpoint-item:focus-visible { outline: 2px solid #0284c7; outline-offset: -2px; }
         .schoolmap-startpoint-item[aria-current="true"] { background: #0284c7; color: #fff; }
 
+        /* Tombol pencarian rute mengambang di kanan atas, di bawah navigasi. */
+        #schoolmap-search-button {
+            position: fixed;
+            top: max(5.5rem, calc(env(safe-area-inset-top) + 5rem));
+            right: max(1rem, env(safe-area-inset-right));
+            z-index: 58;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.55rem 1.1rem;
+            border: 1px solid rgba(255, 255, 255, 0.55);
+            border-radius: 9999px;
+            background: rgba(15, 23, 42, 0.35);
+            color: rgba(255, 255, 255, 0.92);
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.01em;
+            white-space: nowrap;
+            cursor: pointer;
+            backdrop-filter: blur(8px);
+            box-shadow: none;
+            transition: background 0.15s ease, transform 0.15s ease;
+        }
+
+        #schoolmap-search-button:hover { background: rgba(15, 23, 42, 0.55); }
+        #schoolmap-search-button:active { transform: scale(0.97); }
+        #schoolmap-search-button:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.8); outline-offset: 2px; }
+        #schoolmap-search-button[aria-expanded="true"] { background: rgba(2, 132, 199, 0.9); color: #fff; }
+
         #schoolmap-route-panel {
             position: fixed;
-            top: max(9rem, calc(env(safe-area-inset-top) + 8.5rem));
-            left: max(1rem, env(safe-area-inset-left));
+            top: max(9.5rem, calc(env(safe-area-inset-top) + 9rem));
+            right: max(1rem, env(safe-area-inset-right));
+            left: auto;
             z-index: 58;
             display: flex;
             width: min(320px, calc(100vw - 2rem));
@@ -378,6 +446,7 @@
             #schoolmap-startpoint-wrap { top: max(4.75rem, calc(env(safe-area-inset-top) + 4.25rem)); }
             #schoolmap-startpoint-toggle { padding: 0.45rem 0.9rem; font-size: 0.72rem; }
             #schoolmap-startpoint-menu { width: min(230px, calc(100vw - 2rem)); }
+            #schoolmap-search-button { top: max(4.75rem, calc(env(safe-area-inset-top) + 4.25rem)); padding: 0.45rem 0.9rem; font-size: 0.72rem; }
             #schoolmap-route-panel { top: max(8.25rem, calc(env(safe-area-inset-top) + 7.75rem)); width: min(300px, calc(100vw - 2rem)); }
         }
 
@@ -556,9 +625,6 @@
                 <button type="button" class="schoolmap-minimap-floor" data-schoolmap-floor="2" aria-pressed="false">Lt. 2</button>
             </div>
             <div id="schoolmap-minimap-controls" aria-label="Kontrol minimap">
-                <button type="button" class="schoolmap-minimap-button" id="schoolmap-route-open" aria-label="Panduan arah (rute)">
-                    <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Zm-10 10 10 5 10-5" /><path d="M2 17l10 5 10-5" /></svg>
-                </button>
                 <button type="button" class="schoolmap-minimap-button" id="schoolmap-minimap-zoom-out" aria-label="Perkecil peta">
                     <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14" /></svg>
                 </button>
@@ -594,16 +660,30 @@
         <button type="button" id="schoolmap-startpoint-toggle" aria-expanded="false" aria-controls="schoolmap-startpoint-menu">
             Pilih Starting Point
         </button>
-        <div id="schoolmap-startpoint-menu" role="listbox" aria-label="Daftar titik awal tur 360" hidden></div>
+        <div id="schoolmap-startpoint-menu" aria-label="Daftar titik awal tur 360" hidden>
+            <div class="schoolmap-startpoint-search">
+                <x-icon name="search" class="h-4 w-4 shrink-0" />
+                <input type="search" id="schoolmap-startpoint-search-input"
+                       placeholder="Cari lokasi..." aria-label="Cari titik awal" autocomplete="off">
+            </div>
+            <div id="schoolmap-startpoint-list" role="listbox" aria-label="Hasil pencarian titik awal"></div>
+            <p id="schoolmap-startpoint-empty" hidden>Lokasi tidak ditemukan.</p>
+        </div>
     </div>
+
+    <button type="button" id="schoolmap-search-button" aria-label="Cari rute lokasi"
+            aria-controls="schoolmap-route-panel" aria-expanded="false" aria-pressed="false">
+        <x-icon name="search" class="h-4 w-4" />
+        <span>Cari Rute</span>
+    </button>
 
     <section id="schoolmap-route-panel" aria-label="Panduan arah tur 360" hidden>
         <header id="schoolmap-route-header">
             <span class="schoolmap-route-badge" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20m0-20 5 5-5 5" transform="rotate(-90 12 12)" /><circle cx="12" cy="12" r="10" /></svg>
+                <x-icon name="search" class="h-4 w-4" />
             </span>
             <div class="schoolmap-route-heading">
-                <p>Panduan Arah</p>
+                <p>Cari Rute</p>
                 <small>Pilih titik awal &amp; tujuan, garis biru muncul di minimap</small>
             </div>
             <button type="button" class="schoolmap-minimap-button" id="schoolmap-route-close" aria-label="Tutup panduan arah">
@@ -869,7 +949,7 @@
                     ]
                 },
                 kmcewcow: {
-                    title: 'KMcewcow',
+                    title: 'Kamar Mandi Cewe Cowo',
                     image: "{{ asset('panoramas/optimized/kmcwecwo.jpg') }}",
                     preview: "{{ asset('panoramas/preview/kmcwecwo.jpg') }}",
                     pitch: -2,
@@ -900,7 +980,7 @@
                             pitch: -25.0,
                             yaw: 18.0,
                             type: "scene",
-                            text: "KMcewcow",
+                            text: "Kamar Mandi Cewe Cowo",
                             sceneId: "kmcewcow",
                             targetYaw: "sameAzimuth",
                             targetPitch: -2,
@@ -1200,18 +1280,8 @@
                             pitch: -25.0,
                             yaw: -90.0,
                             type: "scene",
-                            text: "Lab 17",
-                            sceneId: "lab17",
-                            targetYaw: "sameAzimuth",
-                            targetPitch: -2,
-                            cssClass: "tour-hotspot tour-hotspot--nav"
-                        },
-                        {
-                            pitch: -25.0,
-                            yaw: -110.0,
-                            type: "scene",
-                            text: "Perpus 1",
-                            sceneId: "perpus1",
+                            text: "Perempatan UKS",
+                            sceneId: "perempatandepanuks",
                             targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
@@ -1222,6 +1292,46 @@
                             type: "scene",
                             text: "Lab 9",
                             sceneId: "lab9",
+                            targetYaw: "sameAzimuth",
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        }
+                    ]
+                },
+                perempatandepanuks: {
+                    title: 'Perempatan UKS',
+                    image: "{{ asset('panoramas/optimized/perempatandepanuks.jpg') }}",
+                    preview: "{{ asset('panoramas/preview/perempatandepanuks.jpg') }}",
+                    pitch: -2,
+                    yaw: 0,
+                    northOffset: 197,
+                    hotSpots: [
+                        {
+                            pitch: -25.0,
+                            yaw: 340.0,
+                            type: "scene",
+                            text: "Lorong UKS",
+                            sceneId: "loronguks",
+                            targetYaw: "sameAzimuth",
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            pitch: -25.0,
+                            yaw: 235.0,
+                            type: "scene",
+                            text: "Tefa TKJ",
+                            sceneId: "tefatkj",
+                            targetYaw: "sameAzimuth",
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            pitch: -25.0,
+                            yaw: 185.0,
+                            type: "scene",
+                            text: "Lab 17",
+                            sceneId: "lab17",
                             targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
@@ -1415,6 +1525,66 @@
                             targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            pitch: -25.0,
+                            yaw: 10.0,
+                            type: "scene",
+                            text: "Ruang 1",
+                            sceneId: "ruang1",
+                            targetYaw: "sameAzimuth",
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        }
+                    ]
+                },
+                ruang1: {
+                    title: 'Ruang 1',
+                    image: "{{ asset('panoramas/preview/ruang1.jpg') }}",
+                    preview: "{{ asset('panoramas/preview/ruang1.jpg') }}",
+                    pitch: -2,
+                    yaw: 0,
+                    northOffset: 186,
+                    hotSpots: [
+                        {
+                            pitch: -25.0,
+                            yaw: 180.0,
+                            type: "scene",
+                            text: "Tangga Ruang 1",
+                            sceneId: "tanggaruang1",
+                            targetYaw: "sameAzimuth",
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            pitch: -25.0,
+                            yaw: 0.0,
+                            type: "scene",
+                            text: "Ruang 2",
+                            sceneId: "ruang2",
+                            targetYaw: "sameAzimuth",
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        }
+                    ]
+                },
+                ruang2: {
+                    title: 'Ruang 2',
+                    image: "{{ asset('panoramas/preview/ruang2.jpg') }}",
+                    preview: "{{ asset('panoramas/preview/ruang2.jpg') }}",
+                    pitch: -2,
+                    yaw: 0,
+                    northOffset: 186,
+                    hotSpots: [
+                        {
+                            pitch: -25.0,
+                            yaw: 180.0,
+                            type: "scene",
+                            text: "Ruang 1",
+                            sceneId: "ruang1",
+                            targetYaw: "sameAzimuth",
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
                         }
                     ]
                 },
@@ -1604,6 +1774,16 @@
                             targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            pitch: -25.0,
+                            yaw: 270.0,
+                            type: "scene",
+                            text: "Perempatan UKS",
+                            sceneId: "perempatandepanuks",
+                            targetYaw: "sameAzimuth",
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
                         }
                     ]
                 },
@@ -1617,7 +1797,7 @@
                     hotSpots: [
                         {
                             pitch: -25.0,
-                            yaw: 0.0,
+                            yaw: 180.0,
                             type: "scene",
                             text: "TEFA TKJ",
                             sceneId: "tefatkj",
@@ -1769,8 +1949,8 @@
                             pitch: -25.0,
                             yaw: 180.0,
                             type: "scene",
-                            text: "Lorong UKS",
-                            sceneId: "loronguks",
+                            text: "Perempatan UKS",
+                            sceneId: "perempatandepanuks",
                             targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
@@ -1878,9 +2058,12 @@
                 ruangwijayakusuma: [58.1, 82.8],
                 aulabawah: [52.8, 86.5],
                 tanggaruang1: [50.2, 82.8],
+                ruang1: [39.1, 82.8],
+                ruang2: [35.4, 82.8],
                 tanggaaula: [55.5, 82.8],
                 perpus1: [61.2, 60.4],
                 loronguks: [61.5, 35.1],
+                perempatandepanuks: [66.0, 35.1],
                 lab9: [52.6, 33.6],
                 lab7_8: [55.0, 58.5],
                 lab6_7: [55.0, 68.5],
@@ -2080,7 +2263,7 @@
                 const routeResult = document.getElementById('schoolmap-route-result');
                 const routeSummary = document.getElementById('schoolmap-route-summary');
                 const routeSteps = document.getElementById('schoolmap-route-steps');
-                const routeOpenButton = document.getElementById('schoolmap-route-open');
+                const routeOpenButton = document.getElementById('schoolmap-search-button');
                 let activeRoute = null;
                 let routeStartScene = firstScene;
 
@@ -2107,6 +2290,7 @@
                         routeNote.hidden = true;
                         routePanel.hidden = true;
                         routeOpenButton.setAttribute('aria-pressed', 'false');
+                        routeOpenButton.setAttribute('aria-expanded', 'false');
                     }
                 };
 
@@ -2240,15 +2424,18 @@
                         routePanel.hidden = false;
                         routeNote.hidden = activeRoute !== null;
                         routeOpenButton.setAttribute('aria-pressed', 'true');
+                        routeOpenButton.setAttribute('aria-expanded', 'true');
                     } else {
                         routePanel.hidden = true;
                         routeOpenButton.setAttribute('aria-pressed', 'false');
+                        routeOpenButton.setAttribute('aria-expanded', 'false');
                     }
                 });
 
                 document.getElementById('schoolmap-route-close').addEventListener('click', function () {
                     routePanel.hidden = true;
                     routeOpenButton.setAttribute('aria-pressed', 'false');
+                    routeOpenButton.setAttribute('aria-expanded', 'false');
                 });
 
                 document.getElementById('schoolmap-route-go').addEventListener('click', showRoute);
@@ -2282,13 +2469,23 @@
                 const startpointWrap = document.getElementById('schoolmap-startpoint-wrap');
                 const startpointToggle = document.getElementById('schoolmap-startpoint-toggle');
                 const startpointMenu = document.getElementById('schoolmap-startpoint-menu');
+                const startpointList = document.getElementById('schoolmap-startpoint-list');
+                const startpointSearch = document.getElementById('schoolmap-startpoint-search-input');
+                const startpointEmpty = document.getElementById('schoolmap-startpoint-empty');
 
                 const renderStartpointMenu = function () {
-                    startpointMenu.innerHTML = getRoutableScenes().map((sceneId) =>
+                    const query = startpointSearch.value.trim().toLowerCase();
+                    const scenes = getRoutableScenes().filter((sceneId) =>
+                        ! query || scenesConfig[sceneId].title.toLowerCase().includes(query)
+                    );
+
+                    startpointList.innerHTML = scenes.map((sceneId) =>
                         '<button type="button" class="schoolmap-startpoint-item" role="option" ' +
                         'data-startpoint="' + sceneId + '" aria-current="' + (sceneId === routeStartScene) + '">' +
                         scenesConfig[sceneId].title + '</button>'
                     ).join('');
+
+                    startpointEmpty.hidden = scenes.length > 0;
                 };
 
                 const closeStartpointMenu = function () {
@@ -2300,13 +2497,17 @@
                     const willShow = startpointMenu.hidden;
 
                     if (willShow) {
+                        startpointSearch.value = '';
                         renderStartpointMenu();
                         startpointMenu.hidden = false;
                         startpointToggle.setAttribute('aria-expanded', 'true');
+                        startpointSearch.focus();
                     } else {
                         closeStartpointMenu();
                     }
                 });
+
+                startpointSearch.addEventListener('input', renderStartpointMenu);
 
                 startpointMenu.addEventListener('click', function (event) {
                     const item = event.target.closest('[data-startpoint]');

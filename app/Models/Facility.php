@@ -77,40 +77,7 @@ class Facility extends Model
     }
 
     /**
-     * Filter untuk halaman publik: kategori dan program keahlian.
-     *
-     * Pencarian dan filter sengaja di-JoIN lewat whereHas, bukan lewat
-     * relasi yang sudah di-eager-load, supaya tidak ada filter yang bisa lolos
-     * karena daftar relasi di view sudah ter-cache lebih dulu.
-     *
-     * Nilai yang difilter diambil dari closure, bukan dari argumen kedua
-     * when(). Argumen kedua itu adalah nilai kondisinya, bukan nilai yang
-     * dicari: memakai filled($category) sebagai kondisi sambil membaca $value
-     * membuat kuerinya menjadi "category = 1" dan filter kategori selalu
-     * kosong tanpa error.
-     */
-    #[Scope]
-    protected function filtered(Builder $query, ?string $search, ?string $category, ?int $studyProgramId): Builder
-    {
-        return $query
-            ->when(filled($search), function (Builder $q) use ($search): void {
-                $q->where(function (Builder $inner) use ($search): void {
-                    foreach (['name', 'description', 'location'] as $column) {
-                        $column === 'name'
-                            ? $inner->where($column, 'like', "%{$search}%")
-                            : $inner->orWhere($column, 'like', "%{$search}%");
-                    }
-                });
-            })
-            ->when(filled($category), fn (Builder $q): Builder => $q->where('category', $category))
-            ->when(filled($studyProgramId), fn (Builder $q): Builder => $q->whereHas(
-                'studyPrograms',
-                fn (Builder $inner): Builder => $inner->where('study_programs.id', $studyProgramId)
-            ));
-    }
-
-    /**
-     * Daftar kategori yang benar-benar terpakai, untuk mengisi filter.
+     * Daftar kategori yang benar-benar terpakai.
      *
      * @return array<int, string>
      */

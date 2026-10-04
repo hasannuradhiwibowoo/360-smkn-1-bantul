@@ -3,9 +3,8 @@
 namespace Database\Seeders;
 
 use App\Models\BusinessUnit;
+use App\Support\BludPhoto;
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\File;
-use Illuminate\Support\Facades\Storage;
 
 /**
  * Seeder unit BLUD untuk halaman /blud.
@@ -19,13 +18,6 @@ use Illuminate\Support\Facades\Storage;
  */
 class BusinessUnitSeeder extends Seeder
 {
-    /**
-     * Folder salinan foto di dalam disk publik. Harus sama dengan folder
-     * upload yang dideklarasikan BusinessUnitController, supaya foto hasil
-     * seeder dan hasil unggahan admin bercampur di satu tempat.
-     */
-    private const IMAGE_DIRECTORY = 'blud';
-
     public function run(): void
     {
         foreach ($this->units() as $index => $unit) {
@@ -34,7 +26,7 @@ class BusinessUnitSeeder extends Seeder
                 [
                     'program' => $unit['program'],
                     'description' => $unit['description'],
-                    'image' => $this->importImage($unit['source'], $unit['filename']),
+                    'image' => BludPhoto::import($unit['source'], $unit['filename']),
                     'image_alt' => $unit['image_alt'],
                     'sort_order' => $index + 1,
                 ],
@@ -76,32 +68,32 @@ class BusinessUnitSeeder extends Seeder
                 'name' => 'Skansaba Store',
                 'program' => 'Bisnis Ritel & Digital Marketing',
                 'description' => 'Toko ritel dan e-commerce sekolah yang menjual kebutuhan sekolah, Alat Tulis Kantor (ATK), serta produk wirausaha karya siswa.',
-                'source' => 'panoramas/optimized/kopsis.jpg',
-                'filename' => 'kopsis.jpg',
-                'image_alt' => 'Koperasi sekolah SMK Negeri 1 Bantul',
+                'source' => 'foto-blud/skansabastore.jpeg',
+                'filename' => 'skansabastore.jpeg',
+                'image_alt' => 'Toko ritel dan e-commerce Skansaba Store SMK Negeri 1 Bantul',
             ],
             [
                 'name' => 'SPOIN',
                 'program' => 'Manajemen Perkantoran dan Layanan Bisnis (MPLB)',
                 'description' => 'Unit layanan praktik perkantoran yang membantu kebutuhan administrasi, penataan dokumen, pengarsipan, dan layanan perkantoran lainnya.',
-                'source' => 'panoramas/optimized/ruangarsip.jpg',
-                'filename' => 'ruangarsip.jpg',
-                'image_alt' => 'Ruang arsip SMK Negeri 1 Bantul',
+                'source' => 'foto-blud/spoin.jpeg',
+                'filename' => 'spoin.jpeg',
+                'image_alt' => 'Layanan perkantoran SPOIN SMK Negeri 1 Bantul',
             ],
             [
                 'name' => 'LKM Mitra Siswa Abadi / Bank Mini',
                 'program' => 'Akuntansi & Perbankan Syariah',
                 'description' => 'Bank mini atau lembaga keuangan mikro sekolah sebagai tempat praktik transaksi keuangan, tabungan siswa, dan pengelolaan uang berbasis syariah.',
-                'source' => 'panoramas/optimized/ruangbankmini.jpg',
-                'filename' => 'ruangbankmini.jpg',
-                'image_alt' => 'Ruang Bank Mini SMK Negeri 1 Bantul',
+                'source' => 'foto-blud/bankmini.jpeg',
+                'filename' => 'bankmini.jpeg',
+                'image_alt' => 'Layanan bank mini LKM Mitra Siswa Abadi SMK Negeri 1 Bantul',
             ],
             [
                 'name' => 'Bank BPD',
                 'program' => 'Akuntansi (AKL)',
                 'description' => 'Layanan perbankan untuk berbagai kebutuhan transaksi, pembayaran, simpan pinjam, dan layanan bank lainnya.',
-                'source' => 'panoramas/optimized/bankbantul.jpg',
-                'filename' => 'bankbantul.jpg',
+                'source' => 'foto-blud/bankbantul.jpeg',
+                'filename' => 'bankbantul.jpeg',
                 'image_alt' => 'Layanan Bank BPD',
             ],
             [
@@ -116,56 +108,10 @@ class BusinessUnitSeeder extends Seeder
                 'name' => 'Remen Coffee',
                 'program' => 'siswa-siswi SMK Negeri 1 Bantul',
                 'description' => 'Kedai kopi milik sekolah yang terbuka untuk umum, sebagai tempat menikmati minuman kopi dan berkumpul.',
-                'source' => 'panoramas/optimized/ruangdak-kafetaria-tanggaruang16.jpg',
-                'filename' => 'ruangdak-kafetaria-tanggaruang16.jpg',
+                'source' => 'foto-blud/remen.jpeg',
+                'filename' => 'remen.jpeg',
                 'image_alt' => 'Area Remen Coffee di SMK Negeri 1 Bantul',
             ],
         ];
-    }
-
-    /**
-     * Salin satu foto dari public/ ke disk publik, lalu kembalikan path-nya.
-     *
-     * Salinan lama ditulis ulang kalau berkas aslinya sudah berubah, contoh
-     * setelah foto ditekan ulang di repository. Tanpa ini, salinan pertama
-     * yang pernah dibuat akan selamanya dipakai: folder storage tidak ikut
-     * di-version-control (storage/app/public/.gitignore mengabaikan
-     * semuanya), jadi './storage' yang sudah ada di tiap server tidak pernah
-     * ikut berubah saat repo diperbarui, dan pengoptimalan di public/ tidak
-     * akan sampai ke sana.
-     *
-     * Aman ditimpa: nama berkas di sini tetap, sedangkan foto yang diunggah
-     * staf lewat admin selalu bernama acak — `UploadedFile::store()` memberi
-     * nama hash, bukan nama asli berkas. Jadi nama tetap di bawah tidak
-     * pernah menabrak unggahan admin, dan menyegarkan salinannya tidak pernah
-     * membuang pilihan staf. Baris datanya sendiri tetap dijaga
-     * firstOrCreate(), jadi deskripsi hasil editan admin tidak tertimpa.
-     *
-     * Berkas aslinya yang hilang menghasilkan null, bukan path yang menebak
-     * nama: kolom image yang menunjuk berkas tak ada akan membuat halaman
-     * publik menampilkan gambar rusak, sementara null memakai placeholder.
-     */
-    private function importImage(string $source, string $filename): ?string
-    {
-        $origin = public_path($source);
-
-        if (! is_file($origin)) {
-            return null;
-        }
-
-        $disk = Storage::disk('public');
-
-        $path = self::IMAGE_DIRECTORY.'/'.$filename;
-
-        // Bandingkan ukuran, bukan isi. Hashing berarti membaca ulang file
-        // multi-megabyte hanya untuk memutuskan hal yang sudah jelas dari
-        // panjangnya.
-        if ($disk->exists($path) && $disk->size($path) === (int) filesize($origin)) {
-            return $path;
-        }
-
-        $disk->put($path, File::get($origin));
-
-        return $path;
     }
 }

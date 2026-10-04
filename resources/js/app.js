@@ -323,6 +323,12 @@ function initHeroVideo() {
         if (promise?.catch) promise.catch(() => {});
     };
 
+    video.loop = false;
+    video.addEventListener('ended', () => {
+        video.currentTime = 0;
+        tryPlay();
+    });
+
     if (poster) video.poster = poster;
 
     video.addEventListener('canplay', () => video.closest('section')?.classList.add('can-play'), { once: true });

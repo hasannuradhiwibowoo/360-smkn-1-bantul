@@ -24,38 +24,51 @@
     RewriteRule ^ index.php [L]
 </IfModule>
 
-# Kompres teks (HTML, CSS, JS, SVG, font) saat transfer
+# ---------------------------------------------------------------------------
+# Performa: kompresi respons berbasis teks (HTML, CSS, JS, JSON, XML, SVG).
+#
+# Gambar dan font tidak dikompres karena formatnya sudah terkompresi; menambah
+# deflate hanya membuang CPU tanpa mengecilkan payload.
+# ---------------------------------------------------------------------------
 <IfModule mod_deflate.c>
-    AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml
-    AddOutputFilterByType DEFLATE application/javascript application/x-javascript
-    AddOutputFilterByType DEFLATE application/json application/xml application/rss+xml
-    AddOutputFilterByType DEFLATE image/svg+xml font/woff font/woff2
+    AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css
+    AddOutputFilterByType DEFLATE text/javascript application/javascript application/json
+    AddOutputFilterByType DEFLATE application/xml application/rss+xml image/svg+xml
 </IfModule>
 
-# Cache browser: aset statis disimpan lama, HTML selalu fresh
-<IfModule mod_expires.c>
-    ExpiresActive On
-    ExpiresByType image/jpeg "access plus 1 month"
-    ExpiresByType image/png "access plus 1 month"
-    ExpiresByType image/webp "access plus 1 month"
-    ExpiresByType image/svg+xml "access plus 1 month"
-    ExpiresByType image/x-icon "access plus 1 year"
-    ExpiresByType video/mp4 "access plus 1 month"
-    ExpiresByType video/webm "access plus 1 month"
-    ExpiresByType text/css "access plus 1 year"
-    ExpiresByType application/javascript "access plus 1 year"
-    ExpiresByType font/woff2 "access plus 1 year"
-    ExpiresByType text/html "access plus 0 seconds"
+# ---------------------------------------------------------------------------
+# Performa: izin cache aset statis.
+#
+# Aset Vite di /build/ memiliki hash di nama berkas, jadi isinya tidak akan
+# pernah berubah untuk URL yang sama — aman di-cache "selamanya" (immutable).
+# Gambar/font tidak ber-hash, jadi memakai masa simpan lebih pendek.
+# ---------------------------------------------------------------------------
+<IfModule mod_setenvif.c>
+    SetEnvIf Request_URI "^/build/" vited_asset
 </IfModule>
 
 <IfModule mod_headers.c>
-    <FilesMatch "\.(jpg|jpeg|png|webp|svg|ico|mp4|webm)$">
-        Header set Cache-Control "public, max-age=2592000"
-    </FilesMatch>
-    <FilesMatch "\.(css|js)$">
-        Header set Cache-Control "public, max-age=31536000"
-    </FilesMatch>
-    <FilesMatch "\.html$">
-        Header set Cache-Control "no-cache"
-    </FilesMatch>
+    Header set Cache-Control "public, max-age=31536000, immutable" env=vited_asset
+</IfModule>
+
+<IfModule mod_expires.c>
+    ExpiresActive On
+
+    ExpiresByType image/jpeg "access plus 30 days"
+    ExpiresByType image/png "access plus 30 days"
+    ExpiresByType image/gif "access plus 30 days"
+    ExpiresByType image/webp "access plus 30 days"
+    ExpiresByType image/avif "access plus 30 days"
+    ExpiresByType image/svg+xml "access plus 30 days"
+    ExpiresByType image/x-icon "access plus 30 days"
+
+    ExpiresByType font/woff2 "access plus 1 year"
+    ExpiresByType font/woff "access plus 1 year"
+    ExpiresByType font/ttf "access plus 1 year"
+    ExpiresByType font/otf "access plus 1 year"
+    ExpiresByType application/vnd.ms-fontobject "access plus 1 year"
+
+    ExpiresByType text/css "access plus 1 day"
+    ExpiresByType application/javascript "access plus 1 day"
+    ExpiresByType text/javascript "access plus 1 day"
 </IfModule>
