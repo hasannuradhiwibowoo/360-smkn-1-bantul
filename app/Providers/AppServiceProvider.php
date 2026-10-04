@@ -5,6 +5,7 @@ namespace App\Providers;
 use App\Models\User;
 use App\Policies\ResourcePolicy;
 use App\Policies\UserPolicy;
+use App\Support\SettingGroupCache;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\URL;
@@ -16,12 +17,18 @@ class AppServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
-        //
+        // Memo Setting::group() berlaku satu request; container dibangun ulang
+        // tiap request sehingga cache tidak bocor ke request berikutnya.
+        $this->app->singleton(SettingGroupCache::class);
     }
 
     public function boot(): void
     {
-        Model::preventLazyLoading(false);
+        // Di luar produksi, akses relasi tanpa eager loading memicu exception
+        // supaya N+1 ketahuan saat pengembangan, bukan diam-diam membebani
+        // server. Di produksi dibiarkan mati agar satu rute tak terduga tidak
+        // mematikan seluruh halaman.
+        Model::preventLazyLoading(! app()->isProduction());
         Model::unguard(false);
 
         $this->registerPolicies();

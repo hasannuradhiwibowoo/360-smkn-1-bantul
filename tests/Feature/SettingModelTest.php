@@ -59,4 +59,29 @@ class SettingModelTest extends TestCase
 
         $this->assertSame('Pendaftaran Siswa Baru', Setting::get('join_us.hero_badge'));
     }
+
+    /**
+     * Memo Setting::group() tidak boleh membuat nilai basi.
+     *
+     * Halaman Join Us membaca grup yang sama berkali-kali dan kini memakai memo
+     * per request. Kalau memo tidak dibatalkan saat menulis, admin yang menyimpan
+     * perubahan akan tetap melihat teks lama pada request yang sama.
+     */
+    public function test_group_ikut_berubah_setelah_put(): void
+    {
+        Setting::put('join_us.title', 'Awal', Setting::GROUP_JOIN_US);
+        $this->assertSame('Awal', Setting::group(Setting::GROUP_JOIN_US)['join_us.title']);
+
+        Setting::put('join_us.title', 'Diubah', Setting::GROUP_JOIN_US);
+        $this->assertSame('Diubah', Setting::group(Setting::GROUP_JOIN_US)['join_us.title']);
+    }
+
+    public function test_group_ikut_berubah_setelah_forget(): void
+    {
+        Setting::put('join_us.title', 'Ada', Setting::GROUP_JOIN_US);
+        $this->assertArrayHasKey('join_us.title', Setting::group(Setting::GROUP_JOIN_US));
+
+        Setting::forget('join_us.title');
+        $this->assertArrayNotHasKey('join_us.title', Setting::group(Setting::GROUP_JOIN_US));
+    }
 }
