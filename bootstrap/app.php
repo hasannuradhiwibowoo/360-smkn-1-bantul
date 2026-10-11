@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\CachePublicPage;
 use App\Http\Middleware\EnsureUserCanAccessAdmin;
 use App\Http\Middleware\SecurityHeaders;
 use Illuminate\Foundation\Application;
@@ -23,6 +24,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->alias([
             'admin' => EnsureUserCanAccessAdmin::class,
+            'cache.public' => CachePublicPage::class,
         ]);
 
         $middleware->append(SecurityHeaders::class);
