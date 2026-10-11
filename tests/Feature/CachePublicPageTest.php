@@ -30,6 +30,18 @@ class CachePublicPageTest extends TestCase
         $this->assertSame($first->getContent(), $second->getContent());
     }
 
+    public function test_cache_hit_tidak_mengirim_cookie_session(): void
+    {
+        $this->get('/')->assertHeader('X-Cache', 'MISS');
+
+        $hit = $this->get('/');
+
+        $hit->assertHeader('X-Cache', 'HIT');
+        // Middleware cache dipasang sebelum StartSession, jadi response HIT
+        // dikembalikan tanpa cookie session/XSRF — overhead minimal.
+        $hit->assertCookieMissing(config('session.cookie'));
+    }
+
     public function test_query_string_berbeda_mendapat_cache_terpisah(): void
     {
         $this->get('/?page=1')->assertHeader('X-Cache', 'MISS');

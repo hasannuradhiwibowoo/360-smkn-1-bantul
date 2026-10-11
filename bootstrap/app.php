@@ -24,8 +24,16 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->alias([
             'admin' => EnsureUserCanAccessAdmin::class,
-            'cache.public' => CachePublicPage::class,
         ]);
+
+        /* Cache halaman publik dipasang paling depan — sebelum StartSession.
+           Dengan begitu, pengunjung anonim yang dilayani dari cache tidak
+           menjalankan session sama sekali: tidak ada Set-Cookie, tidak ada
+           enkripsi cookie, overhead per request minimal. Middleware sendiri
+           mem-bypass request yang membawa cookie session (pengunjung login)
+           dan path auth/admin/asisten, sehingga yang ter-cache hanya
+           halaman publik untuk pengunjung anonim. */
+        $middleware->prepend(CachePublicPage::class);
 
         $middleware->append(SecurityHeaders::class);
 
