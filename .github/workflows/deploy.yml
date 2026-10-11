@@ -23,7 +23,7 @@ jobs:
           node-version: "20"
 
       - name: Install Frontend Dependencies
-        run: npm install
+        run: npm ci
 
       - name: Build Frontend Assets
         run: npm run build
@@ -41,6 +41,9 @@ jobs:
     needs: build-and-test
     runs-on: ubuntu-latest
     steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
       - name: Download Build Artifacts
         uses: actions/download-artifact@v4
         with:
@@ -54,7 +57,7 @@ jobs:
           username: ${{ secrets.USERNAME }}
           key: ${{ secrets.SSH_KEY }}
           port: ${{ secrets.PORT }}
-          source: "public/build/*"
+          source: "public/build/"
           target: "${{ secrets.TARGET_DIR }}"
 
       - name: Deploy via SSH ke Server Webuzo
@@ -70,10 +73,11 @@ jobs:
             # Mode maintenance
             php artisan down || true
 
-            # Tarik kode terbaru dari GitHub
-            git pull origin main
+            # Paksa server agar selalu sinkron dengan GitHub tanpa takut bentrok file lokal
+            git fetch origin main
+            git reset --hard origin/main
 
-            # Unduh composer.phar otomatis jika belum ada di server
+            # Unduh composer.phar otomatis jika belum ada
             if [ ! -f "composer.phar" ]; then
                 curl -sS https://getcomposer.org/installer | php
             fi
@@ -81,8 +85,11 @@ jobs:
             # Jalankan composer install
             php composer.phar install --no-dev --optimize-autoloader --no-interaction
 
-            # Migrasi database & optimasi cache Laravel
+            # Bersihkan cache lama & jalankan migrasi
             php artisan migrate --force
+            php artisan cache:clear
+
+            # Optimasi cache Laravel untuk production
             php artisan config:cache
             php artisan route:cache
             php artisan view:cache
