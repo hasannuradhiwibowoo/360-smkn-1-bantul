@@ -8,7 +8,6 @@ use App\Support\Admin\ResourceField;
 use Illuminate\Database\Eloquent\Model;
 
 /**
- * CRUD alumni untuk halaman Lulusan Terbaik.
  *
  * Halaman publiknya sudah membaca dari tabel distinguished_alumni (lihat
  * Public\DistinguishedAlumniController), tetapi tidak ada satu pun jalan untuk
