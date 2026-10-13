@@ -62,7 +62,7 @@
     </div>
 
     {{-- Navigasi --}}
-    <nav class="h-[calc(100vh-4rem)] overflow-y-auto px-3 py-4" aria-label="Navigasi admin">
+    <nav class="h-[calc(100vh-4rem)] overflow-y-auto px-3 py-4" data-lenis-prevent aria-label="Navigasi admin">
         <ul class="space-y-1">
             @foreach ($navigation as $item)
                 @if (isset($item['route']))

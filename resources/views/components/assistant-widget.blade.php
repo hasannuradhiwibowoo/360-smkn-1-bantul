@@ -69,7 +69,7 @@
             {{-- Area gulir: sambutan + percakapan. Padding vertikalnya lebih
                  rapat di HP (10px) daripada di `sm:` (16px) supaya layar
                  sambutan muat utuh di panel yang lebih pendek. --}}
-            <div data-assistant-scroll class="scrollbar-thin flex-1 overflow-y-auto bg-surface-muted px-4 py-2.5 sm:py-4">
+            <div data-assistant-scroll class="scrollbar-thin flex-1 overflow-y-auto bg-surface-muted px-4 py-2.5 sm:py-4" data-lenis-prevent>
 
                 {{-- Sambutan --}}
                 {{--

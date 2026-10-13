@@ -16,7 +16,7 @@
 --}}
 <!-- HERO SECTION -->
 <section class="join-hero">
-    <img class="join-hero-bg" src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1600&q=70" alt="" aria-hidden="true" fetchpriority="high" decoding="async" width="1600" height="900">
+    <img class="join-hero-bg" src="{{ asset('gambar/PialaJoinus.jpeg') }}" alt="" aria-hidden="true" fetchpriority="high" decoding="async" width="1920" height="1080">
     <div class="join-container">
         <div class="join-hero-copy">
             <span class="hero-badge"><i aria-hidden="true" class="fa-solid fa-bullhorn"></i> {{ $content['hero_badge'] }}</span>

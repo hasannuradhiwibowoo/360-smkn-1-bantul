@@ -1,6 +1,7 @@
 import Alpine from 'alpinejs';
 import collapse from '@alpinejs/collapse';
-import { qs, qsa, prefersReducedMotion } from './utils';
+import Lenis from 'lenis';
+import { qs, qsa, prefersReducedMotion, isLowEndDevice } from './utils';
 import { initAssistant } from './assistant';
 
 window.Alpine = Alpine;
@@ -85,6 +86,21 @@ Alpine.data('richEditor', () => ({
 }));
 
 /* ==========================================================================
+   SCROLL LOCK — dipakai drawer & modal.
+   `overflow-hidden` saja tidak cukup saat Lenis aktif (Lenis menggerakkan
+   scroll lewat JS), jadi instance Lenis juga dihentikan lalu dijalankan lagi.
+   ========================================================================== */
+function setScrollLock(locked) {
+    document.body.classList.toggle('overflow-hidden', locked);
+
+    const lenis = window.lenis;
+    if (!lenis) return;
+
+    if (locked) lenis.stop();
+    else lenis.start();
+}
+
+/* ==========================================================================
    NAVBAR — sticky, scroll state, mobile drawer, keyboard accessible
    ========================================================================== */
 function initNavbar() {
@@ -119,7 +135,7 @@ function initNavbar() {
         drawer.classList.toggle('translate-x-full', !open);
         backdrop?.classList.toggle('hidden', !open);
         toggle.setAttribute('aria-expanded', String(open));
-        document.body.classList.toggle('overflow-hidden', open);
+        setScrollLock(open);
         if (open) {
             drawer.querySelector('a, button')?.focus();
         } else {
@@ -477,13 +493,13 @@ function initModals() {
     const openModal = (modal) => {
         lastFocused = document.activeElement;
         modal.classList.remove('hidden');
-        document.body.classList.add('overflow-hidden');
+        setScrollLock(true);
         modal.querySelector('[data-modal-focus]')?.focus();
     };
 
     const closeModal = (modal) => {
         modal.classList.add('hidden');
-        document.body.classList.remove('overflow-hidden');
+        setScrollLock(false);
         lastFocused?.focus();
     };
 
@@ -602,6 +618,37 @@ function initTabs() {
 }
 
 /* ==========================================================================
+   SMOOTH SCROLL — Lenis (inertia halus seperti web referensi)
+   - Dimatikan untuk prefers-reduced-motion dan perangkat low-end: mereka
+     tetap memakai scroll native agar tidak berat dan tetap aksesibel.
+   - `anchors: true` membuat tautan dalam-halaman (#id) ikut dianimasikan.
+   - Lenis menangani scroll container global; area gulir bersarang (drawer
+     mobile, panel asisten, sidebar admin) sudah memakai `overscroll-contain`
+     sehingga tetap native dan tidak tertutup.
+   ========================================================================== */
+function initSmoothScroll() {
+    if (prefersReducedMotion() || isLowEndDevice()) return;
+
+    /* Panel admin memakai scroll native: lebih andal untuk tabel & form panjang. */
+    if (qs('#admin-content')) return;
+
+    const lenis = new Lenis({
+        lerp: 0.1,
+        wheelMultiplier: 1,
+        smoothWheel: true,
+        anchors: true,
+    });
+
+    window.lenis = lenis;
+
+    const raf = (time) => {
+        lenis.raf(time);
+        requestAnimationFrame(raf);
+    };
+    requestAnimationFrame(raf);
+}
+
+/* ==========================================================================
    BOOT
    ========================================================================== */
 function boot() {
@@ -615,6 +662,7 @@ function boot() {
     initConfirm();
     initImageFallback();
     initTabs();
+    initSmoothScroll();
     initAssistant();
 }
 

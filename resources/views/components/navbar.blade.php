@@ -120,7 +120,7 @@
         </button>
     </div>
 
-    <nav class="scrollbar-thin flex-1 overflow-y-auto overscroll-contain px-3 py-3" aria-label="Navigasi mobile">
+    <nav class="scrollbar-thin flex-1 overflow-y-auto overscroll-contain px-3 py-3" data-lenis-prevent aria-label="Navigasi mobile">
         <ul class="space-y-0.5">
             <x-nav-link label="Beranda" href="{{ route('beranda') }}" :active="$routeName === 'beranda'" class="w-full justify-start" />
             <x-nav-link label="Join Us" href="{{ route('join-us') }}" :active="$routeName === 'join-us'" class="w-full justify-start" />

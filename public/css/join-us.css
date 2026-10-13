@@ -340,6 +340,13 @@ body {
     isolation: isolate;
     background: var(--blue-950);
     color: var(--white);
+    /* Selalu memenuhi satu layar penuh. Konten utama sudah ditarik ke atas
+       (site-main-overlay) setinggi navbar, jadi 100svh di sini pas: bagian
+       atas hero berada di belakang navbar transparan. */
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
     padding: 128px 0 0;
     overflow: hidden;
     box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
@@ -369,6 +376,16 @@ body {
 
 .join-hero .join-container {
     position: relative;
+    /* Isi hero dibentangkan mengisi tinggi penuh: salinan dipusatkan pada ruang
+       di atas rel statistik, rel statistik menempel di dasar hero. */
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.join-hero .join-hero-copy {
+    margin-top: auto;
+    margin-bottom: auto;
 }
 
 /* Foto suasana sekolah sebagai latar hero. z-index -2 menaruhnya di atas
@@ -1820,8 +1837,19 @@ body {
         width: 100%;
     }
 
+    /* Layar pendek (mis. 360x640): rapatkan jarak agar seluruh isi hero tetap
+       muat dalam satu layar penuh tanpa terpotong. */
+    .join-hero-subtitle {
+        margin-top: var(--space-4);
+    }
+
+    .join-hero-actions {
+        margin-top: var(--space-6);
+    }
+
     .join-stats-rail {
-        margin-top: var(--space-10);
+        margin-top: var(--space-8);
+        padding: var(--space-6) 0 var(--space-7);
     }
 
     .stat-item {
@@ -1845,5 +1873,71 @@ body {
 
     .join-cta-banner {
         padding: 64px 0;
+    }
+}
+
+/* Layar pendek (mis. 360x640 atau ponsel lanskap): rapatkan hero supaya
+   seluruh isinya tetap muat dalam satu layar penuh. Tanpa ini isi hero
+   meluber ~160px dan rel statistik di dasar tidak terlihat saat halaman
+   dibuka.
+
+   Ambangnya 820px, bukan 620px: ponsel lanskap (mis. 844x390) lebih lebar
+   daripada titik potong mobile, tetapi tingginya jauh lebih pendek, jadi
+   tetap butuh perapatan yang sama. */
+@media (max-height: 700px) {
+    .join-hero {
+        padding: 68px 0 0;
+    }
+
+    .hero-badge {
+        padding: var(--space-1) var(--space-3);
+        font-size: var(--text-12);
+    }
+
+    /* Prefix .join-us-page menaikkan spesifisitas agar menang atas
+       `.join-us-page .join-hero-title` di atas. */
+    .join-us-page .join-hero-title {
+        margin-top: var(--space-3);
+        font-size: 1.625rem;
+        line-height: 1.2;
+    }
+
+    .join-hero-subtitle {
+        font-size: var(--text-14);
+        line-height: 1.45;
+    }
+
+    .join-hero-actions {
+        gap: var(--space-2);
+        margin-top: var(--space-4);
+    }
+
+    .join-hero-actions .join-btn {
+        min-height: 42px;
+        padding: var(--space-2) var(--space-5);
+        font-size: var(--text-14);
+    }
+
+    .join-hero-link {
+        min-height: 32px;
+        margin-top: var(--space-1);
+        font-size: var(--text-14);
+    }
+
+    .join-stats-rail {
+        margin-top: var(--space-4);
+        padding: var(--space-3) 0 var(--space-4);
+    }
+
+    .stat-item {
+        padding: 0 var(--space-4);
+    }
+
+    .stat-number {
+        font-size: var(--text-20);
+    }
+
+    .stat-label {
+        font-size: var(--text-12);
     }
 }

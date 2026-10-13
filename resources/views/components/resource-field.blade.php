@@ -92,7 +92,7 @@
                                     class="rounded-md px-2 py-1 text-xs text-ink-muted transition-colors hover:bg-white hover:text-ink {{ $tool['style'] }}">{{ $tool['label'] }}</button>
                         @endforeach
                     </div>
-                    <div contenteditable="true" x-ref="editor"
+                    <div contenteditable="true" x-ref="editor" data-lenis-prevent
                          class="prose-school min-h-48 max-h-96 overflow-y-auto px-4 py-3 focus:outline-none"
                          @input="sync()">{!! $value !!}</div>
                     <textarea name="{{ $field->name }}" x-ref="input" class="hidden">@if ($errors->has($field->name)){{ old($field->name) }}@else{{ $value }}@endif</textarea>
