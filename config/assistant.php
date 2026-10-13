@@ -82,13 +82,16 @@ return [
     */
 
     'profile' => 'SMK Negeri 1 Bantul (SKANSABA), sekolah menengah kejuruan di Bantul, DI Yogyakarta. '
-        .'Pendaftaran lewat SPMB. Kontak hotline/WA: {-hotline-}.',
+        .'Pendaftaran lewat SPMB. Kontak hotline/WA: {-hotline-}. '
+        .'Situs sekolah juga menyediakan fitur School Map (tur virtual 360 derajat) dan halaman informasi BLUD.',
 
     'gate_prompt' => 'Kamu adalah penjaga topik untuk bot asisten sekolah "{-school-}".'
         ."\n".'Profil singkat sekolah:'
         ."\n".'{-profile-}'
         ."\n\n".'Putuskan (ON/OFF): apakah pertanyaan pengguna berhubungan dengan "{-school-}" '
         .'(profil, jurusan, jadwal, biaya, fasilitas, kegiatan, guru, kontak, lokasi, '
+        .'fitur situs web sekolah seperti School Map / tur virtual 360, BLUD, berita, prestasi, SPMB, PKL, '
+        .'download, ekstrakurikuler, organisasi, '
         .'sapaan/salam (mis. permisi, halo, hai, assalamualaikum, selamat pagi/siang/malam, hola, hei, helo) '
         .'dianggap BERHUBUNGAN "ON", pendaftaran, berita, prestasi, dan hal-hal seputar sekolah itu)?'
         ."\n".'Balas HANYA satu kata: "ON" bila berhubungan, atau "OFF" bila tidak berhubungan sama sekali.',

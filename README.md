@@ -15,7 +15,7 @@ npm run build
 php artisan serve
 ```
 
-Buka `http://localhost:8000`. Login admin: `http://localhost:8000/login`.
+Buka `http://localhost:8000`. Login admin: `http://localhost:8000/login/admin`.
 
 ```bash
 composer run dev    # serve + vite + queue + pail sekaligus

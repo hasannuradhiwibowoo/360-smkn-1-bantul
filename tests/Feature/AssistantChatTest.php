@@ -184,7 +184,9 @@ class AssistantChatTest extends TestCase
             }
 
             return str_contains($system, 'PANDUAN SEKOLAH')
-                && str_contains($system, 'SMK Negeri 1 Bantul');
+                && str_contains($system, 'SMK Negeri 1 Bantul')
+                && str_contains($system, 'School Map')
+                && str_contains($system, 'BLUD');
         });
     }
 

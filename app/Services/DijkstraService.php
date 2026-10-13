@@ -16,19 +16,21 @@ class DijkstraService
             $pq[$node] = $distances[$node];
         }
 
-        if (!isset($graph[$startNode] ) || !isset($graph[$endNode])) {
+        if (! isset($graph[$startNode]) || ! isset($graph[$endNode])) {
             return ['path' => [], 'distance' => 0];
         }
 
         $distances[$startNode] = 0;
         $pq[$startNode] = 0;
 
-        while (!empty($pq)) {
+        while (! empty($pq)) {
             asort($pq);
             $currentNode = key($pq);
             unset($pq[$currentNode]);
 
-            if ($currentNode === $endNode) break;
+            if ($currentNode === $endNode) {
+                break;
+            }
 
             foreach ($graph[$currentNode] ?? [] as $neighbor => $weight) {
                 if (array_key_exists($neighbor, $pq)) {
@@ -51,7 +53,7 @@ class DijkstraService
 
         return [
             'path' => $path,
-            'distance' => $distances[$endNode] === INF ? 0 : $distances[$endNode]
+            'distance' => $distances[$endNode] === INF ? 0 : $distances[$endNode],
         ];
     }
 }
