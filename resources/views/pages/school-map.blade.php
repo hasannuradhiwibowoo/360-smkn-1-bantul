@@ -1614,7 +1614,7 @@
                 },
                 ruang1: {
                     title: 'Ruang 1',
-                    image: "{{ asset('panoramas/preview/ruang1.jpg') }}",
+                    image: "{{ asset('panoramas/optimized/ruang1.jpg') }}",
                     preview: "{{ asset('panoramas/preview/ruang1.jpg') }}",
                     pitch: -2,
                     yaw: 0,
@@ -1644,7 +1644,7 @@
                 },
                 ruang2: {
                     title: 'Ruang 2',
-                    image: "{{ asset('panoramas/preview/ruang2.jpg') }}",
+                    image: "{{ asset('panoramas/optimized/ruang2.jpg') }}",
                     preview: "{{ asset('panoramas/preview/ruang2.jpg') }}",
                     pitch: -2,
                     yaw: 0,
@@ -1656,6 +1656,66 @@
                             type: "scene",
                             text: "Ruang 1",
                             sceneId: "ruang1",
+                            targetYaw: "sameAzimuth",
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            pitch: -25.0,
+                            yaw: 0.0,
+                            type: "scene",
+                            text: "Ruang 3",
+                            sceneId: "ruang3",
+                            targetYaw: "sameAzimuth",
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        }
+                    ]
+                },
+                ruang3: {
+                    title: 'Ruang 3',
+                    image: "{{ asset('panoramas/optimized/ruang3.jpg') }}",
+                    preview: "{{ asset('panoramas/preview/ruang3.jpg') }}",
+                    pitch: -2,
+                    yaw: 0,
+                    northOffset: 186,
+                    hotSpots: [
+                        {
+                            pitch: -25.0,
+                            yaw: 180.0,
+                            type: "scene",
+                            text: "Ruang 2",
+                            sceneId: "ruang2",
+                            targetYaw: "sameAzimuth",
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            pitch: -25.0,
+                            yaw: 0.0,
+                            type: "scene",
+                            text: "Ruang 4",
+                            sceneId: "ruang4",
+                            targetYaw: "sameAzimuth",
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        }
+                    ]
+                },
+                ruang4: {
+                    title: 'Ruang 4',
+                    image: "{{ asset('panoramas/optimized/ruang4.jpg') }}",
+                    preview: "{{ asset('panoramas/preview/ruang4.jpg') }}",
+                    pitch: -2,
+                    yaw: 0,
+                    northOffset: 186,
+                    hotSpots: [
+                        {
+                            pitch: -25.0,
+                            yaw: 180.0,
+                            type: "scene",
+                            text: "Ruang 3",
+                            sceneId: "ruang3",
                             targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
@@ -2136,6 +2196,8 @@
                 tanggaruang1: [50.2, 82.8],
                 ruang1: [39.1, 82.8],
                 ruang2: [35.4, 82.8],
+                ruang3: [31.7, 82.8],
+                ruang4: [28.0, 82.8],
                 tanggaaula: [55.5, 82.8],
                 perpus1: [61.2, 60.4],
                 loronguks: [61.5, 35.1],
@@ -2467,6 +2529,14 @@
                         minimapOffset = null;
                         drawMinimap();
                     }
+
+                    // Jika pengguna belum berada di titik awal, pindahkan
+                    // panorama ke titik awal itu secara otomatis supaya rute
+                    // bisa langsung diikuti. Bila sudah di titik awal, panorama
+                    // dibiarkan apa adanya.
+                    if (currentSceneId !== startId) {
+                        goToScene(startId);
+                    }
                 };
 
                 const syncRouteStep = function (sceneId) {
@@ -2482,18 +2552,26 @@
                     });
                 };
 
+                /** Pindah ke sebuah scene sekaligus menyinkronkan minimap & langkah rute. */
+                const goToScene = function (sceneId) {
+                    const target = scenesConfig[sceneId];
+
+                    if (! target) {
+                        return;
+                    }
+
+                    currentSceneId = sceneId;
+                    viewer.loadScene(sceneId, target.pitch, target.yaw, viewer.getHfov());
+                    renderMinimap(sceneId);
+                    syncRouteStep(sceneId);
+                };
+
                 const teleportToRouteStart = function () {
                     if (! activeRoute || ! activeRoute.length) {
                         return;
                     }
 
-                    const startId = activeRoute[0];
-                    const target = scenesConfig[startId];
-
-                    currentSceneId = startId;
-                    viewer.loadScene(startId, target.pitch, target.yaw, viewer.getHfov());
-                    renderMinimap(startId);
-                    syncRouteStep(startId);
+                    goToScene(activeRoute[0]);
                 };
 
                 routeOpenButton.addEventListener('click', function () {
