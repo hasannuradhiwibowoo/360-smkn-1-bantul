@@ -432,7 +432,10 @@
         .schoolmap-route-heading p { margin: 0; font-size: 0.82rem; font-weight: 700; color: #172033; }
         .schoolmap-route-heading small { display: block; font-size: 0.66rem; line-height: 1.35; color: #64748b; }
 
-        #schoolmap-route-body { padding: 0.75rem; overflow-y: auto; }
+        /* `min-height: 0` penting: tanpa itu, isi kolom flex tidak bisa
+           menyusut di bawah tinggi kontennya, sehingga daftar pencarian yang
+           terbuka akan terpotong `overflow: hidden` panel, bukan digulir. */
+        #schoolmap-route-body { flex: 1; min-height: 0; padding: 0.75rem; overflow-y: auto; }
 
         .schoolmap-route-field {
             display: block;
@@ -442,10 +445,26 @@
             color: #334155;
         }
 
-        .schoolmap-route-field select {
-            width: 100%;
+        /* Kolom pencarian rute (combobox): ketik untuk memfilter daftar
+           ruangan, panah atas/bawah untuk menyorot, Enter untuk memilih. */
+        .schoolmap-combobox {
+            position: relative;
             margin-top: 0.25rem;
-            padding: 0.45rem 0.5rem;
+        }
+
+        .schoolmap-combobox-icon {
+            position: absolute;
+            top: 50%;
+            left: 0.55rem;
+            display: flex;
+            transform: translateY(-50%);
+            color: #94a3b8;
+            pointer-events: none;
+        }
+
+        .schoolmap-combobox-input {
+            width: 100%;
+            padding: 0.5rem 0.75rem 0.5rem 1.85rem;
             border: 1px solid #cbd5e1;
             border-radius: 0.5rem;
             background: #fff;
@@ -454,7 +473,67 @@
             font-weight: 500;
         }
 
-        .schoolmap-route-field select:focus-visible { outline: 2px solid #0284c7; outline-offset: 1px; }
+        .schoolmap-combobox-input::placeholder { color: #94a3b8; font-weight: 400; }
+        .schoolmap-combobox-input:focus-visible { outline: 2px solid #0284c7; outline-offset: 1px; border-color: #0284c7; }
+
+        /* Daftar pilihan mengalir di dalam panel (bukan melayang), jadi tidak
+           pernah menutupi kolom pasangan atau tombol aksi; panel yang menggulir
+           sendiri saat daftar terbuka. */
+        .schoolmap-combobox-list {
+            margin: 0.25rem 0 0;
+            padding: 0.25rem;
+            max-height: 13rem;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            list-style: none;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.6rem;
+            background: #f8fafc;
+        }
+
+        .schoolmap-combobox-option {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.45rem 0.5rem;
+            border-radius: 0.45rem;
+            color: #334155;
+            font-size: 0.78rem;
+            font-weight: 500;
+            line-height: 1.3;
+            cursor: pointer;
+        }
+
+        .schoolmap-combobox-option.is-active { background: #eff6ff; color: #075985; }
+        .schoolmap-combobox-option[aria-selected="true"] .schoolmap-combobox-label { font-weight: 700; color: #075985; }
+        .schoolmap-combobox-option mark { background: transparent; color: #0284c7; font-weight: 700; }
+
+        .schoolmap-combobox-label {
+            flex: 1;
+            min-width: 0;
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+        }
+
+        .schoolmap-combobox-floor {
+            flex: none;
+            padding: 0.1rem 0.35rem;
+            border-radius: 9999px;
+            background: #e0f2fe;
+            color: #0369a1;
+            font-size: 0.6rem;
+            font-weight: 700;
+        }
+
+        .schoolmap-combobox-check { display: flex; flex: none; color: #0284c7; }
+
+        .schoolmap-combobox-empty {
+            padding: 0.55rem 0.5rem;
+            color: #64748b;
+            font-size: 0.74rem;
+            text-align: center;
+        }
 
         .schoolmap-route-actions { display: flex; gap: 0.5rem; margin-top: 0.25rem; }
 
@@ -535,7 +614,10 @@
         .schoolmap-route-heading p { margin: 0; font-size: 0.82rem; font-weight: 700; color: #172033; }
         .schoolmap-route-heading small { display: block; font-size: 0.66rem; line-height: 1.35; color: #64748b; }
 
-        #schoolmap-route-body { padding: 0.75rem; overflow-y: auto; }
+        /* `min-height: 0` penting: tanpa itu, isi kolom flex tidak bisa
+           menyusut di bawah tinggi kontennya, sehingga daftar pencarian yang
+           terbuka akan terpotong `overflow: hidden` panel, bukan digulir. */
+        #schoolmap-route-body { flex: 1; min-height: 0; padding: 0.75rem; overflow-y: auto; }
 
         .schoolmap-route-field {
             display: block;
@@ -545,10 +627,26 @@
             color: #334155;
         }
 
-        .schoolmap-route-field select {
-            width: 100%;
+        /* Kolom pencarian rute (combobox): ketik untuk memfilter daftar
+           ruangan, panah atas/bawah untuk menyorot, Enter untuk memilih. */
+        .schoolmap-combobox {
+            position: relative;
             margin-top: 0.25rem;
-            padding: 0.45rem 0.5rem;
+        }
+
+        .schoolmap-combobox-icon {
+            position: absolute;
+            top: 50%;
+            left: 0.55rem;
+            display: flex;
+            transform: translateY(-50%);
+            color: #94a3b8;
+            pointer-events: none;
+        }
+
+        .schoolmap-combobox-input {
+            width: 100%;
+            padding: 0.5rem 0.75rem 0.5rem 1.85rem;
             border: 1px solid #cbd5e1;
             border-radius: 0.5rem;
             background: #fff;
@@ -557,7 +655,67 @@
             font-weight: 500;
         }
 
-        .schoolmap-route-field select:focus-visible { outline: 2px solid #0284c7; outline-offset: 1px; }
+        .schoolmap-combobox-input::placeholder { color: #94a3b8; font-weight: 400; }
+        .schoolmap-combobox-input:focus-visible { outline: 2px solid #0284c7; outline-offset: 1px; border-color: #0284c7; }
+
+        /* Daftar pilihan mengalir di dalam panel (bukan melayang), jadi tidak
+           pernah menutupi kolom pasangan atau tombol aksi; panel yang menggulir
+           sendiri saat daftar terbuka. */
+        .schoolmap-combobox-list {
+            margin: 0.25rem 0 0;
+            padding: 0.25rem;
+            max-height: 13rem;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            list-style: none;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.6rem;
+            background: #f8fafc;
+        }
+
+        .schoolmap-combobox-option {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.45rem 0.5rem;
+            border-radius: 0.45rem;
+            color: #334155;
+            font-size: 0.78rem;
+            font-weight: 500;
+            line-height: 1.3;
+            cursor: pointer;
+        }
+
+        .schoolmap-combobox-option.is-active { background: #eff6ff; color: #075985; }
+        .schoolmap-combobox-option[aria-selected="true"] .schoolmap-combobox-label { font-weight: 700; color: #075985; }
+        .schoolmap-combobox-option mark { background: transparent; color: #0284c7; font-weight: 700; }
+
+        .schoolmap-combobox-label {
+            flex: 1;
+            min-width: 0;
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+        }
+
+        .schoolmap-combobox-floor {
+            flex: none;
+            padding: 0.1rem 0.35rem;
+            border-radius: 9999px;
+            background: #e0f2fe;
+            color: #0369a1;
+            font-size: 0.6rem;
+            font-weight: 700;
+        }
+
+        .schoolmap-combobox-check { display: flex; flex: none; color: #0284c7; }
+
+        .schoolmap-combobox-empty {
+            padding: 0.55rem 0.5rem;
+            color: #64748b;
+            font-size: 0.74rem;
+            text-align: center;
+        }
 
         .schoolmap-route-actions { display: flex; gap: 0.5rem; margin-top: 0.25rem; }
 
@@ -850,16 +1008,32 @@
         </header>
 
         <div id="schoolmap-route-body">
-            <label class="schoolmap-route-field">
-                Titik awal
-                <select id="schoolmap-route-start"></select>
+            <div class="schoolmap-route-field">
+                <label for="schoolmap-route-start">Titik awal</label>
+                <div class="schoolmap-combobox" data-schoolmap-combobox>
+                    <span class="schoolmap-combobox-icon" aria-hidden="true">
+                        <svg focusable="false" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" /></svg>
+                    </span>
+                    <input type="text" id="schoolmap-route-start" class="schoolmap-combobox-input"
+                           placeholder="Cari ruangan awal…" autocomplete="off" spellcheck="false"
+                           role="combobox" aria-autocomplete="list" aria-expanded="false"
+                           aria-controls="schoolmap-route-start-list" aria-haspopup="listbox">
+                </div>
                 <small id="schoolmap-route-start-hint" style="display: block; margin-top: 0.25rem; font-size: 0.64rem; font-weight: 500; color: #64748b;"></small>
-            </label>
+            </div>
 
-            <label class="schoolmap-route-field">
-                Tujuan
-                <select id="schoolmap-route-target"></select>
-            </label>
+            <div class="schoolmap-route-field">
+                <label for="schoolmap-route-target">Tujuan</label>
+                <div class="schoolmap-combobox" data-schoolmap-combobox>
+                    <span class="schoolmap-combobox-icon" aria-hidden="true">
+                        <svg focusable="false" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.686-7-11a7 7 0 1 1 14 0c0 5.314-7 11-7 11Z" /><circle cx="12" cy="10" r="2.5" /></svg>
+                    </span>
+                    <input type="text" id="schoolmap-route-target" class="schoolmap-combobox-input"
+                           placeholder="Cari ruangan tujuan…" autocomplete="off" spellcheck="false"
+                           role="combobox" aria-autocomplete="list" aria-expanded="false"
+                           aria-controls="schoolmap-route-target-list" aria-haspopup="listbox">
+                </div>
+            </div>
 
             <div class="schoolmap-route-actions">
                 <button type="button" id="schoolmap-route-go" class="btn btn-primary btn-sm" style="flex: 1; justify-content: center;">Tampilkan Rute</button>
@@ -948,8 +1122,10 @@
                     northOffset: 197,
                     hotSpots: [
                         {
+                            // Tombol gerbang digeser 30° ke kiri (yaw 0 → −30)
+                            // supaya sejajar dengan arah gerbang pada foto.
                             pitch: -25.0,
-                            yaw: 0.0,
+                            yaw: -30.0,
                             type: "scene",
                             text: "Gerbang",
                             sceneId: "gerbang",
@@ -2485,7 +2661,7 @@
                             pitch: -25.0,
                             yaw: 180.0,
                             type: "scene",
-                            text: "Lab 16",
+                            text: "Lab 13",
                             sceneId: "lab-16",
                             targetYaw: "sameAzimuth",
                             targetPitch: -2,
@@ -2494,7 +2670,11 @@
                     ]
                 },
                 'lab-16': {
-                    title: 'Lab 16',                    image: "{{ asset('panoramas/optimized/lab13.jpg') }}",
+                    // Fotonya (lab13.jpg) adalah Laboratorium 13 — papan nama di
+                    // foto berbunyi "LABORATORIUM 13". Kunci scene dipertahankan
+                    // agar tautan lama (?lokasi=lab-16) tidak rusak.
+                    title: 'Lab 13',
+                    image: "{{ asset('panoramas/optimized/lab13.jpg') }}",
                     preview: "{{ asset('panoramas/preview/lab13.jpg') }}",
                     pitch: -2,
                     yaw: 0,
@@ -2534,7 +2714,7 @@
                             pitch: -25.0,
                             yaw: 0.0,
                             type: "scene",
-                            text: "Lab 16",
+                            text: "Lab 13",
                             sceneId: "lab-16",
                             targetYaw: "sameAzimuth",
                             targetPitch: -2,
@@ -2814,8 +2994,8 @@
                             pitch: -25.0,
                             yaw: 180.0,
                             type: "scene",
-                            text: "Perempatan UKS",
-                            sceneId: "perempatandepanuks",
+                            text: "Perpus 1",
+                            sceneId: "perpus1",
                             targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
@@ -2849,11 +3029,11 @@
             const requestedScene = new URLSearchParams(window.location.search).get('lokasi');
             let firstScene = requestedScene && scenesConfig[requestedScene] ? requestedScene : 'gerbang';
             const minimapPositions = {
-                gerbang: [94.8, 60.0],
+                gerbang: [94.8, 63.7],
                 'depan-lobby': [86.3, 60.0],
                 lobby: [83.4, 60.0],
                 'belakang-lobby': [81.3, 60.0],
-                'kanan-belakang-lobby': [80.5, 80.0],
+                'kanan-belakang-lobby': [81.3, 82.8],
                 kmcewcow: [80.5, 90.5],
                 pertigaanlabipa: [82.5, 89.0],
                 labipa: [86.0, 88.5],
@@ -2867,13 +3047,13 @@
                 tanggaruang1: [50.2, 82.8],
                 ruang1: [39.1, 82.8],
                 ruang2: [35.4, 82.8],
-                ruang3: [31.7, 82.8],
-                ruang4: [28.0, 82.8],
-                ruang5: [24.3, 82.8],
-                ruang6: [21.1, 61.0],
-                ruang7: [21.1, 51.0],
-                ruang8: [21.1, 42.1],
-                ruang9: [21.1, 33.1],
+                ruang3: [29.0, 82.8],
+                ruang4: [24.0, 82.8],
+                ruang5: [23.2, 78.2],
+                ruang6: [23.2, 61.0],
+                ruang7: [23.2, 51.0],
+                ruang8: [23.2, 42.1],
+                ruang9: [23.2, 31.0],
                 ruangdoapertigaan: [48.4, 30.5],
                 lab18: [47.4, 18.1],
                 kantorgururpl: [37.5, 18.1],
@@ -2894,9 +3074,9 @@
                 pertigaanlab18: [50.7, 24.3],
                 'lab10-belokan': [54.5, 24.3],
                 lab17: [70.6, 35.1],
-                'kiri-belakang-lobby': [80.5, 40.5],
-                'kiri-belakang-lobby-jauh': [80.5, 37.0],
-                'depan-lab-16': [80.5, 18.0],
+                'kiri-belakang-lobby': [81.3, 34.2],
+                'kiri-belakang-lobby-jauh': [81.3, 28.0],
+                'depan-lab-16': [79.0, 19.0],
                 'lab-16': [72.8, 17.7],
                 'taman-selatan': [79.9, 60.0],
                 'taman-barat': [73.0, 41.7],
@@ -3157,8 +3337,8 @@
                 // === Panduan arah (rute) ===
                 const routePanel = document.getElementById('schoolmap-route-panel');
                 const routeSvg = document.getElementById('schoolmap-minimap-route');
-                const routeStartSelect = document.getElementById('schoolmap-route-start');
-                const routeTargetSelect = document.getElementById('schoolmap-route-target');
+                const routeStartInput = document.getElementById('schoolmap-route-start');
+                const routeTargetInput = document.getElementById('schoolmap-route-target');
                 const routeStartHint = document.getElementById('schoolmap-route-start-hint');
                 const routeNote = document.getElementById('schoolmap-route-note');
                 const routeResult = document.getElementById('schoolmap-route-result');
@@ -3166,18 +3346,331 @@
                 const routeSteps = document.getElementById('schoolmap-route-steps');
                 const routeOpenButton = document.getElementById('schoolmap-search-button');
                 let activeRoute = null;
-                let routeStartScene = firstScene;
 
-                const fillRouteSelects = function () {
-                    const options = getRoutableScenes().map((sceneId) =>
-                        '<option value="' + sceneId + '">' + routeLabel(sceneId) + '</option>'
-                    ).join('');
+                /* === Kombobox pencarian ruangan ===
+                   Dua kolom (titik awal & tujuan) memakai komponen yang sama:
+                   input teks + daftar pilihan yang bisa difilter. Dipilih
+                   daripada <select> bawaan karena daftar ruangan panjang dan
+                   mencari dengan mengetik jauh lebih cepat di HP. */
 
-                    routeStartSelect.innerHTML = options;
-                    routeTargetSelect.innerHTML = options;
-                    // Scene saat ini belum tentu punya posisi di minimap; jika
-                    // tidak ada, fallback ke titik awal bawaan agar select valid.
-                    routeStartSelect.value = scenePosition(routeStartScene) ? routeStartScene : firstScene;
+                /** Samakan bentuk teks untuk pencocokan: huruf kecil tanpa spasi
+                    & tanda baca, supaya "lab17", "Lab 17", dan "lab-17" cocok. */
+                const compactSearch = function (value) {
+                    return String(value || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+                };
+
+                /** Petakan tiap huruf teks ringkas ke posisinya di teks asli. */
+                const buildSearchMap = function (label) {
+                    const map = [];
+                    let compacted = '';
+
+                    for (let i = 0; i < label.length; i += 1) {
+                        const char = label.charAt(i).toLowerCase();
+
+                        if (/[a-z0-9]/.test(char)) {
+                            compacted += char;
+                            map.push(i);
+                        }
+                    }
+
+                    return { compacted: compacted, map: map };
+                };
+
+                const escapeHtmlText = function (value) {
+                    return String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+                };
+
+                /** Bungkus bagian teks yang cocok agar tersorot di daftar. */
+                const highlightMatch = function (label, query) {
+                    if (! query) {
+                        return escapeHtmlText(label);
+                    }
+
+                    const { compacted, map } = buildSearchMap(label);
+                    const index = compacted.indexOf(query);
+                    const start = index > -1 ? map[index] : undefined;
+                    const end = index > -1 ? map[index + query.length - 1] : undefined;
+
+                    if (start === undefined || end === undefined) {
+                        return escapeHtmlText(label);
+                    }
+
+                    return escapeHtmlText(label.slice(0, start)) +
+                        '<mark>' + escapeHtmlText(label.slice(start, end + 1)) + '</mark>' +
+                        escapeHtmlText(label.slice(end + 1));
+                };
+
+                /* Pilihan awal sengaja KOSONG: pengunjung mengisi sendiri lewat
+                   pencarian, supaya tidak perlu menghapus teks bawaan dulu.
+                   `null` berarti belum ada yang dipilih. */
+                const routeValue = { start: null, target: null };
+                const comboboxes = [];
+
+                const setupRouteCombobox = function (input, key, onPick) {
+                    const wrapper = input.closest('[data-schoolmap-combobox]');
+                    const list = document.createElement('ul');
+
+                    list.id = input.id + '-list';
+                    list.className = 'schoolmap-combobox-list';
+                    list.setAttribute('role', 'listbox');
+                    list.hidden = true;
+                    /* Mengalir tepat di bawah kolom input di dalam panel rute. */
+                    wrapper.appendChild(list);
+
+                    let matches = [];
+                    let activeIndex = -1;
+                    let isOpen = false;
+
+                    const sceneIds = function () {
+                        return getRoutableScenes();
+                    };
+
+                    const filterScenes = function (query) {
+                        const scenes = sceneIds();
+                        const normalizedQuery = compactSearch(query);
+
+                        if (! normalizedQuery) {
+                            return scenes;
+                        }
+
+                        const startsWith = [];
+                        const contains = [];
+
+                        scenes.forEach((sceneId) => {
+                            const label = compactSearch(routeLabel(sceneId));
+                            const position = label.indexOf(normalizedQuery);
+
+                            if (position === 0) {
+                                startsWith.push(sceneId);
+                            } else if (position > 0) {
+                                contains.push(sceneId);
+                            }
+                        });
+
+                        return startsWith.concat(contains);
+                    };
+
+                    const renderList = function (query) {
+                        matches = filterScenes(query);
+
+                        if (! matches.length) {
+                            list.innerHTML = '<li class="schoolmap-combobox-empty">Ruangan tidak ditemukan</li>';
+                            activeIndex = -1;
+
+                            return;
+                        }
+
+                        const normalizedQuery = compactSearch(query);
+                        const selected = routeValue[key];
+
+                        list.innerHTML = matches.map((sceneId, index) => {
+                            const label = routeLabel(sceneId);
+                            const floor = sceneFloor(sceneId);
+                            const isSelected = sceneId === selected;
+                            const isActive = index === activeIndex;
+
+                            return '<li class="schoolmap-combobox-option' + (isActive ? ' is-active' : '') + '"' +
+                                ' role="option" id="' + input.id + '-option-' + index + '"' +
+                                ' data-scene-id="' + sceneId + '"' +
+                                ' aria-selected="' + (isSelected ? 'true' : 'false') + '">' +
+                                '<span class="schoolmap-combobox-label">' + highlightMatch(label, normalizedQuery) + '</span>' +
+                                (floor === '2' ? '<span class="schoolmap-combobox-floor">Lt 2</span>' : '') +
+                                (isSelected ? '<span class="schoolmap-combobox-check" aria-hidden="true"><svg focusable="false" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7" /></svg></span>' : '') +
+                                '</li>';
+                        }).join('');
+                    };
+
+                    const setActive = function (index) {
+                        activeIndex = index;
+                        list.querySelectorAll('.schoolmap-combobox-option').forEach((node, nodeIndex) => {
+                            node.classList.toggle('is-active', nodeIndex === index);
+
+                            if (nodeIndex === index) {
+                                input.setAttribute('aria-activedescendant', node.id);
+                                node.scrollIntoView({ block: 'nearest' });
+                            }
+                        });
+
+                        if (index < 0) {
+                            input.removeAttribute('aria-activedescendant');
+                        }
+                    };
+
+                    const openList = function (query) {
+                        renderList(query);
+                        isOpen = true;
+                        list.hidden = false;
+                        input.setAttribute('aria-expanded', 'true');
+
+                        /* Sorot pilihan yang sedang aktif, atau hasil pertama. */
+                        const selectedIndex = matches.indexOf(routeValue[key]);
+
+                        setActive(selectedIndex > -1 ? selectedIndex : (matches.length ? 0 : -1));
+                    };
+
+                    const closeList = function () {
+                        isOpen = false;
+                        list.hidden = true;
+                        input.setAttribute('aria-expanded', 'false');
+                        input.removeAttribute('aria-activedescendant');
+                    };
+
+                    const choose = function (sceneId) {
+                        routeValue[key] = sceneId;
+                        input.value = routeLabel(sceneId);
+                        closeList();
+                        onPick(sceneId);
+                    };
+
+                    /* Saat fokus, tampilkan seluruh daftar (tanpa filter) supaya
+                       pengunjung bisa langsung melihat pilihan yang ada. */
+                    input.addEventListener('focus', function () {
+                        openList('');
+                    });
+
+                    /* Tanpa tombol panah, klik ulang pada kolom yang sudah fokus
+                       (mis. setelah daftar ditutup dengan Esc) harus membuka
+                       daftar lagi — event `focus` tidak terpicu dalam kondisi itu. */
+                    input.addEventListener('click', function () {
+                        if (! isOpen) {
+                            openList(input.value);
+                        }
+                    });
+
+                    input.addEventListener('input', function () {
+                        openList(input.value);
+                    });
+
+                    input.addEventListener('keydown', function (event) {
+                        if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+                            event.preventDefault();
+
+                            if (! isOpen) {
+                                openList(input.value);
+
+                                return;
+                            }
+
+                            if (! matches.length) {
+                                return;
+                            }
+
+                            const step = event.key === 'ArrowDown' ? 1 : -1;
+                            const next = (activeIndex + step + matches.length) % matches.length;
+
+                            setActive(next);
+
+                            return;
+                        }
+
+                        if (event.key === 'Enter') {
+                            event.preventDefault();
+
+                            if (isOpen && activeIndex > -1 && matches[activeIndex]) {
+                                choose(matches[activeIndex]);
+
+                                return;
+                            }
+
+                            /* Belum ada yang disorot: pakai hasil pertama. */
+                            if (matches.length) {
+                                choose(matches[0]);
+                            }
+
+                            return;
+                        }
+
+                        if (event.key === 'Escape') {
+                            closeList();
+                        }
+                    });
+
+                    /* Klik pilihan. `mousedown` dicegah agar fokus tidak lepas
+                       dari input sebelum klik diproses. */
+                    list.addEventListener('mousedown', function (event) {
+                        event.preventDefault();
+
+                        const option = event.target.closest('.schoolmap-combobox-option');
+
+                        if (option && option.dataset.sceneId) {
+                            choose(option.dataset.sceneId);
+                        }
+                    });
+
+                    list.addEventListener('mousemove', function (event) {
+                        const option = event.target.closest('.schoolmap-combobox-option');
+
+                        if (option) {
+                            setActive(matches.indexOf(option.dataset.sceneId));
+                        }
+                    });
+
+                    input.addEventListener('blur', function () {
+                        /* Setelah fokus lepas: teks dikembalikan ke label
+                           pilihan yang sah. Bila belum ada pilihan, kolom
+                           dikosongkan lagi supaya placeholder muncul dan
+                           pencarian berikutnya mulai dari bersih. */
+                        window.setTimeout(function () {
+                            if (document.activeElement === input) {
+                                return;
+                            }
+
+                            closeList();
+
+                            const current = routeValue[key];
+
+                            input.value = current && scenesConfig[current] ? routeLabel(current) : '';
+                        }, 120);
+                    });
+
+                    comboboxes.push({
+                        input: input,
+                        key: key,
+                        sync: function () {
+                            const current = routeValue[key];
+
+                            /* Tanpa pilihan, kolom dibiarkan benar-benar kosong
+                               supaya placeholder terlihat. */
+                            input.value = current && scenesConfig[current] ? routeLabel(current) : '';
+                        },
+                        close: closeList,
+                    });
+
+                    return { close: closeList };
+                };
+
+                setupRouteCombobox(routeStartInput, 'start', function () {
+                    updateRouteHint();
+                });
+                setupRouteCombobox(routeTargetInput, 'target', function () {
+                    updateRouteHint();
+                });
+
+                /* Panel rute punya `overflow-y: auto`, dan daftar pilihan
+                   mengalir di dalamnya; gulir panel tidak perlu perhitungan
+                   posisi tambahan karena daftar ikut mengalir. */
+                const syncRouteInputs = function () {
+                    comboboxes.forEach((item) => item.sync());
+                };
+
+                const closeRouteComboboxes = function () {
+                    comboboxes.forEach((item) => item.close());
+                };
+
+                /* Kolom TIDAK diisi otomatis: pilihan tetap kosong sampai
+                   pengunjung memilih sendiri, dan pilihan yang sudah dibuat
+                   dipertahankan. Fungsi ini hanya menjaga agar pilihan yang
+                   menunjuk scene tanpa posisi minimap tidak tertinggal. */
+                const syncRouteFields = function () {
+                    ['start', 'target'].forEach((key) => {
+                        const current = routeValue[key];
+
+                        if (current && ! scenePosition(current)) {
+                            routeValue[key] = null;
+                        }
+                    });
+
+                    syncRouteInputs();
                 };
 
                 const clearRoute = function (keepPanel) {
@@ -3186,6 +3679,7 @@
                     minimapCanvas.querySelectorAll('.schoolmap-route-pin').forEach((pin) => pin.remove());
                     routeResult.hidden = true;
                     routeSteps.innerHTML = '';
+                    closeRouteComboboxes();
 
                     if (! keepPanel) {
                         routeNote.hidden = true;
@@ -3236,10 +3730,21 @@
                 };
 
                 const showRoute = function () {
-                    const startId = routeStartSelect.value;
-                    const targetId = routeTargetSelect.value;
+                    const startId = routeValue.start;
+                    const targetId = routeValue.target;
 
+                    /* Kolom masih kosong: beri tahu apa yang perlu diisi,
+                       bukan diam saja seperti tombol rusak. */
                     if (! startId || ! targetId) {
+                        routeSummary.textContent = ! startId && ! targetId
+                            ? 'Pilih titik awal dan tujuan terlebih dahulu.'
+                            : (! startId
+                                ? 'Pilih titik awal terlebih dahulu.'
+                                : 'Pilih tujuan terlebih dahulu.');
+                        routeSteps.innerHTML = '';
+                        routeResult.hidden = false;
+                        routeNote.hidden = true;
+
                         return;
                     }
 
@@ -3342,12 +3847,13 @@
                     const willShow = routePanel.hidden;
 
                     if (willShow) {
-                        fillRouteSelects();
+                        syncRouteFields();
                         routePanel.hidden = false;
                         routeNote.hidden = activeRoute !== null;
                         routeOpenButton.setAttribute('aria-pressed', 'true');
                         routeOpenButton.setAttribute('aria-expanded', 'true');
                     } else {
+                        closeRouteComboboxes();
                         routePanel.hidden = true;
                         routeOpenButton.setAttribute('aria-pressed', 'false');
                         routeOpenButton.setAttribute('aria-expanded', 'false');
@@ -3355,6 +3861,7 @@
                 });
 
                 document.getElementById('schoolmap-route-close').addEventListener('click', function () {
+                    closeRouteComboboxes();
                     routePanel.hidden = true;
                     routeOpenButton.setAttribute('aria-pressed', 'false');
                     routeOpenButton.setAttribute('aria-expanded', 'false');
@@ -3362,14 +3869,27 @@
 
                 document.getElementById('schoolmap-route-go').addEventListener('click', showRoute);
                 document.getElementById('schoolmap-route-clear').addEventListener('click', function () {
+                    /* "Hapus" mengosongkan rute sekaligus pilihan kolom, supaya
+                       pengunjung bisa langsung mencari titik awal baru. */
                     clearRoute(true);
-                    fillRouteSelects();
+                    routeValue.start = null;
+                    routeValue.target = null;
+                    syncRouteFields();
+                    updateRouteHint();
                 });
                 document.getElementById('schoolmap-route-teleport').addEventListener('click', teleportToRouteStart);
 
                 const updateRouteHint = function () {
-                    const startId = routeStartSelect.value;
-                    const targetId = routeTargetSelect.value;
+                    const startId = routeValue.start;
+                    const targetId = routeValue.target;
+
+                    /* Selama salah satu kolom belum dipilih, belum ada rute
+                       yang bisa diperkirakan — petunjuk dikosongkan. */
+                    if (! startId || ! targetId) {
+                        routeStartHint.textContent = '';
+
+                        return;
+                    }
 
                     if (startId === targetId) {
                         routeStartHint.textContent = 'Titik awal dan tujuan sama — pilih tujuan yang berbeda.';
@@ -3384,8 +3904,7 @@
                         : '';
                 };
 
-                routeTargetSelect.addEventListener('change', updateRouteHint);
-                routeStartSelect.addEventListener('change', updateRouteHint);
+                updateRouteHint();
 
                 /* Batas zoom. Skala dasar memakai "cover" (1 = denah tepat
                    menutup area peta). Karena area minimap di HP tinggi (rasio
@@ -4165,7 +4684,6 @@
                 viewer.on('load', function () {
                     renderMinimap(currentSceneId);
                     syncRouteStep(currentSceneId);
-                    routeStartScene = currentSceneId;
                     onIdle(function () {
                         queueNeighbourScenes(currentSceneId);
                     });
@@ -4176,7 +4694,6 @@
 
                     renderMinimap(sceneId);
                     syncRouteStep(sceneId);
-                    routeStartScene = sceneId;
                     onIdle(function () {
                         queueNeighbourScenes(sceneId);
                     });
