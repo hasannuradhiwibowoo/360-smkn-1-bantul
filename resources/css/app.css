@@ -471,14 +471,15 @@ html.lenis {
 
     /* ---------------------------------------------------------------------
        ASISTEN TANYA JAWAB — widget mengambang
+       Gambar bot.png sudah utuh dengan latar transparan, jadi ditampilkan
+       apa adanya: tanpa potongan lingkaran (rounded-full), tanpa crop/zoom.
        --------------------------------------------------------------------- */
     .assistant-avatar {
-        @apply relative block overflow-hidden rounded-full bg-brand-50;
+        @apply relative block bg-transparent;
     }
 
     .assistant-avatar img {
-        @apply absolute left-1/2 block h-auto w-[200%] max-w-none -translate-x-1/2;
-        top: -6%;
+        @apply block h-full w-full object-contain;
     }
 
     .assistant-float {

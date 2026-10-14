@@ -34,11 +34,11 @@
 
             {{-- Header --}}
             <header class="flex shrink-0 items-center gap-3 border-b border-slate-200 bg-brand-700 px-4 py-3 text-white">
-                <span class="assistant-avatar h-10 w-10 shrink-0 bg-white/15 ring-2 ring-white/25">
-                    <img src="{{ asset('gambar/gambarchatbot.png') }}"
+                <span class="assistant-avatar h-10 w-10 shrink-0">
+                    <img src="{{ asset('gambar/bot.png') }}"
                          alt=""
-                         width="1254"
-                         height="1254"
+                         width="573"
+                         height="573"
                          decoding="async">
                 </span>
                 <div class="min-w-0 flex-1">
@@ -88,10 +88,10 @@
                          menyisakan 262px setelah header (65px) dan kolom ketik
                          (119px). --}}
                     <span class="assistant-float mb-2 block h-16 w-16 sm:mb-3 sm:h-36 sm:w-36">
-                        <img src="{{ asset('gambar/gambarchatbot.png') }}"
+                        <img src="{{ asset('gambar/bot.png') }}"
                              alt="Maskot asisten SMK Negeri 1 Bantul"
-                             width="1254"
-                             height="1254"
+                             width="573"
+                             height="573"
                              loading="lazy"
                              decoding="async"
                              class="h-full w-full object-contain drop-shadow-[0_10px_24px_rgba(15,23,42,0.16)]">
@@ -162,18 +162,25 @@
         </section>
 
         {{-- Tombol mengambang --}}
+        {{--
+            Tanpa kotak/latar: gambar robot.png sudah utuh dengan latar
+            transparan, jadi tombolnya cuma area klik di belakang gambar.
+            Bayangan memakai drop-shadow (mengikuti siluet robot), bukan
+            box-shadow (berbentuk persegi).
+        --}}
         <button type="button"
                 data-assistant-toggle
-                class="pointer-events-auto group relative flex h-14 w-14 items-center justify-center rounded-full border border-brand-100 bg-white shadow-card-hover transition-transform duration-300 ease-spring hover:scale-105 active:scale-95
+                class="pointer-events-auto group relative flex h-14 w-14 items-center justify-center rounded-xl bg-transparent transition-transform duration-300 ease-spring hover:scale-105 active:scale-95
                        focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
                 aria-expanded="false"
                 aria-controls="assistant-panel">
-            <span class="assistant-avatar h-12 w-12">
-                <img src="{{ asset('gambar/gambarchatbot.png') }}"
+            <span class="assistant-avatar h-full w-full">
+                <img src="{{ asset('gambar/bot.png') }}"
                      alt=""
-                     width="1254"
-                     height="1254"
-                     decoding="async">
+                     width="573"
+                     height="573"
+                     decoding="async"
+                     class="drop-shadow-[0_10px_24px_rgba(15,23,42,0.16)]">
             </span>
 
             <span class="absolute -right-0.5 -top-0.5 h-3.5 w-3.5 rounded-full border-2 border-white bg-emerald-500" aria-hidden="true"></span>

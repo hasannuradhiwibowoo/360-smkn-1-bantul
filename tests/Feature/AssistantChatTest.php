@@ -40,7 +40,7 @@ class AssistantChatTest extends TestCase
         $this->get('/')
             ->assertOk()
             ->assertSee('data-assistant', false)
-            ->assertSee('gambar/gambarchatbot.png', false)
+            ->assertSee('gambar/bot.png', false)
             ->assertSee(route('asisten.chat'), false)
             ->assertSee('Asisten SKANSABA');
     }
