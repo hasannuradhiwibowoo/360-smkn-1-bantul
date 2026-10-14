@@ -44,6 +44,30 @@
             box-shadow: 0 8px 28px rgba(15, 23, 42, 0.32);
         }
 
+        #schoolmap-minimap-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 59;
+            border: 0;
+            background: rgba(15, 23, 42, 0.46);
+            cursor: default;
+        }
+
+        #schoolmap-minimap-backdrop[hidden] { display: none !important; }
+
+        #schoolmap-minimap.is-expanded {
+            top: 50%;
+            right: auto;
+            bottom: auto;
+            left: 50%;
+            z-index: 60;
+            display: flex;
+            width: min(960px, 92vw);
+            height: min(82dvh, 780px);
+            flex-direction: column;
+            transform: translate(-50%, -50%);
+        }
+
         /* Kotak informasi bawah ala Google Maps (bottom sheet). */
         #schoolmap-bottomsheet {
             position: fixed;
@@ -194,6 +218,12 @@
             user-select: none;
             -webkit-user-select: none;
             -webkit-touch-callout: none;
+        }
+
+        #schoolmap-minimap.is-expanded #schoolmap-minimap-map {
+            height: auto;
+            min-height: 0;
+            flex: 1;
         }
 
         /* Kursor berubah selama peta digeser (klik kiri mouse ditahan). */
@@ -579,6 +609,20 @@
 
             #schoolmap-minimap-map { height: 100%; }
 
+            #schoolmap-minimap.is-expanded {
+                top: max(0.75rem, env(safe-area-inset-top));
+                right: max(0.75rem, env(safe-area-inset-right));
+                bottom: max(0.75rem, env(safe-area-inset-bottom));
+                left: max(0.75rem, env(safe-area-inset-left));
+                width: auto;
+                height: auto;
+                padding: 0.5rem;
+                transform: none;
+                border: 1px solid rgba(15, 23, 42, 0.1);
+                border-radius: 0.85rem;
+                box-shadow: 0 8px 28px rgba(15, 23, 42, 0.32);
+            }
+
             /* Kotak navigasi (share, Lt 1, Lt 2, Rute, Start) memenuhi sisi
                bawah layar: mentok kiri, kanan, dan bawah tanpa celah, seperti
                bottom sheet Google Maps. Hanya sudut atas yang dibulatkan. */
@@ -733,6 +777,14 @@
             <div id="schoolmap-minimap-zoom" role="group" aria-label="Zoom peta">
                 <button type="button" id="schoolmap-zoom-in" aria-label="Perbesar peta">+</button>
                 <button type="button" id="schoolmap-zoom-out" aria-label="Perkecil peta">&minus;</button>
+                <button type="button" id="schoolmap-minimap-expand" aria-label="Perbesar panel peta" aria-expanded="false" title="Perbesar panel peta">
+                    <svg class="schoolmap-minimap-expand-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M8 4H4v4M16 4h4v4M4 16v4h4M20 16v4h-4" />
+                    </svg>
+                    <svg class="schoolmap-minimap-collapse-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" hidden>
+                        <path d="M4 8h5V3M20 8h-5V3M4 16h5v5M20 16h-5v5" />
+                    </svg>
+                </button>
             </div>
             <button type="button" id="schoolmap-follow-button" aria-label="Ikuti posisi saya" aria-pressed="false" title="Ikuti posisi saya">
                 <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
@@ -743,6 +795,7 @@
             </button>
         </div>
     </aside>
+    <button type="button" id="schoolmap-minimap-backdrop" aria-label="Tutup panel peta" hidden></button>
 
     {{-- Kotak informasi bawah ala Google Maps. --}}
     <section id="schoolmap-bottomsheet" aria-label="Informasi lokasi tur 360">
@@ -1334,8 +1387,8 @@
                             pitch: -25.0,
                             yaw: 90.0,
                             type: "scene",
-                            text: "Lorong UKS",
-                            sceneId: "loronguks",
+                            text: "Perempatan UKS",
+                            sceneId: "perempatandepanuks",
                             targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
@@ -1406,6 +1459,16 @@
                             type: "scene",
                             text: "Lab 17",
                             sceneId: "lab17",
+                            targetYaw: "sameAzimuth",
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            pitch: -25.0,
+                            yaw: 80.0,
+                            type: "scene",
+                            text: "Perpus 1",
+                            sceneId: "perpus1",
                             targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
@@ -1863,7 +1926,7 @@
                     hotSpots: [
                         {
                             pitch: -25.0,
-                            yaw: 180.0,
+                            yaw: 275.0,
                             type: "scene",
                             text: "Ruang 8",
                             sceneId: "ruang8",
@@ -1877,6 +1940,16 @@
                             type: "scene",
                             text: "Ruang 10",
                             sceneId: "ruang10",
+                            targetYaw: "sameAzimuth",
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            pitch: -25.0,
+                            yaw: 90.0,
+                            type: "scene",
+                            text: "Ruang DAK - Cafetaria",
+                            sceneId: "ruangdak-kafetaria",
                             targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
@@ -1960,6 +2033,16 @@
                             targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            pitch: -25.0,
+                            yaw: 180.0,
+                            type: "scene",
+                            text: "Pertigaan Ruang Doa",
+                            sceneId: "ruangdoapertigaan",
+                            targetYaw: "sameAzimuth",
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
                         }
                     ]
                 },
@@ -2007,6 +2090,176 @@
                             type: "scene",
                             text: "Lab 10 Belokan",
                             sceneId: "lab10-belokan",
+                            targetYaw: "sameAzimuth",
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            pitch: -25.0,
+                            yaw: 10.0,
+                            type: "scene",
+                            text: "Ruang Doa Pertigaan",
+                            sceneId: "ruangdoapertigaan",
+                            targetYaw: "sameAzimuth",
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            pitch: -25.0,
+                            yaw: 190.0,
+                            type: "scene",
+                            text: "Lab 18",
+                            sceneId: "lab18",
+                            targetYaw: "sameAzimuth",
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        }
+                    ]
+                },
+                ruangdoapertigaan: {
+                    title: 'Ruang Doa Pertigaan',
+                    image: "{{ asset('panoramas/optimized/ruangdoapertigaan.jpg') }}",
+                    preview: "{{ asset('panoramas/preview/ruangdoapertigaan.jpg') }}",
+                    pitch: -2,
+                    yaw: 0,
+                    northOffset: 186,
+                    hotSpots: [
+                        {
+                            pitch: -25.0,
+                            yaw: 270.0,
+                            type: "scene",
+                            text: "Pertigaan Lab 18",
+                            sceneId: "pertigaanlab18",
+                            targetYaw: "sameAzimuth",
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            pitch: -25.0,
+                            yaw: 0.0,
+                            type: "scene",
+                            text: "Ruang 12",
+                            sceneId: "ruang12",
+                            targetYaw: "sameAzimuth",
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        }
+                    ]
+                },
+                lab18: {
+                    title: 'Lab 18',
+                    image: "{{ asset('panoramas/optimized/lab18.jpg') }}",
+                    preview: "{{ asset('panoramas/preview/lab18.jpg') }}",
+                    pitch: -2,
+                    yaw: 0,
+                    northOffset: 186,
+                    hotSpots: [
+                        {
+                            pitch: -25.0,
+                            yaw: 340.0,
+                            type: "scene",
+                            text: "Pertigaan Lab 18",
+                            sceneId: "pertigaanlab18",
+                            targetYaw: "sameAzimuth",
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            pitch: -25.0,
+                            yaw: 180.0,
+                            type: "scene",
+                            text: "Ruang Guru RPL",
+                            sceneId: "kantorgururpl",
+                            targetYaw: "sameAzimuth",
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        }
+                    ]
+                },
+                kantorgururpl: {
+                    title: 'Ruang Guru RPL',
+                    image: "{{ asset('panoramas/optimized/kantorgururpl.jpg') }}",
+                    preview: "{{ asset('panoramas/preview/kantorgururpl.jpg') }}",
+                    pitch: -2,
+                    yaw: 0,
+                    northOffset: 186,
+                    hotSpots: [
+                        {
+                            pitch: -25.0,
+                            yaw: 0.0,
+                            type: "scene",
+                            text: "Lab 18",
+                            sceneId: "lab18",
+                            targetYaw: "sameAzimuth",
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            pitch: -25.0,
+                            yaw: 180.0,
+                            type: "scene",
+                            text: "KM Guru - KM Cewe",
+                            sceneId: "kmguru-kmcewe",
+                            targetYaw: "sameAzimuth",
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        }
+                    ]
+                },
+                'kmguru-kmcewe': {
+                    title: 'KM Guru - KM Cewe',
+                    image: "{{ asset('panoramas/optimized/kmguru-kmcwe.jpg') }}",
+                    preview: "{{ asset('panoramas/preview/kmguru-kmcwe.jpg') }}",
+                    pitch: -2,
+                    yaw: 0,
+                    northOffset: 186,
+                    hotSpots: [
+                        {
+                            pitch: -25.0,
+                            yaw: 0.0,
+                            type: "scene",
+                            text: "Ruang Guru RPL",
+                            sceneId: "kantorgururpl",
+                            targetYaw: "sameAzimuth",
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            pitch: -25.0,
+                            yaw: 180.0,
+                            type: "scene",
+                            text: "Ruang DAK - Cafetaria",
+                            sceneId: "ruangdak-kafetaria",
+                            targetYaw: "sameAzimuth",
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        }
+                    ]
+                },
+                'ruangdak-kafetaria': {
+                    title: 'Ruang DAK - Cafetaria',
+                    image: "{{ asset('panoramas/optimized/ruangdak-kafetaria-tanggaruang16.jpg') }}",
+                    preview: "{{ asset('panoramas/preview/ruangdak-kafetaria-tanggaruang16.jpg') }}",
+                    pitch: -2,
+                    yaw: 0,
+                    northOffset: 186,
+                    hotSpots: [
+                        {
+                            pitch: -25.0,
+                            yaw: 0.0,
+                            type: "scene",
+                            text: "KM Guru - KM Cewe",
+                            sceneId: "kmguru-kmcewe",
+                            targetYaw: "sameAzimuth",
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            pitch: -25.0,
+                            yaw: -90.0,
+                            type: "scene",
+                            text: "Ruang 9",
+                            sceneId: "ruang9",
                             targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
@@ -2414,8 +2667,8 @@
                             pitch: -25.0,
                             yaw: 180.0,
                             type: "scene",
-                            text: "Perpus 1",
-                            sceneId: "perpus1",
+                            text: "Perempatan UKS",
+                            sceneId: "perempatandepanuks",
                             targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
@@ -2470,10 +2723,15 @@
                 ruang3: [31.7, 82.8],
                 ruang4: [28.0, 82.8],
                 ruang5: [24.3, 82.8],
-                ruang6: [20.6, 82.8],
-                ruang7: [16.9, 82.8],
-                ruang8: [13.2, 82.8],
-                ruang9: [9.5, 82.8],
+                ruang6: [21.1, 61.0],
+                ruang7: [21.1, 51.0],
+                ruang8: [21.1, 42.1],
+                ruang9: [21.1, 33.1],
+                ruangdoapertigaan: [48.4, 30.5],
+                lab18: [47.4, 18.1],
+                kantorgururpl: [37.5, 18.1],
+                'kmguru-kmcewe': [31.5, 18.1],
+                'ruangdak-kafetaria': [21.8, 18.1],
                 ruang10: [28.0, 26.5],
                 ruang11: [33.0, 26.5],
                 ruang12: [38.0, 26.5],
@@ -2584,6 +2842,39 @@
                     return;
                 }
 
+                /* Arah masuk untuk jalur taman dihitung dari arah perpindahan
+                   pada denah. Area lain tetap memakai targetYaw lama yang sudah
+                   benar, termasuk rangkaian di lobby. */
+                const gardenRouteScenes = new Set([
+                    'taman-selatan', 'taman-barat', 'taman-timur', 'taman-utara',
+                    'lab17', 'perpus1', 'lorongtimurtaman', 'ruangwijayakusuma',
+                    'aulabawah', 'tanggaaula', 'lab6_7', 'lab7_8', 'lab9', 'loronguks',
+                    'perempatandepanuks',
+                ]);
+                const targetYawForHotspot = function (sourceId, hotspot) {
+                    const targetId = hotspot.sceneId;
+                    const sourcePosition = minimapPositions[sourceId];
+                    const targetPosition = minimapPositions[targetId];
+                    const targetScene = scenesConfig[targetId];
+
+                    if (! gardenRouteScenes.has(sourceId) || ! gardenRouteScenes.has(targetId) ||
+                        ! sourcePosition || ! targetPosition || ! targetScene) {
+                        return hotspot.targetYaw;
+                    }
+
+                    /* Koordinat denah berbentuk [utaraY, timurX]. Ubah vektor
+                       antar titik menjadi heading kompas, lalu ke yaw panorama
+                       dengan memperhitungkan northOffset tujuan. */
+                    /* Denah berukuran 1086 × 1600 px, jadi koreksi rasio ini
+                       diperlukan agar arah diagonal sesuai jarak di gambar. */
+                    const east = (targetPosition[1] - sourcePosition[1]) * (1086 / 1600);
+                    const north = sourcePosition[0] - targetPosition[0];
+                    const compassHeading = (Math.atan2(east, north) * 180 / Math.PI + 360) % 360;
+                    const northOffset = targetScene.northOffset || 0;
+
+                    return (compassHeading - northOffset + 360) % 360;
+                };
+
                 const scenes = {};
                 for (const [key, item] of Object.entries(scenesConfig)) {
                     scenes[key] = {
@@ -2598,6 +2889,7 @@
                         autoLoad: true,
                         hotSpots: item.hotSpots.map((hotspot) => ({
                             ...hotspot,
+                            targetYaw: targetYawForHotspot(key, hotspot),
                             createTooltipFunc: createNavHotspot,
                             createTooltipArgs: {
                                 text: hotspot.text,
@@ -2622,11 +2914,8 @@
                     scenes: scenes
                 });
 
-                // Arah hadap saat pindah scene dipertahankan lewat
-                // targetYaw: "sameAzimuth" pada tiap hotspot navigasi --
-                // fitur bawaan Pannellum yang memakai ulang heading kompas
-                // (yaw + northOffset scene asal - northOffset scene tujuan),
-                // jadi pengguna tidak perlu memutar ulang pano.
+                // Arah masuk panorama area taman diatur memakai heading rute di
+                // denah; koneksi lainnya mempertahankan konfigurasi sebelumnya.
 
                 // Supaya perpindahan scene terasa instan, panorama scene tujuan
                 // dimuat diam-diam sebelum hotspot diklik, sehingga klik berikutnya
@@ -3647,6 +3936,29 @@
                     applyMinimapUrl();
                     drawMinimap();
                 });
+
+                const minimapExpandButton = document.getElementById('schoolmap-minimap-expand');
+                const minimapBackdrop = document.getElementById('schoolmap-minimap-backdrop');
+                const setMinimapExpanded = function (expanded) {
+                    minimap.classList.toggle('is-expanded', expanded);
+                    minimapBackdrop.hidden = ! expanded;
+                    minimapExpandButton.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+                    minimapExpandButton.setAttribute('aria-label', expanded ? 'Kecilkan panel peta' : 'Perbesar panel peta');
+                    minimapExpandButton.title = expanded ? 'Kecilkan panel peta' : 'Perbesar panel peta';
+                    minimapExpandButton.querySelector('.schoolmap-minimap-expand-icon').hidden = expanded;
+                    minimapExpandButton.querySelector('.schoolmap-minimap-collapse-icon').hidden = ! expanded;
+                    window.requestAnimationFrame(handleMinimapResize);
+                };
+
+                minimapExpandButton.addEventListener('click', function () {
+                    setMinimapExpanded(minimapExpandButton.getAttribute('aria-expanded') !== 'true');
+                });
+                minimapBackdrop.addEventListener('click', function () { setMinimapExpanded(false); });
+                document.addEventListener('keydown', function (event) {
+                    if (event.key === 'Escape' && minimapExpandButton.getAttribute('aria-expanded') === 'true') {
+                        setMinimapExpanded(false);
+                    }
+                });
                 window.addEventListener('resize', handleMinimapResize);
 
                 const renderMinimap = function (sceneId) {
@@ -3775,6 +4087,7 @@
             const assistantPanel = document.getElementById('assistant-panel');
             const overlayElements = [
                 document.getElementById('schoolmap-minimap'),
+                document.getElementById('schoolmap-minimap-backdrop'),
                 document.getElementById('schoolmap-bottomsheet'),
                 document.getElementById('schoolmap-route-panel'),
             ].filter(Boolean);
