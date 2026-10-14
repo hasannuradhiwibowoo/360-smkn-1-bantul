@@ -16,9 +16,14 @@ use Illuminate\Database\Eloquent\Model;
  * chip filter di halaman Join Us ditulis tetap, mapel baru itu tidak akan
  * pernah punya chip sendiri — gurunya hanya muncul di bawah "Semua Guru".
  *
- * Controller ini menutup celah itu. Kolom sort_order, icon, dan chip_label
- * yang dibacanya ditambahkan di migrasi
- * 2026_09_30_000200_add_display_columns_to_subjects_table.php.
+ * Controller ini menutup celah itu. Kolom sort_order dan chip_label yang
+ * dibacanya ditambahkan di migrasi
+ * 2026_09_30_000200_add_display_columns_to_subjects_table.php, lalu daftar
+ * nama resminya disusun di migrasi
+ * 2026_10_14_000300_update_normada_subject_list.php.
+ *
+ * Ikon chip sudah tidak dipakai lagi: chip filter di halaman Join Us kini
+ * hanya teks, sehingga tidak ada kolom ikon yang perlu diisi staf.
  */
 class SubjectController extends ResourceController
 {
@@ -80,12 +85,12 @@ class SubjectController extends ResourceController
             ResourceField::make('name', 'Nama Mata Pelajaran', 'text', [
                 'required' => true,
                 'width' => 8,
-                'help' => 'Tulis persis seperti yang ingin tampil di chip filter halaman Join Us, contoh: Bahasa Indonesia.',
+                'help' => 'Tulis persis seperti yang ingin tampil di dropdown admin dan badge kartu guru, contoh: Bahasa Indonesia.',
             ]),
             ResourceField::make('chip_label', 'Teks Singkat di Chip', 'text', [
                 'required' => false,
                 'width' => 4,
-                'help' => 'Kosongkan bila namanya sudah cukup pendek. Diisi hanya bila chip perlu teks lebih pendek — contoh: "IPAS & Seni Budaya" tampil sebagai "IPAS & Seni".',
+                'help' => 'Kosongkan bila namanya sudah cukup pendek. Diisi hanya bila chip perlu teks lebih pendek — contoh: "Pendidikan Pancasila dan Kewarganegaraan (PPKn)" tampil sebagai "PPKn".',
             ]),
             ResourceField::make('slug', 'Slug URL', 'slug', [
                 'required' => false,
@@ -96,13 +101,6 @@ class SubjectController extends ResourceController
                 'required' => false,
                 'width' => 6,
                 'help' => 'Chip di halaman Join Us diurutkan dari angka terkecil. Chip "Semua Guru" selalu paling kiri dan tidak dihitung di sini.',
-            ]),
-            // inTable dimatikan: halaman daftar admin tidak memuat Font Awesome,
-            // jadi ikonnya tidak akan terlihat dan nama ikonnya hanya tercetak
-            // sebagai teks mentah di kolom.
-            ResourceField::make('icon', 'Ikon Chip', 'icon', [
-                'inTable' => false,
-                'help' => 'Ikon di chip filter mata pelajaran pada halaman Join Us.',
             ]),
         ];
     }

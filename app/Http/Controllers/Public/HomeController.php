@@ -62,39 +62,34 @@ class HomeController extends Controller
                 [
                     'name' => 'Murdiasih',
                     'subject' => 'Bahasa Indonesia',
-                    'icon' => 'book',
                     'photo' => 'guru-normada/Murdiasih_B.Indo.JPG',
                     'position' => 'Guru Bahasa Indonesia',
                     'description' => 'Mengampu mata pelajaran Bahasa Indonesia di SMK Negeri 1 Bantul.',
                 ],
                 [
                     'name' => 'Tatik Wardayati, S.Pd.',
-                    'subject' => 'PJOK / Olahraga',
-                    'icon' => 'volleyball',
+                    'subject' => 'Pendidikan Jasmani, Olahraga, dan Kesehatan (PJOK)',
                     'photo' => 'guru-normada/Tatik-Wardayati_PJOK.JPG',
                     'position' => 'Guru PJOK',
                     'description' => 'Mengampu mata pelajaran Pendidikan Jasmani, Olahraga, dan Kesehatan di SMK Negeri 1 Bantul.',
                 ],
                 [
                     'name' => 'Wahyuni',
-                    'subject' => 'PPKn & Sejarah',
-                    'icon' => 'landmark',
+                    'subject' => 'Pendidikan Pancasila dan Kewarganegaraan (PPKn)',
                     'photo' => 'guru-normada/Wahyuni_Sejarah.JPG',
                     'position' => 'Guru Sejarah',
                     'description' => 'Mengampu mata pelajaran Sejarah di SMK Negeri 1 Bantul.',
                 ],
                 [
                     'name' => 'Widodo',
-                    'subject' => 'PPKn & Sejarah',
-                    'icon' => 'landmark',
+                    'subject' => 'Pendidikan Pancasila dan Kewarganegaraan (PPKn)',
                     'photo' => 'guru-normada/Widodo_Pkn.JPG',
                     'position' => 'Guru PPKn',
                     'description' => 'Mengampu mata pelajaran Pendidikan Pancasila dan Kewarganegaraan di SMK Negeri 1 Bantul.',
                 ],
                 [
                     'name' => 'Yanu Iswantara',
-                    'subject' => 'PJOK / Olahraga',
-                    'icon' => 'volleyball',
+                    'subject' => 'Pendidikan Jasmani, Olahraga, dan Kesehatan (PJOK)',
                     'photo' => 'guru-normada/Yanu-Iswantara_PJOK.JPG',
                     'position' => 'Guru PJOK',
                     'description' => 'Mengampu mata pelajaran Pendidikan Jasmani, Olahraga, dan Kesehatan di SMK Negeri 1 Bantul.',
@@ -115,11 +110,6 @@ class HomeController extends Controller
                 ->map(fn (Teacher $teacher): array => [
                     'name' => $teacher->subject->name,
                     'label' => $teacher->subject->name,
-                    'icon' => match ($teacher->subject->name) {
-                        'PJOK / Olahraga' => 'volleyball',
-                        'PPKn & Sejarah' => 'landmark',
-                        default => 'book',
-                    },
                 ])
                 ->unique('name')
                 ->values()

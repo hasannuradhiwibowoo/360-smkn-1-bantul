@@ -215,7 +215,7 @@
                 --}}
                 @foreach ($subjectChips as $chip)
                     <button type="button" aria-pressed="false" class="filter-chip" data-subject="{{ $chip['name'] }}">
-                        <i aria-hidden="true" class="fa-solid fa-{{ $chip['icon'] }}"></i> {{ $chip['label'] }}
+                        {{ $chip['label'] }}
                     </button>
                 @endforeach
             </div>

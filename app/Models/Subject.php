@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Str;
 
 #[Fillable([
-    'name', 'slug', 'category', 'sort_order', 'icon', 'chip_label',
+    'name', 'slug', 'category', 'sort_order', 'chip_label',
 ])]
 class Subject extends Model
 {

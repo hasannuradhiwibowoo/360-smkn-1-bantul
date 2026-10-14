@@ -132,38 +132,70 @@ class JoinUsSeeder extends Seeder
     }
 
     /**
-     * Urutan, ikon, dan teks pendek chip filter tiap mata pelajaran.
+     * Daftar mata pelajaran normada berurutan beserta teks pendek chip-nya.
      *
-     * Daftar ini kembar dengan yang ada di migrasi
-     * 2026_09_30_000200_add_display_columns_to_subjects_table.php. Memang
-     * sengaja disalin, bukan diambil dari satu sumber bersama: migrasi harus
-     * tetap berjalan apa adanya walau kode aplikasi berubah nanti, jadi ia
-     * tidak boleh bergantung pada kelas di app/. Salinan ini yang dipakai
-     * untuk instalasi baru, karena pada `migrate:fresh --seed` backfill
-     * migrasi berjalan lebih dulu — saat itu tabel subjects masih kosong.
+     * Kembar dengan migrasi 2026_10_14_000300_update_normada_subject_list.php.
+     * Sengaja disalin, bukan diambil dari satu sumber bersama: migrasi harus
+     * tetap berjalan apa adanya walau kode aplikasi berubah nanti. Salinan ini
+     * yang dipakai untuk instalasi baru.
      *
      * Urutannya bukan alfabetis dan tidak boleh "dirapikan": inilah urutan
-     * chip yang dilihat pengunjung.
+     * chip yang dilihat pengunjung. Teks pendek hanya dipakai chip filter;
+     * nama penuh tetap yang tampil di dropdown admin dan badge kartu guru.
      *
-     * @var array<string, array{0: string, 1: string|null}>
+     * @var array<string, string|null> nama => teks pendek chip
      */
-    private const SUBJECT_CHIPS = [
-        'Bahasa Indonesia' => ['book', null],
-        'Bahasa Jawa' => ['scroll', null],
-        'Bahasa Inggris' => ['language', null],
-        'Matematika' => ['calculator', null],
-        'PJOK / Olahraga' => ['volleyball', null],
-        'Pendidikan Agama' => ['hands-praying', null],
-        'PPKn & Sejarah' => ['landmark', null],
-        'IPAS & Seni Budaya' => ['palette', 'IPAS & Seni'],
+    private const SUBJECTS = [
+        'Pendidikan Agama dan Budi Pekerti' => 'Pendidikan Agama',
+        'Pendidikan Pancasila dan Kewarganegaraan (PPKn)' => 'PPKn',
+        'Bahasa Indonesia' => null,
+        'Matematika' => null,
+        'Bahasa Inggris' => null,
+        'Sejarah' => null,
+        'IPAS' => null,
+        'Seni Budaya' => null,
+        'Pendidikan Jasmani, Olahraga, dan Kesehatan (PJOK)' => 'PJOK',
+        'Bahasa Jawa' => null,
     ];
 
     /**
-     * Sepuluh guru normada (mapel umum) dengan subject terhubung.
+     * Seluruh mapel normada, dibuat lebih dulu sebelum guru dihubungkan.
+     *
+     * Dipisah dari seedNormadaTeachers() supaya instalasi baru tetap punya
+     * daftar mapel lengkap walau belum semua mapel punya guru — itulah daftar
+     * yang muncul sebagai pilihan di formulir guru admin dan di menu Mata
+     * Pelajaran.
+     *
+     * Kolom tampilan hanya diisi bila sort_order-nya masih 0, supaya
+     * menjalankan ulang seeder tidak menimpa urutan/teks yang sudah diatur
+     * staf lewat menu Mata Pelajaran.
+     */
+    private function seedSubjects(): void
+    {
+        foreach (array_keys(self::SUBJECTS) as $index => $name) {
+            $subject = Subject::firstOrCreate(
+                ['slug' => Str::slug($name)],
+                ['name' => $name, 'category' => 'normada'],
+            );
+
+            // Dibandingkan dengan === 0, bukan blank(): blank(0) bernilai false
+            // di Laravel, jadi memakai blank() membuat blok ini tidak pernah
+            // berjalan dan kolomnya tetap kosong.
+            if ((int) $subject->sort_order === 0) {
+                $subject->forceFill([
+                    'sort_order' => $index + 1,
+                    'chip_label' => self::SUBJECTS[$name],
+                ])->save();
+            }
+        }
+    }
+
+    /**
+     * Guru normada (mapel umum) dengan subject terhubung.
      */
     private function seedNormadaTeachers(): void
     {
-        $urutanMapel = array_keys(self::SUBJECT_CHIPS);
+        $this->seedSubjects();
 
         $namaGuruNormada = array_column($this->teachers(), 'name');
         Teacher::query()
@@ -183,23 +215,6 @@ class JoinUsSeeder extends Seeder
                 ['slug' => Str::slug($teacher['subject'])],
                 ['name' => $teacher['subject'], 'category' => 'normada'],
             );
-
-            // Hanya diisi kalau belum pernah diisi, supaya menjalankan ulang
-            // seeder tidak menimpa urutan/ikon yang sudah diatur staf lewat
-            // menu Mata Pelajaran.
-            //
-            // Dibandingkan dengan === 0, bukan blank(): blank(0) bernilai
-            // false di Laravel, jadi memakai blank() di sini membuat seluruh
-            // blok ini tidak pernah berjalan dan kolomnya tetap kosong.
-            if ((int) $subject->sort_order === 0) {
-                [$icon, $chipLabel] = self::SUBJECT_CHIPS[$teacher['subject']] ?? [null, null];
-
-                $subject->forceFill([
-                    'sort_order' => array_search($teacher['subject'], $urutanMapel, true) + 1,
-                    'icon' => $icon,
-                    'chip_label' => $chipLabel,
-                ])->save();
-            }
 
             $record = Teacher::firstOrNew(['name' => $teacher['name']]);
 
@@ -253,28 +268,28 @@ class JoinUsSeeder extends Seeder
             ],
             [
                 'photo' => 'guru-normada/Wahyuni_Sejarah.JPG',
-                'subject' => 'PPKn & Sejarah',
+                'subject' => 'Pendidikan Pancasila dan Kewarganegaraan (PPKn)',
                 'name' => 'Wahyuni',
                 'position' => 'Guru Sejarah',
                 'description' => 'Mengampu mata pelajaran Sejarah di SMK Negeri 1 Bantul.',
             ],
             [
                 'photo' => 'guru-normada/Tatik-Wardayati_PJOK.JPG',
-                'subject' => 'PJOK / Olahraga',
+                'subject' => 'Pendidikan Jasmani, Olahraga, dan Kesehatan (PJOK)',
                 'name' => 'Tatik Wardayati, S.Pd.',
                 'position' => 'Guru PJOK',
                 'description' => 'Mengampu mata pelajaran Pendidikan Jasmani, Olahraga, dan Kesehatan di SMK Negeri 1 Bantul.',
             ],
             [
                 'photo' => 'guru-normada/Yanu-Iswantara_PJOK.JPG',
-                'subject' => 'PJOK / Olahraga',
+                'subject' => 'Pendidikan Jasmani, Olahraga, dan Kesehatan (PJOK)',
                 'name' => 'Yanu Iswantara',
                 'position' => 'Guru PJOK',
                 'description' => 'Mengampu mata pelajaran Pendidikan Jasmani, Olahraga, dan Kesehatan di SMK Negeri 1 Bantul.',
             ],
             [
                 'photo' => 'guru-normada/Widodo_Pkn.JPG',
-                'subject' => 'PPKn & Sejarah',
+                'subject' => 'Pendidikan Pancasila dan Kewarganegaraan (PPKn)',
                 'name' => 'Widodo',
                 'position' => 'Guru PPKn',
                 'description' => 'Mengampu mata pelajaran Pendidikan Pancasila dan Kewarganegaraan di SMK Negeri 1 Bantul.',

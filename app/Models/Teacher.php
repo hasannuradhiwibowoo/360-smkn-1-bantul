@@ -135,8 +135,8 @@ class Teacher extends Model
      *
      * Pemisahnya yang dipakai sebagai penanda, BUKAN nama mata pelajaran.
      * Alasannya dua kasus nyata pada data sekolah ini:
-     *   "Guru PJOK — S1 ..."                  → mapelnya "PJOK / Olahraga"
-     *   "Guru Pendidikan Agama Islam — S2 ..." → mapelnya "Pendidikan Agama"
+     *   "Guru PJOK — S1 ..."                  → mapelnya "Pendidikan Jasmani, Olahraga, dan Kesehatan (PJOK)"
+     *   "Guru Pendidikan Agama Islam — S2 ..." → mapelnya "Pendidikan Agama dan Budi Pekerti"
      * Keduanya tidak sama persis dengan nama mapel, jadi mencocokkan mapel
      * akan salah memotong ("Islam — S2 Pendidikan Islam, ...").
      *

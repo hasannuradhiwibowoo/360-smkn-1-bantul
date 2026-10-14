@@ -43,14 +43,14 @@ class TeacherCardDataTest extends TestCase
     /**
      * Nama mata pelajaran pada data sekolah ini tidak selalu sama persis
      * dengan teks di kolom position. Dua kasus nyata:
-     *   "Guru PJOK — S1 ..."                   mapelnya "PJOK / Olahraga"
-     *   "Guru Pendidikan Agama Islam — S2 ..." mapelnya "Pendidikan Agama"
+     *   "Guru PJOK — S1 ..."                   mapelnya "Pendidikan Jasmani, Olahraga, dan Kesehatan (PJOK)"
+     *   "Guru Pendidikan Agama Islam — S2 ..." mapelnya "Pendidikan Agama dan Budi Pekerti"
      * Kalau pemotongan bersandar pada nama mapel, keduanya salah potong.
      */
     public function test_pendidikan_benar_saat_nama_mapel_tidak_sama_persis(): void
     {
-        $pjok = Subject::create(['name' => 'PJOK / Olahraga']);
-        $agama = Subject::create(['name' => 'Pendidikan Agama']);
+        $pjok = Subject::create(['name' => 'Pendidikan Jasmani, Olahraga, dan Kesehatan (PJOK)']);
+        $agama = Subject::create(['name' => 'Pendidikan Agama dan Budi Pekerti']);
 
         $this->assertSame(
             'S1 Pendidikan Jasmani & Kesehatan, UNY',
@@ -122,26 +122,25 @@ class TeacherCardDataTest extends TestCase
 
     /**
      * Seluruh guru normada hasil seeding harus menghasilkan pendidikan dan
-     * pengalaman yang terisi. Kalau salah satu null, kartunya kehilangan
+     * mata pelajaran yang terisi. Kalau salah satu null, kartunya kehilangan
      * baris di halaman publik tanpa ada yang menyadari.
+     *
+     * Baris pengalaman tidak diwajibkan: deskripsi lima guru asli saat ini
+     * tidak memuat kalimat "pengalaman N tahun", dan itu keadaan yang sah —
+     * kartu hanya menampilkan baris itu kalau datanya memang ada.
      */
-    public function test_seluruh_guru_normada_hasil_seeding_punya_pendidikan_dan_pengalaman(): void
+    public function test_seluruh_guru_normada_hasil_seeding_punya_pendidikan_dan_mapel(): void
     {
         $this->seed();
 
         $teachers = Teacher::query()->normada()->ordered()->with('subject')->get();
 
-        $this->assertCount(10, $teachers);
+        $this->assertCount(5, $teachers);
 
         foreach ($teachers as $teacher) {
             $this->assertNotNull(
                 $teacher->education(),
                 "Pendidikan guru '{$teacher->name}' kosong.",
-            );
-
-            $this->assertNotNull(
-                $teacher->experience(),
-                "Pengalaman guru '{$teacher->name}' tidak terbaca dari deskripsi.",
             );
 
             $this->assertNotNull(

@@ -374,7 +374,13 @@ class AdminJoinUsEditableTest extends TestCase
         $this->assertSame(24, preg_match_all('/<article class="teacher-card"/', $html));
         $this->assertSame(7, preg_match_all('/<(?:article|div) class="org-card/', $html));
         $this->assertSame(1, preg_match_all('/org-card-featured/', $html));
-        $this->assertSame(10, preg_match_all('/<article class="normada-card"/', $html));
+        // Jumlah kartu normada mengikuti guru normada aktif hasil seeder, bukan
+        // angka tetap: seeder kini memakai data guru asli yang jumlahnya bisa
+        // berubah, dan yang penting setiap guru aktif benar-benar punya kartu.
+        $this->assertSame(
+            Teacher::query()->normada()->active()->count(),
+            preg_match_all('/<article class="normada-card"/', $html),
+        );
     }
 
     /**

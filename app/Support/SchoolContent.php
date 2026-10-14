@@ -230,7 +230,7 @@ class SchoolContent
      * cadangan di sini justru menghasilkan chip tanpa kartu pasangan.
      *
      * @param  iterable<Teacher>  $teachers  guru normada aktif
-     * @return list<array{name: string, label: string, icon: string}>
+     * @return list<array{name: string, label: string}>
      */
     public static function joinUsSubjects(iterable $teachers): array
     {
@@ -248,16 +248,15 @@ class SchoolContent
         return Subject::query()
             ->whereIn('name', $names)
             ->ordered()
-            ->get(['id', 'name', 'chip_label', 'icon'])
+            ->get(['id', 'name', 'chip_label'])
             ->map(fn (Subject $subject): array => [
                 // `name`, BUKAN `chip_label`: join-us.js mencocokkan
                 // data-subject chip dengan data-subject kartu guru, dan kartu
                 // memakai $teacher->subject->name. Kalau chip memakai teks
-                // pendeknya, chip "IPAS & Seni" tidak akan pernah cocok dengan
-                // kartu mana pun.
+                // pendeknya, chip "PPKn" tidak akan pernah cocok dengan kartu
+                // mana pun.
                 'name' => $subject->name,
                 'label' => $subject->chip_label ?: $subject->name,
-                'icon' => $subject->icon ?: 'book',
             ])
             ->all();
     }

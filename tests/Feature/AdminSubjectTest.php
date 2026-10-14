@@ -70,10 +70,11 @@ class AdminSubjectTest extends TestCase
     /**
      * Urutan dan isi chip harus persis sama dengan desain aslinya.
      *
-     * Ini satu-satunya tes yang menangkap kolom sort_order/icon/chip_label yang
-     * gagal terisi. Pemeriksaan dengan mata tidak bisa: kalau sort_order
-     * tertinggal 0 pada semua baris, urutannya jatuh ke id — dan untuk database
-     * hasil seeder urutan itu kebetulan sama dengan urutan yang benar.
+     * Ini satu-satunya tes yang menangkap kolom sort_order/chip_label yang
+     * gagal terisi. Chip hanya muncul untuk mapel yang punya guru normada
+     * aktif, jadi yang diuji adalah mapel hasil seeder yang benar-benar
+     * dipakai — urutannya tetap harus menaik sesuai kolom sort_order, bukan
+     * menurut abjad atau id.
      */
     public function test_chip_filter_sesuai_urutan_desain_asli(): void
     {
@@ -83,51 +84,59 @@ class AdminSubjectTest extends TestCase
 
         $this->assertSame([
             'all',
+            // sort_order: PPKn (2), Bahasa Indonesia (3), PJOK (9).
+            'Pendidikan Pancasila dan Kewarganegaraan (PPKn)',
             'Bahasa Indonesia',
-            'Bahasa Jawa',
-            'Bahasa Inggris',
-            'Matematika',
-            'PJOK / Olahraga',
-            'Pendidikan Agama',
-            'PPKn & Sejarah',
-            'IPAS & Seni Budaya',
+            'Pendidikan Jasmani, Olahraga, dan Kesehatan (PJOK)',
         ], $this->chipSubjects($html));
     }
 
     /**
-     * Ikon dan teks pendek tiap chip juga ikut dari database.
+     * Teks chip dibaca dari kolom chip_label, sementara nilai pencocokannya
+     * (data-subject) tetap nama penuh mapel.
+     *
+     * Nama penuh wajib dipertahankan sebagai data-subject supaya chip tetap
+     * cocok dengan data-subject pada kartu guru. Yang diuji di sini adalah
+     * teks pendeknya benar-benar dibaca dari tabel, bukan ditulis tetap di
+     * Blade.
      */
-    public function test_chip_memakai_ikon_dan_teks_pendek_dari_tabel(): void
+    public function test_teks_chip_dibaca_dari_kolom_chip_label(): void
     {
         $this->seed();
 
         $html = $this->get(route('join-us'))->assertOk()->getContent();
 
-        // Tujuh chip pertama memakai namanya sendiri sebagai teks.
-        $this->assertStringContainsString('fa-solid fa-book"></i> Bahasa Indonesia', $html);
-        $this->assertStringContainsString('fa-solid fa-volleyball"></i> PJOK / Olahraga', $html);
-        $this->assertStringContainsString('fa-solid fa-landmark"></i> PPKn &amp; Sejarah', $html);
+        // Mapel tanpa chip_label memakai namanya sendiri sebagai teks.
+        $this->assertMatchesRegularExpression(
+            '/data-subject="Bahasa Indonesia">\s*Bahasa Indonesia\s*<\/button>/',
+            $html,
+        );
 
-        // Chip terakhir memakai teks pendek, tapi nilai pencocokannya tetap
-        // nama panjang — kalau tidak, chip ini tidak akan pernah cocok dengan
-        // kartu guru mana pun.
-        $this->assertStringContainsString('data-subject="IPAS &amp; Seni Budaya"', $html);
-        $this->assertStringContainsString('fa-solid fa-palette"></i> IPAS &amp; Seni', $html);
+        // Mapel ber-nama panjang memakai teks pendek dari chip_label.
+        $this->assertMatchesRegularExpression(
+            '/data-subject="'.preg_quote('Pendidikan Pancasila dan Kewarganegaraan (PPKn)', '/').'">\s*PPKn\s*<\/button>/',
+            $html,
+        );
+
+        $this->assertMatchesRegularExpression(
+            '/data-subject="'.preg_quote('Pendidikan Jasmani, Olahraga, dan Kesehatan (PJOK)', '/').'">\s*PJOK\s*<\/button>/',
+            $html,
+        );
     }
 
     public function test_menonaktifkan_guru_menghilangkan_chip_mapelnya(): void
     {
         $this->seed();
 
-        // Matematika hanya dipegang satu guru, jadi menonaktifkannya harus
-        // menghilangkan chip itu seluruhnya — bukan menyisakan chip yang
+        // Bahasa Indonesia hanya dipegang satu guru, jadi menonaktifkannya
+        // harus menghilangkan chip itu seluruhnya — bukan menyisakan chip yang
         // selalu menampilkan keadaan kosong.
         $guru = Teacher::query()->normada()->whereHas(
             'subject',
-            fn ($query) => $query->where('name', 'Matematika'),
+            fn ($query) => $query->where('name', 'Bahasa Indonesia'),
         )->firstOrFail();
 
-        $this->assertContains('Matematika', $this->chipSubjects(
+        $this->assertContains('Bahasa Indonesia', $this->chipSubjects(
             $this->get(route('join-us'))->getContent(),
         ));
 
@@ -140,7 +149,7 @@ class AdminSubjectTest extends TestCase
             ])
             ->assertRedirect(route('admin.teachers.index'));
 
-        $this->assertNotContains('Matematika', $this->chipSubjects(
+        $this->assertNotContains('Bahasa Indonesia', $this->chipSubjects(
             $this->get(route('join-us'))->getContent(),
         ));
     }
@@ -195,8 +204,9 @@ class AdminSubjectTest extends TestCase
             ->post(route('admin.subjects.store'), [
                 'name' => 'Informatika',
                 'chip_label' => 'Informatika',
-                'sort_order' => 9,
-                'icon' => 'code',
+                // 99, bukan 10: "Bahasa Jawa" juga ber-sort_order 10, dan tes
+                // ini ingin memastikan mapel baru berada di paling kanan.
+                'sort_order' => 99,
             ])
             ->assertRedirect(route('admin.subjects.index'));
 
@@ -239,14 +249,12 @@ class AdminSubjectTest extends TestCase
                 'name' => 'Informatika',
                 'chip_label' => 'Informatika',
                 'sort_order' => 9,
-                'icon' => 'code',
             ])
             ->assertRedirect(route('admin.subjects.index'));
 
         $subject = Subject::query()->where('name', 'Informatika')->firstOrFail();
 
         $this->assertSame(9, $subject->sort_order);
-        $this->assertSame('code', $subject->icon);
         // Slug dibuat otomatis dari nama oleh scope di model.
         $this->assertSame('informatika', $subject->slug);
     }
@@ -255,13 +263,12 @@ class AdminSubjectTest extends TestCase
     {
         $this->seed();
 
-        $subject = Subject::query()->where('name', 'Bahasa Jawa')->firstOrFail();
+        $subject = Subject::query()->where('name', 'Bahasa Indonesia')->firstOrFail();
 
         $this->actingAs($this->admin())
             ->put(route('admin.subjects.update', $subject), [
                 'name' => 'Bahasa Daerah',
                 'sort_order' => 8,
-                'icon' => 'scroll',
             ])
             ->assertRedirect(route('admin.subjects.index'));
 
@@ -275,25 +282,25 @@ class AdminSubjectTest extends TestCase
         $html = $this->get(route('join-us'))->assertOk()->getContent();
 
         $this->assertContains('Bahasa Daerah', $this->chipSubjects($html));
-        $this->assertNotContains('Bahasa Jawa', $this->chipSubjects($html));
+        $this->assertNotContains('Bahasa Indonesia', $this->chipSubjects($html));
 
         // Sisi kartunya juga harus ikut: kalau hanya chip yang berubah,
         // chip "Bahasa Daerah" tidak akan cocok dengan kartu mana pun dan
         // mengkliknya selalu menampilkan keadaan kosong.
         $this->assertContains('Bahasa Daerah', $this->cardSubjects($html));
-        $this->assertNotContains('Bahasa Jawa', $this->cardSubjects($html));
+        $this->assertNotContains('Bahasa Indonesia', $this->cardSubjects($html));
     }
 
     public function test_urutan_chip_mengikuti_kolom_sort_order(): void
     {
         $this->seed();
 
-        $subject = Subject::query()->where('name', 'Bahasa Jawa')->firstOrFail();
+        $subject = Subject::query()->where('name', 'Bahasa Indonesia')->firstOrFail();
         $subject->forceFill(['sort_order' => 99])->save();
 
         $chips = $this->chipSubjects($this->get(route('join-us'))->getContent());
 
-        $this->assertSame('Bahasa Jawa', end($chips));
+        $this->assertSame('Bahasa Indonesia', end($chips));
     }
 
     /* ------------------------------------------------------------------ */
@@ -312,7 +319,7 @@ class AdminSubjectTest extends TestCase
     {
         $this->seed();
 
-        $subject = Subject::query()->where('name', 'Matematika')->firstOrFail();
+        $subject = Subject::query()->where('name', 'Bahasa Indonesia')->firstOrFail();
         $jumlahGuru = $subject->teachers()->count();
 
         $this->assertGreaterThan(0, $jumlahGuru);
