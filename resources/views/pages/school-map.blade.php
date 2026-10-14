@@ -44,6 +44,30 @@
             box-shadow: 0 8px 28px rgba(15, 23, 42, 0.32);
         }
 
+        #schoolmap-minimap-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 59;
+            border: 0;
+            background: rgba(15, 23, 42, 0.46);
+            cursor: default;
+        }
+
+        #schoolmap-minimap-backdrop[hidden] { display: none !important; }
+
+        #schoolmap-minimap.is-expanded {
+            top: 50%;
+            right: auto;
+            bottom: auto;
+            left: 50%;
+            z-index: 60;
+            display: flex;
+            width: min(960px, 92vw);
+            height: min(82dvh, 780px);
+            flex-direction: column;
+            transform: translate(-50%, -50%);
+        }
+
         /* Kotak informasi bawah ala Google Maps (bottom sheet). */
         #schoolmap-bottomsheet {
             position: fixed;
@@ -194,6 +218,12 @@
             user-select: none;
             -webkit-user-select: none;
             -webkit-touch-callout: none;
+        }
+
+        #schoolmap-minimap.is-expanded #schoolmap-minimap-map {
+            height: auto;
+            min-height: 0;
+            flex: 1;
         }
 
         /* Kursor berubah selama peta digeser (klik kiri mouse ditahan). */
@@ -551,33 +581,60 @@
         @media (max-width: 640px) {
             /* Di HP layar dibagi dua: foto 360 paruh atas, minimap paruh bawah
                (edge-to-edge seperti Google Maps di contoh1.jpeg). Kotak
-               navigasi tombol duduk di paling bawah, menutupi sebagian minimap.
+               navigasi tombol duduk di paling bawah; tinggi kotak itu
+               disediakan sebagai ruang putih di dalam minimap (lihat
+               padding-bottom di bawah) supaya denah tidak tertutup.
                Desktop tidak terpengaruh.
                CATATAN: jangan reset .site-main-overlay di sini — panorama tetap
                harus naik 4rem ke belakang navbar transparan, kalau tidak yang
                terlihat di belakang navbar adalah body putih. */
+            :root {
+                /* Tinggi kotak navigasi bawah (bottom sheet) yang harus
+                   disediakan minimap. Nilai rem mengikuti perhitungan isi
+                   #schoolmap-bottomsheet (handle + judul + tombol + padding),
+                   lalu ditambah safe-area agar aman di HP berponi. */
+                --schoolmap-sheet-h: calc(7.4rem + env(safe-area-inset-bottom));
+            }
+
             /* Panorama paruh atas: +4rem untuk tetap menutupi navbar transparan
-               (setara .site-main-overlay), sisanya tepat 50svh layar. */
+               (setara .site-main-overlay), dikurangi tinggi kotak navigasi
+               supaya ruang itu berpindah ke minimap, bukan menutupinya. */
             #panorama-viewer {
-                height: calc(50svh + 4rem);
+                height: calc(50svh + 4rem - var(--schoolmap-sheet-h));
             }
 
             #schoolmap-minimap {
-                top: calc(50svh + 4rem);
+                top: calc(50svh + 4rem - var(--schoolmap-sheet-h));
                 bottom: 0;
                 left: 0;
                 right: 0;
                 width: auto;
                 /* Kartu tetap mentok layar, tetapi bingkai putih di sekeliling
                    denah tetap dipertahankan (dikecilkan sedikit) supaya peta
-                   terlihat "diperluas" dengan latar putih. */
-                padding: 0.4rem;
+                   terlihat "diperluas" dengan latar putih. Ruang bawah
+                   disisakan setinggi kotak navigasi: denah berakhir tepat di
+                   atas kotak itu, sisa ruangnya menjadi bingkai putih. */
+                padding: 0.4rem 0.4rem calc(var(--schoolmap-sheet-h) + 0.4rem);
                 border: 0;
                 border-radius: 0;
                 box-shadow: none;
             }
 
             #schoolmap-minimap-map { height: 100%; }
+
+            #schoolmap-minimap.is-expanded {
+                top: max(0.75rem, env(safe-area-inset-top));
+                right: max(0.75rem, env(safe-area-inset-right));
+                bottom: max(0.75rem, env(safe-area-inset-bottom));
+                left: max(0.75rem, env(safe-area-inset-left));
+                width: auto;
+                height: auto;
+                padding: 0.5rem;
+                transform: none;
+                border: 1px solid rgba(15, 23, 42, 0.1);
+                border-radius: 0.85rem;
+                box-shadow: 0 8px 28px rgba(15, 23, 42, 0.32);
+            }
 
             /* Kotak navigasi (share, Lt 1, Lt 2, Rute, Start) memenuhi sisi
                bawah layar: mentok kiri, kanan, dan bawah tanpa celah, seperti
@@ -597,13 +654,14 @@
             /* Tombol asisten pindah ke kanan bawah kotak foto 360 (di batas
                foto & minimap, seperti tombol perluas di contoh1.jpeg), karena
                sisi bawah kini dipakai kotak navigasi. Garis bawah foto ada di
-               y = 50svh + 4rem, jadi tombol diletakkan tepat di atasnya:
-               50svh + 4rem - tinggi tombol (3.5rem) - jarak (0.85rem).
+               y = 50svh + 4rem − tinggi kotak navigasi, jadi tombol
+               diletakkan tepat di atasnya: kurangi tinggi tombol (3.5rem)
+               dan jarak (0.85rem).
                Panel percakapan tetap membuka dari kanan bawah saat ditekan. */
             #assistant[data-assistant] { z-index: 57; }
             #assistant[data-assistant] [data-assistant-toggle] {
                 position: fixed;
-                top: calc(50svh - 0.35rem);
+                top: calc(50svh - var(--schoolmap-sheet-h) - 0.35rem);
                 right: max(1rem, env(safe-area-inset-right));
                 bottom: auto;
             }
@@ -733,6 +791,14 @@
             <div id="schoolmap-minimap-zoom" role="group" aria-label="Zoom peta">
                 <button type="button" id="schoolmap-zoom-in" aria-label="Perbesar peta">+</button>
                 <button type="button" id="schoolmap-zoom-out" aria-label="Perkecil peta">&minus;</button>
+                <button type="button" id="schoolmap-minimap-expand" aria-label="Perbesar panel peta" aria-expanded="false" title="Perbesar panel peta">
+                    <svg class="schoolmap-minimap-expand-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M8 4H4v4M16 4h4v4M4 16v4h4M20 16v4h-4" />
+                    </svg>
+                    <svg class="schoolmap-minimap-collapse-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" hidden>
+                        <path d="M4 8h5V3M20 8h-5V3M4 16h5v5M20 16h-5v5" />
+                    </svg>
+                </button>
             </div>
             <button type="button" id="schoolmap-follow-button" aria-label="Ikuti posisi saya" aria-pressed="false" title="Ikuti posisi saya">
                 <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
@@ -743,6 +809,7 @@
             </button>
         </div>
     </aside>
+    <button type="button" id="schoolmap-minimap-backdrop" aria-label="Tutup panel peta" hidden></button>
 
     {{-- Kotak informasi bawah ala Google Maps. --}}
     <section id="schoolmap-bottomsheet" aria-label="Informasi lokasi tur 360">
@@ -813,7 +880,7 @@
     </section>
 
     <div id="schoolmap-floor-notice" role="status" aria-live="polite">
-        Tampilan 360&deg; lantai 2 belum tersedia saat ini.
+        Denah lantai 2. Tampilan 360&deg; baru tersedia untuk sebagian ruangan.
     </div>
 
     {{-- Peringatan: halaman belum selesai (dihapus) --}}
@@ -1334,8 +1401,8 @@
                             pitch: -25.0,
                             yaw: 90.0,
                             type: "scene",
-                            text: "Lorong UKS",
-                            sceneId: "loronguks",
+                            text: "Perempatan UKS",
+                            sceneId: "perempatandepanuks",
                             targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
@@ -1406,6 +1473,16 @@
                             type: "scene",
                             text: "Lab 17",
                             sceneId: "lab17",
+                            targetYaw: "sameAzimuth",
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            pitch: -25.0,
+                            yaw: 80.0,
+                            type: "scene",
+                            text: "Perpus 1",
+                            sceneId: "perpus1",
                             targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
@@ -1609,6 +1686,139 @@
                             targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            // 35° ke kanan dari tombol "Ruang 1" (yaw 10 → 45):
+                            // jalan naik ke lantai 2 lewat tangga bagian atas.
+                            pitch: -25.0,
+                            yaw: 45.0,
+                            type: "scene",
+                            text: "Lantai 2",
+                            sceneId: "tanggaruang1atas",
+                            targetYaw: "sameAzimuth",
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        }
+                    ]
+                },
+                tanggaruang1atas: {
+                    title: 'Tangga Ruang 1 (Atas)',
+                    image: "{{ asset('panoramas/optimized/tanggaruang1atas.jpg') }}",
+                    preview: "{{ asset('panoramas/preview/tanggaruang1atas.jpg') }}",
+                    pitch: -2,
+                    yaw: 0,
+                    northOffset: 186,
+                    hotSpots: [
+                        {
+                            // Tombol balik turun ke lantai 1, diputar 90° ke kiri
+                            // dari posisi semula (yaw 180 → 90).
+                            pitch: -25.0,
+                            yaw: 90.0,
+                            type: "scene",
+                            text: "Lantai 1",
+                            sceneId: "tanggaruang1",
+                            targetYaw: "sameAzimuth",
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            // 90° ke kiri dari tombol "Lantai 1" (yaw 90 → 0):
+                            // masuk ke Ruang 23 di lantai 2.
+                            pitch: -25.0,
+                            yaw: 0.0,
+                            type: "scene",
+                            text: "Ruang 23",
+                            sceneId: "ruang23",
+                            targetYaw: "sameAzimuth",
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        }
+                    ]
+                },
+                ruang23: {
+                    title: 'Ruang 23',
+                    image: "{{ asset('panoramas/optimized/ruang23.jpg') }}",
+                    preview: "{{ asset('panoramas/preview/ruang23.jpg') }}",
+                    pitch: -2,
+                    yaw: 0,
+                    northOffset: 186,
+                    hotSpots: [
+                        {
+                            // Jalan balik ke tangga Ruang 1 bagian atas.
+                            pitch: -25.0,
+                            yaw: 180.0,
+                            type: "scene",
+                            text: "Tangga Ruang 1 (Atas)",
+                            sceneId: "tanggaruang1atas",
+                            targetYaw: "sameAzimuth",
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            // 180° dari tombol "Tangga Ruang 1 (Atas)" (yaw 180 → 0):
+                            // lanjut ke Ruang 22.
+                            pitch: -25.0,
+                            yaw: 0.0,
+                            type: "scene",
+                            text: "Ruang 22",
+                            sceneId: "ruang22",
+                            targetYaw: "sameAzimuth",
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        }
+                    ]
+                },
+                ruang22: {
+                    title: 'Ruang 22',
+                    image: "{{ asset('panoramas/optimized/ruang22.jpg') }}",
+                    preview: "{{ asset('panoramas/preview/ruang22.jpg') }}",
+                    pitch: -2,
+                    yaw: 0,
+                    northOffset: 186,
+                    hotSpots: [
+                        {
+                            // Jalan balik ke Ruang 23.
+                            pitch: -25.0,
+                            yaw: 180.0,
+                            type: "scene",
+                            text: "Ruang 23",
+                            sceneId: "ruang23",
+                            targetYaw: "sameAzimuth",
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            // 180° dari tombol "Ruang 23" (yaw 180 → 0):
+                            // lanjut ke Ruang 21.
+                            pitch: -25.0,
+                            yaw: 0.0,
+                            type: "scene",
+                            text: "Ruang 21",
+                            sceneId: "ruang21",
+                            targetYaw: "sameAzimuth",
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        }
+                    ]
+                },
+                ruang21: {
+                    title: 'Ruang 21',
+                    image: "{{ asset('panoramas/optimized/ruang21.jpg') }}",
+                    preview: "{{ asset('panoramas/preview/ruang21.jpg') }}",
+                    pitch: -2,
+                    yaw: 0,
+                    northOffset: 186,
+                    hotSpots: [
+                        {
+                            // Jalan balik ke Ruang 22.
+                            pitch: -25.0,
+                            yaw: 180.0,
+                            type: "scene",
+                            text: "Ruang 22",
+                            sceneId: "ruang22",
+                            targetYaw: "sameAzimuth",
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
                         }
                     ]
                 },
@@ -1719,6 +1929,267 @@
                             targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            pitch: -25.0,
+                            yaw: 355.0,
+                            type: "scene",
+                            text: "Ruang 5",
+                            sceneId: "ruang5",
+                            targetYaw: "sameAzimuth",
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        }
+                    ]
+                },
+                ruang5: {
+                    title: 'Tangga Ruang 5',
+                    routeTitle: 'Ruang 5',
+                    image: "{{ asset('panoramas/optimized/ruang5.jpg') }}",
+                    preview: "{{ asset('panoramas/preview/ruang5.jpg') }}",
+                    pitch: -2,
+                    yaw: 0,
+                    northOffset: 186,
+                    hotSpots: [
+                        {
+                            pitch: -25.0,
+                            yaw: 165.0,
+                            type: "scene",
+                            text: "Ruang 4",
+                            sceneId: "ruang4",
+                            targetYaw: "sameAzimuth",
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            pitch: -25.0,
+                            yaw: 265.0,
+                            type: "scene",
+                            text: "Ruang 6",
+                            sceneId: "ruang6",
+                            targetYaw: "sameAzimuth",
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        }
+                    ]
+                },
+                ruang6: {
+                    title: 'Ruang 6',
+                    image: "{{ asset('panoramas/optimized/ruang6.jpg') }}",
+                    preview: "{{ asset('panoramas/preview/ruang6.jpg') }}",
+                    pitch: -2,
+                    yaw: 0,
+                    northOffset: 186,
+                    hotSpots: [
+                        {
+                            pitch: -25.0,
+                            yaw: 260.0,
+                            type: "scene",
+                            text: "Ruang 5",
+                            sceneId: "ruang5",
+                            targetYaw: "sameAzimuth",
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            pitch: -25.0,
+                            yaw: 90.0,
+                            type: "scene",
+                            text: "Ruang 7",
+                            sceneId: "ruang7",
+                            targetYaw: "sameAzimuth",
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        }
+                    ]
+                },
+                ruang7: {
+                    title: 'Ruang 7',
+                    image: "{{ asset('panoramas/optimized/ruang7.jpg') }}",
+                    preview: "{{ asset('panoramas/preview/ruang7.jpg') }}",
+                    pitch: -2,
+                    yaw: 0,
+                    northOffset: 186,
+                    hotSpots: [
+                        {
+                            pitch: -25.0,
+                            yaw: 270.0,
+                            type: "scene",
+                            text: "Ruang 6",
+                            sceneId: "ruang6",
+                            targetYaw: "sameAzimuth",
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            pitch: -25.0,
+                            yaw: 90.0,
+                            type: "scene",
+                            text: "Ruang 8",
+                            sceneId: "ruang8",
+                            targetYaw: "sameAzimuth",
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        }
+                    ]
+                },
+                ruang8: {
+                    title: 'Ruang 8',
+                    image: "{{ asset('panoramas/optimized/ruang8.jpg') }}",
+                    preview: "{{ asset('panoramas/preview/ruang8.jpg') }}",
+                    pitch: -2,
+                    yaw: 0,
+                    northOffset: 186,
+                    hotSpots: [
+                        {
+                            pitch: -25.0,
+                            yaw: 270.0,
+                            type: "scene",
+                            text: "Ruang 7",
+                            sceneId: "ruang7",
+                            targetYaw: "sameAzimuth",
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            pitch: -25.0,
+                            yaw: 90.0,
+                            type: "scene",
+                            text: "Ruang 9",
+                            sceneId: "ruang9",
+                            targetYaw: "sameAzimuth",
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        }
+                    ]
+                },
+                ruang9: {
+                    title: 'Ruang 9',
+                    image: "{{ asset('panoramas/optimized/ruang9.jpg') }}",
+                    preview: "{{ asset('panoramas/preview/ruang9.jpg') }}",
+                    pitch: -2,
+                    yaw: 0,
+                    northOffset: 186,
+                    hotSpots: [
+                        {
+                            pitch: -25.0,
+                            yaw: 275.0,
+                            type: "scene",
+                            text: "Ruang 8",
+                            sceneId: "ruang8",
+                            targetYaw: "sameAzimuth",
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            pitch: -25.0,
+                            yaw: 0.0,
+                            type: "scene",
+                            text: "Ruang 10",
+                            sceneId: "ruang10",
+                            targetYaw: "sameAzimuth",
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            pitch: -25.0,
+                            yaw: 90.0,
+                            type: "scene",
+                            text: "Ruang DAK - Cafetaria",
+                            sceneId: "ruangdak-kafetaria",
+                            targetYaw: "sameAzimuth",
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        }
+                    ]
+                },
+                ruang10: {
+                    title: 'Ruang 10',
+                    image: "{{ asset('panoramas/optimized/ruang10.jpg') }}",
+                    preview: "{{ asset('panoramas/preview/ruang10.jpg') }}",
+                    pitch: -2,
+                    yaw: 0,
+                    northOffset: 186,
+                    hotSpots: [
+                        {
+                            pitch: -25.0,
+                            yaw: 0.0,
+                            type: "scene",
+                            text: "Ruang 9",
+                            sceneId: "ruang9",
+                            targetYaw: "sameAzimuth",
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            pitch: -25.0,
+                            yaw: 180.0,
+                            type: "scene",
+                            text: "Ruang 11",
+                            sceneId: "ruang11",
+                            targetYaw: "sameAzimuth",
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        }
+                    ]
+                },
+                ruang11: {
+                    title: 'Ruang 11',
+                    image: "{{ asset('panoramas/optimized/ruang11.jpg') }}",
+                    preview: "{{ asset('panoramas/preview/ruang11.jpg') }}",
+                    pitch: -2,
+                    yaw: 0,
+                    northOffset: 186,
+                    hotSpots: [
+                        {
+                            pitch: -25.0,
+                            yaw: 0.0,
+                            type: "scene",
+                            text: "Ruang 10",
+                            sceneId: "ruang10",
+                            targetYaw: "sameAzimuth",
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            pitch: -25.0,
+                            yaw: 180.0,
+                            type: "scene",
+                            text: "Ruang 12",
+                            sceneId: "ruang12",
+                            targetYaw: "sameAzimuth",
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        }
+                    ]
+                },
+                ruang12: {
+                    title: 'Ruang 12',
+                    image: "{{ asset('panoramas/optimized/ruang12.jpg') }}",
+                    preview: "{{ asset('panoramas/preview/ruang12.jpg') }}",
+                    pitch: -2,
+                    yaw: 0,
+                    northOffset: 186,
+                    hotSpots: [
+                        {
+                            pitch: -25.0,
+                            yaw: 0.0,
+                            type: "scene",
+                            text: "Ruang 11",
+                            sceneId: "ruang11",
+                            targetYaw: "sameAzimuth",
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            pitch: -25.0,
+                            yaw: 180.0,
+                            type: "scene",
+                            text: "Pertigaan Ruang Doa",
+                            sceneId: "ruangdoapertigaan",
+                            targetYaw: "sameAzimuth",
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
                         }
                     ]
                 },
@@ -1766,6 +2237,176 @@
                             type: "scene",
                             text: "Lab 10 Belokan",
                             sceneId: "lab10-belokan",
+                            targetYaw: "sameAzimuth",
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            pitch: -25.0,
+                            yaw: 10.0,
+                            type: "scene",
+                            text: "Ruang Doa Pertigaan",
+                            sceneId: "ruangdoapertigaan",
+                            targetYaw: "sameAzimuth",
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            pitch: -25.0,
+                            yaw: 190.0,
+                            type: "scene",
+                            text: "Lab 18",
+                            sceneId: "lab18",
+                            targetYaw: "sameAzimuth",
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        }
+                    ]
+                },
+                ruangdoapertigaan: {
+                    title: 'Ruang Doa Pertigaan',
+                    image: "{{ asset('panoramas/optimized/ruangdoapertigaan.jpg') }}",
+                    preview: "{{ asset('panoramas/preview/ruangdoapertigaan.jpg') }}",
+                    pitch: -2,
+                    yaw: 0,
+                    northOffset: 186,
+                    hotSpots: [
+                        {
+                            pitch: -25.0,
+                            yaw: 270.0,
+                            type: "scene",
+                            text: "Pertigaan Lab 18",
+                            sceneId: "pertigaanlab18",
+                            targetYaw: "sameAzimuth",
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            pitch: -25.0,
+                            yaw: 0.0,
+                            type: "scene",
+                            text: "Ruang 12",
+                            sceneId: "ruang12",
+                            targetYaw: "sameAzimuth",
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        }
+                    ]
+                },
+                lab18: {
+                    title: 'Lab 18',
+                    image: "{{ asset('panoramas/optimized/lab18.jpg') }}",
+                    preview: "{{ asset('panoramas/preview/lab18.jpg') }}",
+                    pitch: -2,
+                    yaw: 0,
+                    northOffset: 186,
+                    hotSpots: [
+                        {
+                            pitch: -25.0,
+                            yaw: 340.0,
+                            type: "scene",
+                            text: "Pertigaan Lab 18",
+                            sceneId: "pertigaanlab18",
+                            targetYaw: "sameAzimuth",
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            pitch: -25.0,
+                            yaw: 180.0,
+                            type: "scene",
+                            text: "Ruang Guru RPL",
+                            sceneId: "kantorgururpl",
+                            targetYaw: "sameAzimuth",
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        }
+                    ]
+                },
+                kantorgururpl: {
+                    title: 'Ruang Guru RPL',
+                    image: "{{ asset('panoramas/optimized/kantorgururpl.jpg') }}",
+                    preview: "{{ asset('panoramas/preview/kantorgururpl.jpg') }}",
+                    pitch: -2,
+                    yaw: 0,
+                    northOffset: 186,
+                    hotSpots: [
+                        {
+                            pitch: -25.0,
+                            yaw: 0.0,
+                            type: "scene",
+                            text: "Lab 18",
+                            sceneId: "lab18",
+                            targetYaw: "sameAzimuth",
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            pitch: -25.0,
+                            yaw: 180.0,
+                            type: "scene",
+                            text: "KM Guru - KM Cewe",
+                            sceneId: "kmguru-kmcewe",
+                            targetYaw: "sameAzimuth",
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        }
+                    ]
+                },
+                'kmguru-kmcewe': {
+                    title: 'KM Guru - KM Cewe',
+                    image: "{{ asset('panoramas/optimized/kmguru-kmcwe.jpg') }}",
+                    preview: "{{ asset('panoramas/preview/kmguru-kmcwe.jpg') }}",
+                    pitch: -2,
+                    yaw: 0,
+                    northOffset: 186,
+                    hotSpots: [
+                        {
+                            pitch: -25.0,
+                            yaw: 0.0,
+                            type: "scene",
+                            text: "Ruang Guru RPL",
+                            sceneId: "kantorgururpl",
+                            targetYaw: "sameAzimuth",
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            pitch: -25.0,
+                            yaw: 180.0,
+                            type: "scene",
+                            text: "Ruang DAK - Cafetaria",
+                            sceneId: "ruangdak-kafetaria",
+                            targetYaw: "sameAzimuth",
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        }
+                    ]
+                },
+                'ruangdak-kafetaria': {
+                    title: 'Ruang DAK - Cafetaria',
+                    image: "{{ asset('panoramas/optimized/ruangdak-kafetaria-tanggaruang16.jpg') }}",
+                    preview: "{{ asset('panoramas/preview/ruangdak-kafetaria-tanggaruang16.jpg') }}",
+                    pitch: -2,
+                    yaw: 0,
+                    northOffset: 186,
+                    hotSpots: [
+                        {
+                            pitch: -25.0,
+                            yaw: 0.0,
+                            type: "scene",
+                            text: "KM Guru - KM Cewe",
+                            sceneId: "kmguru-kmcewe",
+                            targetYaw: "sameAzimuth",
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            pitch: -25.0,
+                            yaw: -90.0,
+                            type: "scene",
+                            text: "Ruang 9",
+                            sceneId: "ruang9",
                             targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
@@ -1935,6 +2576,36 @@
                             type: "scene",
                             text: "TEFA TKJ",
                             sceneId: "tefatkj",
+                            targetYaw: "sameAzimuth",
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            pitch: -25.0,
+                            yaw: 0.0,
+                            type: "scene",
+                            text: "Ruang 27",
+                            sceneId: "ruang27",
+                            targetYaw: "sameAzimuth",
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        }
+                    ]
+                },
+                ruang27: {
+                    title: 'Ruang 27',
+                    image: "{{ asset('panoramas/optimized/ruang27.jpg') }}",
+                    preview: "{{ asset('panoramas/preview/ruang27.jpg') }}",
+                    pitch: -2,
+                    yaw: 0,
+                    northOffset: 227,
+                    hotSpots: [
+                        {
+                            pitch: -25.0,
+                            yaw: 0.0,
+                            type: "scene",
+                            text: "Ruang 28",
+                            sceneId: "ruang28",
                             targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
@@ -2143,8 +2814,8 @@
                             pitch: -25.0,
                             yaw: 180.0,
                             type: "scene",
-                            text: "Perpus 1",
-                            sceneId: "perpus1",
+                            text: "Perempatan UKS",
+                            sceneId: "perempatandepanuks",
                             targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
@@ -2198,6 +2869,21 @@
                 ruang2: [35.4, 82.8],
                 ruang3: [31.7, 82.8],
                 ruang4: [28.0, 82.8],
+                ruang5: [24.3, 82.8],
+                ruang6: [21.1, 61.0],
+                ruang7: [21.1, 51.0],
+                ruang8: [21.1, 42.1],
+                ruang9: [21.1, 33.1],
+                ruangdoapertigaan: [48.4, 30.5],
+                lab18: [47.4, 18.1],
+                kantorgururpl: [37.5, 18.1],
+                'kmguru-kmcewe': [31.5, 18.1],
+                'ruangdak-kafetaria': [21.8, 18.1],
+                ruang10: [28.0, 26.5],
+                ruang11: [33.0, 26.5],
+                ruang12: [38.0, 26.5],
+                ruang27: [56.7, 17.8],
+                ruang28: [59.8, 17.8],
                 tanggaaula: [55.5, 82.8],
                 perpus1: [61.2, 60.4],
                 loronguks: [61.5, 35.1],
@@ -2217,6 +2903,29 @@
                 'taman-timur': [73.0, 78.6],
                 'taman-utara': [66.0, 60.0],
                 tefatkj: [82.0, 38.0],
+            };
+
+            /* Posisi scene di denah lantai 2 (gambar denah-lantai-2.svg,
+               viewBox 520x780). Dipisah dari denah lantai 1 karena sistem
+               koordinat gambarnya berbeda; fitur rute memakai keduanya dan
+               menggambar garis sesuai lantai yang sedang ditampilkan. */
+            const minimapPositionsFloor2 = {
+                // Tangga Ruang 1 atas: disejajarkan dengan tangga di lantai 1
+                // (x 82.8%) supaya naik-turun terasa di titik yang sama.
+                tanggaruang1atas: [50.2, 82.8],
+                ruang21: [22.6, 86.5],
+                ruang22: [29.6, 86.5],
+                ruang23: [36.8, 86.5],
+            };
+
+            /** Posisi scene di denah, dari lantai mana pun. `null` bila belum ada. */
+            const scenePosition = function (sceneId) {
+                return minimapPositions[sceneId] || minimapPositionsFloor2[sceneId] || null;
+            };
+
+            /** Lantai denah tempat sebuah scene berada ('1' atau '2'). */
+            const sceneFloor = function (sceneId) {
+                return minimapPositionsFloor2[sceneId] ? '2' : '1';
             };
 
             /**
@@ -2275,11 +2984,26 @@
                 return null;
             };
 
+            /**
+             * Nama scene untuk keperluan fitur rute. Scene boleh punya
+             * `routeTitle` sendiri bila namanya di daftar rute sebaiknya
+             * berbeda dari judul yang tampil pada keterangan foto.
+             */
+            const routeLabel = function (sceneId) {
+                const scene = scenesConfig[sceneId];
+
+                if (! scene) {
+                    return '';
+                }
+
+                return scene.routeTitle || scene.title;
+            };
+
             /** Ambil daftar scene yang punya posisi di minimap, urut abjad. */
             const getRoutableScenes = function () {
                 return Object.keys(scenesConfig)
-                    .filter((sceneId) => Array.isArray(minimapPositions[sceneId]))
-                    .sort((a, b) => scenesConfig[a].title.localeCompare(scenesConfig[b].title, 'id'));
+                    .filter((sceneId) => Array.isArray(scenePosition(sceneId)))
+                    .sort((a, b) => routeLabel(a).localeCompare(routeLabel(b), 'id'));
             };
 
             function initViewer() {
@@ -2287,6 +3011,39 @@
                     setTimeout(initViewer, 100);
                     return;
                 }
+
+                /* Arah masuk untuk jalur taman dihitung dari arah perpindahan
+                   pada denah. Area lain tetap memakai targetYaw lama yang sudah
+                   benar, termasuk rangkaian di lobby. */
+                const gardenRouteScenes = new Set([
+                    'taman-selatan', 'taman-barat', 'taman-timur', 'taman-utara',
+                    'lab17', 'perpus1', 'lorongtimurtaman', 'ruangwijayakusuma',
+                    'aulabawah', 'tanggaaula', 'lab6_7', 'lab7_8', 'lab9', 'loronguks',
+                    'perempatandepanuks',
+                ]);
+                const targetYawForHotspot = function (sourceId, hotspot) {
+                    const targetId = hotspot.sceneId;
+                    const sourcePosition = minimapPositions[sourceId];
+                    const targetPosition = minimapPositions[targetId];
+                    const targetScene = scenesConfig[targetId];
+
+                    if (! gardenRouteScenes.has(sourceId) || ! gardenRouteScenes.has(targetId) ||
+                        ! sourcePosition || ! targetPosition || ! targetScene) {
+                        return hotspot.targetYaw;
+                    }
+
+                    /* Koordinat denah berbentuk [utaraY, timurX]. Ubah vektor
+                       antar titik menjadi heading kompas, lalu ke yaw panorama
+                       dengan memperhitungkan northOffset tujuan. */
+                    /* Denah berukuran 1086 × 1600 px, jadi koreksi rasio ini
+                       diperlukan agar arah diagonal sesuai jarak di gambar. */
+                    const east = (targetPosition[1] - sourcePosition[1]) * (1086 / 1600);
+                    const north = sourcePosition[0] - targetPosition[0];
+                    const compassHeading = (Math.atan2(east, north) * 180 / Math.PI + 360) % 360;
+                    const northOffset = targetScene.northOffset || 0;
+
+                    return (compassHeading - northOffset + 360) % 360;
+                };
 
                 const scenes = {};
                 for (const [key, item] of Object.entries(scenesConfig)) {
@@ -2302,6 +3059,7 @@
                         autoLoad: true,
                         hotSpots: item.hotSpots.map((hotspot) => ({
                             ...hotspot,
+                            targetYaw: targetYawForHotspot(key, hotspot),
                             createTooltipFunc: createNavHotspot,
                             createTooltipArgs: {
                                 text: hotspot.text,
@@ -2326,11 +3084,8 @@
                     scenes: scenes
                 });
 
-                // Arah hadap saat pindah scene dipertahankan lewat
-                // targetYaw: "sameAzimuth" pada tiap hotspot navigasi --
-                // fitur bawaan Pannellum yang memakai ulang heading kompas
-                // (yaw + northOffset scene asal - northOffset scene tujuan),
-                // jadi pengguna tidak perlu memutar ulang pano.
+                // Arah masuk panorama area taman diatur memakai heading rute di
+                // denah; koneksi lainnya mempertahankan konfigurasi sebelumnya.
 
                 // Supaya perpindahan scene terasa instan, panorama scene tujuan
                 // dimuat diam-diam sebelum hotspot diklik, sehingga klik berikutnya
@@ -2385,7 +3140,7 @@
                 const floorButtons = document.querySelectorAll('[data-schoolmap-floor]');
                 const floorNotice = document.getElementById('schoolmap-floor-notice');
                 let selectedFloor = '1';
-                let minimapPosition = minimapPositions[firstScene];
+                let minimapPosition = scenePosition(firstScene);
                 /* Zoom mengikuti skala dasar "cover" (1 = peta tepat menutup
                    area minimap). 1.4 ≈ framing awal yang sama dengan skala
                    lama yang memakai "fit". */
@@ -2415,14 +3170,14 @@
 
                 const fillRouteSelects = function () {
                     const options = getRoutableScenes().map((sceneId) =>
-                        '<option value="' + sceneId + '">' + scenesConfig[sceneId].title + '</option>'
+                        '<option value="' + sceneId + '">' + routeLabel(sceneId) + '</option>'
                     ).join('');
 
                     routeStartSelect.innerHTML = options;
                     routeTargetSelect.innerHTML = options;
                     // Scene saat ini belum tentu punya posisi di minimap; jika
                     // tidak ada, fallback ke titik awal bawaan agar select valid.
-                    routeStartSelect.value = minimapPositions[routeStartScene] ? routeStartScene : firstScene;
+                    routeStartSelect.value = scenePosition(routeStartScene) ? routeStartScene : firstScene;
                 };
 
                 const clearRoute = function (keepPanel) {
@@ -2443,12 +3198,15 @@
                 /**
                  * Gambar rute di minimap: garis biru (dengan casing putih agar
                  * terbaca), pin hijau di titik awal, pin merah berdenyut di tujuan.
+                 * Hanya titik pada lantai yang sedang tampil yang digambar,
+                 * supaya rute lintas-lantai tidak tergambar di denah yang salah.
                  */
-                const drawRouteOnMinimap = function (path) {
-                    const points = path
-                        .map((sceneId) => minimapPositions[sceneId])
-                        .filter(Array.isArray)
-                        .map((position) => position[1] + ',' + position[0]);
+                const renderRouteOnFloor = function (path, floor) {
+                    const positions = (path || [])
+                        .filter((sceneId) => sceneFloor(sceneId) === floor)
+                        .map((sceneId) => scenePosition(sceneId))
+                        .filter(Array.isArray);
+                    const points = positions.map((position) => position[1] + ',' + position[0]);
 
                     routeSvg.innerHTML = '';
                     minimapCanvas.querySelectorAll('.schoolmap-route-pin').forEach((pin) => pin.remove());
@@ -2457,8 +3215,6 @@
                         return;
                     }
 
-                    const origin = minimapPositions[path[0]];
-                    const destination = minimapPositions[path[path.length - 1]];
                     const makePin = function (position, isTarget) {
                         const pin = document.createElement('span');
 
@@ -2471,8 +3227,12 @@
                     routeSvg.innerHTML =
                         '<polyline class="schoolmap-route-casing" points="' + points.join(' ') + '" />' +
                         '<polyline class="schoolmap-route-line" points="' + points.join(' ') + '" />';
-                    makePin(origin, false);
-                    makePin(destination, true);
+                    makePin(positions[0], false);
+                    makePin(positions[positions.length - 1], true);
+                };
+
+                const drawRouteOnMinimap = function (path) {
+                    renderRouteOnFloor(path, selectedFloor);
                 };
 
                 const showRoute = function () {
@@ -2506,26 +3266,30 @@
                     activeRoute = path;
                     routeNote.hidden = false;
                     routeResult.hidden = false;
-                    routeSummary.textContent = 'Rute: ' + scenesConfig[startId].title + ' \u2192 ' +
-                        scenesConfig[targetId].title + ' (' + (path.length - 1) + ' langkah)';
+                    routeSummary.textContent = 'Rute: ' + routeLabel(startId) + ' \u2192 ' +
+                        routeLabel(targetId) + ' (' + (path.length - 1) + ' langkah)';
                     routeSteps.innerHTML = path.map((sceneId, index) => {
                         const isLast = index === path.length - 1;
                         const label = isLast ? 'Sampai di tujuan' : 'Menuju';
 
                         return '<li class="schoolmap-route-step" data-route-scene="' + sceneId + '">' +
                             '<span class="schoolmap-route-step-index">' + (index + 1) + '</span>' +
-                            '<p><strong>' + (isLast ? '' : label + ' ') + scenesConfig[sceneId].title + '</strong>' +
-                            (isLast ? '' : '<small>lewat hotspot ke ' + scenesConfig[sceneId].title + '</small>') +
+                            '<p><strong>' + (isLast ? '' : label + ' ') + routeLabel(sceneId) + '</strong>' +
+                            (isLast ? '' : '<small>lewat hotspot ke ' + routeLabel(sceneId) + '</small>') +
                             '</p></li>';
                     }).join('');
 
                     drawRouteOnMinimap(path);
 
-                    if (selectedFloor === '2') {
-                        selectFloor('1');
+                    // Tampilkan denah lantai tempat tujuan berada, supaya rute
+                    // (termasuk yang naik-turun lantai) langsung terlihat.
+                    const targetFloor = sceneFloor(targetId);
+
+                    if (selectedFloor !== targetFloor) {
+                        selectFloor(targetFloor);
                     }
 
-                    if (isFollowingUser && minimapPositions[targetId]) {
+                    if (isFollowingUser && scenePosition(targetId)) {
                         minimapOffset = null;
                         drawMinimap();
                     }
@@ -2925,18 +3689,11 @@
                 };
 
                 const followUser = function () {
-                    if (selectedFloor === '2') {
-                        isFollowingUser = false;
-                        minimapZoom = 1;
-                        minimapOffset = null;
-                        syncFollowButton();
-                        drawMinimap();
-
-                        return;
-                    }
-
+                    /* Lantai 2 kini punya koordinat sendiri, jadi mode ikuti
+                       berlaku di kedua lantai; hanya skala awal yang beda
+                       supaya denah lantai 2 yang lebih kecil tetap lega. */
                     isFollowingUser = true;
-                    minimapZoom = 1.4;
+                    minimapZoom = selectedFloor === '2' ? 1 : 1.4;
                     minimapOffset = null;
                     syncFollowButton();
                     drawMinimap();
@@ -2950,15 +3707,16 @@
                         button.setAttribute('aria-pressed', String(button.dataset.schoolmapFloor === floor));
                     });
 
-                    // Rute hanya berlaku untuk denah lantai 1; sembunyikan saat
-                    // pindah ke denah lantai 2 supaya koordinatnya tidak salah.
-                    routeSvg.style.display = isFloorOne ? '' : 'none';
-                    minimapCanvas.querySelectorAll('.schoolmap-route-pin').forEach((pin) => {
-                        pin.style.display = isFloorOne ? '' : 'none';
-                    });
+                    // Rute digambar ulang untuk lantai yang sedang tampil; titik
+                    // pada lantai lain tidak ikut digambar supaya tidak salah
+                    // tempat. Jika rute aktif hanya berisi satu titik di lantai
+                    // ini, garisnya otomatis kosong (butuh minimal dua titik).
+                    renderRouteOnFloor(activeRoute, floor);
 
                     minimapImage.src = isFloorOne ? minimapImage.dataset.floorOneSrc : minimapImage.dataset.floorTwoSrc;
-                    minimapMarker.style.display = isFloorOne ? '' : 'none';
+                    /* Marker posisi pengguna tampil di lantai yang sesuai
+                       dengan foto aktif (bukan selalu lantai 1). */
+                    minimapMarker.style.display = sceneFloor(currentSceneId) === floor ? '' : 'none';
                     floorNotice.style.display = isFloorOne ? 'none' : 'block';
                     minimapViewport.style.aspectRatio = isFloorOne ? '1086 / 1600' : '520 / 780';
                     minimapViewport.setAttribute(
@@ -2969,12 +3727,15 @@
                         ? (scenesConfig[currentSceneId]?.title || 'Lantai 1')
                         : 'Denah Lantai 2';
 
-                    if (isFloorOne) {
+                    /* Ikuti posisi hanya bila foto aktif memang berada di
+                       lantai yang baru ditampilkan; kalau pengunjung memilih
+                       lantai lain secara manual, peta dibiarkan bisa digeser
+                       bebas tanpa melompat. */
+                    if (sceneFloor(currentSceneId) === floor) {
                         followUser();
                     } else {
                         isFollowingUser = false;
-                        minimapZoom = 1;
-                        minimapOffset = null;
+                        syncFollowButton();
                         requestAnimationFrame(drawMinimap);
                     }
                 };
@@ -3306,7 +4067,7 @@
                 };
 
                 shareButton.addEventListener('click', function () {
-                    const sceneId = minimapPositions[currentSceneId] ? currentSceneId : firstScene;
+                    const sceneId = scenePosition(currentSceneId) ? currentSceneId : firstScene;
                     const link = buildLocationLink(sceneId);
                     const title = scenesConfig[sceneId].title;
 
@@ -3351,10 +4112,40 @@
                     applyMinimapUrl();
                     drawMinimap();
                 });
+
+                const minimapExpandButton = document.getElementById('schoolmap-minimap-expand');
+                const minimapBackdrop = document.getElementById('schoolmap-minimap-backdrop');
+                const setMinimapExpanded = function (expanded) {
+                    minimap.classList.toggle('is-expanded', expanded);
+                    minimapBackdrop.hidden = ! expanded;
+                    minimapExpandButton.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+                    minimapExpandButton.setAttribute('aria-label', expanded ? 'Kecilkan panel peta' : 'Perbesar panel peta');
+                    minimapExpandButton.title = expanded ? 'Kecilkan panel peta' : 'Perbesar panel peta';
+                    minimapExpandButton.querySelector('.schoolmap-minimap-expand-icon').hidden = expanded;
+                    minimapExpandButton.querySelector('.schoolmap-minimap-collapse-icon').hidden = ! expanded;
+                    window.requestAnimationFrame(handleMinimapResize);
+                };
+
+                minimapExpandButton.addEventListener('click', function () {
+                    setMinimapExpanded(minimapExpandButton.getAttribute('aria-expanded') !== 'true');
+                });
+                minimapBackdrop.addEventListener('click', function () { setMinimapExpanded(false); });
+                document.addEventListener('keydown', function (event) {
+                    if (event.key === 'Escape' && minimapExpandButton.getAttribute('aria-expanded') === 'true') {
+                        setMinimapExpanded(false);
+                    }
+                });
                 window.addEventListener('resize', handleMinimapResize);
 
                 const renderMinimap = function (sceneId) {
-                    const position = minimapPositions[sceneId];
+                    const position = scenePosition(sceneId);
+                    const floor = sceneFloor(sceneId);
+
+                    /* Ikuti lantai tempat foto aktif berada, supaya saat masuk
+                       ruangan lantai 2 denahnya ikut berpindah. */
+                    if (selectedFloor !== floor) {
+                        selectFloor(floor);
+                    }
 
                     if (position && minimapMarker) {
                         minimapPosition = position;
@@ -3366,7 +4157,7 @@
                         drawMinimap();
                     }
 
-                    if (selectedFloor === '1' && sheetTitle && scenesConfig[sceneId]) {
+                    if (sheetTitle && scenesConfig[sceneId]) {
                         sheetTitle.textContent = scenesConfig[sceneId].title;
                     }
                 };
@@ -3469,6 +4260,27 @@
                 initViewer();
             }
 
+            /* Tinggi kotak navigasi bawah dipakai CSS untuk menyediakan ruang
+               putih di dalam minimap di HP, supaya denah tidak tertutup kotak
+               itu. Diukur langsung dari elemennya agar presisi; variabel CSS
+               hanya cadangan sebelum skrip ini jalan. Saat kotak disembunyikan
+               (panel asisten terbuka) tingginya 0 — nilai lama dipertahankan. */
+            const bottomSheet = document.getElementById('schoolmap-bottomsheet');
+
+            if (bottomSheet) {
+                const syncSheetHeight = function () {
+                    const height = bottomSheet.offsetHeight;
+
+                    if (height > 0) {
+                        document.documentElement.style.setProperty('--schoolmap-sheet-h', height + 'px');
+                    }
+                };
+
+                syncSheetHeight();
+                window.addEventListener('resize', syncSheetHeight);
+                window.addEventListener('orientationchange', syncSheetHeight);
+            }
+
             const warning = document.getElementById('schoolmap-warning');
             if (warning) {
                 warning.remove();
@@ -3479,6 +4291,7 @@
             const assistantPanel = document.getElementById('assistant-panel');
             const overlayElements = [
                 document.getElementById('schoolmap-minimap'),
+                document.getElementById('schoolmap-minimap-backdrop'),
                 document.getElementById('schoolmap-bottomsheet'),
                 document.getElementById('schoolmap-route-panel'),
             ].filter(Boolean);

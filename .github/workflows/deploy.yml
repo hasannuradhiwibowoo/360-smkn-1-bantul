@@ -1,4 +1,4 @@
-name: Deploy Laravel 13 to Webuzo
+name: Deploy Laravel to Webuzo
 
 on:
   push:
@@ -28,9 +28,6 @@ jobs:
       - name: Build Frontend Assets
         run: npm run build
 
-      - name: Install Composer Dependencies
-        run: composer install --prefer-dist --no-progress --no-interaction
-
       - name: Upload Build Artifacts
         uses: actions/upload-artifact@v4
         with:
@@ -50,17 +47,8 @@ jobs:
           name: vite-build
           path: public/build
 
-      - name: Transfer Build Assets to Webuzo
-        uses: appleboy/scp-action@v0.1.7
-        with:
-          host: ${{ secrets.HOST }}
-          username: ${{ secrets.USERNAME }}
-          key: ${{ secrets.SSH_KEY }}
-          port: ${{ secrets.PORT }}
-          source: "public/build/"
-          target: "${{ secrets.TARGET_DIR }}"
-
-      - name: Deploy via SSH ke Server Webuzo
+      # Step 1: Update code git & jalankan task Laravel di server DULU
+      - name: Sync Git & Update App via SSH
         uses: appleboy/ssh-action@v1.0.3
         with:
           host: ${{ secrets.HOST }}
@@ -73,23 +61,51 @@ jobs:
             # Mode maintenance
             php artisan down || true
 
-            # Paksa server agar selalu sinkron dengan GitHub tanpa takut bentrok file lokal
+            # Pull / reset repo agar sesuai dengan main
             git fetch origin main
             git reset --hard origin/main
 
-            # Unduh composer.phar otomatis jika belum ada
-            if [ ! -f "composer.phar" ]; then
-                curl -sS https://getcomposer.org/installer | php
+            # Cek ketersediaan composer
+            if ! command -v composer &> /dev/null; then
+                if [ ! -f "composer.phar" ]; then
+                    curl -sS https://getcomposer.org/installer | php
+                fi
+                COMPOSER_BIN="php composer.phar"
+            else
+                COMPOSER_BIN="composer"
             fi
 
             # Jalankan composer install
-            php composer.phar install --no-dev --optimize-autoloader --no-interaction
+            $COMPOSER_BIN install --no-dev --optimize-autoloader --no-interaction
 
-            # Bersihkan cache lama & jalankan migrasi
+            # Migration & cache
             php artisan migrate --force
             php artisan cache:clear
 
-            # Optimasi cache Laravel untuk production
+      # Step 2: Kirim asset Vite setelah git reset agar tidak terganggu
+      - name: Transfer Build Assets to Webuzo
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.HOST }}
+          username: ${{ secrets.USERNAME }}
+          key: ${{ secrets.SSH_KEY }}
+          port: ${{ secrets.PORT }}
+          source: "public/build/"
+          target: "${{ secrets.TARGET_DIR }}/public/build"
+          strip_components: 2
+
+      # Step 3: Optimasi & Buka kembali aplikasi
+      - name: Finalize Optimization & Bring Up
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.HOST }}
+          username: ${{ secrets.USERNAME }}
+          key: ${{ secrets.SSH_KEY }}
+          port: ${{ secrets.PORT }}
+          script: |
+            cd ${{ secrets.TARGET_DIR }}
+
+            # Cache config, route, view, event
             php artisan config:cache
             php artisan route:cache
             php artisan view:cache
