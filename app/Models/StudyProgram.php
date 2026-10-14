@@ -8,16 +8,23 @@ use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 #[Fillable([
     'name', 'slug', 'short_name', 'description', 'what_is_learned',
-    'competencies', 'career_prospects', 'image', 'icon',
+    'competencies', 'career_prospects', 'image', 'gallery', 'icon',
     'accent_color', 'sort_order', 'is_active',
 ])]
 class StudyProgram extends Model
 {
     use HasImage;
+
+    /**
+     * Folder foto jurusan langsung di dalam public/ (bukan disk `public`).
+     * Berkas di sini disajikan lewat asset() dan tidak disalin ke storage.
+     */
+    public const PUBLIC_PHOTO_DIRECTORY = 'jurusan';
 
     protected $casts = [
         'is_active' => 'boolean',
@@ -27,6 +34,7 @@ class StudyProgram extends Model
         'what_is_learned' => 'array',
         'competencies' => 'array',
         'career_prospects' => 'array',
+        'gallery' => 'array',
     ];
 
     public function getRouteKeyName(): string
@@ -76,6 +84,58 @@ class StudyProgram extends Model
     public function getLabelAttribute(): string
     {
         return $this->short_name ?: $this->name;
+    }
+
+    /**
+     * URL foto utama jurusan (kartu Join Us dan hero halaman jurusan).
+     *
+     * Foto jurusan disimpan langsung di public/jurusan dengan path `jurusan/…`,
+     * jadi di-resolve lewat asset() alih-alih disk `public`. URL eksternal dan
+     * path disk lain (mis. hasil unggahan admin) tetap mengikuti perilaku trait.
+     */
+    public function imageUrl(?string $column = 'image', ?string $fallback = null): string
+    {
+        $path = $column ? $this->getAttribute($column) : null;
+
+        if (! $path) {
+            return $this->fallbackImageUrl($fallback);
+        }
+
+        return $this->resolvePhotoUrl($path);
+    }
+
+    /**
+     * URL publik setiap foto dokumentasi halaman jurusan.
+     *
+     * Isi kolom `gallery` boleh berupa URL eksternal (http/https), path di
+     * public/jurusan, atau path di disk `public`; semuanya dinormalkan di sini
+     * supaya view tidak perlu menyelesaikan URL sendiri.
+     *
+     * @return list<string>
+     */
+    public function galleryUrls(): array
+    {
+        return collect($this->gallery ?? [])
+            ->filter(fn ($path) => filled($path))
+            ->map(fn (string $path) => $this->resolvePhotoUrl($path))
+            ->values()
+            ->all();
+    }
+
+    /**
+     * Selesaikan satu nilai kolom foto menjadi URL yang bisa dipakai view.
+     */
+    private function resolvePhotoUrl(string $path): string
+    {
+        if (Str::startsWith($path, ['http://', 'https://', '//'])) {
+            return $path;
+        }
+
+        if (Str::startsWith($path, self::PUBLIC_PHOTO_DIRECTORY.'/')) {
+            return asset($path);
+        }
+
+        return Storage::disk('public')->url($path);
     }
 
     #[Scope]

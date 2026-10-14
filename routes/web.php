@@ -12,6 +12,7 @@ use App\Http\Controllers\Public\HomeController;
 use App\Http\Controllers\Public\NewsController;
 use App\Http\Controllers\Public\OrganizationController;
 use App\Http\Controllers\Public\PartnerController;
+use App\Http\Controllers\Public\PklPartnerController;
 use App\Http\Controllers\Public\SitemapController;
 use App\Http\Controllers\Public\SpmbController;
 use App\Http\Controllers\Public\StudyProgramController;
@@ -21,6 +22,10 @@ use Illuminate\Support\Facades\Route;
 |--------------------------------------------------------------------------
 | Public Routes
 |--------------------------------------------------------------------------
+|
+| Cache halaman publik kini ditangani middleware global CachePublicPage
+| (dipasang via bootstrap/app.php sebelum StartSession), jadi route
+| publik tidak perlu dibungkus group middleware cache lagi.
 */
 
 Route::get('/', HomeController::class)->name('beranda');
@@ -56,6 +61,7 @@ Route::prefix('informasi')->name('informasi.')->group(function () {
     Route::get('/prestasi/{achievement}', [AchievementController::class, 'show'])->name('prestasi.show');
     Route::get('/lulusan-terbaik', [DistinguishedAlumniController::class, 'index'])->name('lulusan-terbaik');
     Route::get('/lulusan-terbaik/{alumni:slug}', [DistinguishedAlumniController::class, 'show'])->name('lulusan-terbaik.show');
+    Route::get('/pkl', [PklPartnerController::class, 'index'])->name('pkl');
     Route::get('/{news:slug}', [NewsController::class, 'show'])->name('show');
 });
 
@@ -69,7 +75,6 @@ Route::prefix('program-keahlian')->name('program-keahlian.')->group(function () 
 Route::prefix('lainnya')->name('lainnya.')->group(function () {
     Route::get('/ekstrakurikuler', [ExtracurricularController::class, 'index'])->name('ekstrakurikuler');
     Route::get('/organisasi', [OrganizationController::class, 'index'])->name('organisasi');
-    Route::get('/pkl-terpercaya', [HomeController::class, 'pklTerpercaya'])->name('pkl-terpercaya');
 });
 
 /* --------------------------------- Kontak --------------------------------- */

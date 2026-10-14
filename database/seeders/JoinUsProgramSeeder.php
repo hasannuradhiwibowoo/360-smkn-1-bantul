@@ -13,7 +13,8 @@ use Illuminate\Database\Seeder;
  * (sekitar 700 baris), jadi tidak ada satu pun isinya yang bisa diubah admin.
  * Seeder ini memindahkan isi yang sama ke database supaya bisa disunting lewat
  * admin.study-programs dan admin.teachers, tanpa mengubah tampilan halaman:
- * seluruh teks, urutan, dan URL foto disalin apa adanya dari markup aslinya.
+ * seluruh teks dan urutan disalin apa adanya. Foto kartu dan dokumentasi
+ * memakai berkas lokal di public/jurusan (path `jurusan/…`), bukan URL remote.
  *
  * Pencocokan program memakai `short_name` (RPL, TKJ, …), bukan `name` atau
  * `slug`, karena dua alasan nyata pada data sekolah ini:
@@ -56,6 +57,13 @@ class JoinUsProgramSeeder extends Seeder
             // saat seeder dijalankan ulang.
             if (blank($program->image)) {
                 $program->image = $data['image'];
+            }
+
+            // Dokumentasi foto pakai perlakuan sama seperti `image`: hanya
+            // diisi kalau masih kosong, supaya foto yang diganti admin tidak
+            // tertimpa saat seeder dijalankan ulang.
+            if (blank($program->gallery) && filled($data['gallery'] ?? null)) {
+                $program->gallery = $data['gallery'];
             }
 
             $program->save();
@@ -102,7 +110,10 @@ class JoinUsProgramSeeder extends Seeder
                 'short_name' => 'RPL',
                 'name' => 'Rekayasa Perangkat Lunak',
                 'icon' => 'code',
-                'image' => 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=70',
+                'image' => 'jurusan/rekayasaperangkatlunak.jpg',
+                'gallery' => [
+                    'jurusan/rekayasaperangkatlunak.jpg',
+                ],
                 'description' => 'Fokus pada pembuatan software, aplikasi web, mobile app, UI/UX design, dan basis data modern.',
                 'what_is_learned' => [
                     'Pemrograman Web (HTML, CSS, JavaScript, Framework React/Laravel)',
@@ -146,7 +157,10 @@ class JoinUsProgramSeeder extends Seeder
                 'short_name' => 'TKJ',
                 'name' => 'Teknik Komputer & Jaringan',
                 'icon' => 'network-wired',
-                'image' => 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=70',
+                'image' => 'jurusan/teknikkomputerjaringan.jpg',
+                'gallery' => [
+                    'jurusan/teknikkomputerjaringan.jpg',
+                ],
                 'description' => 'Pendalaman arsitektur jaringan komputer, keamanan siber, administrator server, dan teknologi Fiber Optic.',
                 'what_is_learned' => [
                     'Administrasi Infrastruktur Jaringan (MikroTik & Cisco)',
@@ -190,7 +204,10 @@ class JoinUsProgramSeeder extends Seeder
                 'short_name' => 'LPS',
                 'name' => 'Layanan Perbankan Syariah',
                 'icon' => 'coins',
-                'image' => 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=800&q=70',
+                'image' => 'jurusan/perbankan.png',
+                'gallery' => [
+                    'jurusan/perbankan.png',
+                ],
                 'description' => 'Menguasai transaksi keuangan syariah, operasional teller & customer service bank syariah, serta manajemen microfinance.',
                 'what_is_learned' => [
                     'Akad dan Pengelolaan Keuangan Syariah (Mudharabah, Musyarakah, dll)',
@@ -234,7 +251,10 @@ class JoinUsProgramSeeder extends Seeder
                 'short_name' => 'BD',
                 'name' => 'Bisnis Digital',
                 'icon' => 'chart-line',
-                'image' => 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=70',
+                'image' => 'jurusan/bisnisdigital.jpg',
+                'gallery' => [
+                    'jurusan/bisnisdigital.jpg',
+                ],
                 'description' => 'Mengembangkan strategi pemasaran online, pengelolaan marketplace, social media marketing, dan bisnis e-commerce.',
                 'what_is_learned' => [
                     'Digital Marketing & Social Media Management (Instagram, TikTok, Meta Ads)',
@@ -278,7 +298,10 @@ class JoinUsProgramSeeder extends Seeder
                 'short_name' => 'BR',
                 'name' => 'Bisnis Ritel',
                 'icon' => 'store',
-                'image' => 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=800&q=70',
+                'image' => 'jurusan/bisnisritel.jpg',
+                'gallery' => [
+                    'jurusan/bisnisritel.jpg',
+                ],
                 'description' => 'Pengelolaan manajemen toko ritel modern, penataan produk (visual merchandising), serta pelayanan kasir POS modern.',
                 'what_is_learned' => [
                     'Management Ritel Modern & Supply Chain Management',
@@ -322,7 +345,10 @@ class JoinUsProgramSeeder extends Seeder
                 'short_name' => 'AKL',
                 'name' => 'Akuntansi & Keuangan Lembaga',
                 'icon' => 'calculator',
-                'image' => 'https://images.unsplash.com/photo-1554224154-26032ffc0d07?auto=format&fit=crop&w=800&q=70',
+                'image' => 'jurusan/akuntansi.png',
+                'gallery' => [
+                    'jurusan/akuntansi.png',
+                ],
                 'description' => 'Penyusunan laporan keuangan akurat, sistem perpajakan, komputer akuntansi (MYOB/Accurate), serta analisis audit.',
                 'what_is_learned' => [
                     'Siklus Akuntansi Perusahaan Jasa, Dagang & Manufaktur',
@@ -366,7 +392,10 @@ class JoinUsProgramSeeder extends Seeder
                 'short_name' => 'DKV',
                 'name' => 'Desain Komunikasi Visual',
                 'icon' => 'pen-nib',
-                'image' => 'https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=800&q=70',
+                'image' => 'jurusan/desainkomunikasivisual.jpg',
+                'gallery' => [
+                    'jurusan/desainkomunikasivisual.jpg',
+                ],
                 'description' => 'Eksplorasi kreativitas melalui desain grafis, ilustrasi digital, videografi, perancangan brand identity, dan animasi.',
                 'what_is_learned' => [
                     'Desain Grafis & Typography (Photoshop, Illustrator, CorelDRAW)',
@@ -410,7 +439,10 @@ class JoinUsProgramSeeder extends Seeder
                 'short_name' => 'MP',
                 'name' => 'Manajemen Perkantoran',
                 'icon' => 'file-signature',
-                'image' => 'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=800&q=70',
+                'image' => 'jurusan/perkantoran.png',
+                'gallery' => [
+                    'jurusan/perkantoran.png',
+                ],
                 'description' => 'Pengelolaan tata kelola administrasi perkantoran modern, kearsipan digital (E-Filing), public relations, dan layanan bisnis.',
                 'what_is_learned' => [
                     'Otomatisasi Tata Kelola Perkantoran & Kearsipan Digital (E-Filing System)',

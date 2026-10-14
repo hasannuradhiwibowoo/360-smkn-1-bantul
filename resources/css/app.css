@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import 'lenis/dist/lenis.css';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
@@ -10,6 +11,12 @@
    supaya tidak ada kedipan konten sebelum state terbaca. */
 [x-cloak] {
     display: none !important;
+}
+
+/* Lenis menggerakkan scroll lewat JS; scroll-behavior CSS harus dimatikan
+   saat aktif agar animasi bawaan browser tidak bertabrakan dengannya. */
+html.lenis {
+    scroll-behavior: auto !important;
 }
 
 /* ==========================================================================

@@ -66,6 +66,8 @@
                                         :active="$routeName === 'informasi.download'" />
                         <x-dropdown-item label="Berkas SPMB" href="{{ route('informasi.spmb') }}" icon="upload"
                                         :active="$routeName === 'informasi.spmb'" />
+                        <x-dropdown-item label="PKL" href="{{ route('informasi.pkl') }}" icon="briefcase"
+                                        :active="$routeName === 'informasi.pkl'" />
                     </x-dropdown>
 
                     <x-dropdown label="Program Keahlian" :active="$isProgram" align="right">
@@ -79,8 +81,6 @@
                                         :active="$routeName === 'lainnya.ekstrakurikuler'" />
                         <x-dropdown-item label="Organisasi Siswa" href="{{ route('lainnya.organisasi') }}" icon="users"
                                         :active="$routeName === 'lainnya.organisasi'" />
-                        <x-dropdown-item label="PKL Terpercaya" href="{{ route('lainnya.pkl-terpercaya') }}" icon="briefcase"
-                                        :active="$routeName === 'lainnya.pkl-terpercaya'" />
                     </x-dropdown>
                 </ul>
             </nav>
@@ -120,7 +120,7 @@
         </button>
     </div>
 
-    <nav class="scrollbar-thin flex-1 overflow-y-auto overscroll-contain px-3 py-3" aria-label="Navigasi mobile">
+    <nav class="scrollbar-thin flex-1 overflow-y-auto overscroll-contain px-3 py-3" data-lenis-prevent aria-label="Navigasi mobile">
         <ul class="space-y-0.5">
             <x-nav-link label="Beranda" href="{{ route('beranda') }}" :active="$routeName === 'beranda'" class="w-full justify-start" />
             <x-nav-link label="Join Us" href="{{ route('join-us') }}" :active="$routeName === 'join-us'" class="w-full justify-start" />
@@ -155,6 +155,7 @@
                     <x-dropdown-item label="Lulusan Terbaik" href="{{ route('informasi.lulusan-terbaik') }}" icon="award" />
                     <x-dropdown-item label="Download" href="{{ route('informasi.download') }}" icon="download" />
                     <x-dropdown-item label="Berkas SPMB" href="{{ route('informasi.spmb') }}" icon="upload" />
+                    <x-dropdown-item label="PKL" href="{{ route('informasi.pkl') }}" icon="briefcase" />
                 </ul>
             </li>
 
@@ -180,7 +181,6 @@
                 <ul class="mt-0.5 hidden space-y-0.5 pl-2">
                     <x-dropdown-item label="Ekstrakurikuler" href="{{ route('lainnya.ekstrakurikuler') }}" icon="sparkles" />
                     <x-dropdown-item label="Organisasi Siswa" href="{{ route('lainnya.organisasi') }}" icon="users" />
-                    <x-dropdown-item label="PKL Terpercaya" href="{{ route('lainnya.pkl-terpercaya') }}" icon="briefcase" />
                 </ul>
             </li>
         </ul>

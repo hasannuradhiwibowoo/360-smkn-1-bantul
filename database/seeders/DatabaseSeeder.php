@@ -23,6 +23,12 @@ class DatabaseSeeder extends Seeder
             // Unit BLUD. Menyalin foto halaman /blud dari public/ ke disk
             // publik sekaligus mengisi tabelnya.
             BusinessUnitSeeder::class,
+            // Dudi PKL untuk halaman /informasi/pkl, sekaligus menyalin gambar
+            // dummy monogram dari public/gambar/pkl/ ke disk publik.
+            PklPartnerSeeder::class,
+            // Mitra Teaching Factory untuk halaman /profil/teaching-factory.
+            // Butuh StudyProgramSeeder supaya relasi jurusannya bisa diisi.
+            TeachingFactorySeeder::class,
         ]);
     }
 }

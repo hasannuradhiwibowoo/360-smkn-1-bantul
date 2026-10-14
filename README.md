@@ -15,7 +15,7 @@ npm run build
 php artisan serve
 ```
 
-Buka `http://localhost:8000`. Login admin: `http://localhost:8000/login`.
+Buka `http://localhost:8000`. Login admin: `http://localhost:8000/login/admin`.
 
 ```bash
 composer run dev    # serve + vite + queue + pail sekaligus
@@ -38,7 +38,7 @@ Hanya tiga jenis konten:
 
 Seluruh konten berikut **tidak** memiliki halaman admin. Perubahan dilakukan langsung melalui kode:
 
-- **Hero video** → `config/school.php` (`hero`) + `public/video/profil-sekolah.mp4`
+- **Hero video** → `config/school.php` (`hero`) + `public/video/videopublic.mp4`
 - **Sambutan Kepala Sekolah & foto** → `config/school.php` (`greeting`) + `public/gambar/kepalasekolah.jpeg`
 - **Sejarah** → `config/school.php` (`history`)
 - **Visi & Misi** → `config/school.php` (`vision`, `pillars`)

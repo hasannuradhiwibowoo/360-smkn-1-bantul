@@ -9,6 +9,7 @@
                 ['label' => 'Prestasi', 'icon' => 'trophy', 'route' => 'admin.achievements.index'],
                 ['label' => 'Download', 'icon' => 'download', 'route' => 'admin.downloads.index'],
                 ['label' => 'BLUD', 'icon' => 'briefcase', 'route' => 'admin.business-units.index'],
+                ['label' => 'PKL', 'icon' => 'briefcase', 'route' => 'admin.pkl-partners.index'],
                 [
                     'label' => 'Lulusan Terbaik',
                     'icon' => 'award',
@@ -24,6 +25,7 @@
             'icon' => 'building',
             'items' => [
                 ['label' => 'Sarana Prasarana', 'icon' => 'cube', 'route' => 'admin.facilities.index'],
+                ['label' => 'Teaching Factory', 'icon' => 'sparkles', 'route' => 'admin.teaching-factories.index'],
             ],
         ],
         [
@@ -60,7 +62,7 @@
     </div>
 
     {{-- Navigasi --}}
-    <nav class="h-[calc(100vh-4rem)] overflow-y-auto px-3 py-4" aria-label="Navigasi admin">
+    <nav class="h-[calc(100vh-4rem)] overflow-y-auto px-3 py-4" data-lenis-prevent aria-label="Navigasi admin">
         <ul class="space-y-1">
             @foreach ($navigation as $item)
                 @if (isset($item['route']))

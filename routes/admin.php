@@ -10,9 +10,11 @@ use App\Http\Controllers\Admin\FacilityController;
 use App\Http\Controllers\Admin\JoinUsController;
 use App\Http\Controllers\Admin\NewsController;
 use App\Http\Controllers\Admin\OrganizationController;
+use App\Http\Controllers\Admin\PklPartnerController;
 use App\Http\Controllers\Admin\StudyProgramController;
 use App\Http\Controllers\Admin\SubjectController;
 use App\Http\Controllers\Admin\TeacherController;
+use App\Http\Controllers\Admin\TeachingFactoryController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -37,9 +39,11 @@ Route::resource('achievements', AchievementController::class)->except('show');
 Route::resource('downloads', DownloadController::class)->except('show');
 Route::resource('distinguished-alumni', DistinguishedAlumniController::class)->except('show');
 Route::resource('business-units', BusinessUnitController::class)->except('show');
+Route::resource('pkl-partners', PklPartnerController::class)->except('show');
 
 /* ----------------------------- Profil Sekolah ---------------------------- */
 Route::resource('facilities', FacilityController::class)->except('show');
+Route::resource('teaching-factories', TeachingFactoryController::class)->except('show');
 
 /*
  * Pencapaian hidup di dalam satu alumni, jadi route-nya bersarang. Penatagan

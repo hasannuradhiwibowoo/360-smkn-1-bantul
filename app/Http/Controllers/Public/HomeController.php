@@ -8,7 +8,9 @@ use App\Models\BusinessUnit;
 use App\Models\Facility;
 use App\Models\News;
 use App\Models\StudyProgram;
+use App\Models\Subject;
 use App\Models\Teacher;
+use App\Models\TeachingFactory;
 use App\Support\SchoolContent;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
@@ -55,6 +57,75 @@ class HomeController extends Controller
             ->with('subject:id,name')
             ->get();
 
+        if ($teachers->isEmpty()) {
+            $teachers = collect([
+                [
+                    'name' => 'Murdiasih',
+                    'subject' => 'Bahasa Indonesia',
+                    'icon' => 'book',
+                    'photo' => 'guru-normada/Murdiasih_B.Indo.JPG',
+                    'position' => 'Guru Bahasa Indonesia',
+                    'description' => 'Mengampu mata pelajaran Bahasa Indonesia di SMK Negeri 1 Bantul.',
+                ],
+                [
+                    'name' => 'Tatik Wardayati, S.Pd.',
+                    'subject' => 'PJOK / Olahraga',
+                    'icon' => 'volleyball',
+                    'photo' => 'guru-normada/Tatik-Wardayati_PJOK.JPG',
+                    'position' => 'Guru PJOK',
+                    'description' => 'Mengampu mata pelajaran Pendidikan Jasmani, Olahraga, dan Kesehatan di SMK Negeri 1 Bantul.',
+                ],
+                [
+                    'name' => 'Wahyuni',
+                    'subject' => 'PPKn & Sejarah',
+                    'icon' => 'landmark',
+                    'photo' => 'guru-normada/Wahyuni_Sejarah.JPG',
+                    'position' => 'Guru Sejarah',
+                    'description' => 'Mengampu mata pelajaran Sejarah di SMK Negeri 1 Bantul.',
+                ],
+                [
+                    'name' => 'Widodo',
+                    'subject' => 'PPKn & Sejarah',
+                    'icon' => 'landmark',
+                    'photo' => 'guru-normada/Widodo_Pkn.JPG',
+                    'position' => 'Guru PPKn',
+                    'description' => 'Mengampu mata pelajaran Pendidikan Pancasila dan Kewarganegaraan di SMK Negeri 1 Bantul.',
+                ],
+                [
+                    'name' => 'Yanu Iswantara',
+                    'subject' => 'PJOK / Olahraga',
+                    'icon' => 'volleyball',
+                    'photo' => 'guru-normada/Yanu-Iswantara_PJOK.JPG',
+                    'position' => 'Guru PJOK',
+                    'description' => 'Mengampu mata pelajaran Pendidikan Jasmani, Olahraga, dan Kesehatan di SMK Negeri 1 Bantul.',
+                ],
+            ])->map(function (array $teacher): Teacher {
+                $model = Teacher::make($teacher);
+                $model->setRelation('subject', Subject::make([
+                    'name' => $teacher['subject'],
+                ]));
+
+                return $model;
+            });
+        }
+
+        $subjectChips = SchoolContent::joinUsSubjects($teachers);
+        if ($subjectChips === []) {
+            $subjectChips = $teachers
+                ->map(fn (Teacher $teacher): array => [
+                    'name' => $teacher->subject->name,
+                    'label' => $teacher->subject->name,
+                    'icon' => match ($teacher->subject->name) {
+                        'PJOK / Olahraga' => 'volleyball',
+                        'PPKn & Sejarah' => 'landmark',
+                        default => 'book',
+                    },
+                ])
+                ->unique('name')
+                ->values()
+                ->all();
+        }
+
         return view('pages.join-us', [
             'joinUs' => config('school.join_us'),
             'content' => $content,
@@ -79,7 +150,7 @@ class HomeController extends Controller
             // Chip filter mata pelajaran, dibaca dari tabel subjects. Dihitung
             // dari koleksi guru di atas supaya chip dan kartu tidak mungkin
             // berbeda sumber.
-            'subjectChips' => SchoolContent::joinUsSubjects($teachers),
+            'subjectChips' => $subjectChips,
         ]);
     }
 
@@ -97,11 +168,6 @@ class HomeController extends Controller
         return view('pages.blud', [
             'businessUnits' => BusinessUnit::query()->ordered()->get(),
         ]);
-    }
-
-    public function pklTerpercaya(): View
-    {
-        return view('pages.lainnya.pkl-terpercaya');
     }
 
     public function sejarah(): View
@@ -124,39 +190,51 @@ class HomeController extends Controller
         return view('pages.profil.struktur-organisasi');
     }
 
-    public function saranaPrasarana(Request $request): View
+    public function saranaPrasarana(): View
     {
-        $search = trim((string) $request->query('search', ''));
-        $category = trim((string) $request->query('category', ''));
-        $programId = $request->query('program');
-
-        // Cast ke ?int supaya query parameter "abc" tidak jadi error SQL di
-        // klausa whereHas.
-        $programId = is_numeric($programId) ? (int) $programId : null;
-
         $facilities = Facility::query()
             ->available()
             ->with('studyPrograms')
-            ->filtered($search, $category, $programId)
             ->ordered()
-            ->paginate(9)
-            ->withQueryString();
+            ->get();
 
         return view('pages.profil.sarana-prasarana', [
             'facilities' => $facilities,
-            'categories' => Facility::categoryList(),
-            'programs' => StudyProgram::query()->active()->ordered()->get(['id', 'name', 'short_name']),
-            'filters' => [
-                'search' => $search,
-                'category' => $category,
-                'program' => $programId,
-            ],
         ]);
     }
 
-    public function teachingFactory(): View
+    public function teachingFactory(Request $request): View
     {
-        return view('pages.profil.teaching-factory');
+        $search = trim((string) $request->query('search', ''));
+        $programId = $request->query('program');
+
+        // Cast ke ?int supaya query parameter "abc" tidak jadi error SQL.
+        $programId = is_numeric($programId) ? (int) $programId : null;
+
+        $partners = TeachingFactory::query()
+            ->active()
+            ->with('studyPrograms')
+            ->ordered()
+            ->when($search !== '', fn ($query) => $query->where(
+                fn ($inner) => $inner
+                    ->where('partner_name', 'like', "%{$search}%")
+                    ->orWhere('cooperation_type', 'like', "%{$search}%")
+                    ->orWhere('description', 'like', "%{$search}%"),
+            ))
+            ->when($programId, fn ($query) => $query->whereHas(
+                'studyPrograms',
+                fn ($inner) => $inner->where('study_programs.id', $programId),
+            ))
+            ->get();
+
+        return view('pages.profil.teaching-factory', [
+            'partners' => $partners,
+            'programs' => StudyProgram::query()->active()->ordered()->get(['id', 'name', 'short_name']),
+            'filters' => [
+                'search' => $search,
+                'program' => $programId,
+            ],
+        ]);
     }
 
     public function kontak(): View

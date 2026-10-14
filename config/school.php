@@ -26,7 +26,7 @@ return [
     ],
 
     'hero' => [
-        'video' => 'video/profil-sekolah.mp4',
+        'video' => 'video/videopublic.mp4',
         'fallback' => 'images/hero-fallback.svg',
         'title' => 'SELAMAT DATANG DI',
         'title_accent' => 'SMK NEGERI 1 BANTUL',
@@ -287,7 +287,7 @@ return [
             'slug' => 'ameya-group',
             'name' => 'Ameya Group',
             'fullName' => 'PT Ameya Livingstyle Indonesia',
-            'image' => '3AMEYA.png',
+            'image' => '3AMEYAGROUP.png',
             'category' => 'Industri',
             'shortDescription' => 'Manufaktur garmen dan pakaian jadi kelas dunia, dari pengembangan produk hingga fashion berkualitas tinggi untuk ekspor merek internasional.',
             'mainService' => 'Menyediakan layanan industri manufaktur garmen dan pakaian jadi kelas dunia, meliputi pengembangan produk, proses penjahitan, hingga penyelesaian produk fashion berkualitas tinggi untuk ekspor merek-merek ternama internasional.',
@@ -365,7 +365,7 @@ return [
             'slug' => 'maspion-group',
             'name' => 'Maspion Group',
             'fullName' => 'PT Maspion',
-            'image' => '9MASPION.jpeg',
+            'image' => '9MASPIONGROUP.png',
             'category' => 'Industri',
             'shortDescription' => 'Manufaktur dan distribusi produk konsumen: perlengkapan rumah tangga, elektronik dapur, bahan bangunan, hingga kawasan industri dan properti.',
             'mainService' => 'Manufaktur dan distribusi produk konsumen berskala besar, meliputi perlengkapan rumah tangga berbahan plastik dan logam, peralatan elektronik dapur, bahan bangunan, alumunium, serta pengembang kawasan industri dan properti.',
@@ -588,16 +588,6 @@ return [
         'Tari',
         'Teater',
         'Renang',
-    ],
-
-    'organizations' => [
-        'MPK',
-        'Osis',
-        'Rohis',
-        'PKS',
-        'Dewan Tonti',
-        'Dewan Ambalan',
-        'PMR',
     ],
 
     'join_us' => [
