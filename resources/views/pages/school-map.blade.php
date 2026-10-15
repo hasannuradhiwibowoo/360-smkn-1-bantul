@@ -4162,10 +4162,31 @@
 
                 /* Zoom sambil mempertahankan titik peta yang sedang dilihat
                    (di tengah viewport). Ini yang membuat zoom terasa seperti
-                   peta sungguhan, bukan melompat ke posisi lain. */
+                   peta sungguhan, bukan melompat ke posisi lain.
+                   Zoom berjalan tanpa animasi: class is-dragging mematikan
+                   transisi kanvas. Class ditahan sampai frame berikutnya
+                   (double rAF) karena browser baru menghitung style setelah
+                   seluruh JS selesai — add+remove di satu tugas tidak
+                   menghentikan transisi. Tanpa ini peta terlihat "naik lalu
+                   turun" karena transisi top/left 0.45s vs width/height
+                   0.25s berjalan bersamaan. */
+                let minimapZoomFrame = null;
+
                 const setMinimapZoom = function (zoom) {
                     isFollowingUser = false;
                     syncFollowButton();
+                    minimapCanvas.classList.add('is-dragging');
+
+                    if (minimapZoomFrame !== null) {
+                        cancelAnimationFrame(minimapZoomFrame);
+                    }
+
+                    minimapZoomFrame = requestAnimationFrame(function () {
+                        minimapZoomFrame = requestAnimationFrame(function () {
+                            minimapZoomFrame = null;
+                            minimapCanvas.classList.remove('is-dragging');
+                        });
+                    });
 
                     const previousSize = minimapMapSize();
                     const previousOffset = minimapOffset;
@@ -4175,6 +4196,13 @@
                     const size = minimapMapSize();
 
                     if (! size) {
+                        if (minimapZoomFrame !== null) {
+                            cancelAnimationFrame(minimapZoomFrame);
+                            minimapZoomFrame = null;
+                        }
+
+                        minimapCanvas.classList.remove('is-dragging');
+
                         return;
                     }
 

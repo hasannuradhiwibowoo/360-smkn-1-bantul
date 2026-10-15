@@ -28,8 +28,8 @@ Sekolah dikenal dengan sebutan **SKANSABA**.
 
 ### Jam berapa sekolah buka?
 
-Informasi jam operasional sekolah **tidak dipublikasikan di website**. Silakan
-hubungi hotline **+62815-4282-0604** untuk menanyakan jam buka.
+Senin-Jum`at = 07:00-17:00 WIB. Silakan
+hubungi hotline **+62815-4282-0604** untuk menanyakan informasi lebih lanjut.
 
 ## Pimpinan dan Struktur
 

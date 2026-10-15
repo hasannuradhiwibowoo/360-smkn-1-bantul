@@ -3,7 +3,7 @@ title: Identitas Sekolah SMKN 1 Bantul
 source: https://smkn1bantul.sch.id
 retrieved: 2026-09-25
 category: profil
-tags: [identitas, alamat, kontak, sosmed, kepala-sekolah]
+tags: [identitas, alamat, kontak, sosmed, kepala-sekolah9]
 ---
 
 # Identitas Sekolah

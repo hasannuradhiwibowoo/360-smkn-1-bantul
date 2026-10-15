@@ -3,7 +3,7 @@ title: Ekstrakurikuler SMKN 1 Bantul
 source: https://smkn1bantul.sch.id/ekstrakurikuler
 retrieved: 2026-09-25
 category: akademik
-tags: [ekstrakurikuler, ekskul, kegiatan-siswa]
+tags: [ekstrakurikuler, ekskul, kegiatan-siswa,ekstra,]
 ---
 
 # Ekstrakurikuler SMKN 1 Bantul
