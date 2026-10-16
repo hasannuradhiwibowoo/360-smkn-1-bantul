@@ -33,7 +33,7 @@
             <h1 class="text-balance text-2xl leading-[1.1] font-semibold tracking-tight text-white motion-safe:animate-fade-up sm:text-3xl lg:text-[2.5rem]">
                 {{ $title }}
                 @if($titleAccent)
-                    <span class="mt-0 block text-balance text-[2.75rem] leading-[1.02] font-extrabold tracking-tight text-brand-300 sm:text-[3.75rem] md:text-[4.5rem] lg:text-[5rem] xl:text-[5.25rem]">
+                    <span class="mt-0 block text-balance text-[2.5rem] leading-[1.02] font-extrabold tracking-tight text-brand-300 sm:text-[3.5rem] md:text-[4.25rem] lg:text-[4.75rem] xl:text-[5rem]">
                         {{ $titleAccent }}
                     </span>
                 @endif
