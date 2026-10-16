@@ -647,10 +647,14 @@ function initSmoothScroll() {
     if (qs('#admin-content')) return;
 
     const lenis = new Lenis({
+<<<<<<< HEAD
         /* lerp tinggi (0.8): halaman mengikuti roda mouse hampir seketika —
            saat user berhenti scroll, halaman langsung berhenti juga, tanpa
            melayang panjang. Turunkan (mis. 0.5) jika ingin sedikit inersia. */
         lerp: 0.8,
+=======
+        lerp: 0.16,
+>>>>>>> 224264d6bad971adc4cc74df63bb92b659838721
         wheelMultiplier: 1,
         smoothWheel: true,
         anchors: true,

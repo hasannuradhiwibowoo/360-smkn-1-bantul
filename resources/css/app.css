@@ -250,13 +250,13 @@ html.lenis {
                hover:text-brand-800;
     }
 
-    /* Zoom menyeluruh 130% di desktop: font-size root dinaikkan sehingga
+    /* Zoom menyeluruh 140% di desktop: font-size root dinaikkan sehingga
        SEMUA ukuran rem (teks, ikon, gambar, padding, container) ikut skala
        1.3x proporsional — seperti zoom browser. Halaman tanpa class
        site-zoom (School Map, Join Us, admin) tidak terpengaruh. */
     @media (min-width: 64rem) {
         html.site-zoom {
-            font-size: 130%;
+            font-size: 140%;
         }
     }
 
