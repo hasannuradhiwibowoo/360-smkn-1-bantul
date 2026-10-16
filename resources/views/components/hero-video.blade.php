@@ -30,10 +30,10 @@
 
     <div class="container-page relative py-24 lg:py-32">
         <div class="mx-auto max-w-3xl text-center">
-            <h1 class="text-balance text-[1.875rem] leading-[1.1] font-bold tracking-tight text-white motion-safe:animate-fade-up sm:text-5xl lg:text-[3.25rem]">
+            <h1 class="text-balance text-2xl leading-[1.1] font-semibold tracking-tight text-white motion-safe:animate-fade-up sm:text-3xl lg:text-[2.5rem]">
                 {{ $title }}
                 @if($titleAccent)
-                    <span class="mt-1.5 block text-[2.25rem] leading-[1.05] font-extrabold tracking-tight text-brand-300 sm:text-7xl lg:text-[5rem]">
+                    <span class="mt-2 block text-balance text-[2.75rem] leading-[1.02] font-extrabold tracking-tight text-brand-300 sm:text-[3.75rem] md:text-[4.5rem] lg:text-[5rem] xl:text-[5.25rem]">
                         {{ $titleAccent }}
                     </span>
                 @endif
