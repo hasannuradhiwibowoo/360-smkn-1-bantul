@@ -323,29 +323,15 @@ function initHeroVideo() {
     }
 
     const tryPlay = () => {
-        /* Jangan play saat video di luar viewport (di-pause oleh observer). */
-        if (video.paused && !isHeroVideoInView) return;
         const promise = video.play();
         if (promise?.catch) promise.catch(() => {});
     };
 
-    /* Hemat decoding: video di-pause saat keluar viewport, lanjut lagi
-       saat kembali terlihat. Loop memakai atribut `loop` bawaan. */
-    let isHeroVideoInView = true;
-    if ('IntersectionObserver' in window) {
-        const io = new IntersectionObserver(
-            (entries) => {
-                isHeroVideoInView = entries.some((e) => e.isIntersecting);
-                if (isHeroVideoInView) {
-                    if (!prefersReducedMotion() && video.paused) tryPlay();
-                } else {
-                    video.pause();
-                }
-            },
-            { threshold: 0.05 },
-        );
-        io.observe(video);
-    }
+    video.loop = false;
+    video.addEventListener('ended', () => {
+        video.currentTime = 0;
+        tryPlay();
+    });
 
     if (poster) video.poster = poster;
 
@@ -361,7 +347,7 @@ function initHeroVideo() {
 
     document.addEventListener('visibilitychange', () => {
         if (document.visibilityState === 'hidden') video.pause();
-        else if (!prefersReducedMotion() && isHeroVideoInView) tryPlay();
+        else if (!prefersReducedMotion()) tryPlay();
     });
 }
 
@@ -647,10 +633,7 @@ function initSmoothScroll() {
     if (qs('#admin-content')) return;
 
     const lenis = new Lenis({
-        /* lerp tinggi (0.8): halaman mengikuti roda mouse hampir seketika —
-           saat user berhenti scroll, halaman langsung berhenti juga, tanpa
-           melayang panjang. Turunkan (mis. 0.5) jika ingin sedikit inersia. */
-        lerp: 0.8,
+        lerp: 0.1,
         wheelMultiplier: 1,
         smoothWheel: true,
         anchors: true,

@@ -15,16 +15,15 @@ daftar fasilitas yang ditampilkan beserta keterangannya.
 
 | No | Fasilitas | Keterangan |
 |---|---|---|
-| 1 | Perpustakaan | Ruang perpustakaan sekolah |
-| 2 | Lapangan Basket | Area bermain basker |
-| 3 | Lapangan Voli | Area bermain voli |
-| 4 | Taman Hijau | Area taman hijau |
-| 5 | Masjid | Tempat ibadah sekolah |
-| 6 | Pojok Baca | Area baca |
-| 7 | Kantin | Area kantin siswa |
-| 8 | Parkiran | Area parkir |
-| 7 | UKS | Unit Kesehatan Sekolah |
-| 8 | Ruang Wijaya Kusuma | Ruang pertemuan |
+| 1 | Bagian depan sekolah | Tampak depan bangunan sekolah |
+| 2 | Perpustakaan | Ruang perpustakaan sekolah |
+| 3 | Taman Hijau | Area taman hijau |
+| 4 | Masjid | Tempat ibadah sekolah |
+| 5 | Pojok Baca | Area baca |
+| 6 | Kantin | Area kantin siswa |
+| 7 | Parkiran | Area parkir |
+| 8 | UKS | Unit Kesehatan Sekolah |
+| 9 | Ruang Wijaya Kusuma | Ruang pertemuan |
 
 ## Catatan
 

@@ -328,9 +328,13 @@
             transition: top 0.45s ease, left 0.45s ease, width 0.25s ease, height 0.25s ease;
         }
 
-        /* Saat digeser/cubit, transisi dimatikan agar peta mengikuti jari 1:1
-           (transisi top/left 0.45s hanya untuk animasi pindah lantai/scene). */
-        #schoolmap-minimap-canvas.is-dragging { transition: none; }
+        /* Saat digeser, dicubit, atau di-zoom, transisi dimatikan agar peta
+           mengikuti jari/kursor 1:1. Transisi top/left 0.45s hanya dipakai
+           untuk animasi pindah lantai/scene, bukan untuk zoom — kalau ikut
+           aktif saat zoom, ukuran (0.25s) dan posisi (0.45s) berjalan tidak
+           sinkron sehingga peta terlihat "melayang" dulu sebelum diam. */
+        #schoolmap-minimap-canvas.is-dragging,
+        #schoolmap-minimap-canvas.is-zooming { transition: none; }
 
         /* `pointer-events: none` + `-webkit-user-drag: none` penting: tanpa ini
            menekan & menyeret di atas gambar memicu drag-and-drop bawaan browser
@@ -1279,6 +1283,39 @@
                             type: "scene",
                             text: "Pertigaan Lab IPA",
                             sceneId: "pertigaanlabipa",
+                            targetYaw: "sameAzimuth",
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            // 100° ke kanan dari tombol "Pertigaan Lab IPA"
+                            // (yaw 28 → 128): jalan menuju Ruang LSP.
+                            pitch: -25.0,
+                            yaw: 128.0,
+                            type: "scene",
+                            text: "Ruang LSP",
+                            sceneId: "ruanglsp",
+                            targetYaw: "sameAzimuth",
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        }
+                    ]
+                },
+                ruanglsp: {
+                    title: 'Ruang LSP',
+                    image: "{{ asset('panoramas/optimized/ruanglsp.jpg') }}",
+                    preview: "{{ asset('panoramas/preview/ruanglsp.jpg') }}",
+                    pitch: -2,
+                    yaw: 0,
+                    northOffset: 217,
+                    hotSpots: [
+                        {
+                            // Jalan balik ke Kamar Mandi Cewe Cowo.
+                            pitch: -25.0,
+                            yaw: 180.0,
+                            type: "scene",
+                            text: "Kamar Mandi Cewe Cowo",
+                            sceneId: "kmcewcow",
                             targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
@@ -2361,8 +2398,10 @@
                             pitch: -25.0,
                             yaw: 180.0,
                             type: "scene",
-                            text: "Pertigaan Ruang Doa",
-                            sceneId: "ruangdoapertigaan",
+                            // Menuju tangga Ruang Doa (bukan langsung ke pertigaan),
+                            // sehingga alurnya: Ruang 12 → Tangga Ruang Doa → Pertigaan.
+                            text: "Tangga Ruang Doa",
+                            sceneId: "tanggaruangdoa",
                             targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
@@ -2421,7 +2460,7 @@
                             pitch: -25.0,
                             yaw: 10.0,
                             type: "scene",
-                            text: "Ruang Doa Pertigaan",
+                            text: "Pertigaan Ruang Doa",
                             sceneId: "ruangdoapertigaan",
                             targetYaw: "sameAzimuth",
                             targetPitch: -2,
@@ -2439,8 +2478,40 @@
                         }
                     ]
                 },
+                tanggaruangdoa: {
+                    title: 'Tangga Ruang Doa',
+                    image: "{{ asset('panoramas/optimized/tanggaruangdoa.jpg') }}",
+                    preview: "{{ asset('panoramas/preview/tanggaruangdoa.jpg') }}",
+                    pitch: -2,
+                    yaw: 0,
+                    northOffset: 186,
+                    hotSpots: [
+                        {
+                            // Kembali ke Ruang 12.
+                            pitch: -25.0,
+                            yaw: 0.0,
+                            type: "scene",
+                            text: "Ruang 12",
+                            sceneId: "ruang12",
+                            targetYaw: "sameAzimuth",
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        },
+                        {
+                            // Lanjut ke Pertigaan Ruang Doa.
+                            pitch: -25.0,
+                            yaw: 180.0,
+                            type: "scene",
+                            text: "Pertigaan Ruang Doa",
+                            sceneId: "ruangdoapertigaan",
+                            targetYaw: "sameAzimuth",
+                            targetPitch: -2,
+                            cssClass: "tour-hotspot tour-hotspot--nav"
+                        }
+                    ]
+                },
                 ruangdoapertigaan: {
-                    title: 'Ruang Doa Pertigaan',
+                    title: 'Pertigaan Ruang Doa',
                     image: "{{ asset('panoramas/optimized/ruangdoapertigaan.jpg') }}",
                     preview: "{{ asset('panoramas/preview/ruangdoapertigaan.jpg') }}",
                     pitch: -2,
@@ -2461,8 +2532,8 @@
                             pitch: -25.0,
                             yaw: 0.0,
                             type: "scene",
-                            text: "Ruang 12",
-                            sceneId: "ruang12",
+                            text: "Tangga Ruang Doa",
+                            sceneId: "tanggaruangdoa",
                             targetYaw: "sameAzimuth",
                             targetPitch: -2,
                             cssClass: "tour-hotspot tour-hotspot--nav"
@@ -3034,8 +3105,9 @@
                 lobby: [83.4, 60.0],
                 'belakang-lobby': [81.3, 60.0],
                 'kanan-belakang-lobby': [81.3, 82.8],
-                kmcewcow: [80.5, 90.5],
-                pertigaanlabipa: [82.5, 89.0],
+                kmcewcow: [78.9, 93.4],
+                ruanglsp: [79.0, 89.0],
+                pertigaanlabipa: [83.5, 88.5],
                 labipa: [86.0, 88.5],
                 ruangjahit: [88.5, 88.5],
                 bankbantul: [92.5, 88.5],
@@ -3062,27 +3134,28 @@
                 ruang10: [28.0, 26.5],
                 ruang11: [33.0, 26.5],
                 ruang12: [38.0, 26.5],
-                ruang27: [56.7, 17.8],
-                ruang28: [59.8, 17.8],
+                tanggaruangdoa: [46.6, 27.0],
+                ruang27: [58.0, 22.2],
+                ruang28: [60.0, 22.2],
                 tanggaaula: [55.5, 82.8],
                 perpus1: [61.2, 60.4],
                 loronguks: [61.5, 35.1],
-                perempatandepanuks: [66.0, 35.1],
+                perempatandepanuks: [64.0, 34.2],
                 lab9: [52.6, 33.6],
                 lab7_8: [55.0, 58.5],
                 lab6_7: [55.0, 68.5],
                 pertigaanlab18: [50.7, 24.3],
                 'lab10-belokan': [54.5, 24.3],
-                lab17: [70.6, 35.1],
+                lab17: [70.6, 34.2  ],
                 'kiri-belakang-lobby': [81.3, 34.2],
                 'kiri-belakang-lobby-jauh': [81.3, 28.0],
                 'depan-lab-16': [79.0, 19.0],
                 'lab-16': [72.8, 17.7],
-                'taman-selatan': [79.9, 60.0],
-                'taman-barat': [73.0, 41.7],
-                'taman-timur': [73.0, 78.6],
-                'taman-utara': [66.0, 60.0],
-                tefatkj: [82.0, 38.0],
+                'taman-selatan': [79.0, 60.0],
+                'taman-barat': [72.1, 41.8],
+                'taman-timur': [72.1, 78.7],
+                'taman-utara': [65.2, 60.0],
+                tefatkj: [64.5, 22.2],
             };
 
             /* Posisi scene di denah lantai 2 (gambar denah-lantai-2.svg,
@@ -3333,6 +3406,9 @@
                    Nilai `null` berarti belum dihitung (menunggu drawMinimap). */
                 let minimapOffset = null;
                 let isFollowingUser = true;
+                /* Timer singkat untuk melepas kelas `is-zooming` setelah zoom
+                   selesai, supaya transisi pindah lantai/scene tetap halus. */
+                let minimapZoomTimer = null;
 
                 // === Panduan arah (rute) ===
                 const routePanel = document.getElementById('schoolmap-route-panel');
@@ -4160,33 +4236,17 @@
                     return true;
                 };
 
-                /* Zoom sambil mempertahankan titik peta yang sedang dilihat
-                   (di tengah viewport). Ini yang membuat zoom terasa seperti
-                   peta sungguhan, bukan melompat ke posisi lain.
-                   Zoom berjalan tanpa animasi: class is-dragging mematikan
-                   transisi kanvas. Class ditahan sampai frame berikutnya
-                   (double rAF) karena browser baru menghitung style setelah
-                   seluruh JS selesai — add+remove di satu tugas tidak
-                   menghentikan transisi. Tanpa ini peta terlihat "naik lalu
-                   turun" karena transisi top/left 0.45s vs width/height
-                   0.25s berjalan bersamaan. */
-                let minimapZoomFrame = null;
+                /* Zoom sambil mempertahankan titik peta yang ada tepat di bawah
+                   kursor/jari (bukan selalu tengah viewport). Ini yang membuat
+                   zoom terasa seperti peta sungguhan: titik yang ditunjuk tidak
+                   bergeser, peta hanya membesar/mengecil di sekitarnya.
 
-                const setMinimapZoom = function (zoom) {
+                   `anchor` adalah koordinat dalam area minimap (relatif terhadap
+                   viewport peta). Bila tidak diberikan, dipakai titik tengah
+                   viewport — dipakai oleh tombol +/− yang tidak punya kursor. */
+                const setMinimapZoom = function (zoom, anchor) {
                     isFollowingUser = false;
                     syncFollowButton();
-                    minimapCanvas.classList.add('is-dragging');
-
-                    if (minimapZoomFrame !== null) {
-                        cancelAnimationFrame(minimapZoomFrame);
-                    }
-
-                    minimapZoomFrame = requestAnimationFrame(function () {
-                        minimapZoomFrame = requestAnimationFrame(function () {
-                            minimapZoomFrame = null;
-                            minimapCanvas.classList.remove('is-dragging');
-                        });
-                    });
 
                     const previousSize = minimapMapSize();
                     const previousOffset = minimapOffset;
@@ -4196,31 +4256,35 @@
                     const size = minimapMapSize();
 
                     if (! size) {
-                        if (minimapZoomFrame !== null) {
-                            cancelAnimationFrame(minimapZoomFrame);
-                            minimapZoomFrame = null;
-                        }
-
-                        minimapCanvas.classList.remove('is-dragging');
-
                         return;
                     }
 
+                    const focusX = anchor ? anchor.x : size.viewportWidth / 2;
+                    const focusY = anchor ? anchor.y : size.viewportHeight / 2;
+
                     if (previousSize && previousOffset) {
-                        /* Titik peta (persen) yang ada di tengah viewport
-                           sebelum zoom. */
-                        const anchorX = (previousSize.viewportWidth / 2 - previousOffset.left) / previousSize.width;
-                        const anchorY = (previousSize.viewportHeight / 2 - previousOffset.top) / previousSize.height;
+                        /* Titik peta (persen) yang berada tepat di bawah
+                           kursor/jari sebelum zoom. */
+                        const anchorMapX = (focusX - previousOffset.left) / previousSize.width;
+                        const anchorMapY = (focusY - previousOffset.top) / previousSize.height;
 
                         minimapOffset = clampMinimapOffset({
-                            left: size.viewportWidth / 2 - anchorX * size.width,
-                            top: size.viewportHeight / 2 - anchorY * size.height,
+                            left: focusX - anchorMapX * size.width,
+                            top: focusY - anchorMapY * size.height,
                         }, size);
                     } else {
                         minimapOffset = minimapOffsetForFocus(minimapPosition[1], minimapPosition[0], size);
                     }
 
+                    /* Transisi top/left/width/height dimatikan selama zoom supaya
+                       peta tidak "melayang" dulu (ukuran & posisi beranimasi
+                       dengan durasi berbeda). */
+                    minimapCanvas.classList.add('is-zooming');
                     drawMinimap();
+                    window.clearTimeout(minimapZoomTimer);
+                    minimapZoomTimer = window.setTimeout(function () {
+                        minimapCanvas.classList.remove('is-zooming');
+                    }, 180);
                 };
 
                 /* Tombol "ikuti posisi saya" di minimap. Selama aktif, minimap
@@ -4390,6 +4454,7 @@
                         /* Matikan transisi juga saat cubit, supaya peta
                            mengikuti jari tanpa jeda animasi. */
                         minimapCanvas.classList.add('is-dragging');
+                        minimapCanvas.classList.add('is-zooming');
 
                         if (pinchStartOffset && pinchStartMapSize && pinchStartDistance > 0) {
                             const rect = minimapViewportRect();
@@ -4509,6 +4574,12 @@
                     minimapCanvas.classList.remove('is-dragging');
                     minimapViewport.classList.remove('is-panning');
 
+                    /* Lepas juga kelas zoom supaya transisi pindah lantai/scene
+                       kembali aktif setelah gestur selesai. */
+                    if (activePointers.size === 0) {
+                        minimapCanvas.classList.remove('is-zooming');
+                    }
+
                     if (activePointers.size < 2) {
                         pinchStartDistance = 0;
                         pinchStartMidpoint = null;
@@ -4561,11 +4632,20 @@
                 minimapViewport.addEventListener('lostpointercapture', endPointer);
 
                 /* Zoom lewat roda tetikus / cubit touchpad. Cubit touchpad
-                   mengirim wheel dengan ctrlKey = true. */
+                   mengirim wheel dengan ctrlKey = true. Titik acuan zoom adalah
+                   posisi kursor di atas peta, jadi peta membesar tepat di bawah
+                   penunjuk — bukan melompat ke tengah. */
                 minimapViewport.addEventListener('wheel', function (event) {
                     event.preventDefault();
                     stopFollowing();
-                    setMinimapZoom(minimapZoom * (event.deltaY > 0 ? 0.94 : 1.06));
+
+                    const rect = minimapViewport.getBoundingClientRect();
+                    const anchor = {
+                        x: clamp(event.clientX - rect.left, 0, rect.width),
+                        y: clamp(event.clientY - rect.top, 0, rect.height),
+                    };
+
+                    setMinimapZoom(minimapZoom * (event.deltaY > 0 ? 0.94 : 1.06), anchor);
                 }, { passive: false });
 
                 /* Tombol +/− di pojok peta. */

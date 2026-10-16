@@ -29,7 +29,7 @@ return [
         'video' => 'video/videopublic.mp4',
         'fallback' => 'images/hero-fallback.svg',
         'title' => 'SELAMAT DATANG DI',
-        'title_accent' => 'SMK N 1 BANTUL',
+        'title_accent' => 'SMK NEGERI 1 BANTUL',
         'subtitle' => 'Membangun peserta didik yang berkualitas, berkarakter, berwawasan lingkungan, dan mampu berkolaborasi.',
     ],
 
