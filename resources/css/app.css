@@ -273,9 +273,11 @@ html.lenis {
     }
 
     .site-navbar.is-scrolled {
-        background-color: color-mix(in oklab, var(--color-white) 88%, transparent);
-        -webkit-backdrop-filter: blur(16px);
-        backdrop-filter: blur(16px);
+        /* Blur ringan: backdrop-filter dipaksa repaint tiap frame scroll,
+           radius besar = mahal. 10px + latar lebih pekat tetap terbaca. */
+        background-color: color-mix(in oklab, var(--color-white) 92%, transparent);
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px);
         box-shadow: inset 0 -1px 0 0 color-mix(in oklab, var(--color-slate-200) 70%, transparent), var(--shadow-nav);
     }
 
