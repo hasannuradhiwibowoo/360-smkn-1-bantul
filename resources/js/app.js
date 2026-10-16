@@ -633,7 +633,7 @@ function initSmoothScroll() {
     if (qs('#admin-content')) return;
 
     const lenis = new Lenis({
-        lerp: 0.1,
+        lerp: 0.16,
         wheelMultiplier: 1,
         smoothWheel: true,
         anchors: true,
