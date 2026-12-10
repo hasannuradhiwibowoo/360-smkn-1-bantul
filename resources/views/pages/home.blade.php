@@ -107,7 +107,7 @@
                     <h1 class="tour-hero-title">SMK Negeri 1 Bantul</h1>
 
                     <p class="tour-hero-lead mx-auto">
-                        Tur virtual 360° lingkungan sekolah — dari gerbang sampai taman.
+                        Tur virtual 360° lingkungan sekolah.
                     </p>
 
                     <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
