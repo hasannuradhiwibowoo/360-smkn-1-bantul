@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Public;
 use App\Http\Controllers\Controller;
 use App\Models\DistinguishedAlumni;
 use App\Models\News;
-use App\Support\SchoolContent;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Cache;
 
@@ -29,36 +28,23 @@ class SitemapController extends Controller
                 route('join-us'),
                 route('school-map'),
                 route('blud'),
-                route('profil.sejarah'),
-                route('profil.visi-misi'),
-                route('profil.struktur-organisasi'),
-                route('profil.sarana-prasarana'),
-                route('profil.teaching-factory'),
-                route('profil.kerja-sama'),
                 route('informasi.index'),
                 route('informasi.prestasi'),
                 route('informasi.lulusan-terbaik'),
                 route('informasi.download'),
                 route('informasi.spmb'),
                 route('informasi.pkl'),
-                route('program-keahlian.index'),
-                route('lainnya.ekstrakurikuler'),
-                route('lainnya.organisasi'),
                 route('kontak'),
             ];
 
             return view('seo.sitemap', [
                 'staticUrls' => $static,
-                'programs' => collect(SchoolContent::programs())
-                    ->map(fn (array $program): string => route('program-keahlian.show', $program['slug']))
-                    ->all(),
+                'programs' => [],
                 'news' => News::query()->terbaru()->take(500)->get()->map(fn ($n) => route('informasi.show', $n))->all(),
                 'alumni' => DistinguishedAlumni::query()->published()->ordered()->get()
                     ->map(fn ($a) => route('informasi.lulusan-terbaik.show', $a))->all(),
                 'organizations' => [],
-                'partners' => collect(SchoolContent::partnerDirectory())
-                    ->map(fn (array $partner): string => route('profil.kerja-sama.show', $partner['slug']))
-                    ->all(),
+                'partners' => [],
             ])->render();
         });
 

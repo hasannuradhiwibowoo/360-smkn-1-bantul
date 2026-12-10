@@ -108,10 +108,10 @@ class AdminJoinUsEditableTest extends TestCase
     }
 
     /**
-     * Halaman /lainnya/organisasi memakai sumber data yang sama dengan kartu
-     * organisasi di Join Us. Editan admin harus tampil di kedua halaman.
+     * Kartu organisasi di Join Us dibaca dari tabel organizations, jadi
+     * editan admin harus langsung tampil di halaman itu.
      */
-    public function test_perubahan_organisasi_dari_admin_tampil_di_halaman_organisasi(): void
+    public function test_perubahan_organisasi_dari_admin_tampil_di_join_us(): void
     {
         $this->seed();
 
@@ -130,7 +130,7 @@ class AdminJoinUsEditableTest extends TestCase
             ])
             ->assertRedirect(route('admin.organizations.index'));
 
-        $this->get(route('lainnya.organisasi'))
+        $this->get(route('join-us'))
             ->assertOk()
             ->assertSee('Organisasi Halaman Sendiri')
             ->assertSee('Label Halaman')
@@ -139,7 +139,7 @@ class AdminJoinUsEditableTest extends TestCase
             ->assertSee('Poin halaman dua');
     }
 
-    public function test_halaman_organisasi_menyembunyikan_organisasi_nonaktif(): void
+    public function test_join_us_menyembunyikan_organisasi_nonaktif(): void
     {
         $this->seed();
 
@@ -152,7 +152,7 @@ class AdminJoinUsEditableTest extends TestCase
             ])
             ->assertRedirect(route('admin.organizations.index'));
 
-        $this->get(route('lainnya.organisasi'))
+        $this->get(route('join-us'))
             ->assertOk()
             ->assertDontSee($organization->name);
     }

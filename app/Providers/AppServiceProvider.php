@@ -102,7 +102,6 @@ class AppServiceProvider extends ServiceProvider
         View::composer(['layouts.app', 'components.navbar', 'components.footer', 'partials.flash'], function () {
             View::share([
                 'school' => config('school'),
-                'navPrograms' => collect(config('school.programs', [])),
             ]);
         });
     }

@@ -227,7 +227,7 @@ class AdminTeachingFactoryCrudTest extends TestCase
     /* Gambar */
     /* ------------------------------------------------------------------ */
 
-    public function test_gambar_mitra_tersimpan_di_disk_publik_dan_tampil_di_halaman_publik(): void
+    public function test_gambar_mitra_tersimpan_di_disk_publik(): void
     {
         Storage::fake('public');
         Storage::fake('local');
@@ -243,11 +243,6 @@ class AdminTeachingFactoryCrudTest extends TestCase
         $this->assertNotNull($partner->image, 'Path gambar harus tersimpan di database.');
         Storage::disk('public')->assertExists($partner->image);
         Storage::disk('local')->assertMissing($partner->image);
-
-        $this->get(route('profil.teaching-factory'))
-            ->assertOk()
-            ->assertSee(e(Storage::disk('public')->url($partner->image)), false)
-            ->assertSee('Ilustrasi PT Contoh Industri');
     }
 
     public function test_mengganti_gambar_menghapus_gambar_lama(): void

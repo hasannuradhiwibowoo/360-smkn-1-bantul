@@ -31,12 +31,12 @@
         ->all();
 
     $quickLinks = [
-        ['label' => 'Sejarah', 'href' => route('profil.sejarah')],
-        ['label' => 'Sarana Prasarana', 'href' => route('profil.sarana-prasarana')],
-        ['label' => 'Visi & Misi', 'href' => route('profil.visi-misi')],
-        ['label' => 'Struktur Organisasi', 'href' => route('profil.struktur-organisasi')],
-        ['label' => 'Teaching Factory', 'href' => route('profil.teaching-factory')],
-        ['label' => 'Kerjasama', 'href' => route('profil.kerja-sama')],
+        ['label' => 'Beranda', 'href' => route('beranda')],
+        ['label' => 'Join Us', 'href' => route('join-us')],
+        ['label' => 'Tur 360°', 'href' => route('school-map')],
+        ['label' => 'Berita', 'href' => route('informasi.index')],
+        ['label' => 'Prestasi', 'href' => route('informasi.prestasi')],
+        ['label' => 'Kontak', 'href' => route('kontak')],
     ];
 @endphp
 

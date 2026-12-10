@@ -2,10 +2,7 @@
 
 @php
     $routeName = request()->route()?->getName() ?? '';
-    $isProfile = str_starts_with($routeName, 'profil.');
     $isInfo = str_starts_with($routeName, 'informasi.');
-    $isProgram = str_starts_with($routeName, 'program-keahlian');
-    $isLainnya = str_starts_with($routeName, 'lainnya.');
 
     /* Halaman detail ikut menandai menu Berita/Prestasi tetap aktif. */
     $isBerita = in_array($routeName, ['informasi.index', 'informasi.show'], true);
@@ -40,21 +37,6 @@
                     <x-nav-link label="School Map" href="{{ route('school-map') }}" :active="$routeName === 'school-map'" />
                     <x-nav-link label="BLUD" href="{{ route('blud') }}" :active="$routeName === 'blud'" />
 
-                    <x-dropdown label="Profil Sekolah" :active="$isProfile">
-                        <x-dropdown-item label="Sejarah" href="{{ route('profil.sejarah') }}" icon="book"
-                                        :active="$routeName === 'profil.sejarah'" />
-                        <x-dropdown-item label="Visi dan Misi" href="{{ route('profil.visi-misi') }}" icon="academic-cap"
-                                        :active="$routeName === 'profil.visi-misi'" />
-                        <x-dropdown-item label="Struktur Organisasi" href="{{ route('profil.struktur-organisasi') }}" icon="users"
-                                        :active="$routeName === 'profil.struktur-organisasi'" />
-                        <x-dropdown-item label="Sarana Prasarana" href="{{ route('profil.sarana-prasarana') }}" icon="building"
-                                        :active="$routeName === 'profil.sarana-prasarana'" />
-                        <x-dropdown-item label="Teaching Factory" href="{{ route('profil.teaching-factory') }}" icon="sparkles"
-                                        :active="$routeName === 'profil.teaching-factory'" />
-                        <x-dropdown-item label="Kerjasama" href="{{ route('profil.kerja-sama') }}" icon="building"
-                                        :active="in_array($routeName, ['profil.kerja-sama', 'profil.kerja-sama.show'], true)" />
-                    </x-dropdown>
-
                     <x-dropdown label="Informasi" :active="$isInfo">
                         <x-dropdown-item label="Berita" href="{{ route('informasi.index') }}" icon="document-text"
                                         :active="$isBerita" />
@@ -68,19 +50,6 @@
                                         :active="$routeName === 'informasi.spmb'" />
                         <x-dropdown-item label="PKL" href="{{ route('informasi.pkl') }}" icon="briefcase"
                                         :active="$routeName === 'informasi.pkl'" />
-                    </x-dropdown>
-
-                    <x-dropdown label="Program Keahlian" :active="$isProgram" align="right">
-                        @foreach($navPrograms as $program)
-                            <x-dropdown-item :label="$program['name']" :href="route('program-keahlian.show', $program['slug'])" icon="book" />
-                        @endforeach
-                    </x-dropdown>
-
-                    <x-dropdown label="Lainnya" :active="$isLainnya" align="right">
-                        <x-dropdown-item label="Ekstrakurikuler" href="{{ route('lainnya.ekstrakurikuler') }}" icon="sparkles"
-                                        :active="$routeName === 'lainnya.ekstrakurikuler'" />
-                        <x-dropdown-item label="Organisasi Siswa" href="{{ route('lainnya.organisasi') }}" icon="users"
-                                        :active="$routeName === 'lainnya.organisasi'" />
                     </x-dropdown>
                 </ul>
             </nav>
@@ -130,22 +99,6 @@
             <li class="pt-1">
                 <button type="button" data-accordion-trigger aria-expanded="false"
                         class="flex w-full items-center justify-between rounded-md px-3 py-2 text-left text-sm font-medium text-ink-muted transition hover:text-brand-800">
-                    <span>Profil Sekolah</span>
-                    <x-icon data-accordion-icon name="chevron-down" class="h-3.5 w-3.5 transition-transform duration-200" />
-                </button>
-                <ul class="mt-0.5 hidden space-y-0.5 pl-2">
-                    <x-dropdown-item label="Sejarah" href="{{ route('profil.sejarah') }}" icon="book" />
-                    <x-dropdown-item label="Visi dan Misi" href="{{ route('profil.visi-misi') }}" icon="academic-cap" />
-                    <x-dropdown-item label="Struktur Organisasi" href="{{ route('profil.struktur-organisasi') }}" icon="users" />
-                    <x-dropdown-item label="Sarana Prasarana" href="{{ route('profil.sarana-prasarana') }}" icon="building" />
-                    <x-dropdown-item label="Teaching Factory" href="{{ route('profil.teaching-factory') }}" icon="sparkles" />
-                    <x-dropdown-item label="Kerjasama" href="{{ route('profil.kerja-sama') }}" icon="building" />
-                </ul>
-            </li>
-
-            <li class="pt-1">
-                <button type="button" data-accordion-trigger aria-expanded="false"
-                        class="flex w-full items-center justify-between rounded-md px-3 py-2 text-left text-sm font-medium text-ink-muted transition hover:text-brand-800">
                     <span>Informasi</span>
                     <x-icon data-accordion-icon name="chevron-down" class="h-3.5 w-3.5 transition-transform duration-200" />
                 </button>
@@ -156,31 +109,6 @@
                     <x-dropdown-item label="Download" href="{{ route('informasi.download') }}" icon="download" />
                     <x-dropdown-item label="Berkas SPMB" href="{{ route('informasi.spmb') }}" icon="upload" />
                     <x-dropdown-item label="PKL" href="{{ route('informasi.pkl') }}" icon="briefcase" />
-                </ul>
-            </li>
-
-            <li class="pt-1">
-                <button type="button" data-accordion-trigger aria-expanded="false"
-                        class="flex w-full items-center justify-between rounded-md px-3 py-2 text-left text-sm font-medium text-ink-muted transition hover:text-brand-800">
-                    <span>Program Keahlian</span>
-                    <x-icon data-accordion-icon name="chevron-down" class="h-3.5 w-3.5 transition-transform duration-200" />
-                </button>
-                <ul class="mt-0.5 hidden space-y-0.5 pl-2">
-                    @foreach($navPrograms as $program)
-                        <x-dropdown-item :label="$program['name']" :href="route('program-keahlian.show', $program['slug'])" icon="book" />
-                    @endforeach
-                </ul>
-            </li>
-
-            <li class="pt-1">
-                <button type="button" data-accordion-trigger aria-expanded="false"
-                        class="flex w-full items-center justify-between rounded-md px-3 py-2 text-left text-sm font-medium text-ink-muted transition hover:text-brand-800">
-                    <span>Lainnya</span>
-                    <x-icon data-accordion-icon name="chevron-down" class="h-3.5 w-3.5 transition-transform duration-200" />
-                </button>
-                <ul class="mt-0.5 hidden space-y-0.5 pl-2">
-                    <x-dropdown-item label="Ekstrakurikuler" href="{{ route('lainnya.ekstrakurikuler') }}" icon="sparkles" />
-                    <x-dropdown-item label="Organisasi Siswa" href="{{ route('lainnya.organisasi') }}" icon="users" />
                 </ul>
             </li>
         </ul>

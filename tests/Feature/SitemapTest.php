@@ -18,7 +18,10 @@ class SitemapTest extends TestCase
             ->assertHeader('Cache-Control', 'max-age=3600, public')
             ->assertSee(route('beranda'), false)
             ->assertSee(route('informasi.pkl'), false)
-            ->assertSee(route('profil.teaching-factory'), false);
+            ->assertSee(route('informasi.prestasi'), false)
+            ->assertDontSee('/profil/', false)
+            ->assertDontSee('/program-keahlian', false)
+            ->assertDontSee('/lainnya/', false);
     }
 
     public function test_robots_mengarahkan_crawler_ke_sitemap(): void

@@ -4,14 +4,11 @@ namespace App\Http\Controllers\Public;
 
 use App\Http\Controllers\Controller;
 use App\Models\BusinessUnit;
-use App\Models\Facility;
 use App\Models\StudyProgram;
 use App\Models\Subject;
 use App\Models\Teacher;
-use App\Models\TeachingFactory;
 use App\Support\SchoolContent;
 use Illuminate\Contracts\View\View;
-use Illuminate\Http\Request;
 
 class HomeController extends Controller
 {
@@ -141,73 +138,6 @@ class HomeController extends Controller
         // kode dan deploy ulang.
         return view('pages.blud', [
             'businessUnits' => BusinessUnit::query()->ordered()->get(),
-        ]);
-    }
-
-    public function sejarah(): View
-    {
-        return view('pages.profil.sejarah', [
-            'history' => config('school.history'),
-        ]);
-    }
-
-    public function visiMisi(): View
-    {
-        return view('pages.profil.visi-misi', [
-            'vision' => config('school.vision'),
-            'pillars' => config('school.pillars', []),
-        ]);
-    }
-
-    public function strukturOrganisasi(): View
-    {
-        return view('pages.profil.struktur-organisasi');
-    }
-
-    public function saranaPrasarana(): View
-    {
-        $facilities = Facility::query()
-            ->available()
-            ->with('studyPrograms')
-            ->ordered()
-            ->get();
-
-        return view('pages.profil.sarana-prasarana', [
-            'facilities' => $facilities,
-        ]);
-    }
-
-    public function teachingFactory(Request $request): View
-    {
-        $search = trim((string) $request->query('search', ''));
-        $programId = $request->query('program');
-
-        // Cast ke ?int supaya query parameter "abc" tidak jadi error SQL.
-        $programId = is_numeric($programId) ? (int) $programId : null;
-
-        $partners = TeachingFactory::query()
-            ->active()
-            ->with('studyPrograms')
-            ->ordered()
-            ->when($search !== '', fn ($query) => $query->where(
-                fn ($inner) => $inner
-                    ->where('partner_name', 'like', "%{$search}%")
-                    ->orWhere('cooperation_type', 'like', "%{$search}%")
-                    ->orWhere('description', 'like', "%{$search}%"),
-            ))
-            ->when($programId, fn ($query) => $query->whereHas(
-                'studyPrograms',
-                fn ($inner) => $inner->where('study_programs.id', $programId),
-            ))
-            ->get();
-
-        return view('pages.profil.teaching-factory', [
-            'partners' => $partners,
-            'programs' => StudyProgram::query()->active()->ordered()->get(['id', 'name', 'short_name']),
-            'filters' => [
-                'search' => $search,
-                'program' => $programId,
-            ],
         ]);
     }
 

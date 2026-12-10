@@ -6,15 +6,11 @@ use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Public\AchievementController;
 use App\Http\Controllers\Public\DistinguishedAlumniController;
 use App\Http\Controllers\Public\DownloadController;
-use App\Http\Controllers\Public\ExtracurricularController;
 use App\Http\Controllers\Public\HomeController;
 use App\Http\Controllers\Public\NewsController;
-use App\Http\Controllers\Public\OrganizationController;
-use App\Http\Controllers\Public\PartnerController;
 use App\Http\Controllers\Public\PklPartnerController;
 use App\Http\Controllers\Public\SitemapController;
 use App\Http\Controllers\Public\SpmbController;
-use App\Http\Controllers\Public\StudyProgramController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -35,21 +31,6 @@ Route::get('/school-map', [HomeController::class, 'schoolMap'])->name('school-ma
 
 Route::get('/blud', [HomeController::class, 'blud'])->name('blud');
 
-/* ------------------------------ Profil Sekolah ----------------------------- */
-Route::prefix('profil')->name('profil.')->group(function () {
-    Route::get('/sejarah', [HomeController::class, 'sejarah'])->name('sejarah');
-    Route::get('/visi-misi', [HomeController::class, 'visiMisi'])->name('visi-misi');
-    Route::get('/struktur-organisasi', [HomeController::class, 'strukturOrganisasi'])->name('struktur-organisasi');
-    Route::get('/sarana-prasarana', [HomeController::class, 'saranaPrasarana'])->name('sarana-prasarana');
-    Route::get('/teaching-factory', [HomeController::class, 'teachingFactory'])->name('teaching-factory');
-});
-
-/* Kerja sama: URL di luar prefix profil sesuai spesifikasi (/kerja-sama),
-   tetapi nama route memakai prefix profil. agar menu "Profil Sekolah"
-   tetap termarka aktif di navbar. */
-Route::get('/kerja-sama', [PartnerController::class, 'index'])->name('profil.kerja-sama');
-Route::get('/kerja-sama/{slug}', [PartnerController::class, 'show'])->name('profil.kerja-sama.show');
-
 /* -------------------------------- Informasi -------------------------------- */
 Route::prefix('informasi')->name('informasi.')->group(function () {
     Route::get('/', [NewsController::class, 'index'])->name('index');
@@ -62,18 +43,6 @@ Route::prefix('informasi')->name('informasi.')->group(function () {
     Route::get('/lulusan-terbaik/{alumni:slug}', [DistinguishedAlumniController::class, 'show'])->name('lulusan-terbaik.show');
     Route::get('/pkl', [PklPartnerController::class, 'index'])->name('pkl');
     Route::get('/{news:slug}', [NewsController::class, 'show'])->name('show');
-});
-
-/* ----------------------------- Program Keahlian ---------------------------- */
-Route::prefix('program-keahlian')->name('program-keahlian.')->group(function () {
-    Route::get('/', [StudyProgramController::class, 'index'])->name('index');
-    Route::get('/{studyProgram}', [StudyProgramController::class, 'show'])->name('show');
-});
-
-/* --------------------------------- Lainnya --------------------------------- */
-Route::prefix('lainnya')->name('lainnya.')->group(function () {
-    Route::get('/ekstrakurikuler', [ExtracurricularController::class, 'index'])->name('ekstrakurikuler');
-    Route::get('/organisasi', [OrganizationController::class, 'index'])->name('organisasi');
 });
 
 /* --------------------------------- Kontak --------------------------------- */
