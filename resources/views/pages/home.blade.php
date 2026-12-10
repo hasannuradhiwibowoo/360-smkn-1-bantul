@@ -42,30 +42,6 @@
             text-wrap: pretty;
         }
 
-        /* Langkah menaiki tangga (how it works). */
-        .tour-steps { display: grid; gap: 2.5rem; }
-        .tour-step { max-width: 40ch; }
-        .tour-step-line {
-            font-size: clamp(1.6rem, 4.2vw, 3.5rem);
-            line-height: 1.05;
-            letter-spacing: -0.03em;
-            font-weight: 600;
-            color: var(--color-ink);
-            text-wrap: pretty;
-        }
-        .tour-step-desc {
-            margin-top: 0.6rem;
-            max-width: 34ch;
-            font-size: 1rem;
-            line-height: 1.5;
-            color: var(--color-ink-muted);
-        }
-        @media (min-width: 64rem) {
-            .tour-step:nth-child(2) { margin-left: 12%; }
-            .tour-step:nth-child(3) { margin-left: 24%; }
-            .tour-step:nth-child(4) { margin-left: 36%; }
-        }
-
         /* Angka besar yang menguasai satu layar. */
         .tour-figure {
             font-size: clamp(6rem, 23vw, 17rem);
@@ -138,15 +114,15 @@
         <div class="absolute inset-0 -z-10 bg-gradient-to-b from-slate-950/75 via-slate-950/15 to-slate-950/85"></div>
 
         <div class="container-page relative z-10 pt-28 pb-14 lg:pb-24">
-            <div class="lg:grid lg:grid-cols-12 lg:gap-8">
-                <div class="lg:col-span-7 lg:col-start-6">
+            <div class="lg:mx-auto lg:max-w-3xl lg:text-center">
+                <div>
                     <h1 class="tour-hero-title">SMK Negeri 1 Bantul</h1>
 
-                    <p class="tour-hero-lead">
+                    <p class="tour-hero-lead lg:mx-auto">
                         Tur virtual 360°. Jelajahi 60 ruangan, 2 lantai — dari gerbang utama sampai taman sekolah.
                     </p>
 
-                    <div class="mt-7 flex flex-wrap items-center gap-3">
+                    <div class="mt-7 flex flex-wrap items-center gap-3 lg:justify-center">
                         <x-button :href="route('school-map')" size="lg" iconRight="arrow-right">Mulai Tur</x-button>
                         <x-button :href="route('school-map', ['rute' => 1])" variant="outline-light" size="lg">Cari Ruangan</x-button>
                     </div>
@@ -197,32 +173,23 @@
                 Cara menjelajah
             </h2>
 
-            <div class="tour-steps mt-10">
-                <div class="tour-step reveal" data-reveal>
-                    <p class="tour-step-line">Mulai dari gerbang.</p>
-                    <p class="tour-step-desc">
-                        Tur selalu dibuka di Gerbang Utama, seperti masuk sekolah beneran.
-                    </p>
-                </div>
-                <div class="tour-step reveal" data-reveal>
-                    <p class="tour-step-line">Geser untuk melihat sekeliling.</p>
-                    <p class="tour-step-desc">
-                        Tahan dan geser di HP, atau tahan klik di laptop. Cubit atau scroll untuk mendekat.
-                    </p>
-                </div>
-                <div class="tour-step reveal" data-reveal>
-                    <p class="tour-step-line">Ketuk panah untuk berpindah.</p>
-                    <p class="tour-step-desc">
-                        Panah di lantai menuntun ke ruangan berikutnya. Denah kecil di kanan bawah
-                        menunjukkan posisimu.
-                    </p>
-                </div>
-                <div class="tour-step reveal" data-reveal>
-                    <p class="tour-step-line">Cari ruangan kalau mau langsung.</p>
-                    <p class="tour-step-desc">
-                        Ketik nama ruangan, pilih tujuan, lalu ikuti rute biru di denah sampai tiba.
-                    </p>
-                </div>
+            <div class="mt-8 grid gap-x-7 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
+                <p class="reveal text-[0.9375rem] leading-relaxed text-ink-muted" data-reveal>
+                    <strong class="font-semibold text-ink">Mulai dari gerbang.</strong> Tur selalu dibuka di
+                    Gerbang Utama, seperti masuk sekolah beneran.
+                </p>
+                <p class="reveal text-[0.9375rem] leading-relaxed text-ink-muted" data-reveal>
+                    <strong class="font-semibold text-ink">Geser untuk melihat sekeliling.</strong> Tahan dan
+                    geser di HP, atau tahan klik di laptop. Cubit atau scroll untuk mendekat.
+                </p>
+                <p class="reveal text-[0.9375rem] leading-relaxed text-ink-muted" data-reveal>
+                    <strong class="font-semibold text-ink">Ketuk panah untuk berpindah.</strong> Panah di lantai
+                    menuntun ke ruangan berikutnya. Denah kecil di kanan bawah menunjukkan posisimu.
+                </p>
+                <p class="reveal text-[0.9375rem] leading-relaxed text-ink-muted" data-reveal>
+                    <strong class="font-semibold text-ink">Cari ruangan kalau mau langsung.</strong> Ketik nama
+                    ruangan, pilih tujuan, lalu ikuti rute biru di denah sampai tiba.
+                </p>
             </div>
         </div>
     </section>
@@ -295,7 +262,7 @@
                     </p>
                     <p class="tour-faq-item">
                         <strong>Bisa dari rumah?</strong> Bisa. Kamu tetap bisa melihat isi sekolah dari
-                        mana saja, lalu datang langsung saat open house.
+                        mana saja, kapan saja — tanpa harus datang dulu.
                     </p>
                     <p class="tour-faq-item">
                         <strong>Bagaimana kalau tersesat di dalam tur?</strong> Buka denah, cari nama
@@ -316,14 +283,10 @@
                 <p class="mt-4 text-base leading-relaxed text-white/85">
                     Mulai dari gerbang, atau langsung lompat ke ruangan yang paling ingin kamu lihat.
                 </p>
-                <div class="mt-8 flex flex-wrap items-center gap-3">
+                <div class="mt-8">
                     <x-button :href="route('school-map')" variant="accent" size="lg" iconRight="arrow-right">
                         Mulai Tur
                     </x-button>
-                    <a href="https://wa.me/6285122603820" target="_blank" rel="noopener noreferrer"
-                       class="text-sm font-semibold text-white/90 underline underline-offset-4 hover:text-white">
-                        Tanya panitia open house
-                    </a>
                 </div>
             </div>
         </div>

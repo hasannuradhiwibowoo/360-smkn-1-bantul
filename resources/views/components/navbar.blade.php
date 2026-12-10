@@ -27,7 +27,6 @@
             <nav class="ml-auto hidden items-center lg:flex" aria-label="Navigasi utama">
                 <ul class="flex items-center gap-0.5">
                     <x-nav-link label="Beranda" href="{{ route('beranda') }}" :active="$routeName === 'beranda'" />
-                    <x-nav-link label="Tur 360°" href="{{ route('school-map') }}" :active="$routeName === 'school-map'" />
                 </ul>
             </nav>
 
@@ -69,7 +68,6 @@
     <nav class="scrollbar-thin flex-1 overflow-y-auto overscroll-contain px-3 py-3" data-lenis-prevent aria-label="Navigasi mobile">
         <ul class="space-y-0.5">
             <x-nav-link label="Beranda" href="{{ route('beranda') }}" :active="$routeName === 'beranda'" class="w-full justify-start" />
-            <x-nav-link label="Tur 360°" href="{{ route('school-map') }}" :active="$routeName === 'school-map'" class="w-full justify-start" />
         </ul>
     </nav>
 </div>

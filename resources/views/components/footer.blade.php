@@ -6,33 +6,26 @@
     $mapEmbed = $contact['map_embed'] ?? null;
     $mapUrl = $contact['map_url'] ?? null;
 
-    /* Footer menampilkan 5 logo aplikasi (SVG, bukan gambar) termasuk WhatsApp. */
+    /* Logo aplikasi asli (berkas gambar di public/media), plus WhatsApp (SVG). */
     $footerApps = collect($socials)
         ->map(fn (array $social): array => [
             'name' => $social['name'],
             'handle' => $social['handle'],
             'url' => $social['url'],
-            'icon' => $social['icon'],
-            'brand' => match ($social['icon']) {
-                'youtube' => '#FF0000',
-                'instagram' => 'linear-gradient(45deg,#F58529,#DD2A7B,#8134AF,#515BD4)',
-                'twitter' => '#000000',
-                'tiktok' => '#010101',
-                default => '#1d4ed8',
-            },
+            'logo' => $social['logo'] ?? null,
+            'zoom' => $social['zoom'] ?? 1.0,
         ])
         ->push([
             'name' => 'WhatsApp',
             'handle' => $phone,
             'url' => 'https://wa.me/'.preg_replace('/[^0-9]/', '', (string) ($contact['whatsapp'] ?? $phone)),
-            'icon' => 'whatsapp',
-            'brand' => '#25D366',
+            'logo' => null,
+            'zoom' => 1.0,
         ])
         ->all();
 
     $quickLinks = [
         ['label' => 'Beranda', 'href' => route('beranda')],
-        ['label' => 'Tur 360°', 'href' => route('school-map')],
     ];
 @endphp
 
@@ -75,9 +68,13 @@
                         @foreach($footerApps as $app)
                             <a href="{{ $app['url'] }}" target="_blank" rel="noopener noreferrer"
                                aria-label="{{ $app['name'] }}" title="{{ $app['name'] }} — {{ $app['handle'] }}"
-                               class="inline-flex h-9 w-9 items-center justify-center rounded-md text-white transition-opacity duration-200 hover:opacity-85"
-                               style="background: {{ $app['brand'] }}">
-                                <x-icon :name="$app['icon']" class="h-4.5 w-4.5" />
+                               class="inline-flex h-9 w-9 items-center justify-center overflow-hidden rounded-md bg-white/5 transition-opacity duration-200 hover:opacity-85">
+                                @if($app['logo'])
+                                    <img src="{{ asset($app['logo']) }}" alt="" loading="lazy" decoding="async"
+                                         class="h-full w-full object-contain" style="transform: scale({{ $app['zoom'] }})">
+                                @else
+                                    <x-icon name="whatsapp" class="h-4.5 w-4.5 text-[#25D366]" />
+                                @endif
                             </a>
                         @endforeach
                     </div>
