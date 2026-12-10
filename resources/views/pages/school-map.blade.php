@@ -3,7 +3,7 @@
 @section('title', 'School Map & 360 Virtual Tour | SMK Negeri 1 Bantul')
 @section('meta_description', 'Jelajahi denah dan ruang SMK Negeri 1 Bantul secara virtual dengan panorama 360 derajat interaktif.')
 
-{{-- Halaman imersif: hanya navbar di atas, sisanya viewer 360 penuh layar. --}}
+{{-- Halaman imersif: viewer 360 penuh layar, tanpa navbar, tanpa footer. --}}
 @section('dark-hero', true)
 @section('navbar-transparent', true)
 @section('no-footer', true)
@@ -11,7 +11,7 @@
 @push('head')
     <link rel="stylesheet" href="{{ asset('vendor/pannellum/pannellum.css') }}">
     <style>
-        /* Viewer 360 penuh layar, berada di belakang navbar transparan. */
+        /* Viewer 360 penuh layar. */
         .pnlm-container {
             font-family: inherit !important;
             background: #0f172a;

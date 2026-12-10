@@ -84,7 +84,7 @@
     @endphp
 
     {{-- ================================ HERO ================================ --}}
-    <section class="hero-full relative isolate flex items-end overflow-hidden bg-surface-inverted">
+    <section class="hero-full relative isolate flex items-end overflow-hidden bg-surface-inverted lg:items-center">
         <img src="{{ $heroFallback }}" alt="" aria-hidden="true" fetchpriority="high" decoding="async"
              class="absolute inset-0 -z-20 h-full w-full object-cover">
 
@@ -101,23 +101,19 @@
         <div class="absolute inset-0 -z-10 bg-slate-950/55"></div>
         <div class="absolute inset-0 -z-10 bg-gradient-to-b from-slate-950/75 via-slate-950/15 to-slate-950/85"></div>
 
-        <div class="container-page relative z-10 pt-28 pb-14 lg:pb-24">
+        <div class="container-page relative z-10 pt-28 pb-14 lg:py-24">
             <div class="lg:mx-auto lg:max-w-5xl lg:text-center">
                 <div>
                     <h1 class="tour-hero-title">SMK Negeri 1 Bantul</h1>
 
                     <p class="tour-hero-lead lg:mx-auto">
-                        Tur virtual 360°. Jelajahi 60 ruangan, 2 lantai — dari gerbang utama sampai taman sekolah.
+                        Tur virtual 360° lingkungan sekolah — dari gerbang sampai taman.
                     </p>
 
                     <div class="mt-7 flex flex-wrap items-center gap-3 lg:justify-center">
                         <x-button :href="route('school-map')" size="lg" iconRight="arrow-right">Mulai Tur</x-button>
                         <x-button :href="route('school-map', ['rute' => 1])" variant="outline-light" size="lg">Cari Ruangan</x-button>
                     </div>
-
-                    <p class="mt-5 text-sm text-white/70">
-                        Tanpa aplikasi. Bisa dibuka dari HP maupun laptop.
-                    </p>
                 </div>
             </div>
         </div>
