@@ -4276,10 +4276,10 @@
 
                 const followUser = function () {
                     /* Lantai 2 kini punya koordinat sendiri, jadi mode ikuti
-                       berlaku di kedua lantai; hanya skala awal yang beda
-                       supaya denah lantai 2 yang lebih kecil tetap lega. */
+                       berlaku di kedua lantai. Skala awal disamakan agar
+                       denah terlihat cukup dekat saat pindah lokasi. */
                     isFollowingUser = true;
-                    minimapZoom = selectedFloor === '2' ? 1.6 : 2;
+                    minimapZoom = 2;
                     minimapOffset = null;
                     syncFollowButton();
                     drawMinimap();
