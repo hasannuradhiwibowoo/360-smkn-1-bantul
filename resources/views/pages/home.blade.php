@@ -22,6 +22,9 @@
             color: #fff;
             text-wrap: balance;
         }
+        @media (min-width: 64rem) {
+            .tour-hero-title { white-space: nowrap; }
+        }
 
         .tour-hero-lead {
             margin-top: 1.1rem;
@@ -114,7 +117,7 @@
         <div class="absolute inset-0 -z-10 bg-gradient-to-b from-slate-950/75 via-slate-950/15 to-slate-950/85"></div>
 
         <div class="container-page relative z-10 pt-28 pb-14 lg:pb-24">
-            <div class="lg:mx-auto lg:max-w-3xl lg:text-center">
+            <div class="lg:mx-auto lg:max-w-5xl lg:text-center">
                 <div>
                     <h1 class="tour-hero-title">SMK Negeri 1 Bantul</h1>
 
