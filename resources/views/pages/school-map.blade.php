@@ -29,12 +29,12 @@
         #schoolmap-minimap {
             position: fixed;
             right: max(1rem, env(safe-area-inset-right));
-            /* Naik ke atas tombol AI mengambang (h-14 + pb-4/sm:pb-6 = 80px). */
             bottom: calc(max(1rem, env(safe-area-inset-bottom)) + 5.5rem);
             z-index: 55;
-            /* Sedikit lebih lebar daripada sebelumnya supaya bingkai putih di
-               sekeliling denah tetap menyisakan area peta yang lega. */
+            display: flex;
             width: min(240px, 42vw);
+            flex-direction: column;
+            gap: 0.45rem;
             /* Bingkai putih: peta tidak lagi menyentuh tepi kartu. */
             padding: 0.5rem;
             overflow: hidden;
@@ -42,6 +42,11 @@
             border-radius: 0.85rem;
             background: #fff;
             box-shadow: 0 8px 28px rgba(15, 23, 42, 0.32);
+        }
+
+        .schoolmap-minimap-head {
+            display: flex;
+            justify-content: flex-end;
         }
 
         #schoolmap-minimap-backdrop {
@@ -81,6 +86,8 @@
 
         #schoolmap-sheet-title {
             margin: 0;
+            min-width: 0;
+            overflow-wrap: anywhere;
             color: #fff;
             font-size: 1.15rem;
             font-weight: 700;
@@ -129,30 +136,28 @@
 
         #schoolmap-share-toast.is-visible { opacity: 1; transform: translateY(0); }
 
-        /* Tombol "Rute" — pil gelap tembus pandang, menyatu dengan keterangan. */
+        /* Tombol "Rute" — duduk di atas minimap (dalam kartu putih). */
         .schoolmap-sheet-route {
             display: inline-flex;
             align-items: center;
             gap: 0.35rem;
             padding: 0.4rem 0.8rem;
-            border: 1px solid rgba(255, 255, 255, 0.28);
+            border: 0;
             border-radius: 9999px;
-            background: rgba(15, 23, 42, 0.55);
+            background: #0f172a;
             color: #fff;
             font-size: 0.8rem;
             font-weight: 700;
             line-height: 1;
             white-space: nowrap;
             cursor: pointer;
-            -webkit-backdrop-filter: blur(8px);
-            backdrop-filter: blur(8px);
             transition: background 0.15s ease, transform 0.15s ease;
         }
 
-        .schoolmap-sheet-route:hover { background: rgba(15, 23, 42, 0.72); }
+        .schoolmap-sheet-route:hover { background: #1e293b; }
         .schoolmap-sheet-route:active { transform: scale(0.96); }
-        .schoolmap-sheet-route:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
-        .schoolmap-sheet-route[aria-pressed="true"] { background: #0284c7; border-color: #0284c7; }
+        .schoolmap-sheet-route:focus-visible { outline: 2px solid #0284c7; outline-offset: 2px; }
+        .schoolmap-sheet-route[aria-pressed="true"] { background: #0284c7; }
 
         .schoolmap-sheet-actions {
             display: flex;
@@ -767,7 +772,7 @@
                 right: max(1rem, env(safe-area-inset-right));
                 left: auto;
                 width: min(240px, 42vw);
-                height: 200px;
+                height: 220px;
                 padding: 0.5rem;
                 border: 1px solid rgba(15, 23, 42, 0.1);
                 border-radius: 0.85rem;
@@ -775,7 +780,7 @@
                 background: #fff;
             }
 
-            #schoolmap-minimap-map { height: 100%; }
+            #schoolmap-minimap-map { height: auto; min-height: 0; flex: 1; }
 
             #schoolmap-minimap.is-expanded {
                 top: max(0.75rem, env(safe-area-inset-top));
@@ -791,14 +796,18 @@
                 box-shadow: 0 8px 28px rgba(15, 23, 42, 0.32);
             }
 
-            /* Keterangan ruangan tetap teks di kiri bawah. */
+            /* Keterangan ruangan di kiri bawah; dibatasi lebarnya agar tidak
+               menabrak minimap di kanan bawah. */
+            #schoolmap-bottomsheet { max-width: calc(57vw - 2rem); }
             #schoolmap-sheet-title { font-size: 1rem; }
 
-            /* Panel rute di atas keterangan ruangan */
+            /* Panel rute muncul di atas minimap. */
             #schoolmap-route-panel {
-                bottom: calc(var(--schoolmap-sheet-h) + 1rem);
-                width: min(300px, calc(100vw - 2rem));
-                max-height: min(24rem, calc(100dvh - var(--schoolmap-sheet-h) - 8rem));
+                left: auto;
+                right: max(1rem, env(safe-area-inset-right));
+                bottom: calc(max(1rem, env(safe-area-inset-bottom)) + 220px + 0.6rem);
+                width: min(320px, calc(100vw - 2rem));
+                max-height: min(22rem, calc(100dvh - 16rem));
             }
         }
 
@@ -903,6 +912,15 @@
     <div id="panorama-viewer" class="w-full select-none"></div>
 
     <aside id="schoolmap-minimap" aria-label="Minimap lokasi tur 360">
+        <div class="schoolmap-minimap-head">
+            <button type="button" id="schoolmap-search-button" class="schoolmap-sheet-route" aria-label="Cari rute lokasi"
+                    aria-controls="schoolmap-route-panel" aria-expanded="false" aria-pressed="false" title="Cari rute">
+                <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+                </svg>
+                <span>Rute</span>
+            </button>
+        </div>
         <div id="schoolmap-minimap-map" aria-label="Peta sekolah, sentuh untuk geser, cubit untuk zoom">
             <div id="schoolmap-minimap-canvas">
                 <img src="{{ asset('images/denah-lantai-1-360.png') }}"
@@ -939,13 +957,6 @@
     {{-- Keterangan ruangan: teks + tombol share. --}}
     <div id="schoolmap-bottomsheet" aria-label="Informasi lokasi tur 360">
         <h2 id="schoolmap-sheet-title">Gerbang Utama</h2>
-        <button type="button" id="schoolmap-search-button" class="schoolmap-sheet-route" aria-label="Cari rute lokasi"
-                aria-controls="schoolmap-route-panel" aria-expanded="false" aria-pressed="false" title="Cari rute">
-            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
-            </svg>
-            <span>Rute</span>
-        </button>
         <button type="button" id="schoolmap-share-button" class="schoolmap-sheet-iconbutton" aria-label="Bagikan lokasi ini">
             <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="18" cy="5" r="2.6" /><circle cx="6" cy="12" r="2.6" /><circle cx="18" cy="19" r="2.6" />
