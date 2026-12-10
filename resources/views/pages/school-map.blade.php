@@ -3369,7 +3369,7 @@
                 /* Zoom mengikuti skala dasar "cover" (1 = peta tepat menutup
                    area minimap). 1.4 ≈ framing awal yang sama dengan skala
                    lama yang memakai "fit". */
-                let minimapZoom = 1.4;
+                let minimapZoom = 2;
                 /* Posisi peta disimpan sebagai OFFSET PIKsel (left/top canvas),
                    bukan titik fokus persen. Model inilah yang dipakai peta
                    sungguhan (mis. OpenStreetMap): setiap geseran mengubah
@@ -4279,7 +4279,7 @@
                        berlaku di kedua lantai; hanya skala awal yang beda
                        supaya denah lantai 2 yang lebih kecil tetap lega. */
                     isFollowingUser = true;
-                    minimapZoom = selectedFloor === '2' ? 1 : 1.4;
+                    minimapZoom = selectedFloor === '2' ? 1.6 : 2;
                     minimapOffset = null;
                     syncFollowButton();
                     drawMinimap();
