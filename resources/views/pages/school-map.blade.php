@@ -4754,8 +4754,16 @@
                         minimapMarker.style.top = position[0] + '%';
                         minimapMarker.style.left = position[1] + '%';
 
-                        /* drawMinimap() sendiri yang memusatkan peta ke posisi
-                           baru selama mode "mengikuti pengguna" aktif. */
+                        /* Setiap pindah lokasi, kamera denah selalu diarahkan
+                           ulang ke posisi terbaru: marker biru tetap jadi
+                           patokan di tengah dan denah yang bergerak di
+                           belakangnya — termasuk bila pengunjung tadi sempat
+                           menggeser atau meng-zoom peta secara manual. */
+                        isFollowingUser = true;
+                        syncFollowButton();
+
+                        /* drawMinimap() memusatkan peta ke posisi baru selama
+                           mode "mengikuti pengguna" aktif. */
                         drawMinimap();
                     }
 
