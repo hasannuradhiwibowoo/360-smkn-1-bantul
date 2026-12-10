@@ -44,9 +44,10 @@
             box-shadow: 0 8px 28px rgba(15, 23, 42, 0.32);
         }
 
-        .schoolmap-minimap-head {
+        .schoolmap-sheet-caption {
             display: flex;
-            justify-content: flex-end;
+            align-items: center;
+            gap: 0.6rem;
         }
 
         #schoolmap-minimap-backdrop {
@@ -73,15 +74,17 @@
             transform: translate(-50%, -50%);
         }
 
-        /* Keterangan ruangan: teks saja (bukan panel), tombol share di sampingnya. */
+        /* Keterangan ruangan: teks saja (bukan panel) + tombol share.
+           Tombol "Rute" duduk di atas baris keterangan. */
         #schoolmap-bottomsheet {
             position: fixed;
             left: max(1rem, env(safe-area-inset-left));
             bottom: max(1rem, env(safe-area-inset-bottom));
             z-index: 55;
             display: flex;
-            align-items: center;
-            gap: 0.6rem;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 0.5rem;
         }
 
         #schoolmap-sheet-title {
@@ -912,15 +915,6 @@
     <div id="panorama-viewer" class="w-full select-none"></div>
 
     <aside id="schoolmap-minimap" aria-label="Minimap lokasi tur 360">
-        <div class="schoolmap-minimap-head">
-            <button type="button" id="schoolmap-search-button" class="schoolmap-sheet-route" aria-label="Cari rute lokasi"
-                    aria-controls="schoolmap-route-panel" aria-expanded="false" aria-pressed="false" title="Cari rute">
-                <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
-                </svg>
-                <span>Rute</span>
-            </button>
-        </div>
         <div id="schoolmap-minimap-map" aria-label="Peta sekolah, sentuh untuk geser, cubit untuk zoom">
             <div id="schoolmap-minimap-canvas">
                 <img src="{{ asset('images/denah-lantai-1-360.png') }}"
@@ -954,15 +948,24 @@
     </aside>
     <button type="button" id="schoolmap-minimap-backdrop" aria-label="Tutup panel peta" hidden></button>
 
-    {{-- Keterangan ruangan: teks + tombol share. --}}
+    {{-- Keterangan ruangan: tombol Rute di atas, lalu nama ruangan + share. --}}
     <div id="schoolmap-bottomsheet" aria-label="Informasi lokasi tur 360">
-        <h2 id="schoolmap-sheet-title">Gerbang Utama</h2>
-        <button type="button" id="schoolmap-share-button" class="schoolmap-sheet-iconbutton" aria-label="Bagikan lokasi ini">
-            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="18" cy="5" r="2.6" /><circle cx="6" cy="12" r="2.6" /><circle cx="18" cy="19" r="2.6" />
-                <path d="m8.4 10.8 7.2-4.2M8.4 13.2l7.2 4.2" />
+        <button type="button" id="schoolmap-search-button" class="schoolmap-sheet-route" aria-label="Cari rute lokasi"
+                aria-controls="schoolmap-route-panel" aria-expanded="false" aria-pressed="false" title="Cari rute">
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
             </svg>
+            <span>Rute</span>
         </button>
+        <div class="schoolmap-sheet-caption">
+            <h2 id="schoolmap-sheet-title">Gerbang Utama</h2>
+            <button type="button" id="schoolmap-share-button" class="schoolmap-sheet-iconbutton" aria-label="Bagikan lokasi ini">
+                <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="18" cy="5" r="2.6" /><circle cx="6" cy="12" r="2.6" /><circle cx="18" cy="19" r="2.6" />
+                    <path d="m8.4 10.8 7.2-4.2M8.4 13.2l7.2 4.2" />
+                </svg>
+            </button>
+        </div>
         <span id="schoolmap-share-toast" role="status" aria-live="polite">Link lokasi disalin</span>
     </div>
 
