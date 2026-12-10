@@ -41,6 +41,14 @@
         Lewati ke konten utama
     </a>
 
+    {{-- Logo sekolah mengambang di kanan atas (pengganti navbar). --}}
+    <a href="{{ route('beranda') }}" aria-label="Beranda {{ $school['identity']['name'] ?? 'SMK Negeri 1 Bantul' }}"
+       class="fixed top-4 right-4 z-30 flex h-12 w-12 items-center justify-center rounded-full bg-white/90 shadow-lg ring-1 ring-black/5 backdrop-blur transition hover:bg-white lg:top-5 lg:right-6">
+        <img src="{{ asset($school['identity']['logo'] ?? 'gambar/logo.png') }}"
+             alt="Logo {{ $school['identity']['name'] ?? 'SMK Negeri 1 Bantul' }}"
+             width="40" height="40" class="h-9 w-9 object-contain">
+    </a>
+
     <main id="main-content">
         @include('partials.flash')
         @yield('content')
