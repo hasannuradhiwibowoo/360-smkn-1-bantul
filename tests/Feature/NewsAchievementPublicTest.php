@@ -35,33 +35,16 @@ class NewsAchievementPublicTest extends TestCase
         ], $overrides));
     }
 
-    public function test_berita_baru_langsung_tampil_di_beranda_tanpa_status_publikasi(): void
+    public function test_berita_baru_langsung_tampil_di_daftar_berita_tanpa_status_publikasi(): void
     {
         $this->news();
 
-        $this->get('/')
+        $this->get(route('informasi.index'))
             ->assertOk()
             ->assertSee('Berita Utama')
             ->assertSee('Ringkasan berita utama.')
             ->assertSee('Bantul')
-            ->assertSee('29 September 2026')
-            ->assertSee('Tim Jurnalistik');
-    }
-
-    public function test_berita_terbaru_menjadi_berita_utama_dan_lama_menjadi_pendukung(): void
-    {
-        $this->news(['title' => 'Berita Lama', 'event_date' => '2026-09-01']);
-        $this->news(['title' => 'Berita Terbaru', 'event_date' => '2026-09-30']);
-
-        $response = $this->get('/')->assertOk();
-
-        $content = $response->getContent();
-        $featurePos = strpos($content, 'Berita Terbaru');
-        $sidePos = strpos($content, 'Berita Lama');
-
-        $this->assertNotFalse($featurePos);
-        $this->assertNotFalse($sidePos);
-        $this->assertLessThan($sidePos, $featurePos);
+            ->assertSee('29 September 2026');
     }
 
     public function test_daftar_berita_menampilkan_konten_dan_urutan_terbaru(): void
@@ -95,16 +78,6 @@ class NewsAchievementPublicTest extends TestCase
             ->assertSee('29 September 2026')
             ->assertDontSee('kali dibaca')
             ->assertDontSee('Penulis');
-    }
-
-    public function test_beranda_menampilkan_badge_berita_terbaru_pada_berita_utama(): void
-    {
-        $this->news(['title' => 'Berita Utama Hari Ini']);
-
-        $this->get('/')
-            ->assertOk()
-            ->assertSee('Berita Terbaru')
-            ->assertSee('Berita Utama Hari Ini');
     }
 
     public function test_detail_berita_hanya_menampilkan_berita_terpilih_tanpa_sidebar_dan_bagikan(): void
@@ -142,31 +115,32 @@ class NewsAchievementPublicTest extends TestCase
         $this->get(route('informasi.show', $news))->assertOk();
     }
 
-    public function test_prestasi_baru_langsung_tampil_di_beranda_dan_urut_terbaru(): void
+    public function test_prestasi_baru_langsung_tampil_di_daftar_dan_urut_terbaru(): void
     {
         $this->achievement(['competition_name' => 'Lomba Lama', 'date' => '2026-09-01']);
         $this->achievement(['competition_name' => 'Lomba Terbaru', 'date' => '2026-09-30']);
         $this->achievement(['competition_name' => 'Lomba Ketiga', 'date' => '2026-09-20']);
         $this->achievement(['competition_name' => 'Lomba Keempat', 'date' => '2026-09-10']);
 
-        $response = $this->get('/')->assertOk();
+        $response = $this->get(route('informasi.prestasi'))->assertOk();
 
         $response->assertSee('Lomba Terbaru')
             ->assertSee('Lomba Ketiga')
             ->assertSee('Lomba Keempat')
-            ->assertDontSee('Lomba Lama');
+            ->assertSee('Lomba Lama');
 
         $content = $response->getContent();
 
         $this->assertLessThan(strpos($content, 'Lomba Ketiga'), strpos($content, 'Lomba Terbaru'));
         $this->assertLessThan(strpos($content, 'Lomba Keempat'), strpos($content, 'Lomba Ketiga'));
+        $this->assertLessThan(strpos($content, 'Lomba Lama'), strpos($content, 'Lomba Keempat'));
     }
 
     public function test_kartu_prestasi_menampilkan_tingkat_peserta_penjelasan_lokasi_dan_tanggal(): void
     {
         $this->achievement();
 
-        $this->get('/')
+        $this->get(route('informasi.prestasi'))
             ->assertOk()
             ->assertSee('Nasional')
             ->assertSee('Reska')

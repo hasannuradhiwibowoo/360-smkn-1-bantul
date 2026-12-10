@@ -60,10 +60,6 @@
         <x-footer />
     @endunless
 
-    @unless(View::hasSection('no-assistant'))
-        <x-assistant-widget />
-    @endunless
-
     @stack('scripts')
 </body>
 </html>

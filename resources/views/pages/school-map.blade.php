@@ -3922,6 +3922,11 @@
                     routeOpenButton.setAttribute('aria-expanded', 'false');
                 });
 
+                /* Tautan dari beranda (…?rute=1) langsung membuka panel cari rute. */
+                if (new URLSearchParams(window.location.search).get('rute') === '1' && routePanel.hidden) {
+                    routeOpenButton.click();
+                }
+
                 document.getElementById('schoolmap-route-go').addEventListener('click', showRoute);
                 document.getElementById('schoolmap-route-clear').addEventListener('click', function () {
                     /* "Hapus" mengosongkan rute sekaligus pilihan kolom, supaya

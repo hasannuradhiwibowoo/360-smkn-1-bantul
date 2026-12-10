@@ -2,7 +2,6 @@ import Alpine from 'alpinejs';
 import collapse from '@alpinejs/collapse';
 import Lenis from 'lenis';
 import { qs, qsa, prefersReducedMotion, isLowEndDevice } from './utils';
-import { initAssistant } from './assistant';
 
 window.Alpine = Alpine;
 
@@ -663,7 +662,6 @@ function boot() {
     initImageFallback();
     initTabs();
     initSmoothScroll();
-    initAssistant();
 }
 
 if (document.readyState === 'loading') {
@@ -676,4 +674,4 @@ if (document.readyState === 'loading') {
     Alpine.start();
 }
 
-export { initNavbar, initScrollReveal, initHeroVideo, initModals, initTeacherFilter, initAssistant };
+export { initNavbar, initScrollReveal, initHeroVideo, initModals, initTeacherFilter };

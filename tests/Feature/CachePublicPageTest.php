@@ -83,8 +83,8 @@ class CachePublicPageTest extends TestCase
 
     public function test_menyimpan_berita_mengosongkan_cache_halaman_publik(): void
     {
-        $this->get('/')->assertHeader('X-Cache', 'MISS');
-        $this->get('/')->assertHeader('X-Cache', 'HIT');
+        $this->get(route('informasi.index'))->assertHeader('X-Cache', 'MISS');
+        $this->get(route('informasi.index'))->assertHeader('X-Cache', 'HIT');
 
         News::create([
             'title' => 'Berita Baru',
@@ -95,7 +95,7 @@ class CachePublicPageTest extends TestCase
             'content' => '<p>Isi berita baru.</p>',
         ]);
 
-        $after = $this->get('/');
+        $after = $this->get(route('informasi.index'));
         $after->assertOk();
         $after->assertHeader('X-Cache', 'MISS');
         $after->assertSee('Berita Baru');

@@ -22,7 +22,6 @@ class CachePublicPage
     private const EXCLUDED_PREFIXES = [
         'admin',
         'login',
-        'asisten',
         'sitemap.xml',
         'robots.txt',
         'up',
