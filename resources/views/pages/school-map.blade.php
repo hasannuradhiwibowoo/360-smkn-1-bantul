@@ -68,44 +68,24 @@
             transform: translate(-50%, -50%);
         }
 
-        /* Kotak informasi bawah ala Google Maps (bottom sheet). */
+        /* Keterangan ruangan: teks saja (bukan panel), tombol share di sampingnya. */
         #schoolmap-bottomsheet {
             position: fixed;
             left: max(1rem, env(safe-area-inset-left));
             bottom: max(1rem, env(safe-area-inset-bottom));
             z-index: 55;
-            width: min(24rem, calc(100vw - 2rem - 4.25rem));
-            padding: 0 1rem 0.8rem;
-            border-radius: 1.25rem;
-            background: #fff;
-            box-shadow: 0 12px 36px rgba(15, 23, 42, 0.35);
-        }
-
-        .schoolmap-sheet-handle {
-            width: 2.75rem;
-            height: 0.28rem;
-            margin: 0.5rem auto 0.45rem;
-            border-radius: 9999px;
-            background: #dadce0;
-        }
-
-        .schoolmap-sheet-header {
             display: flex;
             align-items: center;
             gap: 0.6rem;
         }
 
         #schoolmap-sheet-title {
-            flex: 1;
-            min-width: 0;
             margin: 0;
-            overflow: hidden;
-            color: #202124;
-            font-size: 1.02rem;
-            font-weight: 600;
+            color: #fff;
+            font-size: 1.15rem;
+            font-weight: 700;
             line-height: 1.3;
-            white-space: nowrap;
-            text-overflow: ellipsis;
+            text-shadow: 0 1px 8px rgba(15, 23, 42, 0.85);
         }
 
         .schoolmap-sheet-iconbutton {
@@ -741,14 +721,11 @@
         #schoolmap-route-steps { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.25rem; }
 
         @media (max-width: 640px) {
-            /* Di HP: panorama full screen, minimap jadi widget kecil kanan bawah
-               di atas tombol AI chatbot (mirip desktop), bottom sheet full-width
-               di paling bawah. */
+            /* Di HP: panorama full screen, minimap menempel kanan bawah,
+               keterangan ruangan tetap teks di kiri bawah. */
             :root {
-                /* Tinggi bottom sheet + safe area */
-                --schoolmap-sheet-h: calc(7.4rem + env(safe-area-inset-bottom));
-                /* Tinggi tombol AI chatbot (h-14) + gap */
-                --assistant-btn-h: 3.5rem;
+                /* Tinggi keterangan ruangan + safe area */
+                --schoolmap-sheet-h: calc(2.5rem + env(safe-area-inset-bottom));
             }
 
             /* Panorama full screen, naik 4rem untuk navbar transparan */
@@ -756,10 +733,10 @@
                 height: 100svh;
             }
 
-            /* Minimap: widget kecil kanan bawah, di atas tombol AI */
+            /* Minimap: widget kecil menempel di kanan bawah. */
             #schoolmap-minimap {
                 top: auto;
-                bottom: calc(var(--schoolmap-sheet-h) + var(--assistant-btn-h) + 1.5rem);
+                bottom: max(1rem, env(safe-area-inset-bottom));
                 right: max(1rem, env(safe-area-inset-right));
                 left: auto;
                 width: min(240px, 42vw);
@@ -787,30 +764,10 @@
                 box-shadow: 0 8px 28px rgba(15, 23, 42, 0.32);
             }
 
-            /* Bottom sheet full-width di paling bawah */
-            #schoolmap-bottomsheet {
-                left: 0;
-                right: 0;
-                bottom: 0;
-                width: auto;
-                padding: 0 max(0.85rem, env(safe-area-inset-left)) calc(0.7rem + env(safe-area-inset-bottom));
-                border-radius: 1.25rem 1.25rem 0 0;
-                box-shadow: 0 -10px 30px rgba(15, 23, 42, 0.28);
-            }
-            #schoolmap-sheet-title { font-size: 0.95rem; }
-            .schoolmap-sheet-button { font-size: 0.7rem; min-height: 2.3rem; }
+            /* Keterangan ruangan tetap teks di kiri bawah. */
+            #schoolmap-sheet-title { font-size: 1rem; }
 
-            /* Tombol AI chatbot tetap di kanan bawah, di atas bottom sheet */
-            #assistant[data-assistant] { z-index: 57; }
-            #assistant[data-assistant] [data-assistant-toggle] {
-                position: fixed;
-                bottom: calc(var(--schoolmap-sheet-h) + 0.75rem);
-                right: max(1rem, env(safe-area-inset-right));
-                top: auto;
-            }
-            #assistant[data-assistant] [data-assistant-toggle][aria-expanded="true"] { display: none; }
-
-            /* Panel rute di atas bottom sheet */
+            /* Panel rute di atas keterangan ruangan */
             #schoolmap-route-panel {
                 bottom: calc(var(--schoolmap-sheet-h) + 1rem);
                 width: min(300px, calc(100vw - 2rem));
@@ -952,29 +909,17 @@
     </aside>
     <button type="button" id="schoolmap-minimap-backdrop" aria-label="Tutup panel peta" hidden></button>
 
-    {{-- Kotak informasi bawah ala Google Maps. --}}
-    <section id="schoolmap-bottomsheet" aria-label="Informasi lokasi tur 360">
-        <span class="schoolmap-sheet-handle" aria-hidden="true"></span>
-        <div class="schoolmap-sheet-header">
-            <h2 id="schoolmap-sheet-title">Gerbang Utama</h2>
-            <button type="button" id="schoolmap-share-button" class="schoolmap-sheet-iconbutton" aria-label="Bagikan lokasi ini">
-                <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="18" cy="5" r="2.6" /><circle cx="6" cy="12" r="2.6" /><circle cx="18" cy="19" r="2.6" />
-                    <path d="m8.4 10.8 7.2-4.2M8.4 13.2l7.2 4.2" />
-                </svg>
-            </button>
-            <span id="schoolmap-share-toast" role="status" aria-live="polite">Link lokasi disalin</span>
-        </div>
-        <div class="schoolmap-sheet-actions">
-            <button type="button" class="schoolmap-sheet-button" data-schoolmap-floor="1" aria-pressed="true">Lt 1</button>
-            <button type="button" class="schoolmap-sheet-button" data-schoolmap-floor="2" aria-pressed="false">Lt 2</button>
-            <button type="button" id="schoolmap-search-button" class="schoolmap-sheet-button" aria-label="Cari rute lokasi"
-                    aria-controls="schoolmap-route-panel" aria-expanded="false" aria-pressed="false">
-                <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" /></svg>
-                <span>Rute</span>
-            </button>
-        </div>
-    </section>
+    {{-- Keterangan ruangan: teks + tombol share. --}}
+    <div id="schoolmap-bottomsheet" aria-label="Informasi lokasi tur 360">
+        <h2 id="schoolmap-sheet-title">Gerbang Utama</h2>
+        <button type="button" id="schoolmap-share-button" class="schoolmap-sheet-iconbutton" aria-label="Bagikan lokasi ini">
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="18" cy="5" r="2.6" /><circle cx="6" cy="12" r="2.6" /><circle cx="18" cy="19" r="2.6" />
+                <path d="m8.4 10.8 7.2-4.2M8.4 13.2l7.2 4.2" />
+            </svg>
+        </button>
+        <span id="schoolmap-share-toast" role="status" aria-live="polite">Link lokasi disalin</span>
+    </div>
 
     <section id="schoolmap-route-panel" aria-label="Panduan arah tur 360" hidden>
         <header id="schoolmap-route-header">
@@ -3739,8 +3684,8 @@
                     if (! keepPanel) {
                         routeNote.hidden = true;
                         routePanel.hidden = true;
-                        routeOpenButton.setAttribute('aria-pressed', 'false');
-                        routeOpenButton.setAttribute('aria-expanded', 'false');
+                        routeOpenButton?.setAttribute('aria-pressed', 'false');
+                        routeOpenButton?.setAttribute('aria-expanded', 'false');
                     }
                 };
 
@@ -3898,33 +3843,31 @@
                     goToScene(activeRoute[0]);
                 };
 
-                routeOpenButton.addEventListener('click', function () {
-                    const willShow = routePanel.hidden;
-
-                    if (willShow) {
+                const setRoutePanelOpen = function (open) {
+                    if (open) {
                         syncRouteFields();
                         routePanel.hidden = false;
                         routeNote.hidden = activeRoute !== null;
-                        routeOpenButton.setAttribute('aria-pressed', 'true');
-                        routeOpenButton.setAttribute('aria-expanded', 'true');
                     } else {
                         closeRouteComboboxes();
                         routePanel.hidden = true;
-                        routeOpenButton.setAttribute('aria-pressed', 'false');
-                        routeOpenButton.setAttribute('aria-expanded', 'false');
                     }
+
+                    routeOpenButton?.setAttribute('aria-pressed', String(open));
+                    routeOpenButton?.setAttribute('aria-expanded', String(open));
+                };
+
+                routeOpenButton?.addEventListener('click', function () {
+                    setRoutePanelOpen(routePanel.hidden);
                 });
 
                 document.getElementById('schoolmap-route-close').addEventListener('click', function () {
-                    closeRouteComboboxes();
-                    routePanel.hidden = true;
-                    routeOpenButton.setAttribute('aria-pressed', 'false');
-                    routeOpenButton.setAttribute('aria-expanded', 'false');
+                    setRoutePanelOpen(false);
                 });
 
                 /* Tautan dari beranda (…?rute=1) langsung membuka panel cari rute. */
                 if (new URLSearchParams(window.location.search).get('rute') === '1' && routePanel.hidden) {
-                    routeOpenButton.click();
+                    setRoutePanelOpen(true);
                 }
 
                 document.getElementById('schoolmap-route-go').addEventListener('click', showRoute);
