@@ -45,21 +45,6 @@
             text-wrap: pretty;
         }
 
-        /* Angka besar yang menguasai satu layar. */
-        .tour-figure {
-            font-size: clamp(6rem, 23vw, 17rem);
-            line-height: 0.8;
-            letter-spacing: -0.04em;
-            font-weight: 700;
-            color: #fff;
-        }
-        .tour-figure-unit {
-            font-size: 0.28em;
-            font-weight: 600;
-            vertical-align: super;
-            margin-left: 0.08em;
-        }
-
         /* FAQ sebagai teks bacaan (pertanyaan = run-in bold). */
         .tour-faq-cols { column-gap: 3.5rem; }
         @media (min-width: 64rem) { .tour-faq-cols { columns: 2; } }
@@ -220,25 +205,6 @@
                         </figcaption>
                     </figure>
                 @endforeach
-            </div>
-        </div>
-    </section>
-
-    {{-- ================================= STATISTIK ================================= --}}
-    <section class="bg-surface-inverted py-20 lg:py-28" aria-labelledby="angka-tur">
-        <div class="container-page">
-            <h2 id="angka-tur" class="text-lg font-semibold text-white/90 sm:text-xl">
-                Yang bisa dijelajahi
-            </h2>
-
-            <div class="mt-16 lg:mt-28">
-                <p class="tour-figure reveal" data-reveal>
-                    60<span class="tour-figure-unit">ruang</span>
-                </p>
-                <p class="mt-6 max-w-md text-base leading-relaxed text-slate-300">
-                    Ruangan dan area sekolah, dari lantai 1 sampai lantai 2. Semua bisa diputar 360°
-                    dan ditelusuri lewat denah interaktif.
-                </p>
             </div>
         </div>
     </section>
