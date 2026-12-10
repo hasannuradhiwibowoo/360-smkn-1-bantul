@@ -53,36 +53,6 @@
         </div>
     </section>
 
-    {{-- ======================================= SPONSOR ======================================= --}}
-    <section class="border-t border-slate-200 bg-slate-50 py-10 lg:py-12" aria-labelledby="sponsor">
-        <div class="container-page">
-            <x-section-title eyebrow="Mitra" title="Sponsor" id="sponsor"
-                           subtitle="Terima kasih atas dukungan untuk kegiatan dan program sekolah." />
-
-            @php
-                $sponsors = [
-                    ['name' => 'JHIC 2.0', 'file' => '1. LOGO JHIC 2.0 (1).png'],
-                    ['name' => 'Jagoan Hosting', 'file' => '2. Logo Jagoan Hosting (1).png'],
-                    ['name' => 'KOMDIGI', 'file' => '3. KOMDIGI.png'],
-                    ['name' => 'Garuda Spark', 'file' => '4. Garuda Spark Full Color.png'],
-                    ['name' => 'Ngalup', 'file' => '5. LOGO NGALUP (1).png'],
-                ];
-            @endphp
-
-            <ul class="mt-6 flex flex-wrap items-center justify-center gap-x-8 gap-y-8 sm:gap-x-20 sm:gap-y-10 lg:gap-x-24">
-                @foreach($sponsors as $sponsor)
-                    <li class="flex h-20 w-32 items-center justify-center sm:w-36 lg:w-40">
-                        <img src="{{ asset('logo-WAJIB/'.rawurlencode($sponsor['file'])) }}"
-                             alt="Logo {{ $sponsor['name'] }}"
-                             loading="lazy"
-                             decoding="async"
-                             class="max-h-16 max-w-full object-contain">
-                    </li>
-                @endforeach
-            </ul>
-        </div>
-    </section>
-
     {{-- ================================ BERITA TERBARU ================================ --}}
     <section class="border-t border-slate-200 bg-white py-12 lg:py-16" aria-labelledby="berita-terbaru">
         <div class="container-page">

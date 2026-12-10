@@ -741,45 +741,34 @@
         #schoolmap-route-steps { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.25rem; }
 
         @media (max-width: 640px) {
-            /* Di HP layar dibagi dua: foto 360 paruh atas, minimap paruh bawah
-               (edge-to-edge seperti Google Maps di contoh1.jpeg). Kotak
-               navigasi tombol duduk di paling bawah; tinggi kotak itu
-               disediakan sebagai ruang putih di dalam minimap (lihat
-               padding-bottom di bawah) supaya denah tidak tertutup.
-               Desktop tidak terpengaruh.
-               CATATAN: jangan reset .site-main-overlay di sini — panorama tetap
-               harus naik 4rem ke belakang navbar transparan, kalau tidak yang
-               terlihat di belakang navbar adalah body putih. */
+            /* Di HP: panorama full screen, minimap jadi widget kecil kanan bawah
+               di atas tombol AI chatbot (mirip desktop), bottom sheet full-width
+               di paling bawah. */
             :root {
-                /* Tinggi kotak navigasi bawah (bottom sheet) yang harus
-                   disediakan minimap. Nilai rem mengikuti perhitungan isi
-                   #schoolmap-bottomsheet (handle + judul + tombol + padding),
-                   lalu ditambah safe-area agar aman di HP berponi. */
+                /* Tinggi bottom sheet + safe area */
                 --schoolmap-sheet-h: calc(7.4rem + env(safe-area-inset-bottom));
+                /* Tinggi tombol AI chatbot (h-14) + gap */
+                --assistant-btn-h: 3.5rem;
             }
 
-            /* Panorama paruh atas: +4rem untuk tetap menutupi navbar transparan
-               (setara .site-main-overlay), dikurangi tinggi kotak navigasi
-               supaya ruang itu berpindah ke minimap, bukan menutupinya. */
+            /* Panorama full screen, naik 4rem untuk navbar transparan */
             #panorama-viewer {
-                height: calc(50svh + 4rem - var(--schoolmap-sheet-h));
+                height: 100svh;
             }
 
+            /* Minimap: widget kecil kanan bawah, di atas tombol AI */
             #schoolmap-minimap {
-                top: calc(50svh + 4rem - var(--schoolmap-sheet-h));
-                bottom: 0;
-                left: 0;
-                right: 0;
-                width: auto;
-                /* Kartu tetap mentok layar, tetapi bingkai putih di sekeliling
-                   denah tetap dipertahankan (dikecilkan sedikit) supaya peta
-                   terlihat "diperluas" dengan latar putih. Ruang bawah
-                   disisakan setinggi kotak navigasi: denah berakhir tepat di
-                   atas kotak itu, sisa ruangnya menjadi bingkai putih. */
-                padding: 0.4rem 0.4rem calc(var(--schoolmap-sheet-h) + 0.4rem);
-                border: 0;
-                border-radius: 0;
-                box-shadow: none;
+                top: auto;
+                bottom: calc(var(--schoolmap-sheet-h) + var(--assistant-btn-h) + 1.5rem);
+                right: max(1rem, env(safe-area-inset-right));
+                left: auto;
+                width: min(240px, 42vw);
+                height: 200px;
+                padding: 0.5rem;
+                border: 1px solid rgba(15, 23, 42, 0.1);
+                border-radius: 0.85rem;
+                box-shadow: 0 8px 28px rgba(15, 23, 42, 0.32);
+                background: #fff;
             }
 
             #schoolmap-minimap-map { height: 100%; }
@@ -798,9 +787,7 @@
                 box-shadow: 0 8px 28px rgba(15, 23, 42, 0.32);
             }
 
-            /* Kotak navigasi (share, Lt 1, Lt 2, Rute, Start) memenuhi sisi
-               bawah layar: mentok kiri, kanan, dan bawah tanpa celah, seperti
-               bottom sheet Google Maps. Hanya sudut atas yang dibulatkan. */
+            /* Bottom sheet full-width di paling bawah */
             #schoolmap-bottomsheet {
                 left: 0;
                 right: 0;
@@ -813,29 +800,21 @@
             #schoolmap-sheet-title { font-size: 0.95rem; }
             .schoolmap-sheet-button { font-size: 0.7rem; min-height: 2.3rem; }
 
-            /* Tombol asisten pindah ke kanan bawah kotak foto 360 (di batas
-               foto & minimap, seperti tombol perluas di contoh1.jpeg), karena
-               sisi bawah kini dipakai kotak navigasi. Garis bawah foto ada di
-               y = 50svh + 4rem − tinggi kotak navigasi, jadi tombol
-               diletakkan tepat di atasnya: kurangi tinggi tombol (3.5rem)
-               dan jarak (0.85rem).
-               Panel percakapan tetap membuka dari kanan bawah saat ditekan. */
+            /* Tombol AI chatbot tetap di kanan bawah, di atas bottom sheet */
             #assistant[data-assistant] { z-index: 57; }
             #assistant[data-assistant] [data-assistant-toggle] {
                 position: fixed;
-                top: calc(50svh - var(--schoolmap-sheet-h) - 0.35rem);
+                bottom: calc(var(--schoolmap-sheet-h) + 0.75rem);
                 right: max(1rem, env(safe-area-inset-right));
-                bottom: auto;
+                top: auto;
             }
-            /* Saat panel percakapan terbuka, tombol bulat disembunyikan supaya
-               tidak menutupi panel (tutup lewat tombol X di header panel). */
             #assistant[data-assistant] [data-assistant-toggle][aria-expanded="true"] { display: none; }
 
-            /* Panel rute membuka menimpa minimap. */
+            /* Panel rute di atas bottom sheet */
             #schoolmap-route-panel {
-                bottom: calc(max(1rem, env(safe-area-inset-bottom)) + 8.5rem);
-                width: min(300px, calc(100vw - 2rem - 4rem));
-                max-height: min(24rem, calc(100dvh - 14rem));
+                bottom: calc(var(--schoolmap-sheet-h) + 1rem);
+                width: min(300px, calc(100vw - 2rem));
+                max-height: min(24rem, calc(100dvh - var(--schoolmap-sheet-h) - 8rem));
             }
         }
 
