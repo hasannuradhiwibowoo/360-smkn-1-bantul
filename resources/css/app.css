@@ -4,12 +4,6 @@
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 
-/* Elemen ber-x-cloak disembunyikan sampai Alpine selesai inisialisasi,
-   supaya tidak ada kedipan konten sebelum state terbaca. */
-[x-cloak] {
-    display: none !important;
-}
-
 /* Lenis menggerakkan scroll lewat JS; scroll-behavior CSS harus dimatikan
    saat aktif agar animasi bawaan browser tidak bertabrakan dengannya. */
 html.lenis {
@@ -113,16 +107,6 @@ html.lenis {
 @keyframes ken-burns {
     from { transform: scale(1); }
     to { transform: scale(1.08); }
-}
-
-@keyframes assistant-float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-4px); }
-}
-
-@keyframes assistant-typing {
-    0%, 80%, 100% { opacity: 0.25; transform: scale(0.8); }
-    40% { opacity: 1; transform: scale(1); }
 }
 
 /* ==========================================================================
@@ -409,15 +393,6 @@ html.lenis {
         @apply mt-1.5 text-xs text-ink-subtle;
     }
 
-    /* Link nav — rapat, tanpa pill; indikator aktif berupa garis bawah.
-       `whitespace-nowrap` menjaga label tetap satu baris; nama sekolah di
-       sebelahnya yang menyusut (truncate) bila ruang menyempit. */
-    .nav-link {
-        @apply relative inline-flex items-center gap-1.5 whitespace-nowrap rounded-md px-2.5 py-2 text-[0.8125rem] font-medium
-               text-ink-muted transition-colors duration-200
-               hover:text-brand-800;
-    }
-
     /* Navbar sticky — transparan di paling atas halaman, putih blur setelah scroll.
        Garis pemisah memakai inset box-shadow (bukan border) agar tinggi navbar
        tidak berubah dan tidak menyisakan celah 1px di atas hero.
@@ -435,13 +410,6 @@ html.lenis {
         -webkit-backdrop-filter: blur(16px);
         backdrop-filter: blur(16px);
         box-shadow: inset 0 -1px 0 0 color-mix(in oklab, var(--color-slate-200) 70%, transparent), var(--shadow-nav);
-    }
-
-    /* Rentang lg (1024–1279px): rapatkan padding menu agar tidak terlipat. */
-    @media (min-width: 64rem) and (max-width: 79.9375rem) {
-        .site-navbar .nav-link {
-            padding-inline: 0.375rem;
-        }
     }
 
     /* Konten utama menjorok ke atas agar hero berada di belakang navbar transparan. */
@@ -463,38 +431,8 @@ html.lenis {
         opacity: 0;
         visibility: hidden;
     }
-    .site-navbar .nav-link { color: color-mix(in oklab, var(--color-white) 88%, transparent); }
-    .site-navbar .nav-link:hover {
-        color: var(--color-white);
-    }
-    .site-navbar .nav-link-active {
-        color: var(--color-white);
-    }
-    .site-navbar .nav-link-active::after { background-color: var(--color-brand-600); }
-    .site-navbar .nav-toggle {
-        color: var(--color-white);
-        border-color: color-mix(in oklab, var(--color-white) 30%, transparent);
-        background-color: color-mix(in oklab, var(--color-white) 10%, transparent);
-    }
-    .site-navbar .nav-toggle:hover { background-color: color-mix(in oklab, var(--color-white) 20%, transparent); }
-
     /* --- Navbar putih blur saat halaman di-scroll --- */
     .site-navbar.is-scrolled .nav-brand-name { color: var(--color-ink); }
-    .site-navbar.is-scrolled .nav-link { color: var(--color-ink-muted); }
-    .site-navbar.is-scrolled .nav-link:hover {
-        color: var(--color-brand-800);
-    }
-    .site-navbar.is-scrolled .nav-link-active {
-        color: var(--color-brand-800);
-    }
-    .site-navbar.is-scrolled .nav-link-active::after { background-color: var(--color-brand-600); }
-    .site-navbar.is-scrolled .nav-toggle {
-        color: var(--color-ink);
-        border-color: var(--color-slate-200);
-        background-color: var(--color-white);
-    }
-    .site-navbar.is-scrolled .nav-toggle:hover { background-color: var(--color-slate-50); }
-
     /* --- Navbar tembus pandang penuh (halaman imersif): tetap transparan walau di-scroll --- */
     .site-navbar.is-always-transparent,
     .site-navbar.is-always-transparent.is-scrolled {
@@ -504,51 +442,16 @@ html.lenis {
         box-shadow: none;
     }
     .site-navbar.is-always-transparent .nav-brand-name { color: var(--color-white); }
-    .site-navbar.is-always-transparent .nav-link { color: color-mix(in oklab, var(--color-white) 88%, transparent); }
-    .site-navbar.is-always-transparent .nav-link:hover { color: var(--color-white); }
-    .site-navbar.is-always-transparent .nav-link-active { color: var(--color-white); }
-    .site-navbar.is-always-transparent .nav-link-active::after { background-color: var(--color-brand-600); }
-    .site-navbar.is-always-transparent .nav-toggle {
-        color: var(--color-white);
-        border-color: color-mix(in oklab, var(--color-white) 30%, transparent);
-        background-color: color-mix(in oklab, var(--color-white) 10%, transparent);
-    }
-    .site-navbar.is-always-transparent .nav-toggle:hover { background-color: color-mix(in oklab, var(--color-white) 20%, transparent); }
-
     /* --- Navbar selalu putih pada halaman tanpa hero gelap (mis. halaman error) --- */
     .site-navbar.is-solid {
         background-color: var(--color-white);
         box-shadow: inset 0 -1px 0 0 var(--color-slate-200);
     }
     .site-navbar.is-solid .nav-brand-name { color: var(--color-ink); }
-    .site-navbar.is-solid .nav-link { color: var(--color-ink-muted); }
-    .site-navbar.is-solid .nav-link:hover {
-        color: var(--color-brand-800);
-    }
-    .site-navbar.is-solid .nav-link-active {
-        color: var(--color-brand-800);
-    }
-    .site-navbar.is-solid .nav-link-active::after { background-color: var(--color-brand-600); }
-    .site-navbar.is-solid .nav-toggle {
-        color: var(--color-ink);
-        border-color: var(--color-slate-200);
-        background-color: var(--color-white);
-    }
-    .site-navbar.is-solid .nav-toggle:hover { background-color: var(--color-slate-50); }
-
     /* Hero video — mengisi penuh viewport; navbar transparan menumpuk di atasnya. */
     .hero-full {
         min-height: 100vh;
         min-height: 100svh;
-    }
-
-    .nav-link-active {
-        @apply text-brand-800;
-    }
-
-    .nav-link-active::after {
-        content: '';
-        @apply absolute inset-x-2.5 -bottom-0.5 h-0.5 rounded-full bg-brand-600;
     }
 
     /* Prose konten kaya — lebar baca nyaman, spacing konsisten. */
@@ -643,78 +546,6 @@ html.lenis {
     }
 
     .safe-bottom { padding-bottom: env(safe-area-inset-bottom, 0); }
-
-    /* ---------------------------------------------------------------------
-       ASISTEN TANYA JAWAB — widget mengambang
-       Gambar bot.png sudah utuh dengan latar transparan, jadi ditampilkan
-       apa adanya: tanpa potongan lingkaran (rounded-full), tanpa crop/zoom.
-       --------------------------------------------------------------------- */
-    .assistant-avatar {
-        @apply relative block bg-transparent;
-        /* Batasi ukuran avatar: tanpa ini lebar intrinsik gambar bot (573px)
-           meregangkan tombol melampaui lebar layar di ponsel — semua halaman
-           dapat scroll horizontal. w-14/h-14 pada tombol tidak cukup karena
-           flex item boleh melebihi wadahnya (min-width: auto). */
-        width: 100%;
-        height: 100%;
-        max-width: 100%;
-        max-height: 100%;
-        min-width: 0;
-        min-height: 0;
-        overflow: hidden;
-    }
-
-    .assistant-avatar img {
-        @apply block h-full w-full object-contain;
-    }
-
-    .assistant-float {
-        animation: assistant-float 4s ease-in-out infinite;
-    }
-
-    .assistant-typing span {
-        animation: assistant-typing 1.2s ease-in-out infinite;
-    }
-
-    .assistant-typing span:nth-child(2) { animation-delay: 0.2s; }
-    .assistant-typing span:nth-child(3) { animation-delay: 0.4s; }
-
-    /* Isi jawaban asisten (markdown hasil marked + DOMPurify) */
-    .assistant-prose {
-        @apply text-[0.9375rem] leading-7 text-ink;
-    }
-
-    .assistant-prose > *:first-child { @apply mt-0; }
-    .assistant-prose > *:last-child { @apply mb-0; }
-    .assistant-prose p { @apply mb-3; }
-    .assistant-prose h1,
-    .assistant-prose h2,
-    .assistant-prose h3 { @apply mt-5 mb-2 font-semibold text-ink; }
-    .assistant-prose h1 { @apply text-lg; }
-    .assistant-prose h2 { @apply text-base; }
-    .assistant-prose h3 { @apply text-[0.9375rem]; }
-    .assistant-prose ul { @apply mb-3 list-disc space-y-1 pl-5; }
-    .assistant-prose ol { @apply mb-3 list-decimal space-y-1 pl-5; }
-    .assistant-prose li > ul,
-    .assistant-prose li > ol { @apply mt-1 mb-0; }
-    .assistant-prose strong { @apply font-semibold text-ink; }
-    .assistant-prose a { @apply font-medium text-brand-700 underline underline-offset-2 hover:text-brand-800; }
-    .assistant-prose code {
-        @apply rounded-md bg-slate-100 px-1.5 py-0.5 font-mono text-[0.85em] text-brand-800;
-    }
-    .assistant-prose pre {
-        @apply mb-3 overflow-x-auto rounded-xl bg-slate-900 p-3.5 text-[0.8125rem] leading-6 text-slate-100;
-    }
-    .assistant-prose pre code { @apply bg-transparent p-0 text-inherit; }
-    .assistant-prose blockquote {
-        @apply my-4 rounded-r-xl border-l-4 border-brand-500 bg-brand-50/60 py-2.5 pl-4 pr-3 italic;
-    }
-    .assistant-prose hr { @apply my-4 border-slate-200; }
-    .assistant-prose table { @apply mb-3 w-full border-collapse text-[0.8125rem]; }
-    .assistant-prose th {
-        @apply border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-left font-semibold;
-    }
-    .assistant-prose td { @apply border border-slate-200 px-2.5 py-1.5 align-top; }
 }
 
 /* ==========================================================================
@@ -778,390 +609,4 @@ html.lenis {
     }
 
     .reveal { opacity: 1; transform: none; }
-}
-
-/* ==========================================================================
-   JOIN US (PPDB)
-   Gaya halaman "Bergabung". Kelas ditulis dari nol dan memakai token
-   brand/accent di atas agar konsisten dengan halaman lain.
-   ========================================================================== */
-@layer components {
-    /* --- Hero: latar navy identitas, satu sorot halus, tanpa glow --- */
-    .join-hero {
-        @apply relative overflow-hidden bg-surface-inverted py-14 text-white sm:py-20;
-    }
-
-    .join-hero::before {
-        background-image: radial-gradient(ellipse at 15% 0%, color-mix(in oklab, var(--color-brand-700) 55%, transparent) 0%, transparent 60%);
-        @apply pointer-events-none absolute inset-0;
-        content: '';
-    }
-
-    .join-hero > * {
-        @apply relative z-10;
-    }
-
-    .join-hero-badge {
-        @apply inline-flex items-center gap-2 rounded-md border border-white/20 bg-white/5
-               px-3 py-1 text-xs font-semibold tracking-wide;
-    }
-
-    .join-hero-title {
-        @apply mt-5 text-[1.75rem] leading-[1.12] font-bold tracking-tight sm:text-4xl lg:text-5xl;
-    }
-
-    .join-hero-subtitle {
-        @apply mt-4 max-w-2xl text-sm/relaxed text-slate-300 sm:text-base;
-    }
-
-    .join-hero-actions {
-        @apply mt-7 flex flex-wrap items-center gap-2.5;
-    }
-
-    .join-hero-stats {
-        @apply mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-white/10 bg-white/10 lg:grid-cols-4;
-    }
-
-    .join-stat-card {
-        @apply bg-surface-inverted px-4 py-4 sm:px-5;
-    }
-
-    .join-stat-value {
-        @apply text-2xl font-bold tracking-tight sm:text-3xl;
-    }
-
-    .join-stat-label {
-        @apply mt-1 text-xs font-medium text-slate-400;
-    }
-
-    /* --- Seksi umum ----------------------------------------------------- */
-    .join-section {
-        @apply py-12 sm:py-16;
-    }
-
-    .join-section-alt {
-        @apply bg-surface-muted;
-    }
-
-    .join-section-head {
-        @apply max-w-2xl;
-    }
-
-    .join-section-head.is-center {
-        @apply mx-auto text-center;
-    }
-
-    .join-section-eyebrow {
-        @apply text-xs font-semibold tracking-[0.14em] text-brand-700 uppercase;
-    }
-
-    .join-section-title {
-        @apply mt-2 text-[1.375rem] font-bold tracking-tight text-ink sm:text-[1.625rem];
-    }
-
-    .join-section-subtitle {
-        @apply mt-2 text-sm/relaxed text-ink-muted sm:text-[0.9375rem];
-    }
-
-    /* --- Benefit: list berdivider, bukan tumpukan kartu ---------------- */
-    .benefit-grid {
-        @apply mt-8 grid gap-px overflow-hidden rounded-xl border border-slate-200 bg-slate-200 sm:grid-cols-2 lg:grid-cols-3;
-    }
-
-    .benefit-card {
-        @apply bg-white p-5 transition-colors duration-300 hover:bg-brand-50/40;
-    }
-
-    .benefit-icon {
-        @apply inline-flex h-10 w-10 items-center justify-center rounded-lg bg-brand-50 text-brand-700;
-    }
-
-    .benefit-title {
-        @apply mt-3.5 text-[0.9375rem] font-semibold text-ink;
-    }
-
-    .benefit-desc {
-        @apply mt-1.5 text-sm/relaxed text-ink-muted;
-    }
-
-    /* --- Jurusan -------------------------------------------------------- */
-    .jurusan-grid {
-        @apply mt-8 grid gap-4 lg:grid-cols-2;
-    }
-
-    .jurusan-detail-card {
-        @apply flex flex-col rounded-xl border border-slate-200 bg-white p-5;
-    }
-
-    .jurusan-detail-head {
-        @apply flex items-start gap-3.5 border-b border-slate-100 pb-4;
-    }
-
-    .jurusan-code {
-        @apply inline-flex shrink-0 items-center rounded-md bg-brand-700 px-2.5 py-1.5 text-xs font-bold text-white;
-    }
-
-    .jurusan-name {
-        @apply text-base font-semibold text-ink;
-    }
-
-    .jurusan-short {
-        @apply mt-0.5 text-sm text-ink-subtle;
-    }
-
-    .jurusan-desc {
-        @apply mt-4 text-sm/relaxed text-ink-muted;
-    }
-
-    .jurusan-block-title {
-        @apply mt-5 text-[0.6875rem] font-semibold tracking-[0.12em] text-ink-subtle uppercase;
-    }
-
-    .jurusan-materials {
-        @apply mt-2.5 grid gap-1.5 sm:grid-cols-2;
-    }
-
-    .jurusan-material {
-        @apply flex items-start gap-2 text-sm text-ink-muted;
-    }
-
-    .jurusan-material::before {
-        @apply mt-[0.4375rem] h-1.5 w-1.5 shrink-0 rounded-full bg-accent-500;
-        content: '';
-    }
-
-    .jurusan-careers {
-        @apply mt-2.5 flex flex-wrap gap-1.5;
-    }
-
-    .jurusan-career-tag {
-        @apply rounded-md bg-brand-50 px-2 py-1 text-xs font-medium text-brand-800;
-    }
-
-    .jurusan-teacher {
-        @apply mt-5 flex items-center gap-3 border-t border-slate-100 pt-4;
-    }
-
-    .jurusan-teacher-meta {
-        @apply min-w-0;
-    }
-
-    .jurusan-teacher-label {
-        @apply text-[0.6875rem] font-medium text-ink-subtle;
-    }
-
-    .jurusan-teacher-name {
-        @apply truncate text-sm font-semibold text-ink;
-    }
-
-    /* --- Organisasi ----------------------------------------------------- */
-    .org-grid {
-        @apply mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3;
-    }
-
-    .org-card {
-        @apply flex flex-col rounded-xl border border-slate-200 bg-white p-5 transition-colors duration-300 hover:border-brand-300;
-    }
-
-    .org-icon {
-        @apply inline-flex h-10 w-10 items-center justify-center rounded-lg bg-accent-50 text-accent-700;
-    }
-
-    .org-name {
-        @apply mt-3.5 text-[0.9375rem] font-semibold text-ink;
-    }
-
-    .org-badge {
-        @apply mt-1 inline-flex w-fit rounded bg-slate-100 px-1.5 py-0.5 text-[0.6875rem]
-               font-semibold text-ink-muted;
-    }
-
-    .org-desc {
-        @apply mt-2.5 text-sm/relaxed text-ink-muted;
-    }
-
-    .org-points {
-        @apply mt-3.5 space-y-1.5 border-t border-slate-100 pt-3.5;
-    }
-
-    .org-point {
-        @apply flex items-start gap-2 text-sm text-ink-muted;
-    }
-
-    .org-point::before {
-        @apply mt-[0.4375rem] h-1.5 w-1.5 shrink-0 rounded-full bg-brand-500;
-        content: '';
-    }
-
-    /* --- Guru Normada --------------------------------------------------- */
-    .normada-toolbar {
-        @apply mt-8;
-    }
-
-    .normada-search {
-        @apply relative max-w-md;
-    }
-
-    .normada-search-input {
-        @apply w-full rounded-lg border border-slate-300 bg-white py-2.5 pr-4 pl-10 text-sm
-               text-ink transition-colors
-               focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 focus:outline-none;
-    }
-
-    .normada-search-icon {
-        @apply pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-ink-subtle;
-    }
-
-    .normada-chips {
-        @apply mt-3 flex flex-wrap gap-1.5;
-    }
-
-    .normada-chip {
-        @apply cursor-pointer rounded-md border border-slate-200 bg-white px-2.5 py-1.5 text-xs
-               font-medium text-ink-muted transition-colors
-               hover:border-brand-300 hover:text-brand-700;
-    }
-
-    .normada-chip.is-active {
-        @apply border-brand-700 bg-brand-700 text-white;
-    }
-
-    .normada-count {
-        @apply mt-3 text-sm text-ink-subtle;
-    }
-
-    .normada-grid {
-        @apply mt-6 grid gap-px overflow-hidden rounded-xl border border-slate-200 bg-slate-200 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4;
-    }
-
-    .normada-card {
-        @apply flex flex-col items-center bg-white p-5 text-center transition-colors duration-300 hover:bg-brand-50/40;
-    }
-
-    .normada-photo {
-        @apply flex h-16 w-16 items-center justify-center overflow-hidden rounded-full
-               bg-slate-100 text-lg font-semibold text-slate-500;
-    }
-
-    .normada-photo img {
-        @apply h-full w-full object-cover;
-    }
-
-    .normada-name {
-        @apply mt-3 text-[0.9375rem] font-semibold text-ink;
-    }
-
-    .normada-subject {
-        @apply mt-0.5 text-sm font-medium text-brand-700;
-    }
-
-    .normada-education {
-        @apply mt-0.5 text-xs text-ink-subtle;
-    }
-
-    .normada-desc {
-        @apply mt-2.5 text-sm/relaxed text-ink-muted;
-    }
-
-    .normada-empty {
-        @apply mt-6 rounded-xl border border-dashed border-slate-300 bg-white px-6 py-10 text-center;
-    }
-
-    .normada-empty-title {
-        @apply text-[0.9375rem] font-semibold text-ink;
-    }
-
-    .normada-empty-desc {
-        @apply mt-1 text-sm text-ink-muted;
-    }
-
-    .is-hidden {
-        display: none !important;
-    }
-
-    /* --- CTA: panel navy tegas, bukan kartu mengambang ------------------ */
-    .join-cta {
-        @apply relative overflow-hidden rounded-xl bg-surface-inverted px-6 py-10 text-white sm:px-10 sm:py-12;
-    }
-
-    .join-cta-title {
-        @apply text-[1.375rem] font-bold tracking-tight sm:text-[1.625rem];
-    }
-
-    .join-cta-desc {
-        @apply mt-2.5 max-w-2xl text-sm/relaxed text-slate-300 sm:text-[0.9375rem];
-    }
-
-    .join-cta-actions {
-        @apply mt-6 flex flex-wrap items-center gap-2.5;
-    }
-}
-
-/* ==========================================================================
-   PAGINATION (Laravel default views)
-   ========================================================================== */
-.pagination { @apply flex flex-wrap items-center justify-center gap-1; }
-
-.pagination .relative { @apply inline-flex; }
-
-.pagination a,
-.pagination span {
-    @apply inline-flex h-10 min-w-10 items-center justify-center rounded-xl border border-slate-200
-           bg-white px-3 text-sm font-medium text-ink-muted transition-all duration-200
-           hover:border-brand-300 hover:bg-brand-50 hover:text-brand-800;
-}
-
-.pagination span[aria-current='page'] {
-    @apply border-brand-700 bg-brand-700 text-white hover:bg-brand-800;
-}
-
-.pagination span[aria-disabled='true'] {
-    @apply cursor-not-allowed opacity-40 hover:border-slate-200 hover:bg-white hover:text-ink-muted;
-}
-
-.pagination .dots span {
-    @apply border-transparent bg-transparent hover:border-transparent hover:bg-transparent;
-}
-
-/* ==========================================================================
-   THREE.JS SCHOOL MAP
-   ========================================================================== */
-.school-map-canvas {
-    touch-action: none;
-    display: block;
-    width: 100%;
-    height: 100%;
-    cursor: grab;
-}
-
-.school-map-canvas:active { cursor: grabbing; }
-
-.map-label {
-    position: absolute;
-    transform: translate(-50%, -100%);
-    padding: 0.25rem 0.5rem;
-    border-radius: 0.5rem;
-    background: rgb(15 23 42 / 0.86);
-    color: #fff;
-    font-size: 0.6875rem;
-    font-weight: 600;
-    white-space: nowrap;
-    pointer-events: none;
-    backdrop-filter: blur(4px);
-    opacity: 0;
-    transition: opacity 0.2s ease;
-}
-
-.map-label.is-visible { opacity: 1; }
-
-.map-building-panel {
-    animation: slide-down 0.25s var(--ease-out-expo) both;
-}
-
-/* Halaman yang membutuhkan WebGL */
-.no-webgl-fallback {
-    background-image:
-        linear-gradient(to right, rgb(226 232 240 / 0.6) 1px, transparent 1px),
-        linear-gradient(to bottom, rgb(226 232 240 / 0.6) 1px, transparent 1px);
-    background-size: 32px 32px;
 }

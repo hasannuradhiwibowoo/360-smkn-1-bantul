@@ -52,7 +52,6 @@
     <x-navbar :has-hero="$hasDarkHero" :always-transparent="$alwaysTransparentNavbar" />
 
     <main id="main-content" class="{{ $hasDarkHero ? 'site-main-overlay' : '' }}">
-        @include('partials.flash')
         @yield('content')
     </main>
 

@@ -27,11 +27,6 @@ class SitemapController extends Controller
 
             return view('seo.sitemap', [
                 'staticUrls' => $static,
-                'programs' => [],
-                'news' => [],
-                'alumni' => [],
-                'organizations' => [],
-                'partners' => [],
             ])->render();
         });
 
@@ -48,8 +43,6 @@ class SitemapController extends Controller
     {
         $lines = [
             'User-agent: *',
-            'Disallow: /admin',
-            'Disallow: /admin/',
             'Allow: /',
             '',
             'Sitemap: '.route('sitemap'),

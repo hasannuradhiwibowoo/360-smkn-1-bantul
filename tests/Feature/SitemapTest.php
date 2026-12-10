@@ -2,13 +2,10 @@
 
 namespace Tests\Feature;
 
-use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class SitemapTest extends TestCase
 {
-    use RefreshDatabase;
-
     public function test_sitemap_tampil_sebagai_xml_dan_memuat_url_utama(): void
     {
         $response = $this->get(route('sitemap'));
@@ -28,7 +25,6 @@ class SitemapTest extends TestCase
     {
         $this->get(route('robots'))
             ->assertOk()
-            ->assertSee('Sitemap: '.route('sitemap'), false)
-            ->assertSee('Disallow: /admin', false);
+            ->assertSee('Sitemap: '.route('sitemap'), false);
     }
 }

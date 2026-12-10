@@ -725,11 +725,6 @@
         @media (max-width: 640px) {
             /* Di HP: panorama full screen, minimap menempel kanan bawah,
                keterangan ruangan tetap teks di kiri bawah. */
-            :root {
-                /* Tinggi keterangan ruangan + safe area */
-                --schoolmap-sheet-h: calc(2.5rem + env(safe-area-inset-bottom));
-            }
-
             /* Panorama full screen, naik 4rem untuk navbar transparan */
             #panorama-viewer {
                 height: 100svh;
@@ -4835,55 +4830,11 @@
                 initViewer();
             }
 
-            /* Tinggi kotak navigasi bawah dipakai CSS untuk menyediakan ruang
-               putih di dalam minimap di HP, supaya denah tidak tertutup kotak
-               itu. Diukur langsung dari elemennya agar presisi; variabel CSS
-               hanya cadangan sebelum skrip ini jalan. Saat kotak disembunyikan
-               (panel asisten terbuka) tingginya 0 — nilai lama dipertahankan. */
-            const bottomSheet = document.getElementById('schoolmap-bottomsheet');
-
-            if (bottomSheet) {
-                const syncSheetHeight = function () {
-                    const height = bottomSheet.offsetHeight;
-
-                    if (height > 0) {
-                        document.documentElement.style.setProperty('--schoolmap-sheet-h', height + 'px');
-                    }
-                };
-
-                syncSheetHeight();
-                window.addEventListener('resize', syncSheetHeight);
-                window.addEventListener('orientationchange', syncSheetHeight);
-            }
-
             const warning = document.getElementById('schoolmap-warning');
             if (warning) {
                 warning.remove();
             }
 
-            // Minimap dan kotak bawah (z-55) berada di atas panel asisten
-            // (z-50), jadi saat percakapan dibuka keduanya disembunyikan.
-            const assistantPanel = document.getElementById('assistant-panel');
-            const overlayElements = [
-                document.getElementById('schoolmap-minimap'),
-                document.getElementById('schoolmap-minimap-backdrop'),
-                document.getElementById('schoolmap-bottomsheet'),
-                document.getElementById('schoolmap-route-panel'),
-            ].filter(Boolean);
-
-            if (assistantPanel && overlayElements.length) {
-                const syncMinimap = () => {
-                    overlayElements.forEach((element) => {
-                        element.style.display = assistantPanel.hidden ? '' : 'none';
-                    });
-                };
-
-                syncMinimap();
-                new MutationObserver(syncMinimap).observe(assistantPanel, {
-                    attributes: true,
-                    attributeFilter: ['hidden']
-                });
-            }
         })();
     </script>
 @endpush

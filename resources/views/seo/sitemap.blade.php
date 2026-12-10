@@ -1,13 +1,5 @@
 @php
-    $urls = collect($staticUrls)
-        ->merge($programs)
-        ->merge($news)
-        ->merge($organizations)
-        ->merge($alumni ?? [])
-        ->merge($partners ?? [])
-        ->filter()
-        ->unique()
-        ->values();
+    $urls = collect($staticUrls)->filter()->unique()->values();
 @endphp
 {!! '<?xml version="1.0" encoding="UTF-8"?>'."\n" !!}
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"

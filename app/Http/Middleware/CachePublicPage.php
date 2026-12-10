@@ -20,8 +20,6 @@ class CachePublicPage
      * @var list<string>
      */
     private const EXCLUDED_PREFIXES = [
-        'admin',
-        'login',
         'sitemap.xml',
         'robots.txt',
         'up',
