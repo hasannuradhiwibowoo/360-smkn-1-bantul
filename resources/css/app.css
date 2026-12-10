@@ -10,18 +10,9 @@ html.lenis {
     scroll-behavior: auto !important;
 }
 
-/* ==========================================================================
-   DESIGN TOKENS — SMK NEGERI 1 BANTUL
-   Single source of truth untuk warna, tipografi, radius, shadow, animasi.
-   ========================================================================== */
 @theme {
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
-
-    /* ------------------------------------------------------------------
-       Palet diturunkan dari logo SMK Negeri 1 Bantul:
-       azure #0090e0 (hue 244), navy #004060 (hue 239), gold #e0a800 (hue 84).
-       ------------------------------------------------------------------ */
 
     /* --- Brand: Azure logo sekolah --- */
     --color-brand-50: oklch(0.9750 0.0313 244.4);
@@ -109,21 +100,7 @@ html.lenis {
     to { transform: scale(1.08); }
 }
 
-/* ==========================================================================
-   BASE
-   ========================================================================== */
 @layer base {
-    /* ------------------------------------------------------------------
-       SKALA TAMPILAN SITUS PUBLIK — meniru perbesaran "Ctrl +" browser (±130%).
-
-       Diterapkan sebagai `font-size` pada root, BUKAN `zoom`, karena:
-       - `rem` di seluruh stylesheet (spacing, teks, radius) ikut membesar
-         otomatis sehingga tampilan konsisten.
-       - Satuan viewport (`100vh`/`100dvh`) tidak terskala, sehingga peta
-         360° yang memakai tinggi layar penuh tetap pas di viewport.
-       Sengaja hanya menempel pada `html.site-scaled` (layout publik) supaya
-       panel admin tetap pada ukuran normal. Setel nilainya di satu tempat.
-       ------------------------------------------------------------------ */
     :root {
         --site-scale: 1.3;
     }
@@ -171,9 +148,6 @@ html.lenis {
     }
 }
 
-/* ==========================================================================
-   COMPONENT UTILITIES
-   ========================================================================== */
 @layer components {
     .container-page {
         @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
@@ -228,13 +202,6 @@ html.lenis {
         @apply hover:border-brand-300 hover:shadow-card-hover;
     }
 
-    /* ======================================================================
-       RITME SECTION
-       Tinggi section dipusatkan di satu tempat supaya seluruh halaman punya
-       irama yang sama dan tidak lagi memakai padding besar seragam
-       (sebelumnya `py-12 lg:py-16` di mana-mana → banyak ruang kosong).
-       `section-tight` untuk blok pendek (logo, CTA), `section` untuk isi.
-       ====================================================================== */
     .section {
         @apply relative py-10 sm:py-12 lg:py-14;
     }
@@ -315,9 +282,6 @@ html.lenis {
         @apply absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-brand-600 via-brand-400 to-accent-400;
     }
 
-    /* ======================================================================
-       HERO HALAMAN — pola titik + aksen tepi supaya tidak terasa kosong.
-       ====================================================================== */
     .hero-pattern::after {
         content: '';
         @apply pointer-events-none absolute inset-0 opacity-[0.35];
@@ -331,11 +295,6 @@ html.lenis {
         @apply h-1 w-14 rounded-full bg-gradient-to-r from-brand-400 to-accent-400;
     }
 
-    /* ======================================================================
-       STRIP FAKTA — deretan angka kunci bergaris pemisah antar-sel.
-       Dipakai untuk merangkum identitas sekolah tanpa menambah section baru;
-       mengisi ruang yang tadinya kosong dengan informasi bernilai.
-       ====================================================================== */
     .fact-strip {
         @apply grid gap-px overflow-hidden rounded-xl border border-slate-200 bg-slate-200;
     }
@@ -352,13 +311,6 @@ html.lenis {
         @apply text-xs leading-snug font-medium text-ink-muted;
     }
 
-    /* ======================================================================
-       PROSA PANJANG — kolom baca yang nyaman.
-
-       Sebelumnya teks sejarah dibatasi `max-w-3xl` di tengah halaman sehingga
-       separuh layar desktop kosong. Di layar lebar isinya kini dipecah dua
-       kolom: lebar baca tiap kolom tetap nyaman, ruang terpakai penuh.
-       ====================================================================== */
     .prose-columns {
         @apply space-y-5;
     }
@@ -548,9 +500,6 @@ html.lenis {
     .safe-bottom { padding-bottom: env(safe-area-inset-bottom, 0); }
 }
 
-/* ==========================================================================
-   FORM UTILITIES (registered as real utilities so they can be @applied)
-   ========================================================================== */
 @utility form-label {
     @apply mb-1.5 block text-sm font-medium text-ink;
 }
@@ -593,9 +542,6 @@ html.lenis {
            hover:border-brand-500 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15 focus:outline-none;
 }
 
-/* ==========================================================================
-   REDUCED MOTION
-   ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
 

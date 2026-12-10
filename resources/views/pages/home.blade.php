@@ -9,10 +9,6 @@
 
 @push('head')
     <style>
-        /* ==================================================================
-           BERANDA TUR 360 — arah "majalah cetak":
-           masthead gambar, judul raksasa, garis kolom, blok warna solid.
-           ================================================================== */
 
         .tour-hero-title {
             font-size: clamp(2.5rem, 6.6vw, 5.5rem);
@@ -83,7 +79,6 @@
         ];
     @endphp
 
-    {{-- ================================ HERO ================================ --}}
     <section class="hero-full relative isolate flex items-center overflow-hidden bg-surface-inverted">
         <img src="{{ $heroFallback }}" alt="" aria-hidden="true" fetchpriority="high" decoding="async"
              class="absolute inset-0 -z-20 h-full w-full object-cover">
@@ -119,7 +114,6 @@
         </div>
     </section>
 
-    {{-- ================================ INTRO ================================ --}}
     <section class="bg-white py-16 lg:py-24" aria-labelledby="tentang-tur">
         <div class="container-page">
             <h2 id="tentang-tur" class="sr-only">Tentang tur 360</h2>
@@ -150,7 +144,6 @@
         </div>
     </section>
 
-    {{-- ============================ CARA MENJELAJAH ============================ --}}
     <section class="border-t border-slate-200 bg-surface-muted py-16 lg:py-24" aria-labelledby="cara-jelajah">
         <div class="container-page">
             <h2 id="cara-jelajah" class="reveal text-sm font-semibold tracking-wide text-brand-700" data-reveal>
@@ -178,7 +171,6 @@
         </div>
     </section>
 
-    {{-- ================================ GALERI ================================ --}}
     <section class="bg-white py-16 lg:py-24" aria-labelledby="galeri-ruang">
         <div class="container-page">
             <h2 id="galeri-ruang" class="reveal text-2xl font-bold tracking-tight text-ink sm:text-3xl" data-reveal>
@@ -205,7 +197,6 @@
         </div>
     </section>
 
-    {{-- ================================== FAQ ================================== --}}
     <section class="bg-white py-16 lg:py-24" aria-labelledby="faq-tur">
         <div class="container-page">
             <div class="lg:grid lg:grid-cols-12 lg:gap-8">
@@ -238,7 +229,6 @@
         </div>
     </section>
 
-    {{-- =================================== CTA =================================== --}}
     <section class="bg-brand-700 py-16 text-white lg:py-20" aria-labelledby="mulai-sekarang">
         <div class="container-page">
             <div class="max-w-2xl">

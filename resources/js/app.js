@@ -1,9 +1,6 @@
 import Lenis from 'lenis';
 import { qs, qsa, prefersReducedMotion, isLowEndDevice } from './utils';
 
-/* ==========================================================================
-   NAVBAR — status scroll (warna & bayangan)
-   ========================================================================== */
 function initNavbar() {
     const nav = qs('[data-navbar]');
     if (!nav) return;
@@ -23,13 +20,6 @@ function initNavbar() {
     window.addEventListener('scroll', onScroll, { passive: true });
 }
 
-/* ==========================================================================
-   SCROLL REVEAL — IntersectionObserver, hemat performa
-   - Urutan animasi mengikuti urutan elemen di dalam induknya (bukan indeks global).
-   - Animasi dijalankan ulang setiap kali elemen kembali masuk ke layar,
-     kecuali elemen bertanda `data-reveal-once`: setelah tampil, observer
-     dilepas supaya scroll tetap ringan.
-   ========================================================================== */
 function initScrollReveal() {
     const items = qsa('[data-reveal]');
     if (!items.length) return;
@@ -74,9 +64,6 @@ function initScrollReveal() {
     items.forEach((el) => observer.observe(el));
 }
 
-/* ==========================================================================
-   HERO VIDEO — lazy play, hemat data untuk perangkat low-end
-   ========================================================================== */
 function initHeroVideo() {
     const video = qs('[data-hero-video]');
     if (!video) return;
@@ -126,12 +113,6 @@ function initHeroVideo() {
     });
 }
 
-/* ==========================================================================
-   SMOOTH SCROLL — Lenis (inertia halus seperti web referensi)
-   - Dimatikan untuk prefers-reduced-motion dan perangkat low-end: mereka
-     tetap memakai scroll native agar tidak berat dan tetap aksesibel.
-   - `anchors: true` membuat tautan dalam-halaman (#id) ikut dianimasikan.
-   ========================================================================== */
 function initSmoothScroll() {
     if (prefersReducedMotion() || isLowEndDevice()) return;
 
@@ -151,9 +132,6 @@ function initSmoothScroll() {
     requestAnimationFrame(raf);
 }
 
-/* ==========================================================================
-   BOOT
-   ========================================================================== */
 function boot() {
     initNavbar();
     initScrollReveal();
