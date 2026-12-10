@@ -2,12 +2,6 @@
 
 @php
     $routeName = request()->route()?->getName() ?? '';
-    $isInfo = str_starts_with($routeName, 'informasi.');
-
-    /* Halaman detail ikut menandai menu Berita/Prestasi tetap aktif. */
-    $isBerita = in_array($routeName, ['informasi.index', 'informasi.show'], true);
-    $isPrestasi = in_array($routeName, ['informasi.prestasi', 'informasi.prestasi.show'], true);
-    $isLulusan = str_starts_with($routeName, 'informasi.lulusan-terbaik');
 
     /* Transparan hanya bila halaman memiliki hero gelap di belakang navbar. */
     $solid = ! $alwaysTransparent && (! $transparent || ! $hasHero);
@@ -33,24 +27,7 @@
             <nav class="ml-auto hidden items-center lg:flex" aria-label="Navigasi utama">
                 <ul class="flex items-center gap-0.5">
                     <x-nav-link label="Beranda" href="{{ route('beranda') }}" :active="$routeName === 'beranda'" />
-                    <x-nav-link label="Join Us" href="{{ route('join-us') }}" :active="$routeName === 'join-us'" />
-                    <x-nav-link label="School Map" href="{{ route('school-map') }}" :active="$routeName === 'school-map'" />
-                    <x-nav-link label="BLUD" href="{{ route('blud') }}" :active="$routeName === 'blud'" />
-
-                    <x-dropdown label="Informasi" :active="$isInfo">
-                        <x-dropdown-item label="Berita" href="{{ route('informasi.index') }}" icon="document-text"
-                                        :active="$isBerita" />
-                        <x-dropdown-item label="Prestasi" href="{{ route('informasi.prestasi') }}" icon="trophy"
-                                        :active="$isPrestasi" />
-                        <x-dropdown-item label="Lulusan Terbaik" href="{{ route('informasi.lulusan-terbaik') }}" icon="award"
-                                        :active="$isLulusan" />
-                        <x-dropdown-item label="Download" href="{{ route('informasi.download') }}" icon="download"
-                                        :active="$routeName === 'informasi.download'" />
-                        <x-dropdown-item label="Berkas SPMB" href="{{ route('informasi.spmb') }}" icon="upload"
-                                        :active="$routeName === 'informasi.spmb'" />
-                        <x-dropdown-item label="PKL" href="{{ route('informasi.pkl') }}" icon="briefcase"
-                                        :active="$routeName === 'informasi.pkl'" />
-                    </x-dropdown>
+                    <x-nav-link label="Tur 360°" href="{{ route('school-map') }}" :active="$routeName === 'school-map'" />
                 </ul>
             </nav>
 
@@ -92,25 +69,7 @@
     <nav class="scrollbar-thin flex-1 overflow-y-auto overscroll-contain px-3 py-3" data-lenis-prevent aria-label="Navigasi mobile">
         <ul class="space-y-0.5">
             <x-nav-link label="Beranda" href="{{ route('beranda') }}" :active="$routeName === 'beranda'" class="w-full justify-start" />
-            <x-nav-link label="Join Us" href="{{ route('join-us') }}" :active="$routeName === 'join-us'" class="w-full justify-start" />
-            <x-nav-link label="School Map" href="{{ route('school-map') }}" :active="$routeName === 'school-map'" class="w-full justify-start" />
-            <x-nav-link label="BLUD" href="{{ route('blud') }}" :active="$routeName === 'blud'" class="w-full justify-start" />
-
-            <li class="pt-1">
-                <button type="button" data-accordion-trigger aria-expanded="false"
-                        class="flex w-full items-center justify-between rounded-md px-3 py-2 text-left text-sm font-medium text-ink-muted transition hover:text-brand-800">
-                    <span>Informasi</span>
-                    <x-icon data-accordion-icon name="chevron-down" class="h-3.5 w-3.5 transition-transform duration-200" />
-                </button>
-                <ul class="mt-0.5 hidden space-y-0.5 pl-2">
-                    <x-dropdown-item label="Berita" href="{{ route('informasi.index') }}" icon="document-text" />
-                    <x-dropdown-item label="Prestasi" href="{{ route('informasi.prestasi') }}" icon="trophy" />
-                    <x-dropdown-item label="Lulusan Terbaik" href="{{ route('informasi.lulusan-terbaik') }}" icon="award" />
-                    <x-dropdown-item label="Download" href="{{ route('informasi.download') }}" icon="download" />
-                    <x-dropdown-item label="Berkas SPMB" href="{{ route('informasi.spmb') }}" icon="upload" />
-                    <x-dropdown-item label="PKL" href="{{ route('informasi.pkl') }}" icon="briefcase" />
-                </ul>
-            </li>
+            <x-nav-link label="Tur 360°" href="{{ route('school-map') }}" :active="$routeName === 'school-map'" class="w-full justify-start" />
         </ul>
     </nav>
 </div>

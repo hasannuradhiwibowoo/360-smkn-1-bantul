@@ -3,11 +3,6 @@
 namespace App\Http\Controllers\Public;
 
 use App\Http\Controllers\Controller;
-use App\Models\BusinessUnit;
-use App\Models\StudyProgram;
-use App\Models\Subject;
-use App\Models\Teacher;
-use App\Support\SchoolContent;
 use Illuminate\Contracts\View\View;
 
 class HomeController extends Controller
@@ -24,128 +19,8 @@ class HomeController extends Controller
         ]);
     }
 
-    public function joinUs(): View
-    {
-        $content = SchoolContent::joinUs();
-
-        // Kartu guru normada diambil dari tabel teachers supaya bisa diubah
-        // lewat admin.teachers. Urutannya sort_order lalu nama, sama dengan
-        // urutan kartu pada desain aslinya.
-        $teachers = Teacher::query()
-            ->normada()
-            ->active()
-            ->ordered()
-            ->with('subject:id,name')
-            ->get();
-
-        if ($teachers->isEmpty()) {
-            $teachers = collect([
-                [
-                    'name' => 'Murdiasih',
-                    'subject' => 'Bahasa Indonesia',
-                    'photo' => 'guru-normada/Murdiasih_B.Indo.JPG',
-                    'position' => 'Guru Bahasa Indonesia',
-                    'description' => 'Mengampu mata pelajaran Bahasa Indonesia di SMK Negeri 1 Bantul.',
-                ],
-                [
-                    'name' => 'Tatik Wardayati, S.Pd.',
-                    'subject' => 'Pendidikan Jasmani, Olahraga, dan Kesehatan (PJOK)',
-                    'photo' => 'guru-normada/Tatik-Wardayati_PJOK.JPG',
-                    'position' => 'Guru PJOK',
-                    'description' => 'Mengampu mata pelajaran Pendidikan Jasmani, Olahraga, dan Kesehatan di SMK Negeri 1 Bantul.',
-                ],
-                [
-                    'name' => 'Wahyuni',
-                    'subject' => 'Pendidikan Pancasila dan Kewarganegaraan (PPKn)',
-                    'photo' => 'guru-normada/Wahyuni_Sejarah.JPG',
-                    'position' => 'Guru Sejarah',
-                    'description' => 'Mengampu mata pelajaran Sejarah di SMK Negeri 1 Bantul.',
-                ],
-                [
-                    'name' => 'Widodo',
-                    'subject' => 'Pendidikan Pancasila dan Kewarganegaraan (PPKn)',
-                    'photo' => 'guru-normada/Widodo_Pkn.JPG',
-                    'position' => 'Guru PPKn',
-                    'description' => 'Mengampu mata pelajaran Pendidikan Pancasila dan Kewarganegaraan di SMK Negeri 1 Bantul.',
-                ],
-                [
-                    'name' => 'Yanu Iswantara',
-                    'subject' => 'Pendidikan Jasmani, Olahraga, dan Kesehatan (PJOK)',
-                    'photo' => 'guru-normada/Yanu-Iswantara_PJOK.JPG',
-                    'position' => 'Guru PJOK',
-                    'description' => 'Mengampu mata pelajaran Pendidikan Jasmani, Olahraga, dan Kesehatan di SMK Negeri 1 Bantul.',
-                ],
-            ])->map(function (array $teacher): Teacher {
-                $model = Teacher::make($teacher);
-                $model->setRelation('subject', Subject::make([
-                    'name' => $teacher['subject'],
-                ]));
-
-                return $model;
-            });
-        }
-
-        $subjectChips = SchoolContent::joinUsSubjects($teachers);
-        if ($subjectChips === []) {
-            $subjectChips = $teachers
-                ->map(fn (Teacher $teacher): array => [
-                    'name' => $teacher->subject->name,
-                    'label' => $teacher->subject->name,
-                ])
-                ->unique('name')
-                ->values()
-                ->all();
-        }
-
-        return view('pages.join-us', [
-            'joinUs' => config('school.join_us'),
-            'content' => $content,
-            'stats' => SchoolContent::joinUsStats($content),
-            'alur' => SchoolContent::joinUsAlur(),
-            'benefits' => SchoolContent::joinUsBenefits(),
-            'faq' => SchoolContent::joinUsFaq(),
-            // Kartu organisasi kini dibaca dari tabel organizations supaya
-            // bisa diubah lewat admin.organizations. Sebelumnya dibaca dari
-            // config, dan itu yang membuat menu admin Organisasi tidak
-            // berpengaruh apa pun ke halaman ini.
-            'organisasi' => SchoolContent::joinUsOrganizations(),
-            // Kartu jurusan beserta guru pengajarnya. Relasi teachers dibatasi
-            // ke guru aktif dan diurutkan, supaya urutan kartu di dalam dek
-            // tidak bergantung pada urutan id di database.
-            'programs' => StudyProgram::query()
-                ->active()
-                ->ordered()
-                ->with(['teachers' => fn ($query) => $query->active()->ordered()])
-                ->get(),
-            'teachers' => $teachers,
-            // Chip filter mata pelajaran, dibaca dari tabel subjects. Dihitung
-            // dari koleksi guru di atas supaya chip dan kartu tidak mungkin
-            // berbeda sumber.
-            'subjectChips' => $subjectChips,
-        ]);
-    }
-
     public function schoolMap(): View
     {
         return view('pages.school-map');
-    }
-
-    public function blud(): View
-    {
-        // Kartu unit BLUD dibaca dari tabel business_units supaya bisa diubah
-        // lewat admin.business-units. Sebelumnya dikunci di sini sebagai
-        // array PHP, sehingga satu-satunya cara mengubahnya adalah menyentuh
-        // kode dan deploy ulang.
-        return view('pages.blud', [
-            'businessUnits' => BusinessUnit::query()->ordered()->get(),
-        ]);
-    }
-
-    public function kontak(): View
-    {
-        return view('pages.kontak', [
-            'contact' => SchoolContent::contact(),
-            'socials' => SchoolContent::socials(),
-        ]);
     }
 }

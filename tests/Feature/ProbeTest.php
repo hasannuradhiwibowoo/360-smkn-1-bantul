@@ -14,13 +14,7 @@ class ProbeTest extends TestCase
     {
         return [
             ['beranda', '/'],
-            ['join-us', '/join-us'],
             ['school-map', '/school-map'],
-            ['informasi.index', '/informasi'],
-            ['informasi.prestasi', '/informasi/prestasi'],
-            ['informasi.download', '/informasi/download'],
-            ['informasi.spmb', '/informasi/spmb'],
-            ['kontak', '/kontak'],
             ['sitemap', '/sitemap.xml'],
             ['robots', '/robots.txt'],
         ];

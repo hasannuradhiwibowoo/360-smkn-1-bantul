@@ -17,11 +17,11 @@ class SitemapTest extends TestCase
             ->assertHeader('Content-Type', 'application/xml; charset=UTF-8')
             ->assertHeader('Cache-Control', 'max-age=3600, public')
             ->assertSee(route('beranda'), false)
-            ->assertSee(route('informasi.pkl'), false)
-            ->assertSee(route('informasi.prestasi'), false)
-            ->assertDontSee('/profil/', false)
-            ->assertDontSee('/program-keahlian', false)
-            ->assertDontSee('/lainnya/', false);
+            ->assertSee(route('school-map'), false)
+            ->assertDontSee('/informasi', false)
+            ->assertDontSee('/join-us', false)
+            ->assertDontSee('/blud', false)
+            ->assertDontSee('/kontak', false);
     }
 
     public function test_robots_mengarahkan_crawler_ke_sitemap(): void

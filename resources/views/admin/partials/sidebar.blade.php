@@ -1,44 +1,6 @@
 @php
     $navigation = [
         ['label' => 'Dashboard', 'icon' => 'grid', 'route' => 'admin.dashboard', 'active' => 'admin.dashboard'],
-        [
-            'label' => 'Informasi',
-            'icon' => 'document-text',
-            'items' => [
-                ['label' => 'Berita', 'icon' => 'document-text', 'route' => 'admin.news.index'],
-                ['label' => 'Prestasi', 'icon' => 'trophy', 'route' => 'admin.achievements.index'],
-                ['label' => 'Download', 'icon' => 'download', 'route' => 'admin.downloads.index'],
-                ['label' => 'BLUD', 'icon' => 'briefcase', 'route' => 'admin.business-units.index'],
-                ['label' => 'PKL', 'icon' => 'briefcase', 'route' => 'admin.pkl-partners.index'],
-                [
-                    'label' => 'Lulusan Terbaik',
-                    'icon' => 'award',
-                    'route' => 'admin.distinguished-alumni.index',
-                    // Pencapaian hidup di dalam satu alumni, jadi keduanya harus
-                    // menyorot menu yang sama.
-                    'active' => ['admin.distinguished-alumni.index', 'admin.distinguished-alumni.achievements.*'],
-                ],
-            ],
-        ],
-        [
-            'label' => 'Profil Sekolah',
-            'icon' => 'building',
-            'items' => [
-                ['label' => 'Sarana Prasarana', 'icon' => 'cube', 'route' => 'admin.facilities.index'],
-                ['label' => 'Teaching Factory', 'icon' => 'sparkles', 'route' => 'admin.teaching-factories.index'],
-            ],
-        ],
-        [
-            'label' => 'Halaman Join Us',
-            'icon' => 'user',
-            'items' => [
-                ['label' => 'Konten Halaman', 'icon' => 'pencil', 'route' => 'admin.join-us.edit', 'params' => ['konten']],
-                ['label' => 'Jurusan', 'icon' => 'academic-cap', 'route' => 'admin.study-programs.index'],
-                ['label' => 'Mata Pelajaran', 'icon' => 'book', 'route' => 'admin.subjects.index'],
-                ['label' => 'Organisasi', 'icon' => 'building', 'route' => 'admin.organizations.index'],
-                ['label' => 'Guru', 'icon' => 'users', 'route' => 'admin.teachers.index'],
-            ],
-        ],
     ];
 @endphp
 

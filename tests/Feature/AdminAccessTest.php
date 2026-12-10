@@ -11,11 +11,6 @@ class AdminAccessTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_guest_is_redirected_to_login(): void
-    {
-        $this->get(route('admin.news.index'))->assertRedirect(route('admin.login'));
-    }
-
     public function test_admin_dashboard_requires_login_first(): void
     {
         $this->get(route('admin.dashboard'))
@@ -55,7 +50,7 @@ class AdminAccessTest extends TestCase
         $staff = User::factory()->create(['role' => User::ROLE_STAFF, 'is_active' => true]);
 
         $this->actingAs($staff)
-            ->get(route('admin.news.index'))
+            ->get(route('admin.dashboard'))
             ->assertRedirect(route('admin.login'));
 
         $this->assertGuest();
@@ -66,56 +61,43 @@ class AdminAccessTest extends TestCase
         $editor = User::factory()->create(['role' => User::ROLE_EDITOR, 'is_active' => false]);
 
         $this->actingAs($editor)
-            ->get(route('admin.news.index'))
+            ->get(route('admin.dashboard'))
             ->assertRedirect(route('admin.login'));
     }
 
-    public function test_editor_can_manage_content(): void
+    public function test_editor_can_access_dashboard(): void
     {
         $editor = User::factory()->create(['role' => User::ROLE_EDITOR, 'is_active' => true]);
 
-        $this->actingAs($editor)->get(route('admin.news.index'))->assertOk();
-        $this->actingAs($editor)->get(route('admin.news.create'))->assertOk();
-        $this->actingAs($editor)->get(route('admin.achievements.index'))->assertOk();
-        $this->actingAs($editor)->get(route('admin.downloads.index'))->assertOk();
+        $this->actingAs($editor)->get(route('admin.dashboard'))->assertOk();
     }
 
     /**
-     * Rute admin untuk konten yang memang masih statis.
-     *
-     * 'admin.study-programs.index' dulu ada di daftar ini. Dikeluarkan karena
-     * isi kartu jurusan di halaman Join Us sekarang dikelola lewat admin —
-     * lihat test_join_us_admin_routes_are_available().
+     * Situs publik hanya menyajikan beranda dan school-map, jadi tidak ada lagi
+     * rute admin untuk mengelola konten.
      */
-    public function test_static_content_admin_routes_are_removed(): void
+    public function test_content_admin_routes_are_removed(): void
     {
-        foreach (['admin.settings.index', 'admin.users.index', 'admin.partners.index'] as $route) {
+        $removed = [
+            'admin.settings.index',
+            'admin.users.index',
+            'admin.news.index',
+            'admin.achievements.index',
+            'admin.downloads.index',
+            'admin.business-units.index',
+            'admin.pkl-partners.index',
+            'admin.distinguished-alumni.index',
+            'admin.facilities.index',
+            'admin.teaching-factories.index',
+            'admin.join-us.index',
+            'admin.study-programs.index',
+            'admin.subjects.index',
+            'admin.organizations.index',
+            'admin.teachers.index',
+        ];
+
+        foreach ($removed as $route) {
             $this->assertFalse(Route::has($route), "Route {$route} seharusnya tidak ada.");
         }
-    }
-
-    /**
-     * Route admin halaman Join Us (konten, jurusan, mata pelajaran,
-     * organisasi, guru) memang disediakan karena informasi pada halaman publik
-     * Join Us harus bisa diubah dari CMS.
-     */
-    public function test_join_us_admin_routes_are_available(): void
-    {
-        $editor = User::factory()->create(['role' => User::ROLE_EDITOR, 'is_active' => true]);
-
-        $this->actingAs($editor)->get(route('admin.join-us.index'))->assertRedirect(route('admin.join-us.edit', 'konten'));
-        $this->actingAs($editor)->get(route('admin.join-us.edit', 'konten'))->assertOk();
-        $this->actingAs($editor)->get(route('admin.study-programs.index'))->assertOk();
-        $this->actingAs($editor)->get(route('admin.subjects.index'))->assertOk();
-        $this->actingAs($editor)->get(route('admin.organizations.index'))->assertOk();
-        $this->actingAs($editor)->get(route('admin.teachers.index'))->assertOk();
-    }
-
-    public function test_guest_cannot_open_join_us_admin_pages(): void
-    {
-        $this->get(route('admin.join-us.edit', 'konten'))->assertRedirect(route('admin.login'));
-        $this->get(route('admin.organizations.index'))->assertRedirect(route('admin.login'));
-        $this->get(route('admin.subjects.index'))->assertRedirect(route('admin.login'));
-        $this->get(route('admin.teachers.index'))->assertRedirect(route('admin.login'));
     }
 }

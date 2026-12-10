@@ -3,8 +3,6 @@
 namespace App\Http\Controllers\Public;
 
 use App\Http\Controllers\Controller;
-use App\Models\DistinguishedAlumni;
-use App\Models\News;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Cache;
 
@@ -13,10 +11,9 @@ class SitemapController extends Controller
     /**
      * Cache hasil sitemap selama satu jam.
      *
-     * Sitemap menyusun hingga 500 berita dan seluruh arsip lulusan terbaik pada
-     * tiap permintaan; isinya boleh sedikit tertinggal karena hanya dibaca
-     * crawler. Kunci tunggal tanpa parameter, jadi tidak ada risiko kebocoran
-     * antar pengguna.
+     * Situs publik hanya punya dua halaman, jadi isinya praktis statis.
+     * Kunci tunggal tanpa parameter, jadi tidak ada risiko kebocoran antar
+     * pengguna.
      */
     private const CACHE_KEY = 'seo.sitemap';
 
@@ -25,24 +22,14 @@ class SitemapController extends Controller
         $xml = Cache::remember(self::CACHE_KEY, now()->addHour(), function (): string {
             $static = [
                 route('beranda'),
-                route('join-us'),
                 route('school-map'),
-                route('blud'),
-                route('informasi.index'),
-                route('informasi.prestasi'),
-                route('informasi.lulusan-terbaik'),
-                route('informasi.download'),
-                route('informasi.spmb'),
-                route('informasi.pkl'),
-                route('kontak'),
             ];
 
             return view('seo.sitemap', [
                 'staticUrls' => $static,
                 'programs' => [],
-                'news' => News::query()->terbaru()->take(500)->get()->map(fn ($n) => route('informasi.show', $n))->all(),
-                'alumni' => DistinguishedAlumni::query()->published()->ordered()->get()
-                    ->map(fn ($a) => route('informasi.lulusan-terbaik.show', $a))->all(),
+                'news' => [],
+                'alumni' => [],
                 'organizations' => [],
                 'partners' => [],
             ])->render();

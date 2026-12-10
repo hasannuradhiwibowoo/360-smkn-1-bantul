@@ -21,9 +21,9 @@
                     <x-icon name="arrow-left" class="h-4 w-4" />
                     <span>Kembali ke Beranda</span>
                 </a>
-                <a href="{{ route('kontak') }}" class="btn btn-outline btn-md">
-                    <x-icon name="phone" class="h-4 w-4" />
-                    <span>Hubungi Kami</span>
+                <a href="{{ route('school-map') }}" class="btn btn-outline btn-md">
+                    <x-icon name="map-pin" class="h-4 w-4" />
+                    <span>Jelajahi Tur 360°</span>
                 </a>
             </div>
         </div>

@@ -32,11 +32,7 @@
 
     $quickLinks = [
         ['label' => 'Beranda', 'href' => route('beranda')],
-        ['label' => 'Join Us', 'href' => route('join-us')],
         ['label' => 'Tur 360°', 'href' => route('school-map')],
-        ['label' => 'Berita', 'href' => route('informasi.index')],
-        ['label' => 'Prestasi', 'href' => route('informasi.prestasi')],
-        ['label' => 'Kontak', 'href' => route('kontak')],
     ];
 @endphp
 

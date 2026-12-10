@@ -2,7 +2,6 @@
 
 namespace Tests\Feature;
 
-use App\Models\News;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Cache;
 use Tests\TestCase;
@@ -74,30 +73,10 @@ class CachePublicPageTest extends TestCase
 
     public function test_response_non_200_tidak_di_cache(): void
     {
-        $this->get('/informasi/berita-tidak-ada')->assertNotFound();
+        $this->get('/halaman-tidak-ada')->assertNotFound();
 
         // Tidak ada entry untuk URL itu: request ulang tetap 404 dari PHP,
         // bukan dari cache (X-Cache tidak pernah dipasang).
-        $this->get('/informasi/berita-tidak-ada')->assertNotFound()->assertHeaderMissing('X-Cache');
-    }
-
-    public function test_menyimpan_berita_mengosongkan_cache_halaman_publik(): void
-    {
-        $this->get(route('informasi.index'))->assertHeader('X-Cache', 'MISS');
-        $this->get(route('informasi.index'))->assertHeader('X-Cache', 'HIT');
-
-        News::create([
-            'title' => 'Berita Baru',
-            'description' => 'Deskripsi berita baru.',
-            'location' => 'Bantul',
-            'event_date' => '2026-10-10',
-            'involved' => 'Tim Jurnalistik',
-            'content' => '<p>Isi berita baru.</p>',
-        ]);
-
-        $after = $this->get(route('informasi.index'));
-        $after->assertOk();
-        $after->assertHeader('X-Cache', 'MISS');
-        $after->assertSee('Berita Baru');
+        $this->get('/halaman-tidak-ada')->assertNotFound()->assertHeaderMissing('X-Cache');
     }
 }
