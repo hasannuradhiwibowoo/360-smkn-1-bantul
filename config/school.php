@@ -19,10 +19,10 @@ return [
     ],
 
     'socials' => [
-        ['name' => 'YouTube', 'handle' => '@officialsmkn1bantul', 'url' => 'https://www.youtube.com/@officialsmkn1bantul', 'icon' => 'youtube', 'logo' => 'media/youtube.png', 'zoom' => 1.0],
-        ['name' => 'Instagram', 'handle' => '@smkn1bantul', 'url' => 'https://www.instagram.com/smkn1bantul', 'icon' => 'instagram', 'logo' => 'media/instagram.jpeg', 'zoom' => 1.08],
-        ['name' => 'Twitter / X', 'handle' => '@skansaba_id', 'url' => 'https://twitter.com/skansaba_id', 'icon' => 'twitter', 'logo' => 'media/twiter.png', 'zoom' => 1.08],
-        ['name' => 'TikTok', 'handle' => '@skansaba.id', 'url' => 'https://www.tiktok.com/@skansaba.id', 'icon' => 'tiktok', 'logo' => 'media/tiktok.png', 'zoom' => 1.08],
+        ['name' => 'YouTube', 'handle' => '@officialsmkn1bantul', 'url' => 'https://www.youtube.com/@officialsmkn1bantul', 'icon' => 'youtube'],
+        ['name' => 'Instagram', 'handle' => '@smkn1bantul', 'url' => 'https://www.instagram.com/smkn1bantul', 'icon' => 'instagram'],
+        ['name' => 'Twitter / X', 'handle' => '@skansaba_id', 'url' => 'https://twitter.com/skansaba_id', 'icon' => 'twitter'],
+        ['name' => 'TikTok', 'handle' => '@skansaba.id', 'url' => 'https://www.tiktok.com/@skansaba.id', 'icon' => 'tiktok'],
     ],
 
     'hero' => [

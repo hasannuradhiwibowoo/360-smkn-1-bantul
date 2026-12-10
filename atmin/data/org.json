@@ -1,8 +1,0 @@
-[
-  { "id": "org-1", "parentId": null, "name": "[Struktur organisasi akan diisi]", "position": "Kepala Sekolah", "unit": "Pimpinan", "photo": "", "description": "[Data kepala sekolah akan diisi melalui admin]" },
-  { "id": "org-2", "parentId": "org-1", "name": "[Data akan diisi melalui admin]", "position": "Wakil Kepala Sekolah", "unit": "Pimpinan", "photo": "", "description": "[Data wakil kepala sekolah akan diisi melalui admin]" },
-  { "id": "org-3", "parentId": "org-2", "name": "[Data akan diisi melalui admin]", "position": "Ketua Program / Kepala Program", "unit": "Program Keahlian", "photo": "", "description": "[Data ketua program akan diisi melalui admin]" },
-  { "id": "org-4", "parentId": "org-2", "name": "[Data akan diisi melalui admin]", "position": "Guru", "unit": "Pendidik", "photo": "", "description": "[Data guru akan diisi melalui admin]" },
-  { "id": "org-5", "parentId": "org-1", "name": "[Data akan diisi melalui admin]", "position": "Tata Usaha", "unit": "Tenaga Kependidikan", "photo": "", "description": "[Data tata usaha akan diisi melalui admin]" },
-  { "id": "org-6", "parentId": "org-5", "name": "[Data akan diisi melalui admin]", "position": "Tenaga Kependidikan", "unit": "Tenaga Kependidikan", "photo": "", "description": "[Data tenaga kependidikan akan diisi melalui admin]" }
-]

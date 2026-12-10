@@ -162,39 +162,6 @@
         .schoolmap-sheet-route:focus-visible { outline: 2px solid #0284c7; outline-offset: 2px; }
         .schoolmap-sheet-route[aria-pressed="true"] { background: #0284c7; }
 
-        .schoolmap-sheet-actions {
-            display: flex;
-            gap: 0.5rem;
-            margin-top: 0.7rem;
-        }
-
-        .schoolmap-sheet-button {
-            display: inline-flex;
-            flex: 1;
-            min-width: 0;
-            min-height: 2.5rem;
-            align-items: center;
-            justify-content: center;
-            gap: 0.3rem;
-            padding: 0 0.55rem;
-            border: 0;
-            border-radius: 9999px;
-            background: #e8f3f1;
-            color: #00796b;
-            font-size: 0.76rem;
-            font-weight: 700;
-            letter-spacing: 0.01em;
-            white-space: nowrap;
-            cursor: pointer;
-            transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
-        }
-
-        .schoolmap-sheet-button:hover { background: #d9ece8; }
-        .schoolmap-sheet-button:active { transform: scale(0.97); }
-        .schoolmap-sheet-button:focus-visible { outline: 2px solid #00796b; outline-offset: 2px; }
-        .schoolmap-sheet-button[aria-pressed="true"],
-        .schoolmap-sheet-button[aria-expanded="true"] { background: #00796b; color: #fff; }
-
         /* Panel Cari Rute kini muncul di atas bottom sheet. */
         #schoolmap-route-panel {
             position: fixed;
