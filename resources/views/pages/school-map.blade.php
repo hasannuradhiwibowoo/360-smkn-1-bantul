@@ -90,22 +90,24 @@
 
         .schoolmap-sheet-iconbutton {
             display: inline-flex;
-            width: 2.35rem;
-            height: 2.35rem;
+            width: 2.1rem;
+            height: 2.1rem;
             flex: none;
             align-items: center;
             justify-content: center;
-            border: 0;
+            border: 1px solid rgba(255, 255, 255, 0.28);
             border-radius: 9999px;
-            background: #eef2f6;
-            color: #1f2937;
+            background: rgba(15, 23, 42, 0.55);
+            color: #fff;
             cursor: pointer;
+            -webkit-backdrop-filter: blur(8px);
+            backdrop-filter: blur(8px);
             transition: background 0.15s ease, transform 0.15s ease;
         }
 
-        .schoolmap-sheet-iconbutton:hover { background: #e2e8f0; }
+        .schoolmap-sheet-iconbutton:hover { background: rgba(15, 23, 42, 0.72); }
         .schoolmap-sheet-iconbutton:active { transform: scale(0.94); }
-        .schoolmap-sheet-iconbutton:focus-visible { outline: 2px solid #0284c7; outline-offset: 2px; }
+        .schoolmap-sheet-iconbutton:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 
         /* Notifikasi kecil di atas kotak saat link lokasi disalin. */
         #schoolmap-share-toast {
@@ -126,6 +128,31 @@
         }
 
         #schoolmap-share-toast.is-visible { opacity: 1; transform: translateY(0); }
+
+        /* Tombol "Rute" — pil gelap tembus pandang, menyatu dengan keterangan. */
+        .schoolmap-sheet-route {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.4rem 0.8rem;
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            border-radius: 9999px;
+            background: rgba(15, 23, 42, 0.55);
+            color: #fff;
+            font-size: 0.8rem;
+            font-weight: 700;
+            line-height: 1;
+            white-space: nowrap;
+            cursor: pointer;
+            -webkit-backdrop-filter: blur(8px);
+            backdrop-filter: blur(8px);
+            transition: background 0.15s ease, transform 0.15s ease;
+        }
+
+        .schoolmap-sheet-route:hover { background: rgba(15, 23, 42, 0.72); }
+        .schoolmap-sheet-route:active { transform: scale(0.96); }
+        .schoolmap-sheet-route:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+        .schoolmap-sheet-route[aria-pressed="true"] { background: #0284c7; border-color: #0284c7; }
 
         .schoolmap-sheet-actions {
             display: flex;
@@ -912,6 +939,13 @@
     {{-- Keterangan ruangan: teks + tombol share. --}}
     <div id="schoolmap-bottomsheet" aria-label="Informasi lokasi tur 360">
         <h2 id="schoolmap-sheet-title">Gerbang Utama</h2>
+        <button type="button" id="schoolmap-search-button" class="schoolmap-sheet-route" aria-label="Cari rute lokasi"
+                aria-controls="schoolmap-route-panel" aria-expanded="false" aria-pressed="false" title="Cari rute">
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+            </svg>
+            <span>Rute</span>
+        </button>
         <button type="button" id="schoolmap-share-button" class="schoolmap-sheet-iconbutton" aria-label="Bagikan lokasi ini">
             <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="18" cy="5" r="2.6" /><circle cx="6" cy="12" r="2.6" /><circle cx="18" cy="19" r="2.6" />
