@@ -2,9 +2,14 @@
 
 @php
     $solid = ! $alwaysTransparent && ! $hasHero;
+
+    /* Halaman beranda: nama sekolah disembunyikan selama navbar masih di atas
+       video hero (belum di-scroll); muncul lagi begitu di-scroll. Halaman tur
+       imersif tidak ikut, namanya selalu tampil. */
+    $hideBrandUntilScroll = $hasHero && ! $alwaysTransparent;
 @endphp
 
-<header data-navbar class="site-navbar w-full {{ $solid ? 'is-solid' : '' }} {{ $alwaysTransparent ? 'is-always-transparent' : '' }}">
+<header data-navbar class="site-navbar w-full {{ $solid ? 'is-solid' : '' }} {{ $alwaysTransparent ? 'is-always-transparent' : '' }} {{ $hideBrandUntilScroll ? 'has-hero' : '' }}">
     <div class="container-page">
         <div class="flex h-16 items-center lg:h-18">
             <a href="{{ route('beranda') }}" class="group flex min-w-0 items-center gap-2.5 rounded-lg py-1"

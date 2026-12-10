@@ -460,6 +460,12 @@ html.lenis {
 
     /* --- Navbar transparan di atas hero gelap: teks terang --- */
     .site-navbar .nav-brand-name { color: var(--color-white); }
+    /* Di beranda, nama sekolah tampil hanya setelah navbar di-scroll. */
+    .site-navbar .nav-brand-name { transition: opacity 0.25s ease, visibility 0.25s ease; }
+    .site-navbar.has-hero:not(.is-scrolled) .nav-brand-name {
+        opacity: 0;
+        visibility: hidden;
+    }
     .site-navbar .nav-link { color: color-mix(in oklab, var(--color-white) 88%, transparent); }
     .site-navbar .nav-link:hover {
         color: var(--color-white);
