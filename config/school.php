@@ -4,7 +4,7 @@ return [
 
     'identity' => [
         'name' => 'SMK Negeri 1 Bantul',
-        'logo' => 'gambar/logo.png',
+        'logo' => 'images/logo.png',
     ],
 
     'contact' => [
@@ -24,7 +24,7 @@ return [
     ],
 
     'hero' => [
-        'video' => 'video/videopublic.mp4',
+        'video' => 'video/hero.mp4',
         'fallback' => 'images/hero-fallback.svg',
     ],
 

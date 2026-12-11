@@ -1,9 +1,9 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "laravel/laravel",
+    "name": "smkn1bantul/schoolmap-360",
     "type": "project",
-    "description": "The skeleton application for the Laravel framework.",
-    "keywords": ["laravel", "framework"],
+    "description": "Tur virtual 360° SMK Negeri 1 Bantul.",
+    "keywords": ["laravel", "pannellum", "tour", "360"],
     "license": "MIT",
     "require": {
         "php": "^8.3",

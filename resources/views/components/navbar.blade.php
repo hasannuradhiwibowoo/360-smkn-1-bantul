@@ -15,7 +15,7 @@
             <a href="{{ route('beranda') }}" class="group flex min-w-0 items-center gap-2.5 rounded-lg py-1"
                aria-label="{{ $school['identity']['name'] ?? 'SMK Negeri 1 Bantul' }} — Beranda">
                 <span class="flex h-9 w-9 shrink-0 items-center justify-center transition-transform duration-300 ease-spring group-hover:scale-105 lg:h-10 lg:w-10">
-                    <img src="{{ asset($school['identity']['logo'] ?? 'gambar/logo.png') }}"
+                    <img src="{{ asset($school['identity']['logo'] ?? 'images/logo.png') }}"
                          alt="Logo {{ $school['identity']['name'] ?? 'SMK Negeri 1 Bantul' }}"
                          width="40" height="40" class="h-full w-full object-contain">
                 </span>
