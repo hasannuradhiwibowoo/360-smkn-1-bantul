@@ -1,6 +1,65 @@
-# SMK Negeri 1 Bantul — Website Resmi (Laravel)
+# Tur Virtual 360° — SMK Negeri 1 Bantul
 
-Website profil resmi SMK Negeri 1 Bantul. Dibangun dengan **Laravel 13 + Blade + Tailwind CSS v4 + Vite + MySQL**, dengan JavaScript modern (Alpine.js) untuk interaksi.
+Website tur virtual 360° SMK Negeri 1 Bantul. Pengunjung dapat menjelajahi 60 ruangan di 2 lantai sekolah langsung dari browser tanpa aplikasi — dari gerbang utama, lobby, kelas, laboratorium, perpustakaan, ruang jahit, TEFA, hingga taman. Situs dibangun dengan Laravel 13 + Blade + Tailwind CSS v4 + Vite, pengalaman panorama memakai Pannellum, dan seluruh konten bersifat statis (tanpa database, tanpa panel admin).
+
+Live: https://360.skansaba.dev
+
+## Daftar Isi
+
+- [Fitur](#fitur)
+- [Tangkapan Layar](#tangkapan-layar)
+- [Tech Stack](#tech-stack)
+- [Cara Menjalankan](#cara-menjalankan)
+- [Struktur Proyek](#struktur-proyek)
+- [Konten & Konfigurasi](#konten--konfigurasi)
+- [Rute & Tautan Langsung](#rute--tautan-langsung)
+- [Pengujian & CI](#pengujian--ci)
+
+## Fitur
+
+- **Beranda** — video hero, pengantar singkat, galeri pratinjau ruangan asli sekolah, cara menjelajah, dan tanya jawab.
+- **Tur 360°** — panorama interaktif 60 ruangan di 2 lantai dengan hotspot navigasi antar-ruangan.
+- **Minimap** — denah sekolah yang otomatis berpindah lantai, selalu memusatkan ulang posisi pengunjung setiap pindah ruangan, bisa digeser dan di-zoom.
+- **Cari Rute** — pilih titik awal dan tujuan, lalu tampilkan jalur hijau di minimap beserta langkah navigasi per ruangan.
+- **Bagikan lokasi** — tombol berbagi menyalin tautan langsung ke ruangan yang sedang dilihat.
+- **Responsif** — layout menyesuaikan ponsel (minimap menempel kanan bawah, panel keterangan di bawah) dan desktop.
+- **Tanpa database** — session, cache, dan queue memakai berkas/sync; seluruh konten dari `config/school.php`.
+
+## Tangkapan Layar
+
+Letakkan berkas gambar di folder `screenshoot-readme/` dengan nama berikut agar tampil otomatis:
+
+| Berkas | Isi |
+|---|---|
+| `screenshoot-readme/beranda.png` | Halaman beranda (hero + pengantar) |
+| `screenshoot-readme/tur-360.png` | Halaman tur 360° dengan minimap |
+| `screenshoot-readme/rute.png` | Panel Cari Rute + garis rute di minimap |
+| `screenshoot-readme/mobile.png` | Tampilan ponsel |
+
+![Beranda](screenshoot-readme/beranda.png)
+
+![Tur 360°](screenshoot-readme/tur-360.png)
+
+![Cari Rute](screenshoot-readme/rute.png)
+
+![Tampilan Ponsel](screenshoot-readme/mobile.png)
+
+## Tech Stack
+
+**Backend**
+- PHP 8.5 (requirement `^8.3`), Laravel 13
+- `laravel/tinker`
+- Tanpa DB saat runtime: `SESSION_DRIVER=file`, `CACHE_STORE=file`, `QUEUE_CONNECTION=sync`
+
+**Frontend**
+- Vite 8 + `laravel-vite-plugin`
+- Tailwind CSS v4 (`@tailwindcss/vite`)
+- JavaScript vanilla (tanpa framework), `lenis` untuk smooth scroll
+- Pannellum (vendor lokal `public/vendor/pannellum`) untuk viewer 360°
+
+**Pengujian & tooling (dev)**
+- PHPUnit 12, Mockery, Faker, Collision
+- Pint (format), Pail (log), Laravel Boost
 
 ## Cara Menjalankan
 
@@ -9,85 +68,87 @@ composer install
 npm install
 cp .env.example .env
 php artisan key:generate
-php artisan migrate --seed
-php artisan storage:link
 npm run build
 php artisan serve
 ```
 
-Buka `http://localhost:8000`. Login admin: `http://localhost:8000/login/admin`.
+Buka `http://localhost:8000`. Tidak perlu `php artisan migrate` — aplikasi tidak memakai database.
 
 ```bash
 composer run dev    # serve + vite + queue + pail sekaligus
 php artisan test    # menjalankan test suite
 ```
 
-## Pembagian Data
-
-### Dinamis — dikelola melalui Admin
-
-Hanya tiga jenis konten:
-
-| Menu | Deskripsi |
-|---|---|
-| **Berita** | Tambah/edit/hapus, gambar, tanggal, kategori, publish |
-| **Prestasi** | Tambah/edit/hapus, nama siswa, kelas, program, lomba, juara, tingkat, gambar, tanggal |
-| **Download** | Upload/edit/hapus berkas (PDF, DOC, DOCX, XLS, XLSX, ZIP, dll). Berkas SPMB memakai kategori `Berkas SPMB` |
-
-### Statis — source code / folder aset
-
-Seluruh konten berikut **tidak** memiliki halaman admin. Perubahan dilakukan langsung melalui kode:
-
-- **Hero video** → `config/school.php` (`hero`) + `public/video/videopublic.mp4`
-- **Sambutan Kepala Sekolah & foto** → `config/school.php` (`greeting`) + `public/gambar/kepalasekolah.jpeg`
-- **Sejarah** → `config/school.php` (`history`)
-- **Visi & Misi** → `config/school.php` (`vision`, `pillars`)
-- **Struktur Organisasi** → `resources/views/pages/profil/struktur-organisasi.blade.php`
-- **Program Keahlian (8) + 7 materi** → `config/school.php` (`programs`)
-- **Kerja Sama (24 logo)** → `config/school.php` (`partners`) + `public/gambar/kerjasama/`
-- **Kontak, Peta, Media Sosial** → `config/school.php` (`contact`, `socials`)
-- **Join Us** → `config/school.php` (`join_us`)
-- **Ekstrakurikuler (17)** → `config/school.php` (`extracurriculars`)
-- **Organisasi Siswa (7)** → `config/school.php` (`organizations`)
-- **School Map** → halaman kosong siap dikembangkan (`resources/views/pages/school-map.blade.php`)
-
-## Struktur Utama
+## Struktur Proyek
 
 ```
 app/
-├── Http/Controllers/
-│   ├── Admin/        # Dashboard, Berita, Prestasi, Download
-│   └── Public/       # Beranda, Profil, Informasi, Program, Lainnya
-├── Models/           # News, Achievement, Download, StudyProgram, User
-└── Support/
-    ├── SchoolContent.php   # Akses konten statis config/school.php
-    └── Admin/ResourceField.php
+├── Http/Controllers/Public/
+│   ├── HomeController.php       # beranda + school-map
+│   └── SitemapController.php    # sitemap.xml + robots.txt
+├── Http/Middleware/
+│   ├── CachePublicPage.php      # cache halaman publik (sebelum session)
+│   └── SecurityHeaders.php      # header keamanan dasar
+└── Providers/AppServiceProvider.php
 
-config/school.php     # Sumber konten statis (sejarah, visi, program, partner, dll)
+config/school.php     # identitas, kontak, media sosial, hero
+
+resources/
+├── css/app.css
+├── js/
+│   ├── app.js        # navbar scroll, scroll-reveal, hero video, Lenis
+│   └── utils.js
+└── views/
+    ├── layouts/app.blade.php
+    ├── components/   # navbar, footer, button, icon
+    ├── pages/        # home, school-map
+    ├── seo/          # sitemap
+    └── errors/       # 403, 404, 419, 500
 
 public/
-├── video/            # Video hero sinematik
-└── gambar/
-    ├── kepalasekolah.jpeg
-    └── kerjasama/    # 24 logo mitra
+├── images/           # denah lantai 1 & 2, hero fallback, og image
+├── panoramas/
+│   ├── optimized/    # 60 panorama 360° resolusi penuh
+│   └── preview/      # 60 thumbnail
+├── video/            # video hero
+└── vendor/pannellum/ # library viewer
 
-resources/views/
-├── components/       # navbar, footer, hero-video, cards, dll
-├── pages/            # halaman publik
-└── admin/            # panel admin
-
-routes/
-├── web.php           # route publik
-└── admin.php         # route admin (Berita, Prestasi, Download)
+routes/web.php        # /, /school-map, /sitemap.xml, /robots.txt
+.github/workflows/validate.yml
 ```
 
-## Urutan Beranda
+## Konten & Konfigurasi
 
-Hero Video → Sambutan Kepala Sekolah → Berita Terbaru → Prestasi Terbaru → Kerja Sama (24 logo + media sosial) → Footer (Kontak + Peta Sekolah).
+Seluruh konten statis berada di `config/school.php`:
 
-## Catatan
+| Key | Dipakai untuk |
+|---|---|
+| `identity` | Nama sekolah + logo |
+| `contact` | Telepon, email, alamat, peta, WhatsApp |
+| `socials` | Ikon media sosial di footer |
+| `hero` | Video hero beranda + gambar fallback |
 
-- Navbar: Beranda, Join Us, School Map, Profil Sekolah, Informasi, Program Keahlian, Lainnya. Tidak ada SPMP/SPMB sebagai item navbar; SPMB diakses melalui **Informasi → Berkas SPMB**.
-- Navbar sticky saat scroll dengan transisi tinggi yang halus.
-- Program Keahlian berjumlah 8: Akuntansi, Layanan Perbankan Syariah, Manajemen Perkantoran, Bisnis Digital, Bisnis Ritel, Rekayasa Perangkat Lunak, Teknik Komputer dan Jaringan, Desain Komunikasi Visual.
-- Materi program keahlian bersifat statis di `config/school.php`, bukan CRUD admin.
+Data ruangan tur (judul, panorama, hotspot, koordinat lantai) berada langsung di `resources/views/pages/school-map.blade.php`.
+
+## Rute & Tautan Langsung
+
+| Rute | Halaman |
+|---|---|
+| `/` | Beranda |
+| `/school-map` | Tur 360° |
+| `/sitemap.xml` | Sitemap |
+| `/robots.txt` | Robots |
+
+Parameter tautan langsung:
+
+- `?lokasi=<sceneId>` — buka tur langsung di ruangan tertentu.
+- `?rute=1` — buka tur sekaligus membuka panel Cari Rute.
+
+## Pengujian & CI
+
+```bash
+php artisan test     # 12 test: halaman publik, cache, sitemap/robots
+vendor/bin/pint      # format kode
+```
+
+GitHub Actions (`.github/workflows/validate.yml`) menjalankan `npm ci` dan `npm run build` pada setiap push ke `main`, lalu memastikan `public/build/manifest.json` terbentuk.
