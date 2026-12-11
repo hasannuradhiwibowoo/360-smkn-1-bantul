@@ -3200,37 +3200,33 @@
                     return;
                 }
 
-                /* Arah masuk untuk jalur taman dihitung dari arah perpindahan
-                   pada denah. Area lain tetap memakai targetYaw lama yang sudah
-                   benar, termasuk rangkaian di lobby. */
-                const gardenRouteScenes = new Set([
-                    'taman-selatan', 'taman-barat', 'taman-timur', 'taman-utara',
-                    'lab17', 'perpus1', 'lorongtimurtaman', 'ruangwijayakusuma',
-                    'aulabawah', 'tanggaaula', 'lab6_7', 'lab7_8', 'lab9', 'loronguks',
-                    'perempatandepanuks',
-                ]);
+                /* Arah pandang saat masuk sebuah scene selalu dibuat searah
+                   perpindahan, yaitu membelakangi tanda jalan yang menunjuk balik
+                   ke scene asal. Cara ini tidak memakai northOffset, sehingga
+                   sudut pandang tidak bisa tiba-tiba berbalik 180 derajat. Bila
+                   scene tujuan tidak punya tanda balik, targetYaw bawaan dipakai. */
                 const targetYawForHotspot = function (sourceId, hotspot) {
-                    const targetId = hotspot.sceneId;
-                    const sourcePosition = minimapPositions[sourceId];
-                    const targetPosition = minimapPositions[targetId];
-                    const targetScene = scenesConfig[targetId];
+                    const targetScene = scenesConfig[hotspot.sceneId];
 
-                    if (! gardenRouteScenes.has(sourceId) || ! gardenRouteScenes.has(targetId) ||
-                        ! sourcePosition || ! targetPosition || ! targetScene) {
+                    if (! targetScene) {
                         return hotspot.targetYaw;
                     }
 
-                    /* Koordinat denah berbentuk [utaraY, timurX]. Ubah vektor
-                       antar titik menjadi heading kompas, lalu ke yaw panorama
-                       dengan memperhitungkan northOffset tujuan. */
-                    /* Denah berukuran 1086 × 1600 px, jadi koreksi rasio ini
-                       diperlukan agar arah diagonal sesuai jarak di gambar. */
-                    const east = (targetPosition[1] - sourcePosition[1]) * (1086 / 1600);
-                    const north = sourcePosition[0] - targetPosition[0];
-                    const compassHeading = (Math.atan2(east, north) * 180 / Math.PI + 360) % 360;
-                    const northOffset = targetScene.northOffset || 0;
+                    const backYaws = targetScene.hotSpots
+                        .filter((item) => item.type === 'scene' && item.sceneId === sourceId)
+                        .map((item) => (item.yaw + 180 + 360) % 360);
 
-                    return (compassHeading - northOffset + 360) % 360;
+                    if (! backYaws.length) {
+                        return hotspot.targetYaw;
+                    }
+
+                    /* Bila ada beberapa tanda balik, ambil yang paling dekat
+                       dengan arah panah yang baru saja diklik. */
+                    const deviation = (value) => Math.abs(((value - hotspot.yaw + 540) % 360) - 180);
+
+                    return backYaws.reduce((best, candidate) =>
+                        deviation(candidate) < deviation(best) ? candidate : best
+                    );
                 };
 
                 const scenes = {};
