@@ -27,22 +27,28 @@ Live: https://360.skansaba.dev
 
 ## Tangkapan Layar
 
-Letakkan berkas gambar di folder `screenshoot-readme/` dengan nama berikut agar tampil otomatis:
+Gambar berada di folder `screenshoot-readme/`:
 
 | Berkas | Isi |
 |---|---|
-| `screenshoot-readme/beranda.png` | Halaman beranda (hero + pengantar) |
-| `screenshoot-readme/tur-360.png` | Halaman tur 360° dengan minimap |
+| `screenshoot-readme/beranda.png` | Beranda — hero dengan judul dan tombol |
+| `screenshoot-readme/beranda-pengantar.png` | Beranda — pengantar dan cara menjelajah |
+| `screenshoot-readme/tur-360.png` | Tur 360° — panorama Gerbang Utama + minimap |
 | `screenshoot-readme/rute.png` | Panel Cari Rute + garis rute di minimap |
-| `screenshoot-readme/mobile.png` | Tampilan ponsel |
+
+### Beranda
 
 ![Beranda](screenshoot-readme/beranda.png)
 
+![Pengantar Beranda](screenshoot-readme/beranda-pengantar.png)
+
+### Tur 360°
+
 ![Tur 360°](screenshoot-readme/tur-360.png)
 
-![Cari Rute](screenshoot-readme/rute.png)
+### Cari Rute
 
-![Tampilan Ponsel](screenshoot-readme/mobile.png)
+![Cari Rute](screenshoot-readme/rute.png)
 
 ## Tech Stack
 

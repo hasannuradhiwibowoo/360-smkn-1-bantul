@@ -165,7 +165,7 @@
                 </p>
                 <p class="reveal text-[0.9375rem] leading-relaxed text-ink-muted" data-reveal>
                     <strong class="font-semibold text-ink">Cari ruangan kalau mau langsung.</strong> Ketik nama
-                    ruangan, pilih tujuan, lalu ikuti rute biru di denah sampai tiba.
+                    ruangan, pilih tujuan, lalu ikuti rute hijau di denah sampai tiba.
                 </p>
             </div>
         </div>
