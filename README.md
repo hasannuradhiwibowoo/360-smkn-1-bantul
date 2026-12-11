@@ -32,15 +32,15 @@ Gambar berada di folder `screenshoot-readme/`:
 | Berkas | Isi |
 |---|---|
 | `screenshoot-readme/beranda.png` | Beranda — hero dengan judul dan tombol |
-| `screenshoot-readme/beranda-pengantar.png` | Beranda — pengantar dan cara menjelajah |
 | `screenshoot-readme/tur-360.png` | Tur 360° — panorama Gerbang Utama + minimap |
 | `screenshoot-readme/rute.png` | Panel Cari Rute + garis rute di minimap |
+| `screenshoot-readme/mobile-beranda.jpeg` | Beranda versi ponsel |
+| `screenshoot-readme/mobile-tur.jpeg` | Tur 360° versi ponsel (minimap kanan bawah) |
+| `screenshoot-readme/mobile-rute.jpeg` | Cari Rute versi ponsel (panel di bawah) |
 
 ### Beranda
 
 ![Beranda](screenshoot-readme/beranda.png)
-
-![Pengantar Beranda](screenshoot-readme/beranda-pengantar.png)
 
 ### Tur 360°
 
@@ -49,6 +49,12 @@ Gambar berada di folder `screenshoot-readme/`:
 ### Cari Rute
 
 ![Cari Rute](screenshoot-readme/rute.png)
+
+### Tampilan Ponsel
+
+<img src="screenshoot-readme/mobile-beranda.jpeg" width="280" alt="Beranda ponsel">
+<img src="screenshoot-readme/mobile-tur.jpeg" width="280" alt="Tur 360° ponsel">
+<img src="screenshoot-readme/mobile-rute.jpeg" width="280" alt="Cari Rute ponsel">
 
 ## Tech Stack
 
