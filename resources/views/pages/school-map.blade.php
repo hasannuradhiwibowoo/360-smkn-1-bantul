@@ -369,8 +369,9 @@
             vector-effect: non-scaling-stroke;
         }
 
+        /* Rute digambar hijau supaya kontras dengan jalan biru di gambar denah. */
         #schoolmap-minimap-route .schoolmap-route-casing { stroke: rgba(255, 255, 255, 0.92); stroke-width: 7px; }
-        #schoolmap-minimap-route .schoolmap-route-line { stroke: #1a73e8; stroke-width: 3.5px; }
+        #schoolmap-minimap-route .schoolmap-route-line { stroke: #16a34a; stroke-width: 3.5px; }
 
         .schoolmap-route-pin {
             position: absolute;
@@ -3700,7 +3701,7 @@
                 };
 
                 /**
-                 * Gambar rute di minimap: garis biru (dengan casing putih agar
+                 * Gambar rute di minimap: garis hijau (dengan casing putih agar
                  * terbaca), pin hijau di titik awal, pin merah berdenyut di tujuan.
                  * Hanya titik pada lantai yang sedang tampil yang digambar,
                  * supaya rute lintas-lantai tidak tergambar di denah yang salah.
