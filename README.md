@@ -159,7 +159,7 @@ Parameter tautan langsung:
 ## Pengujian & CI
 
 ```bash
-php artisan test     # 12 test: halaman publik, cache, sitemap/robots
+php artisan test     # 10 test: halaman publik, cache, sitemap/robots
 vendor/bin/pint      # format kode
 ```
 
