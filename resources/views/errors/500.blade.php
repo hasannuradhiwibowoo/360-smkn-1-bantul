@@ -2,6 +2,7 @@
 
 @section('title', 'Kesalahan Server (500) | SMK Negeri 1 Bantul')
 @section('meta_description', 'Terjadi kesalahan pada server. Silakan coba beberapa saat lagi.')
+@section('robots', 'noindex, nofollow')
 
 @section('content')
 

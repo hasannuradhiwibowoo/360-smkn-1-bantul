@@ -8,9 +8,17 @@
     <title>@yield('title', $title ?? config('app.name'))</title>
 
     <meta name="description" content="@yield('meta_description', $metaDescription ?? 'SMK Negeri 1 Bantul | Sekolah Menengah Kejuruan')">
+    <meta name="robots" content="@yield('robots', 'index, follow, max-image-preview:large, max-snippet:-1')">
     <meta name="keywords" content="@yield('meta_keywords', 'SMK Negeri 1 Bantul, SMK Bantul, sekolah kejuruan, SMK 1 Bantul')">
     <meta name="author" content="SMK Negeri 1 Bantul">
     <link rel="canonical" href="@yield('canonical', url()->current())">
+
+    @if($googleVerification = config('school.seo.google_verification'))
+        <meta name="google-site-verification" content="{{ $googleVerification }}">
+    @endif
+    @if($bingVerification = config('school.seo.bing_verification'))
+        <meta name="msvalidate.01" content="{{ $bingVerification }}">
+    @endif
 
     {{-- Open Graph --}}
     <meta property="og:site_name" content="SMK Negeri 1 Bantul">
@@ -28,6 +36,49 @@
     <meta name="theme-color" content="#1d4ed8">
     <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
     <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}">
+
+    @php
+        /* Structured data site-wide supaya Google memahami situs ini sebagai
+           sekolah (EducationalOrganization) dan bukan sekadar halaman acak. */
+        $identity = config('school.identity', []);
+        $contact = config('school.contact', []);
+        $seo = config('school.seo', []);
+        $socialUrls = collect(config('school.socials', []))->pluck('url')->filter()->values()->all();
+
+        $organization = [
+            '@type' => 'EducationalOrganization',
+            'name' => $identity['name'] ?? config('app.name'),
+            'url' => url('/'),
+            'logo' => asset($identity['logo'] ?? 'images/logo.png'),
+            'description' => $seo['description'] ?? null,
+            'telephone' => $contact['phone'] ?? null,
+            'email' => $contact['email'] ?? null,
+            'address' => array_filter([
+                '@type' => 'PostalAddress',
+                'streetAddress' => $contact['address'] ?? null,
+                'addressLocality' => 'Bantul',
+                'addressRegion' => 'Daerah Istimewa Yogyakarta',
+                'postalCode' => '55715',
+                'addressCountry' => 'ID',
+            ], fn ($value): bool => $value !== null),
+            'sameAs' => $socialUrls,
+        ];
+        $organization = array_filter($organization, fn ($value) => $value !== null && $value !== []);
+
+        $structuredData = [
+            '@context' => 'https://schema.org',
+            '@graph' => [
+                $organization,
+                [
+                    '@type' => 'WebSite',
+                    'name' => $identity['name'] ?? config('app.name'),
+                    'url' => url('/'),
+                    'inLanguage' => 'id-ID',
+                ],
+            ],
+        ];
+    @endphp
+    <script type="application/ld+json">{!! json_encode($structuredData, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
 
     @fonts
 

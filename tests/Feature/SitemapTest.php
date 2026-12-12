@@ -27,4 +27,21 @@ class SitemapTest extends TestCase
             ->assertOk()
             ->assertSee('Sitemap: '.route('sitemap'), false);
     }
+
+    public function test_halaman_publik_memuat_metadata_seo_dan_structured_data(): void
+    {
+        $this->get(route('beranda'))
+            ->assertOk()
+            ->assertSee('name="robots" content="index, follow', false)
+            ->assertSee('rel="canonical"', false)
+            ->assertSee('application/ld+json', false)
+            ->assertSee('EducationalOrganization', false);
+    }
+
+    public function test_halaman_tidak_ditemukan_noindex(): void
+    {
+        $this->get('/halaman-yang-tidak-ada')
+            ->assertNotFound()
+            ->assertSee('noindex, nofollow', false);
+    }
 }

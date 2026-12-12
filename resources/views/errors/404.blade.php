@@ -2,6 +2,7 @@
 
 @section('title', 'Halaman Tidak Ditemukan (404) | SMK Negeri 1 Bantul')
 @section('meta_description', 'Halaman yang Anda cari tidak ditemukan di SMK Negeri 1 Bantul.')
+@section('robots', 'noindex, nofollow')
 
 @section('content')
 

@@ -28,4 +28,10 @@ return [
         'fallback' => 'images/hero-fallback.svg',
     ],
 
+    'seo' => [
+        'description' => 'Tur virtual 360° SMK Negeri 1 Bantul. Jelajahi 60 ruangan di 2 lantai sekolah langsung dari browser, tanpa aplikasi.',
+        'google_verification' => env('GOOGLE_SITE_VERIFICATION'),
+        'bing_verification' => env('BING_SITE_VERIFICATION'),
+    ],
+
 ];
