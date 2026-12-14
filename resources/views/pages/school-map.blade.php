@@ -4082,9 +4082,6 @@
                         escapeHtmlText(label.slice(end + 1));
                 };
 
-                /* Pilihan awal sengaja KOSONG: pengunjung mengisi sendiri lewat
-                   pencarian, supaya tidak perlu menghapus teks bawaan dulu.
-                   `null` berarti belum ada yang dipilih. */
                 const routeValue = { start: null, target: null };
                 const comboboxes = [];
 
