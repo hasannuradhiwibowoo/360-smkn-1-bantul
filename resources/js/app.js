@@ -29,7 +29,6 @@ function initScrollReveal() {
         return;
     }
 
-    /* Stagger per induk: delay berdasarkan posisi elemen di antara saudaranya. */
     const groups = new Map();
     items.forEach((el) => {
         const parent = el.parentElement ?? document.body;
@@ -70,7 +69,6 @@ function initHeroVideo() {
 
     const poster = video.dataset.poster;
 
-    /* Lazy load sumber video lewat IntersectionObserver */
     if (video.dataset.src && 'IntersectionObserver' in window) {
         const io = new IntersectionObserver(
             (entries, obs) => {

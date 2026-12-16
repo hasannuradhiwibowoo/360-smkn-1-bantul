@@ -11,7 +11,6 @@
 @push('head')
     <link rel="stylesheet" href="{{ asset('vendor/pannellum/pannellum.css') }}">
     <style>
-        /* Viewer 360 penuh layar. */
         .pnlm-container {
             font-family: inherit !important;
             background: #0f172a;
@@ -49,7 +48,6 @@
             width: min(240px, 42vw);
             flex-direction: column;
             gap: 0.45rem;
-            /* Bingkai putih: peta tidak lagi menyentuh tepi kartu. */
             padding: 0.5rem;
             overflow: hidden;
             border: 1px solid rgba(15, 23, 42, 0.1);
@@ -88,8 +86,6 @@
             transform: translate(-50%, -50%);
         }
 
-        /* Keterangan ruangan: teks saja (bukan panel) + tombol share.
-           Tombol "Rute" duduk di atas baris keterangan. */
         #schoolmap-bottomsheet {
             position: fixed;
             left: max(1rem, env(safe-area-inset-left));
@@ -133,7 +129,6 @@
         .schoolmap-sheet-iconbutton:active { transform: scale(0.94); }
         .schoolmap-sheet-iconbutton:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 
-        /* Notifikasi kecil di atas kotak saat link lokasi disalin. */
         #schoolmap-share-toast {
             position: absolute;
             right: 0;
@@ -153,7 +148,6 @@
 
         #schoolmap-share-toast.is-visible { opacity: 1; transform: translateY(0); }
 
-        /* Tombol "Rute" — duduk di atas minimap (dalam kartu putih). */
         .schoolmap-sheet-route {
             display: inline-flex;
             align-items: center;
@@ -176,7 +170,6 @@
         .schoolmap-sheet-route:focus-visible { outline: 2px solid #0284c7; outline-offset: 2px; }
         .schoolmap-sheet-route[aria-pressed="true"] { background: #0284c7; }
 
-        /* Panel Cari Rute kini muncul di atas bottom sheet. */
         #schoolmap-route-panel {
             position: fixed;
             left: max(1rem, env(safe-area-inset-left));
@@ -217,7 +210,6 @@
                zoom) agar geser satu jari & cubit di minimap selalu diterima
                penuh sebagai pointer event — tidak dibatalkan di tengah geser. */
             touch-action: none;
-            /* Peta digeser lewat pointer event, bukan seleksi/teks. */
             user-select: none;
             -webkit-user-select: none;
             -webkit-touch-callout: none;
@@ -229,7 +221,6 @@
             flex: 1;
         }
 
-        /* Kursor berubah selama peta digeser (klik kiri mouse ditahan). */
         #schoolmap-minimap-map.is-panning { cursor: grabbing; }
 
         /* Kontrol peta: satu baris horizontal di atas peta, urut kiri→kanan:
@@ -241,7 +232,6 @@
             top: 0.5rem;
             left: 0.5rem;
             right: 0.5rem;
-            /* Selalu lapisan teratas di dalam peta. */
             z-index: 20;
             display: flex;
             align-items: center;
@@ -253,7 +243,6 @@
         #schoolmap-minimap-controls button {
             pointer-events: auto;
             display: flex;
-            /* Lebar cair: empat tombol selalu muat selebar panel, juga di HP. */
             flex: 1 1 0;
             min-width: 0;
             max-width: 2.25rem;
@@ -279,7 +268,6 @@
         #schoolmap-minimap-controls button:disabled { color: #cbd5e1; cursor: default; }
         #schoolmap-minimap-controls button:disabled:hover { background: #fff; }
 
-        /* Tombol "ikuti posisi saya": saat aktif (mengikuti), warnanya menyala. */
         #schoolmap-minimap-controls #schoolmap-follow-button[aria-pressed="true"],
         #schoolmap-minimap-controls #schoolmap-follow-button[aria-pressed="true"]:hover {
             background: #0284c7;
@@ -439,8 +427,6 @@
             color: #334155;
         }
 
-        /* Kolom pencarian rute (combobox): ketik untuk memfilter daftar
-           ruangan, panah atas/bawah untuk menyorot, Enter untuk memilih. */
         .schoolmap-combobox {
             position: relative;
             margin-top: 0.25rem;
@@ -470,9 +456,6 @@
         .schoolmap-combobox-input::placeholder { color: #94a3b8; font-weight: 400; }
         .schoolmap-combobox-input:focus-visible { outline: 2px solid #0284c7; outline-offset: 1px; border-color: #0284c7; }
 
-        /* Daftar pilihan mengalir di dalam panel (bukan melayang), jadi tidak
-           pernah menutupi kolom pasangan atau tombol aksi; panel yang menggulir
-           sendiri saat daftar terbuka. */
         .schoolmap-combobox-list {
             margin: 0.25rem 0 0;
             padding: 0.25rem;
@@ -621,8 +604,6 @@
             color: #334155;
         }
 
-        /* Kolom pencarian rute (combobox): ketik untuk memfilter daftar
-           ruangan, panah atas/bawah untuk menyorot, Enter untuk memilih. */
         .schoolmap-combobox {
             position: relative;
             margin-top: 0.25rem;
@@ -652,9 +633,6 @@
         .schoolmap-combobox-input::placeholder { color: #94a3b8; font-weight: 400; }
         .schoolmap-combobox-input:focus-visible { outline: 2px solid #0284c7; outline-offset: 1px; border-color: #0284c7; }
 
-        /* Daftar pilihan mengalir di dalam panel (bukan melayang), jadi tidak
-           pernah menutupi kolom pasangan atau tombol aksi; panel yang menggulir
-           sendiri saat daftar terbuka. */
         .schoolmap-combobox-list {
             margin: 0.25rem 0 0;
             padding: 0.25rem;
@@ -731,14 +709,10 @@
         #schoolmap-route-steps { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.25rem; }
 
         @media (max-width: 640px) {
-            /* Di HP: panorama full screen, minimap menempel kanan bawah,
-               keterangan ruangan tetap teks di kiri bawah. */
-            /* Panorama full screen, naik 4rem untuk navbar transparan */
             #panorama-viewer {
                 height: 100svh;
             }
 
-            /* Minimap: widget kecil menempel di kanan bawah. */
             #schoolmap-minimap {
                 top: auto;
                 bottom: max(1rem, env(safe-area-inset-bottom));
@@ -774,7 +748,6 @@
             #schoolmap-bottomsheet { max-width: calc(57vw - 2rem); }
             #schoolmap-sheet-title { font-size: 1rem; }
 
-            /* Panel rute muncul di atas minimap. */
             #schoolmap-route-panel {
                 left: auto;
                 right: max(1rem, env(safe-area-inset-right));
@@ -788,7 +761,6 @@
             #schoolmap-floor-notice { top: max(4.5rem, calc(env(safe-area-inset-top) + 3.75rem)); font-size: 0.72rem; }
         }
 
-        /* Hotspot ala Google Maps: panah navigasi rata lantai. */
         .tour-hotspot {
             display: block;
             cursor: pointer;
@@ -854,7 +826,6 @@
             fill: #4285f4;
         }
 
-        /* Chip label ala Google Maps, muncul saat hover. */
         .tour-chip {
             position: absolute;
             left: 50%;
@@ -918,7 +889,6 @@
     </aside>
     <button type="button" id="schoolmap-minimap-backdrop" aria-label="Tutup panel peta" hidden></button>
 
-    {{-- Keterangan ruangan: tombol Rute di atas, lalu nama ruangan + share. --}}
     <div id="schoolmap-bottomsheet" aria-label="Informasi lokasi tur 360">
         <button type="button" id="schoolmap-search-button" class="schoolmap-sheet-route" aria-label="Cari rute lokasi"
                 aria-controls="schoolmap-route-panel" aria-expanded="false" aria-pressed="false" title="Cari rute">
@@ -1003,7 +973,6 @@
         Denah lantai 2. Tampilan 360&deg; baru tersedia untuk sebagian ruangan.
     </div>
 
-    {{-- Peringatan: halaman belum selesai (dihapus) --}}
 @endsection
 
 @push('scripts')
@@ -3560,8 +3529,7 @@
                 }
             };
 
-            /* === Arah tombol balik otomatis ===
-               Hotspot yang menunjuk balik ke scene asal boleh memakai
+            /* Hotspot yang menunjuk balik ke scene asal boleh memakai
                `yaw: 'auto'`. Arahnya dihitung dari tombol maju pasangannya
                (arah maju + 180°) sehingga tombol balik dan arah pandang saat
                masuk tidak bisa melenceng lagi walau tombol majunya nanti
@@ -3599,7 +3567,6 @@
             resolveAutoHotspotYaws();
 
             const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
-            // Lokasi dari link yang dibagikan (?lokasi=id-scene) langsung dibuka.
             const requestedScene = new URLSearchParams(window.location.search).get('lokasi');
             let firstScene = requestedScene && scenesConfig[requestedScene] ? requestedScene : 'gerbang';
             const minimapPositions = {
@@ -3707,7 +3674,6 @@
                 return minimapPositions[sceneId] || minimapPositionsFloor2[sceneId] || null;
             };
 
-            /** Lantai denah tempat sebuah scene berada ('1' atau '2'). */
             const sceneFloor = function (sceneId) {
                 return minimapPositionsFloor2[sceneId] ? '2' : '1';
             };
@@ -3740,7 +3706,6 @@
 
             const sceneGraph = buildSceneGraph();
 
-            /** BFS: rute dengan langkah paling sedikit dari start ke target. */
             const findRoute = function (startId, targetId) {
                 if (startId === targetId) {
                     return [startId];
@@ -3838,7 +3803,6 @@
                 return [5];
             };
 
-            /** Bandingkan dua scene sesuai kelompok lalu namanya. */
             const compareLocations = function (a, b) {
                 const rankA = locationRank(a);
                 const rankB = locationRank(b);
@@ -3856,7 +3820,6 @@
                 return routeLabel(a).localeCompare(routeLabel(b), 'id');
             };
 
-            /** Ambil daftar scene yang punya posisi di minimap, urut lokasi. */
             const getRoutableScenes = function () {
                 return Object.keys(scenesConfig)
                     .filter((sceneId) => Array.isArray(scenePosition(sceneId)))
@@ -4015,7 +3978,6 @@
                    selesai, supaya transisi pindah lantai/scene tetap halus. */
                 let minimapZoomTimer = null;
 
-                // === Panduan arah (rute) ===
                 const routePanel = document.getElementById('schoolmap-route-panel');
                 const routeSvg = document.getElementById('schoolmap-minimap-route');
                 const routeStartInput = document.getElementById('schoolmap-route-start');
@@ -4029,8 +3991,7 @@
                 const routeOpenButton = document.getElementById('schoolmap-search-button');
                 let activeRoute = null;
 
-                /* === Kombobox pencarian ruangan ===
-                   Dua kolom (titik awal & tujuan) memakai komponen yang sama:
+                /* Dua kolom (titik awal & tujuan) memakai komponen yang sama:
                    input teks + daftar pilihan yang bisa difilter. Dipilih
                    daripada <select> bawaan karena daftar ruangan panjang dan
                    mencari dengan mengetik jauh lebih cepat di HP. */
@@ -4041,7 +4002,6 @@
                     return String(value || '').toLowerCase().replace(/[^a-z0-9]/g, '');
                 };
 
-                /** Petakan tiap huruf teks ringkas ke posisinya di teks asli. */
                 const buildSearchMap = function (label) {
                     const map = [];
                     let compacted = '';
@@ -4062,7 +4022,6 @@
                     return String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
                 };
 
-                /** Bungkus bagian teks yang cocok agar tersorot di daftar. */
                 const highlightMatch = function (label, query) {
                     if (! query) {
                         return escapeHtmlText(label);
@@ -4096,7 +4055,6 @@
                     list.setAttribute('data-lenis-prevent', '');
                     list.setAttribute('role', 'listbox');
                     list.hidden = true;
-                    /* Mengalir tepat di bawah kolom input di dalam panel rute. */
                     wrapper.appendChild(list);
 
                     let matches = [];
@@ -4174,7 +4132,6 @@
                         list.hidden = false;
                         input.setAttribute('aria-expanded', 'true');
 
-                        /* Sorot pilihan yang sedang aktif, atau hasil pertama. */
                         const selectedIndex = matches.indexOf(routeValue[key]);
 
                         setActive(selectedIndex > -1 ? selectedIndex : (matches.length ? 0 : -1));
@@ -4244,7 +4201,6 @@
                                 return;
                             }
 
-                            /* Belum ada yang disorot: pakai hasil pertama. */
                             if (matches.length) {
                                 choose(matches[0]);
                             }
@@ -4497,7 +4453,6 @@
                     });
                 };
 
-                /** Pindah ke sebuah scene sekaligus menyinkronkan minimap & langkah rute. */
                 const goToScene = function (sceneId) {
                     const target = scenesConfig[sceneId];
 
@@ -4568,7 +4523,6 @@
                     setRoutePanelOpen(false);
                 });
 
-                /* Tautan dari beranda (…?rute=1) langsung membuka panel cari rute. */
                 if (new URLSearchParams(window.location.search).get('rute') === '1' && routePanel.hidden) {
                     setRoutePanelOpen(true);
                 }
@@ -4589,8 +4543,6 @@
                     const startId = routeValue.start;
                     const targetId = routeValue.target;
 
-                    /* Selama salah satu kolom belum dipilih, belum ada rute
-                       yang bisa diperkirakan — petunjuk dikosongkan. */
                     if (! startId || ! targetId) {
                         routeStartHint.textContent = '';
 
@@ -4764,8 +4716,7 @@
                     syncMinimapUrl();
                 };
 
-                /* === URL peta (ala OpenStreetMap) ===
-                   Seperti openstreetmap.org yang menulis #map=zoom/lat/lon saat
+                /* Seperti openstreetmap.org yang menulis #map=zoom/lat/lon saat
                    peta digeser, di sini hash URL ikut diperbarui setiap kali
                    peta digeser / di-zoom:
                        #peta=1.40/63.60/94.80   (zoom / x% / y%)
@@ -5012,7 +4963,7 @@
                     });
                 });
 
-                // === Gestur minimap ala Google Maps ===
+                // Gestur minimap ala Google Maps.
                 // Mobile: geser satu jari langsung menggeser peta, cubit dua
                 // jari untuk zoom (jari menjauh = zoom in, mendekat = zoom
                 // out), ketuk dua kali kembali mengikuti pengguna.
@@ -5182,7 +5133,6 @@
                 };
 
                 minimapViewport.addEventListener('pointerdown', function (event) {
-                    /* Hanya tombol kiri mouse yang menggeser di desktop. */
                     if (event.pointerType === 'mouse' && event.button !== 0) {
                         return;
                     }
@@ -5303,7 +5253,6 @@
                     setMinimapZoom(minimapZoom * (event.deltaY > 0 ? 0.94 : 1.06), anchor);
                 }, { passive: false });
 
-                /* Tombol +/− di pojok peta. */
                 zoomInButton?.addEventListener('click', function () {
                     setMinimapZoom(minimapZoom + MINIMAP_ZOOM_STEP);
                 });
@@ -5312,7 +5261,6 @@
                     setMinimapZoom(minimapZoom - MINIMAP_ZOOM_STEP);
                 });
 
-                /* Tombol "ikuti posisi saya": aktif/matikan mode ikuti. */
                 followButton?.addEventListener('click', function () {
                     if (isFollowingUser) {
                         stopFollowing();
@@ -5324,7 +5272,6 @@
                     followUser();
                 });
 
-                // === Bagikan lokasi ===
                 // Menyalin (atau membagikan lewat Web Share API) link yang
                 // langsung membuka scene lokasi, mis. /school-map?lokasi=labipa
                 const shareButton = document.getElementById('schoolmap-share-button');

@@ -9,16 +9,8 @@ use Symfony\Component\HttpFoundation\Response;
 
 class CachePublicPage
 {
-    /**
-     * TTL cache halaman publik dalam detik.
-     */
     private const TTL = 300;
 
-    /**
-     * Prefix path yang tidak boleh dilayani dari cache.
-     *
-     * @var list<string>
-     */
     private const EXCLUDED_PREFIXES = [
         'sitemap.xml',
         'robots.txt',

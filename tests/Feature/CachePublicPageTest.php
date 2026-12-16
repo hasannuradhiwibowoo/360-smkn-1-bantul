@@ -42,10 +42,8 @@ class CachePublicPageTest extends TestCase
     {
         $this->get('/?page=1')->assertHeader('X-Cache', 'MISS');
 
-        // URL sama → HIT dari cache sebelumnya.
         $this->get('/?page=1')->assertHeader('X-Cache', 'HIT');
 
-        // URL berbeda → belum ada entrinya.
         $this->get('/?page=2')->assertHeader('X-Cache', 'MISS');
     }
 
@@ -63,7 +61,6 @@ class CachePublicPageTest extends TestCase
 
     public function test_path_terkecuali_tidak_di_cache(): void
     {
-        // GET pada route non-cache tidak boleh menyimpan maupun membaca cache.
         $this->get('/sitemap.xml')->assertHeaderMissing('X-Cache');
         $this->get('/robots.txt')->assertHeaderMissing('X-Cache');
     }

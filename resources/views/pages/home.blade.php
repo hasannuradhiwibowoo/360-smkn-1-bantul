@@ -31,7 +31,6 @@
             text-wrap: pretty;
         }
 
-        /* Paragraf pembuka: ukuran lead, bukan judul. */
         .tour-lead {
             font-size: clamp(1.25rem, 2.1vw, 1.9rem);
             line-height: 1.3;
@@ -41,7 +40,6 @@
             text-wrap: pretty;
         }
 
-        /* FAQ sebagai teks bacaan (pertanyaan = run-in bold). */
         .tour-faq-cols { column-gap: 3.5rem; }
         @media (min-width: 64rem) { .tour-faq-cols { columns: 2; } }
         .tour-faq-item {
@@ -62,7 +60,6 @@
         $heroVideoUrl = $heroVideo ? (str_starts_with($heroVideo, 'http') ? $heroVideo : asset($heroVideo)) : null;
         $heroFallback = asset($hero['fallback'] ?? 'images/hero-fallback.svg');
 
-        /* Ubin galeri: pratinjau panorama asli sekolah, jadi tidak ada foto stok. */
         $gallery = [
             ['file' => 'gerbang.jpg',        'name' => 'Gerbang Utama'],
             ['file' => 'lobby.jpg',          'name' => 'Lobby Utama'],

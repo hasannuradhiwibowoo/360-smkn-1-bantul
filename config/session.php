@@ -4,14 +4,6 @@ use Illuminate\Support\Str;
 
 return [
 
-    /*
-    |--------------------------------------------------------------------------
-    | Default Session Driver
-    |--------------------------------------------------------------------------
-    |
-    | Situs ini memakai driver berkas; "array" dipakai saat pengujian.
-    |
-    */
 
     'driver' => env('SESSION_DRIVER', 'file'),
 

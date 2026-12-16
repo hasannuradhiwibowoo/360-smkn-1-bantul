@@ -14,9 +14,6 @@ class AppServiceProvider extends ServiceProvider
         $this->configureUrl();
     }
 
-    /**
-     * Data yang dibutuhkan navbar, footer, dan layout — berasal dari config statis.
-     */
     private function shareViewData(): void
     {
         View::composer(['layouts.app', 'components.navbar', 'components.footer'], function () {

@@ -20,7 +20,6 @@
         <meta name="msvalidate.01" content="{{ $bingVerification }}">
     @endif
 
-    {{-- Open Graph --}}
     <meta property="og:site_name" content="SMK Negeri 1 Bantul">
     <meta property="og:type" content="@yield('og_type', 'website')">
     <meta property="og:title" content="@yield('og_title', $title ?? 'SMK Negeri 1 Bantul')">
@@ -93,10 +92,8 @@
     </a>
 
     @php
-        /* Halaman yang diawali hero gelap: navbar transparan lalu putih blur saat scroll. */
         $hasDarkHero = View::hasSection('dark-hero');
 
-        /* Halaman imersif (mis. School Map): navbar tetap transparan. */
         $alwaysTransparentNavbar = View::hasSection('navbar-transparent');
     @endphp
 

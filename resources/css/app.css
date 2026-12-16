@@ -14,7 +14,6 @@ html.lenis {
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
 
-    /* --- Brand: Azure logo sekolah --- */
     --color-brand-50: oklch(0.9750 0.0313 244.4);
     --color-brand-100: oklch(0.9450 0.0626 244.4);
     --color-brand-200: oklch(0.9000 0.0970 244.4);
@@ -27,7 +26,6 @@ html.lenis {
     --color-brand-900: oklch(0.4000 0.1002 244.4);
     --color-brand-950: oklch(0.3000 0.0657 244.4);
 
-    /* --- Accent: Gold logo sekolah (dipakai terukur) --- */
     --color-accent-50: oklch(0.9750 0.0391 84.4);
     --color-accent-100: oklch(0.9450 0.0783 84.4);
     --color-accent-200: oklch(0.9000 0.1174 84.4);
@@ -40,7 +38,6 @@ html.lenis {
     --color-accent-900: oklch(0.4200 0.0970 84.4);
     --color-accent-950: oklch(0.3100 0.0626 84.4);
 
-    /* --- Surface tokens (putih/off-white sebagai ruang utama) --- */
     --color-surface: oklch(0.9920 0.0030 238.9);
     --color-surface-muted: oklch(0.9720 0.0060 238.9);
     --color-surface-inverted: oklch(0.2450 0.0380 238.9);
@@ -50,11 +47,9 @@ html.lenis {
     /* L .56 → rasio ±4.5:1 di atas surface (AA untuk teks kecil). */
     --color-ink-subtle: oklch(0.5600 0.0220 238.9);
 
-    /* Radius disiplin: kartu 12px, kontrol 10px — tidak membulat berlebihan. */
     --radius-4xl: 1.25rem;
     --radius-5xl: 1.5rem;
 
-    /* Shadow tipis; border yang menegaskan batas, bukan bayangan. */
     --shadow-card: 0 1px 2px 0 rgb(13 35 49 / 0.04);
     --shadow-card-hover: 0 2px 6px -1px rgb(13 35 49 / 0.08), 0 12px 24px -14px rgb(13 35 49 / 0.16);
     --shadow-nav: 0 1px 0 0 rgb(13 35 49 / 0.05), 0 4px 16px -10px rgb(13 35 49 / 0.10);
@@ -129,7 +124,6 @@ html.lenis {
         @apply font-semibold tracking-tight text-balance;
     }
 
-    /* Skala tipografi editorial: heading tidak seragam besar. */
     h1 { @apply text-[1.75rem] leading-[1.15] sm:text-4xl; }
     h2 { @apply text-[1.375rem] leading-tight sm:text-[1.625rem]; }
     h3 { @apply text-lg leading-snug; }
@@ -138,7 +132,6 @@ html.lenis {
         @apply outline-2 outline-offset-2 outline-brand-600;
     }
 
-    /* Cegah overflow horizontal dari elemen besar */
     img, video, canvas, svg, iframe {
         max-width: 100%;
     }
@@ -153,7 +146,6 @@ html.lenis {
         @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
     }
 
-    /* Tombol — tinggi terkendali, radius 10px, tanpa shadow tebal. */
     .btn {
         @apply inline-flex items-center justify-center gap-2 rounded-[0.625rem] text-sm font-semibold
                transition-all duration-200 ease-out-expo select-none
@@ -193,7 +185,6 @@ html.lenis {
         @apply bg-red-600 text-white hover:bg-red-700 active:scale-[0.98];
     }
 
-    /* Card — alat pengelompok informasi, bukan dekorasi. */
     .card {
         @apply rounded-xl border border-slate-200 bg-white transition-all duration-300 ease-out-expo;
     }
@@ -214,8 +205,6 @@ html.lenis {
         @apply relative py-14 sm:py-16 lg:py-20;
     }
 
-    /* Pemisah section: garis + aksen kecil di tepi kiri container.
-       Memberi batas yang tegas tanpa menambah tinggi. */
     .section-divide {
         @apply relative border-t border-slate-200;
     }
@@ -225,8 +214,6 @@ html.lenis {
         @apply absolute -top-px left-4 h-px w-16 bg-brand-600 sm:left-6 lg:left-8;
     }
 
-    /* Latar bertekstur halus untuk section bergantian — memberi kedalaman
-       tanpa gambar, dan memisahkan blok putih dari blok putih berikutnya. */
     .section-grid-bg {
         background-color: var(--color-surface-muted);
         background-image:
@@ -235,8 +222,6 @@ html.lenis {
         background-size: 44px 44px;
     }
 
-    /* Grid kartu dengan garis pemisah di antara sel (bukan celah + shadow).
-       Lebih rapi dan hemat ruang dibanding deretan kartu terpisah. */
     .card-grid {
         @apply grid gap-px overflow-hidden rounded-xl border border-slate-200 bg-slate-200;
     }
@@ -245,7 +230,6 @@ html.lenis {
         @apply bg-white;
     }
 
-    /* Sel yang bisa diklik: sorot halus, garis aksen muncul dari tepi kiri. */
     .card-cell {
         @apply relative flex flex-col p-5 transition-colors duration-300;
     }
@@ -266,13 +250,11 @@ html.lenis {
         @apply scale-y-100;
     }
 
-    /* Header blok konten: judul di kiri, aksi di kanan, garis bawah tegas. */
     .block-head {
         @apply flex flex-col items-start justify-between gap-3 border-b border-slate-200 pb-4
                sm:flex-row sm:items-end;
     }
 
-    /* Strip aksen di atas panel/kartu besar. */
     .accent-top {
         @apply relative overflow-hidden;
     }
@@ -331,7 +313,6 @@ html.lenis {
         }
     }
 
-    /* Badge / Chip — kecil, rapat, uppercase minimal. */
     .badge {
         @apply inline-flex items-center gap-1.5 rounded-md px-2 py-0.5 text-[0.6875rem]
                font-semibold tracking-wide;
@@ -375,17 +356,13 @@ html.lenis {
         }
     }
 
-    /* --- Navbar transparan di atas hero gelap: teks terang --- */
     .site-navbar .nav-brand-name { color: var(--color-white); }
-    /* Di beranda, nama sekolah tampil hanya setelah navbar di-scroll. */
     .site-navbar .nav-brand-name { transition: opacity 0.25s ease, visibility 0.25s ease; }
     .site-navbar.has-hero:not(.is-scrolled) .nav-brand-name {
         opacity: 0;
         visibility: hidden;
     }
-    /* --- Navbar putih blur saat halaman di-scroll --- */
     .site-navbar.is-scrolled .nav-brand-name { color: var(--color-ink); }
-    /* --- Navbar tembus pandang penuh (halaman imersif): tetap transparan walau di-scroll --- */
     .site-navbar.is-always-transparent,
     .site-navbar.is-always-transparent.is-scrolled {
         background-color: transparent;
@@ -394,19 +371,16 @@ html.lenis {
         box-shadow: none;
     }
     .site-navbar.is-always-transparent .nav-brand-name { color: var(--color-white); }
-    /* --- Navbar selalu putih pada halaman tanpa hero gelap (mis. halaman error) --- */
     .site-navbar.is-solid {
         background-color: var(--color-white);
         box-shadow: inset 0 -1px 0 0 var(--color-slate-200);
     }
     .site-navbar.is-solid .nav-brand-name { color: var(--color-ink); }
-    /* Hero video — mengisi penuh viewport; navbar transparan menumpuk di atasnya. */
     .hero-full {
         min-height: 100vh;
         min-height: 100svh;
     }
 
-    /* Prose konten kaya — lebar baca nyaman, spacing konsisten. */
     .prose-school {
         @apply text-[0.9375rem] leading-[1.75] text-ink-muted;
     }
@@ -452,7 +426,6 @@ html.lenis {
         transform: translate3d(0, 0, 0);
     }
 
-    /* Logo mitra — sekali tampil, tidak dianimasikan ulang saat scroll naik-turun. */
     .reveal[data-reveal-once] {
         transform: translate3d(0, 1rem, 0);
         transition-duration: 0.5s;
@@ -462,7 +435,6 @@ html.lenis {
         .reveal[data-reveal-once] { transform: none; }
     }
 
-    /* Skeleton */
     .skeleton {
         @apply animate-shimmer bg-slate-200;
         background-image: linear-gradient(90deg, #e2e8f0 0%, #f1f5f9 50%, #e2e8f0 100%);
